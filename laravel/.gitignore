@@ -35,3 +35,6 @@ yarn-error.log
 # Custom
 .docker_image_built
 _config.sh
+
+# AI agents: config MCP di Junie con percorsi assoluti della macchina locale
+/.junie/mcp/

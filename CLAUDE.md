@@ -50,6 +50,23 @@ mkdir -p storage/app/public storage/framework/{cache/data,sessions,testing,views
 
 ## Guidelines Laravel Boost
 
-Generate da `php artisan boost:install` (aggiornare con `php artisan boost:update`, non a mano):
+Generate da `php artisan boost:install`. File generati e versionati: `laravel/AGENTS.md`, `laravel/boost.json`, `laravel/.mcp.json`, `laravel/opencode.json` e le cartelle `laravel/.claude/skills/`, `laravel/.agents/`, `laravel/.junie/` (tranne `.junie/mcp/`, ignorata: contiene percorsi assoluti locali). **Non modificarli a mano.**
+
+### Regola: `boost:update` a ogni release importante
+
+Dopo ogni aggiornamento di dipendenze che porta una **release importante** esegui, da `laravel/`:
+
+```bash
+php artisan boost:update --no-discover
+```
+
+Release importante = cambio di versione **major o minor** di almeno uno tra: `laravel/framework`, `laravel/boost`, `laravel/fortify`, `laravel/mcp`, `inertiajs/inertia-laravel`, `pestphp/pest`, `phpunit/phpunit`, `laravel/pint`, oppure `@inertiajs/vue3`, `vue`, `tailwindcss`, `vite` in `package.json`. Vale anche quando si aggiunge o rimuove un pacchetto di primo livello (`require`/`require-dev`).
+
+Poi:
+1. controlla il diff dei file generati (guidelines/skills nuovi o rimossi);
+2. esegui `php artisan test`;
+3. committa i file generati **nello stesso commit** dell'aggiornamento di `composer.lock`/`package-lock.json`.
+
+Se l'aggiornamento propone guidelines o skill nuove (nuovi pacchetti), usa `php artisan boost:update` senza `--no-discover` e chiedi all'utente quali attivare.
 
 @laravel/AGENTS.md
