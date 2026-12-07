@@ -81,6 +81,11 @@ class ClienteController extends Controller
 
     private function validated(Request $request, ?Cliente $cliente = null): array
     {
+        // Maiuscolo prima della validazione: l'unicità non deve dipendere dalla collation del DB.
+        if (is_string($request->input('codice'))) {
+            $request->merge(['codice' => strtoupper($request->input('codice'))]);
+        }
+
         $data = $request->validate([
             'nome' => ['required', 'string', 'max:255'],
             'codice' => ['required', 'string', 'max:50', 'regex:/^[A-Za-z0-9]+$/',
@@ -90,8 +95,6 @@ class ClienteController extends Controller
             'partita_iva' => ['nullable', 'string', 'max:20'],
             'note' => ['nullable', 'string', 'max:5000'],
         ]);
-
-        $data['codice'] = strtoupper($data['codice']);
 
         return $data;
     }
