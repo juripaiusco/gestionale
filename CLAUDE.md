@@ -54,7 +54,7 @@ Generate da `php artisan boost:install`. File generati e versionati: `laravel/AG
 
 ### Regola: `boost:update` a ogni release importante
 
-Dopo ogni aggiornamento di dipendenze che porta una **release importante** esegui, da `laravel/`:
+`composer update`, `composer require` e `composer remove` lo eseguono in automatico (`post-update-cmd` in `composer.json`). Va lanciato **a mano**, da `laravel/`, solo quando cambiano pacchetti npm senza passare da Composer:
 
 ```bash
 php artisan boost:update --no-discover
