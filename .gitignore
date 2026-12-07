@@ -1,100 +1,33 @@
-#Custom
-.idea
-.docker_image_built
+# OS
 .DS_Store
-/docs/.cache
-/docs/documentation
-_config.sh
-/public/assets
-# Asset PWA generati da `npm run pwa:generate` (anche a ogni deploy): sorgenti in resources/pwa e public/images
-/public/pwa
-/public/manifest.webmanifest
-/resources/views/partials/pwa-head.blade.php
+Thumbs.db
+
+# IDE / editor / AI tools
+.idea/
+.vscode/
+.fleet/
+.zed/
+.nova/
+.codex/
+.cursor/
 .editorconfig
-.env*
+.phpactor.json
+
+# Env / segreti (ovunque)
+.env
+.env.*
 # Modelli di configurazione e versione app: vanno versionati (niente segreti).
 !.env.example
 !.env.app-version
-
-# PHPStorm
-/.phpunit.cache
-/node_modules
-node_modules/
-/public/build
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
-/vendor/
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
 auth.json
-npm-debug.log
-yarn-error.log
-/.fleet
-/.idea
-/.nova
-/.vscode
-/.zed
+*.key
+*.pem
 
-# Laravel 4 specific
-bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
-public/storage
-public/hot
-
-# Laravel 5 & Lumen specific with changed public path
-public_html/storage
-public_html/hot
-
-storage
-storage/*.key
-.env
-Homestead.yaml
-Homestead.json
-/.vagrant
-.phpunit.result.cache
-
-/public/build
-/storage/pail
-.env.backup
-.env.production
-.phpactor.json
-auth.json
-
-# Laravel 13
+# Log
 *.log
-.DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
-/node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
-_ide_helper.php
-Homestead.json
-Homestead.yaml
-Thumbs.db
+
+# Python (dir python/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/

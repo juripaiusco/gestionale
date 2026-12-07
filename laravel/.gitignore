@@ -1,0 +1,37 @@
+# Dipendenze
+/vendor/
+/node_modules/
+
+# Build / asset generati
+/public/build
+/public/hot
+/public/storage
+/public/assets
+/public/fonts-manifest.dev.json
+# Asset PWA generati da `npm run pwa:generate` (anche a ogni deploy): sorgenti in resources/pwa e public/images
+/public/pwa
+/public/manifest.webmanifest
+/resources/views/partials/pwa-head.blade.php
+
+# Storage runtime
+/storage/
+
+# Docs generate
+/docs/.cache
+/docs/documentation
+
+# Test / tool
+/.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+_ide_helper_models.php
+.phpstorm.meta.php
+Homestead.json
+Homestead.yaml
+/.vagrant
+npm-debug.log
+yarn-error.log
+
+# Custom
+.docker_image_built
+_config.sh
