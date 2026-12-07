@@ -20,7 +20,7 @@ Se l'ambiente ha PHP < 8.5, **non** dichiarare test passati e non usare `compose
 ```bash
 composer install
 cp .env.example .env && php artisan key:generate   # .env.example è pensato per la produzione: adattare
-php artisan migrate --seed                         # utente di prova admin@example.com / password
+php artisan migrate --seed                         # utente di prova admin@example.com / 12345
 php artisan test                                   # tutta la suite (SQLite in memoria)
 php artisan test --filter=ClientiTest              # un file/test
 vendor/bin/pint --dirty                            # formattazione dei file toccati

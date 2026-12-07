@@ -12,7 +12,7 @@ Struttura ripresa da FaPer3: Laravel 13 (PHP 8.5), Fortify per l'autenticazione,
 ```bash
 composer install
 cp .env.example .env && php artisan key:generate
-php artisan migrate --seed   # utente di prova: admin@example.com / password
+php artisan migrate --seed   # utente di prova: admin@example.com / 12345
 npm install && npm run dev
 php artisan serve
 ```
