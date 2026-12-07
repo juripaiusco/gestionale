@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@/*": ["resources/js/*"]
+    },
+    "allowJs": true,
+    "checkJs": false
+  },
+  "exclude": ["node_modules", "vendor", "public"]
+}
