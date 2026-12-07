@@ -13,8 +13,10 @@
 /public/manifest.webmanifest
 /resources/views/partials/pwa-head.blade.php
 
-# Storage runtime
-/storage/
+# Storage runtime: lo scheletro di storage/ è versionato tramite i .gitignore
+# interni (standard Laravel); qui solo le cartelle extra create dai tool.
+/storage/pail
+/storage/inertia-devtools
 
 # Docs generate
 /docs/.cache

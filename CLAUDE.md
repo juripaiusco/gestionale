@@ -27,11 +27,7 @@ vendor/bin/pint --dirty                            # formattazione dei file tocc
 npm install && npm run dev                         # Vite
 ```
 
-`storage/` è ignorata per intero da `.gitignore`: su un clone fresco va creata, altrimenti i test falliscono con «Please provide a valid cache path»:
-
-```bash
-mkdir -p storage/app/public storage/framework/{cache/data,sessions,testing,views} storage/logs
-```
+`storage/` è versionata solo come scheletro (un `.gitignore` per cartella, standard Laravel): il contenuto runtime (log, cache, sessioni, view compilate, file caricati) resta fuori da git. Se aggiungi una sottocartella a `storage/`, mettici il suo `.gitignore` (`*` + `!.gitignore`).
 
 ## Dominio e convenzioni
 
