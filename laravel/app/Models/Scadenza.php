@@ -52,6 +52,20 @@ class Scadenza extends Model
         return $this->hasMany(ScadenzaRiga::class);
     }
 
+    public function pagamenti(): HasMany
+    {
+        return $this->hasMany(Pagamento::class);
+    }
+
+    /** Il cliente ha già scelto come pagare il periodo in corso. */
+    public function pagataPerPeriodoCorrente(): bool
+    {
+        return $this->pagamenti()
+            ->whereDate('scadenza_al', $this->scadenza)
+            ->whereNotNull('metodo')
+            ->exists();
+    }
+
     /** Data del prossimo rinnovo: +1 mese o +1 anno, senza sforare a fine mese (31/01 → 28/02). */
     public function prossimaScadenza(): Carbon
     {

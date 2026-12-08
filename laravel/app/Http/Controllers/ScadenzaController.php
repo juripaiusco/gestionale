@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\Pagamento;
 use App\Models\Scadenza;
 use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
@@ -117,6 +118,18 @@ class ScadenzaController extends Controller
         return back()->with('toast', 'Rinnovata al '.$scadenza->scadenza->format('d/m/Y'));
     }
 
+    /** Prepara (o ritrova) il link di pagamento del periodo in corso, da mandare al cliente. */
+    public function linkPagamento(Scadenza $scadenza): RedirectResponse
+    {
+        if (! $scadenza->attivo) {
+            return back()->withErrors(['rinnovo' => 'La scadenza è disattiva.']);
+        }
+
+        Pagamento::perPeriodoCorrente($scadenza);
+
+        return back()->with('toast', 'Link di pagamento pronto');
+    }
+
     public function destroy(Scadenza $scadenza): RedirectResponse
     {
         $scadenza->delete();
@@ -149,6 +162,29 @@ class ScadenzaController extends Controller
         }
     }
 
+    /**
+     * Stato del link di pagamento del periodo in corso, se esiste.
+     *
+     * @return array{link: string|null, metodo: string|null, sceltoIl: string|null, scaduto: bool}|null
+     */
+    private function pagamentoCorrente(Scadenza $scadenza): ?array
+    {
+        $pagamento = $scadenza->pagamenti()->whereDate('scadenza_al', $scadenza->scadenza)->first();
+
+        if (! $pagamento) {
+            return null;
+        }
+
+        $scaduto = $pagamento->scade_il->lt(today());
+
+        return [
+            'link' => $scaduto ? null : $pagamento->link(),
+            'metodo' => $pagamento->metodo ? (config('gestionale.pagamento.metodi')[$pagamento->metodo] ?? $pagamento->metodo) : null,
+            'sceltoIl' => $pagamento->scelto_il?->format('d/m/Y H:i'),
+            'scaduto' => $scaduto,
+        ];
+    }
+
     private function formProps(?Scadenza $scadenza): array
     {
         return [
@@ -156,6 +192,7 @@ class ScadenzaController extends Controller
                 ...$scadenza->only('id', 'cliente_id', 'contenitore_id', 'nome', 'rinnovo', 'autorinnovo', 'avvisi_email', 'attivo', 'note'),
                 'scadenza' => $scadenza->scadenza->toDateString(),
                 'prossimaScadenza' => $scadenza->prossimaScadenza()->format('d/m/Y'),
+                'pagamento' => $this->pagamentoCorrente($scadenza),
                 'righe' => $scadenza->righe()->orderBy('id')->get()->map(fn (ScadenzaRiga $r) => [
                     'id' => $r->id,
                     'servizio_id' => $r->servizio_id,

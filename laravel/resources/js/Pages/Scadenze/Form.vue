@@ -74,6 +74,23 @@ function rinnova() {
     });
 }
 
+const preparandoLink = ref(false);
+const copiato = ref(false);
+
+function preparaLink() {
+    router.post(route('scadenze.link-pagamento', props.scadenza.id), {}, {
+        preserveScroll: true,
+        onStart: () => (preparandoLink.value = true),
+        onFinish: () => (preparandoLink.value = false),
+    });
+}
+
+async function copiaLink() {
+    await navigator.clipboard.writeText(props.scadenza.pagamento.link);
+    copiato.value = true;
+    setTimeout(() => (copiato.value = false), 2000);
+}
+
 function save() {
     form.transform((d) => ({ ...d, contenitore_id: d.contenitore_id || null }));
     if (editing.value) form.put(route('scadenze.update', props.scadenza.id));
@@ -138,6 +155,22 @@ if (!editing.value) aggiungiRiga();
                 <FieldRow id="sc-note" label="Note" :error="form.errors.note" style="margin-bottom: 0">
                     <textarea id="sc-note" v-model="form.note" class="control" rows="2"></textarea>
                 </FieldRow>
+            </SectionCard>
+
+            <SectionCard v-if="editing && scadenza.attivo" title="Pagamento" subtitle="Link per il cliente: vede le righe e sceglie come pagare il rinnovo in corso.">
+                <template v-if="scadenza.pagamento?.metodo">
+                    <p>Il cliente ha scelto <b>{{ scadenza.pagamento.metodo }}</b> il {{ scadenza.pagamento.sceltoIl }}.</p>
+                </template>
+                <template v-else-if="scadenza.pagamento?.link">
+                    <div style="display: flex; gap: .5rem">
+                        <input class="control" type="text" readonly :value="scadenza.pagamento.link" aria-label="Link di pagamento" @focus="$event.target.select()" />
+                        <button type="button" class="btn btn-light btn-sm" @click="copiaLink">{{ copiato ? 'Copiato' : 'Copia' }}</button>
+                    </div>
+                </template>
+                <template v-else>
+                    <p v-if="scadenza.pagamento?.scaduto" class="muted">Il link di questo periodo è scaduto.</p>
+                    <button type="button" class="btn btn-light btn-sm" :disabled="preparandoLink" @click="preparaLink">Prepara link di pagamento</button>
+                </template>
             </SectionCard>
 
             <SectionCard title="Servizi" :subtitle="`Totale per rinnovo: ${euro(totale)}`">

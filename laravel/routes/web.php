@@ -5,6 +5,7 @@ use App\Http\Controllers\ContenitoreController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FatturaController;
 use App\Http\Controllers\OreController;
+use App\Http\Controllers\PagamentoController;
 use App\Http\Controllers\PreventivoController;
 use App\Http\Controllers\ScadenzaController;
 use App\Http\Controllers\ServizioController;
@@ -71,4 +72,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/scadenze/{scadenza}', [ScadenzaController::class, 'update'])->name('scadenze.update');
     Route::delete('/scadenze/{scadenza}', [ScadenzaController::class, 'destroy'])->name('scadenze.destroy');
     Route::post('/scadenze/{scadenza}/rinnova', [ScadenzaController::class, 'rinnova'])->name('scadenze.rinnova');
+    Route::post('/scadenze/{scadenza}/link-pagamento', [ScadenzaController::class, 'linkPagamento'])->name('scadenze.link-pagamento');
+});
+
+// Link di pagamento dei rinnovi: pubblico, si apre solo con un token valido.
+Route::middleware('throttle:20,1')->whereAlphaNumeric('token')->group(function () {
+    Route::get('/pagamento/{token}', [PagamentoController::class, 'show'])->name('pagamento.show');
+    Route::post('/pagamento/{token}', [PagamentoController::class, 'scegli'])->name('pagamento.scegli');
 });
