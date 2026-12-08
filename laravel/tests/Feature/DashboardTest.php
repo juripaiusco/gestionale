@@ -113,4 +113,20 @@ class DashboardTest extends TestCase
                 ->where('scadenze.righe.1.descrizione', 'rossi.it')
                 ->where('scadenze.righe.2.cliente', 'Interno'));
     }
+
+    public function test_priority_orders_projects_with_the_same_urgency(): void
+    {
+        Contenitore::factory()->create(['codice' => 'PRJ-SENZA', 'tipo' => 'PRJ', 'priorita' => null, 'data_fine' => today()->addDays(20)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-P3', 'tipo' => 'PRJ', 'priorita' => 3, 'data_fine' => today()->addDays(15)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-P1', 'tipo' => 'PRJ', 'priorita' => 1, 'data_fine' => today()->addDays(40)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-SCADUTO', 'tipo' => 'PRJ', 'priorita' => 9, 'data_fine' => today()->subDay()->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('progetti.righe.0.codice', 'PRJ-SCADUTO')
+                ->where('progetti.righe.1.codice', 'PRJ-P1')
+                ->where('progetti.righe.2.codice', 'PRJ-P3')
+                ->where('progetti.righe.3.codice', 'PRJ-SENZA'));
+    }
 }

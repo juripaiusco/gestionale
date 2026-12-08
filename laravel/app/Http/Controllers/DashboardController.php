@@ -34,7 +34,8 @@ class DashboardController extends Controller
     }
 
     /**
-     * Contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…), poi per deadline.
+     * Contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…),
+     * poi per priorità (1 = più urgente, vuota in fondo) e deadline.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int}
      */
@@ -54,10 +55,12 @@ class DashboardController extends Controller
                 'oreUsate' => $c->oreUsate(),
                 'deadline' => $c->data_fine?->format('d/m/Y'),
                 'deadlineIso' => $c->data_fine?->toDateString(),
+                'priorita' => $c->priorita,
                 'stato' => $c->avanzamento(),
             ])
             ->sortBy([
                 fn ($a, $b) => Contenitore::LIVELLI[$a['stato']['livello']] <=> Contenitore::LIVELLI[$b['stato']['livello']],
+                fn ($a, $b) => ($a['priorita'] ?? 10) <=> ($b['priorita'] ?? 10),
                 fn ($a, $b) => ($a['deadlineIso'] ?? '9999') <=> ($b['deadlineIso'] ?? '9999'),
             ])
             ->values();
