@@ -52,6 +52,11 @@ class Scadenza extends Model
         return $this->hasMany(ScadenzaRiga::class);
     }
 
+    public function avvisi(): HasMany
+    {
+        return $this->hasMany(ScadenzaAvviso::class);
+    }
+
     public function pagamenti(): HasMany
     {
         return $this->hasMany(Pagamento::class);
