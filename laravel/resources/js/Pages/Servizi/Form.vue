@@ -61,7 +61,7 @@ function save() {
                     </FieldRow>
                 </div>
                 <div class="acc-field-row">
-                    <FieldRow id="sv-costo" label="Costo (€) *" help="Quanto lo paghi al fornitore, per rinnovo." :error="form.errors.costo">
+                    <FieldRow id="sv-costo" label="Costo annuo (€) *" help="Quanto lo paghi al fornitore in un anno." :error="form.errors.costo">
                         <input id="sv-costo" v-model="form.costo" class="control" type="number" min="0" step="0.01" />
                     </FieldRow>
                     <FieldRow id="sv-prezzo" label="Prezzo di listino (€) *" help="Proposto nelle nuove righe di scadenza." :error="form.errors.prezzo">
@@ -72,7 +72,7 @@ function save() {
                     <FieldRow id="sv-cond" label="Costo condiviso" help="Un solo costo ripartito tra i clienti che lo usano (es. un server)." :error="form.errors.costo_condiviso" style="margin-bottom: 0">
                         <ToggleSwitch id="sv-cond" v-model="form.costo_condiviso" />
                     </FieldRow>
-                    <FieldRow id="sv-mens" label="Costo mensile" help="Il costo si paga ogni mese." :error="form.errors.costo_mensile" style="margin-bottom: 0">
+                    <FieldRow id="sv-mens" label="Costo mensile" help="Il fornitore lo addebita mese per mese (costo annuo ÷ 12)." :error="form.errors.costo_mensile" style="margin-bottom: 0">
                         <ToggleSwitch id="sv-mens" v-model="form.costo_mensile" />
                     </FieldRow>
                 </div>

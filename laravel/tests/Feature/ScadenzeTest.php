@@ -201,4 +201,20 @@ class ScadenzeTest extends TestCase
             ->get('/scadenze/'.$scadenza->id.'/rinnova')
             ->assertMethodNotAllowed();
     }
+
+    public function test_index_shows_annual_profit_of_each_scadenza(): void
+    {
+        $server = Servizio::factory()->create(['costo' => 300, 'costo_condiviso' => true]);
+        $dominio = Servizio::factory()->create(['costo' => 8]);
+        $scadenza = Scadenza::factory()->create(['nome' => 'Sito zzunico-test']);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $scadenza->id, 'servizio_id' => $server->id, 'prezzo' => 150]);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $scadenza->id, 'servizio_id' => $dominio->id, 'prezzo' => 25]);
+        ScadenzaRiga::factory()->count(2)->create(['servizio_id' => $server->id]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('scadenze', ['search' => 'zzunico-test']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('scadenze.data.0.importo', 175)
+                ->where('scadenze.data.0.utile', 67));
+    }
 }

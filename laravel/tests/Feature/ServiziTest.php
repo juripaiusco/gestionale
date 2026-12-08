@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Scadenza;
 use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
 use App\Models\User;
@@ -70,5 +71,28 @@ class ServiziTest extends TestCase
             ->assertRedirect(route('servizi'));
 
         $this->assertModelMissing($servizio);
+    }
+
+    public function test_index_shows_annual_profit_splitting_shared_costs_among_active_rows(): void
+    {
+        $server = Servizio::factory()->create(['nome' => 'Server', 'costo' => 300, 'prezzo' => 150, 'costo_condiviso' => true]);
+        ScadenzaRiga::factory()->count(3)->create(['servizio_id' => $server->id, 'prezzo' => 150]);
+        $spenta = Scadenza::factory()->create(['attivo' => false]);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $spenta->id, 'servizio_id' => $server->id, 'prezzo' => 150]);
+
+        $dominio = Servizio::factory()->create(['nome' => 'Dominio', 'costo' => 8, 'prezzo' => 25]);
+        $mensile = Scadenza::factory()->create(['rinnovo' => 'mensile']);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $mensile->id, 'servizio_id' => $dominio->id, 'prezzo' => 25]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('servizi', ['sort' => 'nome', 'dir' => 'desc']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('servizi.data.0.nome', 'Server')
+                ->where('servizi.data.0.ricavoAnnuo', 450)
+                ->where('servizi.data.0.costoAnnuo', 300)
+                ->where('servizi.data.0.utileAnnuo', 150)
+                ->where('servizi.data.1.nome', 'Dominio')
+                ->where('servizi.data.1.ricavoAnnuo', 300)
+                ->where('servizi.data.1.utileAnnuo', 292));
     }
 }

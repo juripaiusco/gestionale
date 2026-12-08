@@ -19,9 +19,10 @@ const COLUMNS = [
     { key: 'nome', label: 'Servizio', sortable: true },
     { key: 'tipo', label: 'Tipo', sortable: true },
     { key: 'fornitore', label: 'Fornitore' },
-    { key: 'costo', label: 'Costo', sortable: true },
+    { key: 'costo', label: 'Costo/anno', sortable: true },
     { key: 'prezzo', label: 'Listino', sortable: true },
     { key: 'utilizzi', label: 'Usato in' },
+    { key: 'utileAnnuo', label: 'Utile/anno' },
 ];
 
 const TABS = computed(() => [
@@ -45,10 +46,13 @@ const TABS = computed(() => [
             <template #cell-nome="{ row }"><b>{{ row.nome }}</b></template>
             <template #cell-fornitore="{ row }">{{ row.fornitore ?? '—' }}</template>
             <template #cell-costo="{ row }">
-                {{ euro(row.costo) }}<span v-if="row.costoMensile" class="muted"> /mese</span><span v-if="row.costoCondiviso" class="muted"> · condiviso</span>
+                {{ euro(row.costo) }}<span v-if="row.costoMensile" class="muted"> · mensile</span><span v-if="row.costoCondiviso" class="muted"> · condiviso</span>
             </template>
             <template #cell-prezzo="{ row }">{{ euro(row.prezzo) }}</template>
             <template #cell-utilizzi="{ row }">{{ row.utilizzi }} {{ row.utilizzi === 1 ? 'scadenza' : 'scadenze' }}</template>
+            <template #cell-utileAnnuo="{ row }">
+                <span :title="`Ricavi ${euro(row.ricavoAnnuo)} − costi ${euro(row.costoAnnuo)}`">{{ euro(row.utileAnnuo) }}</span>
+            </template>
         </ResourceList>
     </AppLayout>
 </template>

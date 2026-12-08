@@ -37,7 +37,7 @@ class ScadenzaController extends Controller
         $oggi = today()->toDateString();
 
         $scadenze = Scadenza::query()
-            ->with('cliente:id,nome')
+            ->with(['cliente:id,nome', 'righe.servizio', 'righe.scadenza:id,rinnovo'])
             ->withSum('righe', 'prezzo')
             ->when($stato === 'attive', fn ($q) => $q->where('attivo', true))
             ->when($stato === 'disattive', fn ($q) => $q->where('attivo', false))
@@ -59,6 +59,7 @@ class ScadenzaController extends Controller
                 'scadenza' => $s->scadenza->format('d/m/Y'),
                 'giorni' => (int) today()->diffInDays($s->scadenza, false),
                 'importo' => (float) $s->righe_sum_prezzo,
+                'utile' => ScadenzaRiga::bilancioAnnuo($s->righe)['utile'],
                 'autorinnovo' => $s->autorinnovo,
                 'attivo' => $s->attivo,
             ]);

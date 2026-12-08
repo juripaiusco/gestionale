@@ -21,6 +21,7 @@ const COLUMNS = [
     { key: 'rinnovo', label: 'Rinnovo' },
     { key: 'scadenza', label: 'Data', sortable: true },
     { key: 'importo', label: 'Importo' },
+    { key: 'utile', label: 'Utile/anno' },
 ];
 
 const TABS = computed(() => [
@@ -46,7 +47,8 @@ const TABS = computed(() => [
             <template #cell-scadenza="{ row }">
                 {{ row.scadenza }}<span v-if="row.attivo && row.giorni < 0" class="muted"> · scaduta</span><span v-else-if="row.attivo && row.giorni <= 30" class="muted"> · tra {{ row.giorni }} gg</span>
             </template>
-            <template #cell-importo="{ row }">{{ euro(row.importo) }}</template>
+            <template #cell-importo="{ row }">{{ euro(row.importo) }}<span v-if="row.rinnovo === 'Mensile'" class="muted"> /mese</span></template>
+            <template #cell-utile="{ row }">{{ euro(row.utile) }}</template>
         </ResourceList>
     </AppLayout>
 </template>

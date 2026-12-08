@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -31,8 +33,14 @@ class ServizioController extends Controller
                 ->orWhere('fornitore', 'like', "%{$search}%")))
             ->orderBy(self::SORTABLE[$sort], $dir)
             ->paginate(20)
-            ->withQueryString()
-            ->through(fn (Servizio $s) => [
+            ->withQueryString();
+
+        $righe = $this->righeAttive($servizi->pluck('id')->all())->groupBy('servizio_id');
+
+        $servizi->through(function (Servizio $s) use ($righe): array {
+            $bilancio = ScadenzaRiga::bilancioAnnuo($righe->get($s->id, collect()));
+
+            return [
                 'id' => $s->id,
                 'nome' => $s->nome,
                 'tipo' => Servizio::TIPI[$s->tipo] ?? $s->tipo,
@@ -42,7 +50,11 @@ class ServizioController extends Controller
                 'costoCondiviso' => $s->costo_condiviso,
                 'costoMensile' => $s->costo_mensile,
                 'utilizzi' => $s->righe_count,
-            ]);
+                'ricavoAnnuo' => $bilancio['ricavo'],
+                'costoAnnuo' => $bilancio['costo'],
+                'utileAnnuo' => $bilancio['utile'],
+            ];
+        });
 
         return Inertia::render('Servizi/Index', [
             'servizi' => $servizi,
@@ -84,6 +96,21 @@ class ServizioController extends Controller
         $servizio->delete();
 
         return redirect()->route('servizi')->with('toast', 'Servizio eliminato');
+    }
+
+    /**
+     * Righe delle scadenze attive che usano questi servizi, con quanto serve al bilancio.
+     *
+     * @param  list<int>  $servizi
+     * @return Collection<int, ScadenzaRiga>
+     */
+    private function righeAttive(array $servizi): Collection
+    {
+        return ScadenzaRiga::query()
+            ->whereIn('servizio_id', $servizi)
+            ->whereHas('scadenza', fn ($q) => $q->where('attivo', true))
+            ->with(['servizio', 'scadenza:id,rinnovo'])
+            ->get();
     }
 
     private function formProps(?Servizio $servizio): array

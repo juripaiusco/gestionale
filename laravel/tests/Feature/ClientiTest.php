@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\Scadenza;
+use App\Models\ScadenzaRiga;
+use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -89,5 +92,21 @@ class ClientiTest extends TestCase
             ->assertRedirect(route('clienti'));
 
         $this->assertDatabaseMissing('clienti', ['id' => $cliente->id]);
+    }
+
+    public function test_index_shows_recurring_annual_profit_from_active_scadenze(): void
+    {
+        $cliente = Cliente::factory()->create(['nome' => 'Zzunico Cliente']);
+        $dominio = Servizio::factory()->create(['costo' => 8]);
+        $attiva = Scadenza::factory()->create(['cliente_id' => $cliente->id, 'rinnovo' => 'mensile']);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $attiva->id, 'servizio_id' => $dominio->id, 'prezzo' => 10]);
+        $spenta = Scadenza::factory()->create(['cliente_id' => $cliente->id, 'attivo' => false]);
+        ScadenzaRiga::factory()->create(['scadenza_id' => $spenta->id, 'servizio_id' => $dominio->id, 'prezzo' => 500]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('clienti', ['search' => 'Zzunico Cliente']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('clienti.data.0.nome', 'Zzunico Cliente')
+                ->where('clienti.data.0.utile', 112));
     }
 }

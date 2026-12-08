@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cliente;
+use App\Models\ScadenzaRiga;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -26,15 +27,23 @@ class ClienteController extends Controller
                 ->orWhere('email', 'like', "%{$search}%")))
             ->orderBy(self::SORTABLE[$sort], $dir)
             ->paginate(20)
-            ->withQueryString()
-            ->through(fn (Cliente $c) => [
-                'id' => $c->id,
-                'nome' => $c->nome,
-                'codice' => $c->codice,
-                'email' => $c->email,
-                'contenitori' => $c->contenitori_count,
-                'createdAt' => $c->created_at?->format('d/m/Y'),
-            ]);
+            ->withQueryString();
+
+        $righe = ScadenzaRiga::query()
+            ->whereHas('scadenza', fn ($q) => $q->where('attivo', true)->whereIn('cliente_id', $clienti->pluck('id')))
+            ->with(['servizio', 'scadenza:id,rinnovo,cliente_id'])
+            ->get()
+            ->groupBy('scadenza.cliente_id');
+
+        $clienti->through(fn (Cliente $c) => [
+            'id' => $c->id,
+            'nome' => $c->nome,
+            'codice' => $c->codice,
+            'email' => $c->email,
+            'contenitori' => $c->contenitori_count,
+            'utile' => ScadenzaRiga::bilancioAnnuo($righe->get($c->id, collect()))['utile'],
+            'createdAt' => $c->created_at?->format('d/m/Y'),
+        ]);
 
         return Inertia::render('Clienti/Index', [
             'clienti' => $clienti,
