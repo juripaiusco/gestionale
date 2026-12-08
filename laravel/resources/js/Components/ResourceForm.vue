@@ -17,6 +17,7 @@ const emit = defineEmits(['save']);
     <PageHeader :crumbs="[{ label: section, href: route(routeName) }, { label: editing ? 'Modifica' : 'Nuovo', current: true }]">
         <template #actions>
             <div class="acc-head-meta">
+                <slot name="extra" />
                 <button type="button" class="btn btn-secondary btn-sm" @click="router.get(route(routeName))">Annulla</button>
                 <button type="button" class="btn btn-dark btn-sm" :disabled="saving" @click="emit('save')">
                     <span v-if="saving" class="btn-spinner" aria-hidden="true"></span>

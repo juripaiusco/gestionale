@@ -70,4 +70,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/scadenze/{scadenza}/modifica', [ScadenzaController::class, 'edit'])->name('scadenze.edit');
     Route::put('/scadenze/{scadenza}', [ScadenzaController::class, 'update'])->name('scadenze.update');
     Route::delete('/scadenze/{scadenza}', [ScadenzaController::class, 'destroy'])->name('scadenze.destroy');
+    Route::post('/scadenze/{scadenza}/rinnova', [ScadenzaController::class, 'rinnova'])->name('scadenze.rinnova');
 });

@@ -104,6 +104,18 @@ class ScadenzaController extends Controller
         return redirect()->route('scadenze')->with('toast', 'Scadenza aggiornata');
     }
 
+    /** Rinnovo manuale: la scadenza passa al periodo successivo. */
+    public function rinnova(Scadenza $scadenza): RedirectResponse
+    {
+        if (! $scadenza->attivo) {
+            return back()->withErrors(['rinnovo' => 'La scadenza è disattiva: riattivala prima di rinnovarla.']);
+        }
+
+        $scadenza->rinnova();
+
+        return back()->with('toast', 'Rinnovata al '.$scadenza->scadenza->format('d/m/Y'));
+    }
+
     public function destroy(Scadenza $scadenza): RedirectResponse
     {
         $scadenza->delete();
@@ -142,6 +154,7 @@ class ScadenzaController extends Controller
             'scadenza' => $scadenza ? [
                 ...$scadenza->only('id', 'cliente_id', 'contenitore_id', 'nome', 'rinnovo', 'autorinnovo', 'avvisi_email', 'attivo', 'note'),
                 'scadenza' => $scadenza->scadenza->toDateString(),
+                'prossimaScadenza' => $scadenza->prossimaScadenza()->format('d/m/Y'),
                 'righe' => $scadenza->righe()->orderBy('id')->get()->map(fn (ScadenzaRiga $r) => [
                     'id' => $r->id,
                     'servizio_id' => $r->servizio_id,

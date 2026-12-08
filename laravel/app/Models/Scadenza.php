@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * Scadenza di un cliente (es. "Sito rossi.it"): una data di rinnovo, mensile o annuale,
@@ -49,5 +50,19 @@ class Scadenza extends Model
     public function righe(): HasMany
     {
         return $this->hasMany(ScadenzaRiga::class);
+    }
+
+    /** Data del prossimo rinnovo: +1 mese o +1 anno, senza sforare a fine mese (31/01 → 28/02). */
+    public function prossimaScadenza(): Carbon
+    {
+        return $this->rinnovo === 'mensile'
+            ? $this->scadenza->copy()->addMonthNoOverflow()
+            : $this->scadenza->copy()->addYearNoOverflow();
+    }
+
+    /** Porta la scadenza al periodo successivo. */
+    public function rinnova(): void
+    {
+        $this->update(['scadenza' => $this->prossimaScadenza()]);
     }
 }

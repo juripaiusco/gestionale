@@ -1,12 +1,13 @@
 <script setup>
-import { computed, watch } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { computed, ref, watch } from 'vue';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 import ToggleSwitch from '@/Components/UI/ToggleSwitch.vue';
 import Icon from '@/Components/Icon.vue';
+import ConfirmModal from '@/Components/ConfirmModal.vue';
 
 const props = defineProps({
     scadenza: { type: Object, default: null },
@@ -60,6 +61,19 @@ function servizioScelto(riga) {
     if (servizio && !Number(riga.prezzo)) riga.prezzo = servizio.prezzo;
 }
 
+const confermaRinnovo = ref(false);
+const rinnovando = ref(false);
+
+function rinnova() {
+    router.post(route('scadenze.rinnova', props.scadenza.id), {}, {
+        onStart: () => (rinnovando.value = true),
+        onFinish: () => {
+            rinnovando.value = false;
+            confermaRinnovo.value = false;
+        },
+    });
+}
+
 function save() {
     form.transform((d) => ({ ...d, contenitore_id: d.contenitore_id || null }));
     if (editing.value) form.put(route('scadenze.update', props.scadenza.id));
@@ -73,11 +87,16 @@ if (!editing.value) aggiungiRiga();
     <Head :title="editing ? 'Modifica scadenza' : 'Nuova scadenza'" />
     <AppLayout current="scadenze" :user="userName">
         <template #page-header>
-            <ResourceForm section="Scadenze" route-name="scadenze" :editing="editing" :saving="form.processing" @save="save" />
+            <ResourceForm section="Scadenze" route-name="scadenze" :editing="editing" :saving="form.processing" @save="save">
+                <template v-if="editing && scadenza.attivo" #extra>
+                    <button type="button" class="btn btn-light btn-sm" :disabled="rinnovando" @click="confermaRinnovo = true">Rinnova al {{ scadenza.prossimaScadenza }}</button>
+                </template>
+            </ResourceForm>
         </template>
 
         <form class="acc-content" style="max-width: 48rem" @submit.prevent="save">
             <SectionCard title="Scadenza" subtitle="Servizi di un cliente che si rinnovano insieme (ex ServiceM).">
+                <p v-if="form.errors.rinnovo && !form.errors.scadenza" class="acc-row-error" role="alert">{{ form.errors.rinnovo }}</p>
                 <FieldRow id="sc-nome" label="Nome *" :error="form.errors.nome">
                     <input id="sc-nome" v-model="form.nome" class="control" type="text" placeholder="es. Sito rossi.it" />
                 </FieldRow>
@@ -144,5 +163,10 @@ if (!editing.value) aggiungiRiga();
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
+
+        <ConfirmModal v-if="confermaRinnovo" title="Rinnova scadenza" confirm-label="Rinnova" pending-label="Rinnovo…"
+            :loading="rinnovando" @cancel="confermaRinnovo = false" @confirm="rinnova">
+            La scadenza <b>{{ scadenza.nome }}</b> passa al <b>{{ scadenza.prossimaScadenza }}</b>. Le modifiche non salvate nel form vanno perse.
+        </ConfirmModal>
     </AppLayout>
 </template>

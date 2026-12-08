@@ -10,6 +10,7 @@ use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ScadenzeTest extends TestCase
@@ -156,5 +157,48 @@ class ScadenzeTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->delete(route('clienti.destroy', $scadenza->cliente_id))
             ->assertSessionHasErrors('delete');
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function rinnovi(): array
+    {
+        return [
+            'annuale' => ['annuale', '2026-03-15', '2027-03-15'],
+            'mensile' => ['mensile', '2026-03-15', '2026-04-15'],
+            'mensile a fine mese' => ['mensile', '2026-01-31', '2026-02-28'],
+            'annuale da bisestile' => ['annuale', '2028-02-29', '2029-02-28'],
+        ];
+    }
+
+    #[DataProvider('rinnovi')]
+    public function test_rinnova_moves_the_date_to_the_next_period(string $rinnovo, string $da, string $a): void
+    {
+        $scadenza = Scadenza::factory()->create(['rinnovo' => $rinnovo, 'scadenza' => $da]);
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('scadenze.rinnova', $scadenza))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame($a, $scadenza->fresh()->scadenza->toDateString());
+    }
+
+    public function test_inactive_scadenza_cannot_be_renewed(): void
+    {
+        $scadenza = Scadenza::factory()->create(['attivo' => false, 'scadenza' => '2026-03-15']);
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('scadenze.rinnova', $scadenza))
+            ->assertSessionHasErrors('rinnovo');
+
+        $this->assertSame('2026-03-15', $scadenza->fresh()->scadenza->toDateString());
+    }
+
+    public function test_rinnova_is_not_reachable_with_get(): void
+    {
+        $scadenza = Scadenza::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->get('/scadenze/'.$scadenza->id.'/rinnova')
+            ->assertMethodNotAllowed();
     }
 }
