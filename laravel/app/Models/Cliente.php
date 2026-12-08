@@ -23,4 +23,19 @@ class Cliente extends Model
     {
         return $this->hasMany(Contenitore::class);
     }
+
+    public function preventivi(): HasMany
+    {
+        return $this->hasMany(Preventivo::class);
+    }
+
+    public function fatture(): HasMany
+    {
+        return $this->hasMany(Fattura::class);
+    }
+
+    public function servizi(): HasMany
+    {
+        return $this->hasMany(Servizio::class);
+    }
 }

@@ -4,10 +4,14 @@ namespace Tests\Feature;
 
 use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\Fattura;
+use App\Models\Preventivo;
 use App\Models\RegistrazioneOre;
+use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class ContenitoriTest extends TestCase
@@ -88,5 +92,60 @@ class ContenitoriTest extends TestCase
             ->assertSessionHasErrors('delete');
 
         $this->assertDatabaseHas('contenitori', ['id' => $registrazione->contenitore_id]);
+    }
+
+    /** @return array<string, array{class-string}> */
+    public static function documentiCollegati(): array
+    {
+        return ['fattura' => [Fattura::class], 'preventivo' => [Preventivo::class], 'servizio' => [Servizio::class]];
+    }
+
+    /** @param  class-string<Fattura|Preventivo|Servizio>  $modello */
+    #[DataProvider('documentiCollegati')]
+    public function test_contenitore_with_linked_documents_cannot_be_deleted(string $modello): void
+    {
+        $contenitore = Contenitore::factory()->create();
+        $modello::factory()->create(['cliente_id' => $contenitore->cliente_id, 'contenitore_id' => $contenitore->id]);
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('contenitori.destroy', $contenitore))
+            ->assertSessionHasErrors('delete');
+
+        $this->assertDatabaseHas('contenitori', ['id' => $contenitore->id]);
+    }
+
+    #[DataProvider('documentiCollegati')]
+    public function test_cliente_cannot_change_when_documents_are_linked(string $modello): void
+    {
+        $contenitore = Contenitore::factory()->create();
+        $modello::factory()->create(['cliente_id' => $contenitore->cliente_id, 'contenitore_id' => $contenitore->id]);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('contenitori.update', $contenitore), [
+                'cliente_id' => Cliente::factory()->create()->id,
+                'codice' => $contenitore->codice,
+                'tipo' => $contenitore->tipo,
+                'stato' => $contenitore->stato,
+            ])
+            ->assertSessionHasErrors('cliente_id');
+
+        $this->assertDatabaseHas('contenitori', ['id' => $contenitore->id, 'cliente_id' => $contenitore->cliente_id]);
+    }
+
+    public function test_cliente_can_change_without_linked_documents(): void
+    {
+        $contenitore = Contenitore::factory()->create();
+        $nuovo = Cliente::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('contenitori.update', $contenitore), [
+                'cliente_id' => $nuovo->id,
+                'codice' => $contenitore->codice,
+                'tipo' => $contenitore->tipo,
+                'stato' => $contenitore->stato,
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('contenitori', ['id' => $contenitore->id, 'cliente_id' => $nuovo->id]);
     }
 }

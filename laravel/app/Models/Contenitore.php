@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Unità di lavoro a cui si registrano le ore: pacchetto, progetto,
  * abbonamento, intervento, interno o marketing (codice tipo PKG-2026-CLIENTE-01).
  */
-#[Fillable(['cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato', 'ore_vendute', 'data_inizio', 'data_fine'])]
+#[Fillable(['cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato', 'priorita', 'ore_vendute', 'importo', 'data_inizio', 'data_fine'])]
 class Contenitore extends Model
 {
     /** @use HasFactory<ContenitoreFactory> */
@@ -40,6 +40,8 @@ class Contenitore extends Model
     {
         return [
             'ore_vendute' => 'decimal:2',
+            'importo' => 'decimal:2',
+            'priorita' => 'integer',
             'data_inizio' => 'date',
             'data_fine' => 'date',
         ];
@@ -53,6 +55,21 @@ class Contenitore extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Contenitore::class, 'parent_id');
+    }
+
+    public function preventivi(): HasMany
+    {
+        return $this->hasMany(Preventivo::class);
+    }
+
+    public function fatture(): HasMany
+    {
+        return $this->hasMany(Fattura::class);
+    }
+
+    public function servizi(): HasMany
+    {
+        return $this->hasMany(Servizio::class);
     }
 
     public function ore(): HasMany
