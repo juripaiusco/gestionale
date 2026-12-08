@@ -110,7 +110,7 @@ function sollecito(f) {
                         <tr v-for="f in fatture.righe" :key="f.id" class="tr-clickable" @click="router.get(f.href)">
                             <td><b>{{ f.cliente }}</b><div class="muted">{{ f.numero }} · {{ euro(f.importo) }}</div></td>
                             <td style="text-align: right">
-                                <span class="pill" :class="PILL[f.livello]"><span class="dot"></span>{{ f.ritardo ? `${f.ritardo} gg di ritardo` : quando(f.giorni) }}</span>
+                                <span class="pill" :class="PILL[f.livello]"><span class="dot"></span>{{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg di ritardo` : quando(f.giorni) }}</span>
                                 <button v-if="f.ritardo" type="button" class="btn btn-light btn-sm" style="margin-left: .5rem" @click.stop="sollecito(f)">Sollecita</button>
                             </td>
                         </tr>

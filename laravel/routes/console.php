@@ -8,5 +8,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Promemoria delle scadenze ai clienti (comando, mai una rotta HTTP pubblica).
+// Rinnovi automatici con fattura in bozza, prima dei promemoria (comandi, mai rotte HTTP pubbliche).
+Schedule::command('scadenze:autorinnova')->dailyAt('07:00')->withoutOverlapping()->onOneServer();
 Schedule::command('scadenze:avvisi')->dailyAt('08:00')->withoutOverlapping()->onOneServer();

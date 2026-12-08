@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * `aliquota_iva`. Lo stato di incasso è calcolato da `pagata_il` e `scadenza`:
  * mai un campo scritto a mano.
  */
-#[Fillable(['cliente_id', 'contenitore_id', 'numero', 'data', 'scadenza', 'importo', 'aliquota_iva', 'pagata_il'])]
+#[Fillable(['cliente_id', 'contenitore_id', 'numero', 'bozza', 'data', 'scadenza', 'importo', 'aliquota_iva', 'pagata_il'])]
 class Fattura extends Model
 {
     /** @use HasFactory<FatturaFactory> */
@@ -22,7 +22,11 @@ class Fattura extends Model
 
     protected $table = 'fatture';
 
+    /** Prefisso dei numeri provvisori delle bozze create dall'autorinnovo. */
+    public const PREFISSO_BOZZA = 'AR';
+
     public const STATI = [
+        'bozza' => 'Da emettere',
         'da_incassare' => 'Da incassare',
         'scaduta' => 'Scaduta',
         'pagata' => 'Pagata',
@@ -34,6 +38,8 @@ class Fattura extends Model
             'data' => 'date',
             'scadenza' => 'date',
             'pagata_il' => 'date',
+            'periodo_al' => 'date',
+            'bozza' => 'boolean',
             'importo' => 'decimal:2',
             'aliquota_iva' => 'decimal:2',
         ];
@@ -63,10 +69,19 @@ class Fattura extends Model
         return round($centesimi * (100 + (float) $this->aliquota_iva) / 100) / 100;
     }
 
+    public function scadenzaOrigine(): BelongsTo
+    {
+        return $this->belongsTo(Scadenza::class, 'scadenza_id');
+    }
+
     public function stato(): string
     {
         if ($this->pagata_il) {
             return 'pagata';
+        }
+
+        if ($this->bozza) {
+            return 'bozza';
         }
 
         return $this->scadenza && $this->scadenza->lt(today()) ? 'scaduta' : 'da_incassare';
@@ -76,5 +91,18 @@ class Fattura extends Model
     public function giorniRitardo(): int
     {
         return $this->stato() === 'scaduta' ? (int) $this->scadenza->diffInDays(today()) : 0;
+    }
+
+    /** Prossimo numero provvisorio dell'anno: AR-2026-001, AR-2026-002, … */
+    public static function prossimoNumeroBozza(int $anno): string
+    {
+        $prefisso = self::PREFISSO_BOZZA."-{$anno}-";
+        $ultimo = self::query()
+            ->where('numero', 'like', $prefisso.'%')
+            ->pluck('numero')
+            ->map(fn (string $numero) => (int) substr($numero, strlen($prefisso)))
+            ->max() ?? 0;
+
+        return $prefisso.str_pad((string) ($ultimo + 1), 3, '0', STR_PAD_LEFT);
     }
 }

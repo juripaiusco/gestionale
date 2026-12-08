@@ -98,7 +98,8 @@ class DashboardController extends Controller
 
     /**
      * Fatture emesse e non incassate, prima le più in ritardo.
-     * Senza scadenza la fattura è dovuta dalla data di emissione.
+     * Senza scadenza la fattura è dovuta dalla data di emissione. Le bozze dell'autorinnovo
+     * compaiono come "da emettere": non si sollecitano.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int}
      */
@@ -122,9 +123,11 @@ class DashboardController extends Controller
                     'email' => $f->cliente->email,
                     'importo' => $f->totale(),
                     'giorni' => $giorni,
-                    'ritardo' => max(0, -$giorni),
+                    'ritardo' => $f->bozza ? 0 : max(0, -$giorni),
+                    'bozza' => $f->bozza,
                     'href' => route('fatture.edit', $f),
                     ...$this->quando($giorni),
+                    ...($f->bozza ? ['livello' => 'attenzione'] : []),
                 ];
             });
 

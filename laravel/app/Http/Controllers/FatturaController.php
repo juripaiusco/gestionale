@@ -26,8 +26,9 @@ class FatturaController extends Controller
         $fatture = Fattura::query()
             ->with(['cliente:id,nome', 'contenitore:id,codice'])
             ->when($stato === 'pagata', fn ($q) => $q->whereNotNull('pagata_il'))
-            ->when($stato === 'scaduta', fn ($q) => $q->whereNull('pagata_il')->where('scadenza', '<', $oggi))
-            ->when($stato === 'da_incassare', fn ($q) => $q->whereNull('pagata_il')
+            ->when($stato === 'bozza', fn ($q) => $q->whereNull('pagata_il')->where('bozza', true))
+            ->when($stato === 'scaduta', fn ($q) => $q->whereNull('pagata_il')->where('bozza', false)->where('scadenza', '<', $oggi))
+            ->when($stato === 'da_incassare', fn ($q) => $q->whereNull('pagata_il')->where('bozza', false)
                 ->where(fn ($q) => $q->whereNull('scadenza')->orWhere('scadenza', '>=', $oggi)))
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('numero', 'like', "%{$search}%")
@@ -90,7 +91,7 @@ class FatturaController extends Controller
     {
         return [
             'fattura' => $fattura ? [
-                ...$fattura->only('id', 'cliente_id', 'contenitore_id', 'numero'),
+                ...$fattura->only('id', 'cliente_id', 'contenitore_id', 'numero', 'bozza'),
                 'data' => $fattura->data->toDateString(),
                 'scadenza' => $fattura->scadenza?->toDateString(),
                 'pagata_il' => $fattura->pagata_il?->toDateString(),
@@ -118,6 +119,7 @@ class FatturaController extends Controller
             'scadenza' => ['nullable', 'date', 'after_or_equal:data'],
             'importo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
             'aliquota_iva' => ['required', 'decimal:0,2', 'min:0', 'max:100'],
+            'bozza' => ['boolean'],
             'pagata_il' => ['nullable', 'date', 'after_or_equal:data'],
         ]);
     }

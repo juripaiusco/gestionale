@@ -5,6 +5,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
+import ToggleSwitch from '@/Components/UI/ToggleSwitch.vue';
 
 const props = defineProps({
     fattura: { type: Object, default: null },
@@ -21,6 +22,7 @@ const form = useForm({
     cliente_id: f?.cliente_id ?? '',
     contenitore_id: f?.contenitore_id ?? '',
     numero: f?.numero ?? '',
+    bozza: f?.bozza ?? false,
     data: f?.data ?? new Date().toISOString().slice(0, 10),
     scadenza: f?.scadenza ?? '',
     importo: f?.importo ?? '',
@@ -70,6 +72,9 @@ function save() {
                         <input id="ft-data" v-model="form.data" class="control" type="date" />
                     </FieldRow>
                 </div>
+                <FieldRow id="ft-bozza" label="Da emettere" help="Bozza con numero provvisorio (es. dall'autorinnovo): emettila su FattureInCloud, poi metti il numero vero e togli la spunta." :error="form.errors.bozza">
+                    <ToggleSwitch id="ft-bozza" v-model="form.bozza" />
+                </FieldRow>
                 <FieldRow id="ft-cliente" label="Cliente *" :error="form.errors.cliente_id">
                     <select id="ft-cliente" v-model="form.cliente_id" class="control">
                         <option value="">— scegli —</option>
