@@ -107,7 +107,11 @@ class ServizioController extends Controller
     {
         return $request->validate([
             'cliente_id' => ['nullable', 'exists:clienti,id'],
-            'contenitore_id' => ['nullable', 'exists:contenitori,id'],
+            'contenitore_id' => [
+                'nullable',
+                Rule::prohibitedIf(blank($request->input('cliente_id'))),
+                Rule::exists('contenitori', 'id')->where('cliente_id', $request->input('cliente_id')),
+            ],
             'nome' => ['required', 'string', 'max:255'],
             'tipo' => ['required', Rule::in(array_keys(Servizio::TIPI))],
             'fornitore' => ['nullable', 'string', 'max:255'],

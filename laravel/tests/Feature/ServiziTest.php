@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Cliente;
+use App\Models\Contenitore;
 use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -51,5 +53,41 @@ class ServiziTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->post(route('servizi.store'), ['nome' => 'X', 'tipo' => 'boh', 'rinnovo' => 'boh', 'scadenza' => '2027-01-01', 'costo' => 0, 'prezzo' => 0])
             ->assertSessionHasErrors(['tipo', 'rinnovo']);
+    }
+
+    public function test_store_rejects_contenitore_of_another_cliente(): void
+    {
+        $cliente = Cliente::factory()->create();
+        $altro = Contenitore::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('servizi.store'), [
+                'cliente_id' => $cliente->id,
+                'contenitore_id' => $altro->id,
+                'nome' => 'Hosting',
+                'tipo' => 'hosting',
+                'rinnovo' => 'annuale',
+                'scadenza' => '2027-01-01',
+                'costo' => 10,
+                'prezzo' => 20,
+            ])
+            ->assertSessionHasErrors('contenitore_id');
+
+        $this->assertDatabaseCount('servizi', 0);
+    }
+
+    public function test_store_rejects_contenitore_on_internal_service(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('servizi.store'), [
+                'contenitore_id' => Contenitore::factory()->create()->id,
+                'nome' => 'Licenza interna',
+                'tipo' => 'licenza',
+                'rinnovo' => 'annuale',
+                'scadenza' => '2027-01-01',
+                'costo' => 10,
+                'prezzo' => 0,
+            ])
+            ->assertSessionHasErrors('contenitore_id');
     }
 }
