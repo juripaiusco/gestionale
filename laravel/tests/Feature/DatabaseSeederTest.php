@@ -4,7 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\Fattura;
+use App\Models\Preventivo;
 use App\Models\RegistrazioneOre;
+use App\Models\Servizio;
+use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -25,6 +29,10 @@ class DatabaseSeederTest extends TestCase
         $this->assertSame(3, Cliente::count());
         $this->assertSame(6, Contenitore::count());
         $this->assertSame(18, RegistrazioneOre::count());
+        $this->assertSame(3, Preventivo::count());
+        $this->assertSame(6, Fattura::count());
+        $this->assertSame(3, Servizio::count());
+        $this->assertSame(4, Spesa::count());
     }
 
     public function test_seeder_does_nothing_in_production(): void

@@ -26,6 +26,8 @@ const form = useForm({
     descrizione: c?.descrizione ?? '',
     stato: c?.stato ?? 'aperto',
     ore_vendute: c?.ore_vendute ?? '',
+    importo: c?.importo ?? '',
+    priorita: c?.priorita ?? '',
     data_inizio: c?.data_inizio ?? '',
     data_fine: c?.data_fine ?? '',
 });
@@ -42,6 +44,8 @@ function save() {
         codice: d.codice || suggerito.value,
         parent_id: d.parent_id || null,
         ore_vendute: d.ore_vendute === '' ? null : d.ore_vendute,
+        importo: d.importo === '' ? null : d.importo,
+        priorita: d.priorita === '' ? null : d.priorita,
         data_inizio: d.data_inizio || null,
         data_fine: d.data_fine || null,
     }));
@@ -89,10 +93,18 @@ function save() {
                     </FieldRow>
                 </div>
                 <div class="acc-field-row">
+                    <FieldRow id="ct-importo" label="Importo (€)" :error="form.errors.importo">
+                        <input id="ct-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
+                    </FieldRow>
+                    <FieldRow id="ct-priorita" label="Priorità" help="1 = più urgente (come nel registro)." :error="form.errors.priorita">
+                        <input id="ct-priorita" v-model="form.priorita" class="control" type="number" min="1" max="9" step="1" />
+                    </FieldRow>
+                </div>
+                <div class="acc-field-row">
                     <FieldRow id="ct-inizio" label="Data inizio" :error="form.errors.data_inizio">
                         <input id="ct-inizio" v-model="form.data_inizio" class="control" type="date" />
                     </FieldRow>
-                    <FieldRow id="ct-fine" label="Data fine" :error="form.errors.data_fine">
+                    <FieldRow id="ct-fine" label="Deadline / data fine" :error="form.errors.data_fine">
                         <input id="ct-fine" v-model="form.data_fine" class="control" type="date" />
                     </FieldRow>
                 </div>

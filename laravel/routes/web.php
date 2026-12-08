@@ -3,7 +3,11 @@
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ContenitoreController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FatturaController;
 use App\Http\Controllers\OreController;
+use App\Http\Controllers\PreventivoController;
+use App\Http\Controllers\ServizioController;
+use App\Http\Controllers\SpesaController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
@@ -30,4 +34,32 @@ Route::middleware('auth')->group(function () {
     Route::get('/ore/{registrazione}/modifica', [OreController::class, 'edit'])->name('ore.edit');
     Route::put('/ore/{registrazione}', [OreController::class, 'update'])->name('ore.update');
     Route::delete('/ore/{registrazione}', [OreController::class, 'destroy'])->name('ore.destroy');
+
+    Route::get('/preventivi', [PreventivoController::class, 'index'])->name('preventivi');
+    Route::get('/preventivi/crea', [PreventivoController::class, 'create'])->name('preventivi.create');
+    Route::post('/preventivi', [PreventivoController::class, 'store'])->name('preventivi.store');
+    Route::get('/preventivi/{preventivo}/modifica', [PreventivoController::class, 'edit'])->name('preventivi.edit');
+    Route::put('/preventivi/{preventivo}', [PreventivoController::class, 'update'])->name('preventivi.update');
+    Route::delete('/preventivi/{preventivo}', [PreventivoController::class, 'destroy'])->name('preventivi.destroy');
+
+    Route::get('/fatture', [FatturaController::class, 'index'])->name('fatture');
+    Route::get('/fatture/crea', [FatturaController::class, 'create'])->name('fatture.create');
+    Route::post('/fatture', [FatturaController::class, 'store'])->name('fatture.store');
+    Route::get('/fatture/{fattura}/modifica', [FatturaController::class, 'edit'])->name('fatture.edit');
+    Route::put('/fatture/{fattura}', [FatturaController::class, 'update'])->name('fatture.update');
+    Route::delete('/fatture/{fattura}', [FatturaController::class, 'destroy'])->name('fatture.destroy');
+
+    Route::get('/spese', [SpesaController::class, 'index'])->name('spese');
+    Route::get('/spese/crea', [SpesaController::class, 'create'])->name('spese.create');
+    Route::post('/spese', [SpesaController::class, 'store'])->name('spese.store');
+    Route::get('/spese/{spesa}/modifica', [SpesaController::class, 'edit'])->name('spese.edit');
+    Route::put('/spese/{spesa}', [SpesaController::class, 'update'])->name('spese.update');
+    Route::delete('/spese/{spesa}', [SpesaController::class, 'destroy'])->name('spese.destroy');
+
+    Route::get('/servizi', [ServizioController::class, 'index'])->name('servizi');
+    Route::get('/servizi/crea', [ServizioController::class, 'create'])->name('servizi.create');
+    Route::post('/servizi', [ServizioController::class, 'store'])->name('servizi.store');
+    Route::get('/servizi/{servizio}/modifica', [ServizioController::class, 'edit'])->name('servizi.edit');
+    Route::put('/servizi/{servizio}', [ServizioController::class, 'update'])->name('servizi.update');
+    Route::delete('/servizi/{servizio}', [ServizioController::class, 'destroy'])->name('servizi.destroy');
 });

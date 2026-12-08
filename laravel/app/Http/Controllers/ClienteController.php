@@ -74,6 +74,10 @@ class ClienteController extends Controller
             return back()->withErrors(['delete' => 'Il cliente ha dei contenitori: eliminali prima.']);
         }
 
+        if ($cliente->preventivi()->exists() || $cliente->fatture()->exists() || $cliente->servizi()->exists()) {
+            return back()->withErrors(['delete' => 'Il cliente ha preventivi, fatture o servizi: eliminali prima.']);
+        }
+
         $cliente->delete();
 
         return redirect()->route('clienti')->with('toast', 'Cliente eliminato');
