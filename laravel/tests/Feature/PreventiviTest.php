@@ -90,4 +90,33 @@ class PreventiviTest extends TestCase
             ])
             ->assertSessionHasErrors('numero');
     }
+
+    public function test_update_keeps_own_number_and_changes_state(): void
+    {
+        $preventivo = Preventivo::factory()->create(['numero' => 'P-2026-05', 'stato' => 'inviato']);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('preventivi.update', $preventivo), [
+                'cliente_id' => $preventivo->cliente_id,
+                'numero' => 'P-2026-05',
+                'data' => '2026-12-01',
+                'oggetto' => 'Sito web',
+                'importo' => 1500,
+                'stato' => 'accettato',
+            ])
+            ->assertRedirect(route('preventivi'));
+
+        $this->assertSame('accettato', $preventivo->fresh()->stato);
+    }
+
+    public function test_destroy_deletes_preventivo(): void
+    {
+        $preventivo = Preventivo::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('preventivi.destroy', $preventivo))
+            ->assertRedirect(route('preventivi'));
+
+        $this->assertModelMissing($preventivo);
+    }
 }

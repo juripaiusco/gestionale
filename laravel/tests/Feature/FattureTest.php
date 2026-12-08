@@ -90,4 +90,32 @@ class FattureTest extends TestCase
 
         $this->assertDatabaseCount('fatture', 0);
     }
+
+    public function test_update_keeps_own_number_and_records_payment(): void
+    {
+        $fattura = Fattura::factory()->create(['numero' => 'F-2026-05', 'data' => '2026-11-01']);
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('fatture.update', $fattura), [
+                'cliente_id' => $fattura->cliente_id,
+                'numero' => 'F-2026-05',
+                'data' => '2026-11-01',
+                'importo' => 500,
+                'pagata_il' => '2026-11-20',
+            ])
+            ->assertRedirect(route('fatture'));
+
+        $this->assertSame('2026-11-20', $fattura->fresh()->pagata_il->toDateString());
+    }
+
+    public function test_destroy_deletes_fattura(): void
+    {
+        $fattura = Fattura::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('fatture.destroy', $fattura))
+            ->assertRedirect(route('fatture'));
+
+        $this->assertModelMissing($fattura);
+    }
 }
