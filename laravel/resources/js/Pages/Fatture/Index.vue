@@ -19,7 +19,8 @@ const COLUMNS = [
     { key: 'numero', label: 'Numero', sortable: true },
     { key: 'data', label: 'Data', sortable: true },
     { key: 'cliente', label: 'Cliente' },
-    { key: 'importo', label: 'Importo', sortable: true },
+    { key: 'importo', label: 'Imponibile', sortable: true },
+    { key: 'totale', label: 'Totale' },
     { key: 'scadenza', label: 'Scadenza', sortable: true },
     { key: 'stato', label: 'Stato' },
 ];
@@ -44,6 +45,7 @@ const TABS = computed(() => [
             </template>
             <template #cell-numero="{ row }"><b>{{ row.numero }}</b></template>
             <template #cell-importo="{ row }">{{ euro(row.importo) }}</template>
+            <template #cell-totale="{ row }">{{ euro(row.totale) }}</template>
             <template #cell-scadenza="{ row }">{{ row.scadenza ?? '—' }}</template>
             <template #cell-stato="{ row }">
                 {{ stati[row.stato] ?? row.stato }}<span v-if="row.giorniRitardo" class="muted"> · {{ row.giorniRitardo }} gg</span>

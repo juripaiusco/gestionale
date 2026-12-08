@@ -120,7 +120,7 @@ class DashboardController extends Controller
                     'numero' => $f->numero,
                     'cliente' => $f->cliente->nome,
                     'email' => $f->cliente->email,
-                    'importo' => (float) $f->importo,
+                    'importo' => $f->totale(),
                     'giorni' => $giorni,
                     'ritardo' => max(0, -$giorni),
                     'href' => route('fatture.edit', $f),

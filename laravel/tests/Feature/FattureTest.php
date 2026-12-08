@@ -41,10 +41,17 @@ class FattureTest extends TestCase
                 'data' => '2026-12-01',
                 'scadenza' => '2026-12-31',
                 'importo' => 800,
+                'aliquota_iva' => 22,
             ])
             ->assertRedirect(route('fatture'));
 
         $this->assertDatabaseHas('fatture', ['numero' => 'F-2026-01', 'pagata_il' => null]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('fatture'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('fatture.data.0.importo', 800)
+                ->where('fatture.data.0.totale', 976));
     }
 
     public function test_store_validates_due_date_and_unique_number(): void
@@ -84,9 +91,10 @@ class FattureTest extends TestCase
                 'numero' => 'F-2026-02',
                 'data' => '2026-12-10',
                 'importo' => 100.125,
+                'aliquota_iva' => 101,
                 'pagata_il' => '2026-12-01',
             ])
-            ->assertSessionHasErrors(['importo', 'pagata_il']);
+            ->assertSessionHasErrors(['importo', 'aliquota_iva', 'pagata_il']);
 
         $this->assertDatabaseCount('fatture', 0);
     }
@@ -101,6 +109,7 @@ class FattureTest extends TestCase
                 'numero' => 'F-2026-05',
                 'data' => '2026-11-01',
                 'importo' => 500,
+                'aliquota_iva' => 22,
                 'pagata_il' => '2026-11-20',
             ])
             ->assertRedirect(route('fatture'));

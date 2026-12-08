@@ -10,10 +10,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Fattura emessa a un cliente. Lo stato di incasso è calcolato da
- * `pagata_il` e `scadenza`: mai un campo scritto a mano.
+ * Fattura emessa a un cliente. `importo` è l'imponibile, il totale si calcola con
+ * `aliquota_iva`. Lo stato di incasso è calcolato da `pagata_il` e `scadenza`:
+ * mai un campo scritto a mano.
  */
-#[Fillable(['cliente_id', 'contenitore_id', 'numero', 'data', 'scadenza', 'importo', 'pagata_il'])]
+#[Fillable(['cliente_id', 'contenitore_id', 'numero', 'data', 'scadenza', 'importo', 'aliquota_iva', 'pagata_il'])]
 class Fattura extends Model
 {
     /** @use HasFactory<FatturaFactory> */
@@ -34,6 +35,7 @@ class Fattura extends Model
             'scadenza' => 'date',
             'pagata_il' => 'date',
             'importo' => 'decimal:2',
+            'aliquota_iva' => 'decimal:2',
         ];
     }
 
@@ -51,6 +53,14 @@ class Fattura extends Model
     public function scopeNonPagate(Builder $query): void
     {
         $query->whereNull('pagata_il');
+    }
+
+    /** Totale da incassare: imponibile più IVA, arrotondato al centesimo. */
+    public function totale(): float
+    {
+        $centesimi = (int) round((float) $this->importo * 100);
+
+        return round($centesimi * (100 + (float) $this->aliquota_iva) / 100) / 100;
     }
 
     public function stato(): string

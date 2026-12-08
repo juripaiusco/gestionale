@@ -56,7 +56,7 @@ class DashboardTest extends TestCase
     {
         $cliente = Cliente::factory()->create(['nome' => 'Rossi', 'email' => 'rossi@example.com']);
         Fattura::factory()->create(['cliente_id' => $cliente->id, 'numero' => 'F-POCO', 'data' => today()->subDays(40)->toDateString(), 'scadenza' => today()->subDays(3)->toDateString()]);
-        Fattura::factory()->create(['cliente_id' => $cliente->id, 'numero' => 'F-MOLTO', 'data' => today()->subDays(60)->toDateString(), 'scadenza' => today()->subDays(20)->toDateString()]);
+        Fattura::factory()->create(['cliente_id' => $cliente->id, 'importo' => 1000, 'aliquota_iva' => 22, 'numero' => 'F-MOLTO', 'data' => today()->subDays(60)->toDateString(), 'scadenza' => today()->subDays(20)->toDateString()]);
         Fattura::factory()->create(['numero' => 'F-SENZA-SCADENZA', 'data' => today()->subDays(5)->toDateString(), 'scadenza' => null]);
         Fattura::factory()->create(['numero' => 'F-LONTANA', 'scadenza' => today()->addDays(60)->toDateString()]);
         Fattura::factory()->pagata()->create(['numero' => 'F-PAGATA', 'scadenza' => today()->subDays(30)->toDateString()]);
@@ -70,6 +70,7 @@ class DashboardTest extends TestCase
                 ->where('fatture.righe.0.ritardo', 20)
                 ->where('fatture.righe.0.cliente', 'Rossi')
                 ->where('fatture.righe.0.email', 'rossi@example.com')
+                ->where('fatture.righe.0.importo', 1220)
                 ->where('fatture.righe.0.livello', 'urgente')
                 ->where('fatture.righe.1.numero', 'F-SENZA-SCADENZA')
                 ->where('fatture.righe.1.ritardo', 5)

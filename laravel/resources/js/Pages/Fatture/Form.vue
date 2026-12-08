@@ -10,6 +10,7 @@ const props = defineProps({
     fattura: { type: Object, default: null },
     clienti: { type: Array, required: true },
     contenitori: { type: Array, required: true },
+    iva: { type: Number, required: true },
 });
 
 const userName = computed(() => usePage().props.auth?.user?.name ?? '');
@@ -23,8 +24,12 @@ const form = useForm({
     data: f?.data ?? new Date().toISOString().slice(0, 10),
     scadenza: f?.scadenza ?? '',
     importo: f?.importo ?? '',
+    aliquota_iva: f?.aliquota_iva ?? props.iva,
     pagata_il: f?.pagata_il ?? '',
 });
+
+const euro = (n) => Number(n ?? 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+const totale = computed(() => Math.round((Number(form.importo) || 0) * (100 + (Number(form.aliquota_iva) || 0))) / 100);
 
 const contenitoriCliente = computed(() => props.contenitori.filter((c) => c.cliente_id === Number(form.cliente_id)));
 
@@ -77,9 +82,14 @@ function save() {
                         <option v-for="c in contenitoriCliente" :key="c.id" :value="c.id">{{ c.codice }}</option>
                     </select>
                 </FieldRow>
-                <FieldRow id="ft-importo" label="Importo (€) *" :error="form.errors.importo">
-                    <input id="ft-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
-                </FieldRow>
+                <div class="acc-field-row">
+                    <FieldRow id="ft-importo" label="Imponibile (€) *" :error="form.errors.importo">
+                        <input id="ft-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
+                    </FieldRow>
+                    <FieldRow id="ft-iva" label="IVA (%) *" :help="`Totale: ${euro(totale)}`" :error="form.errors.aliquota_iva">
+                        <input id="ft-iva" v-model="form.aliquota_iva" class="control" type="number" min="0" max="100" step="0.01" />
+                    </FieldRow>
+                </div>
                 <div class="acc-field-row">
                     <FieldRow id="ft-scad" label="Scadenza pagamento" :error="form.errors.scadenza" style="margin-bottom: 0">
                         <input id="ft-scad" v-model="form.scadenza" class="control" type="date" />

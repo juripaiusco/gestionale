@@ -22,6 +22,7 @@ class FatturaFactory extends Factory
             'data' => $data->toDateString(),
             'scadenza' => $data->copy()->addDays(30)->toDateString(),
             'importo' => fake()->randomFloat(2, 100, 5000),
+            'aliquota_iva' => 22,
             'pagata_il' => null,
         ];
     }

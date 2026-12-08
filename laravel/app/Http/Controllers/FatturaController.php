@@ -42,6 +42,7 @@ class FatturaController extends Controller
                 'cliente' => $f->cliente?->nome,
                 'contenitore' => $f->contenitore?->codice,
                 'importo' => (float) $f->importo,
+                'totale' => $f->totale(),
                 'scadenza' => $f->scadenza?->format('d/m/Y'),
                 'stato' => $f->stato(),
                 'giorniRitardo' => $f->giorniRitardo(),
@@ -94,7 +95,9 @@ class FatturaController extends Controller
                 'scadenza' => $fattura->scadenza?->toDateString(),
                 'pagata_il' => $fattura->pagata_il?->toDateString(),
                 'importo' => (float) $fattura->importo,
+                'aliquota_iva' => (float) $fattura->aliquota_iva,
             ] : null,
+            'iva' => (float) config('gestionale.iva'),
             'clienti' => Cliente::orderBy('nome')->get(['id', 'nome']),
             'contenitori' => Contenitore::orderBy('codice')->get(['id', 'codice', 'cliente_id']),
         ];
@@ -114,6 +117,7 @@ class FatturaController extends Controller
             'data' => ['required', 'date'],
             'scadenza' => ['nullable', 'date', 'after_or_equal:data'],
             'importo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
+            'aliquota_iva' => ['required', 'decimal:0,2', 'min:0', 'max:100'],
             'pagata_il' => ['nullable', 'date', 'after_or_equal:data'],
         ]);
     }
