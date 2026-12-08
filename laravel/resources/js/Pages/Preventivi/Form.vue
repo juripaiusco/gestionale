@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
@@ -29,6 +29,14 @@ const form = useForm({
 
 // Solo i contenitori del cliente scelto.
 const contenitoriCliente = computed(() => props.contenitori.filter((c) => c.cliente_id === Number(form.cliente_id)));
+
+// Cambiando cliente, il contenitore scelto prima non è più valido.
+watch(
+    () => form.cliente_id,
+    () => {
+        if (!contenitoriCliente.value.some((c) => c.id === Number(form.contenitore_id))) form.contenitore_id = '';
+    },
+);
 
 function save() {
     form.transform((d) => ({ ...d, contenitore_id: d.contenitore_id || null }));
