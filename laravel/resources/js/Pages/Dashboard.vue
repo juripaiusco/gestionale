@@ -80,7 +80,7 @@ function sollecito(f) {
                 <div class="card-pad card-pad--flush">
                     <WidgetHeader title="Scadenze" sub="Servizi e rinnovi, prossimi 30 giorni">
                         <template #action>
-                            <Link :href="route('servizi', { stato: 'attivi' })" class="btn btn-light btn-sm">Tutte <Icon name="arrowRight" :size="15" /></Link>
+                            <Link :href="route('scadenze', { stato: 'attive' })" class="btn btn-light btn-sm">Tutte <Icon name="arrowRight" :size="15" /></Link>
                         </template>
                     </WidgetHeader>
                 </div>

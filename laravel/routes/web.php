@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FatturaController;
 use App\Http\Controllers\OreController;
 use App\Http\Controllers\PreventivoController;
+use App\Http\Controllers\ScadenzaController;
 use App\Http\Controllers\ServizioController;
 use App\Http\Controllers\SpesaController;
 use Illuminate\Support\Facades\Route;
@@ -62,4 +63,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/servizi/{servizio}/modifica', [ServizioController::class, 'edit'])->name('servizi.edit');
     Route::put('/servizi/{servizio}', [ServizioController::class, 'update'])->name('servizi.update');
     Route::delete('/servizi/{servizio}', [ServizioController::class, 'destroy'])->name('servizi.destroy');
+
+    Route::get('/scadenze', [ScadenzaController::class, 'index'])->name('scadenze');
+    Route::get('/scadenze/crea', [ScadenzaController::class, 'create'])->name('scadenze.create');
+    Route::post('/scadenze', [ScadenzaController::class, 'store'])->name('scadenze.store');
+    Route::get('/scadenze/{scadenza}/modifica', [ScadenzaController::class, 'edit'])->name('scadenze.edit');
+    Route::put('/scadenze/{scadenza}', [ScadenzaController::class, 'update'])->name('scadenze.update');
+    Route::delete('/scadenze/{scadenza}', [ScadenzaController::class, 'destroy'])->name('scadenze.destroy');
 });

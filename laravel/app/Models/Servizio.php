@@ -6,13 +6,14 @@ use Database\Factories\ServizioFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Servizio rinnovabile (hosting, dominio, manutenzione…) con scadenza,
- * costo e prezzo al cliente: riprende ServiceM, collegato a clienti e contenitori.
+ * Catalogo dei servizi rivenduti (hosting, domini, manutenzioni, licenze):
+ * costo del fornitore e prezzo di listino. Un costo condiviso si paga una volta
+ * e si ripartisce tra i clienti; un costo mensile si paga ogni mese.
  */
-#[Fillable(['cliente_id', 'contenitore_id', 'nome', 'tipo', 'fornitore', 'rinnovo', 'scadenza', 'costo', 'prezzo', 'attivo'])]
+#[Fillable(['nome', 'nome_cliente', 'tipo', 'fornitore', 'costo', 'prezzo', 'costo_condiviso', 'costo_mensile'])]
 class Servizio extends Model
 {
     /** @use HasFactory<ServizioFactory> */
@@ -28,34 +29,19 @@ class Servizio extends Model
         'altro' => 'Altro',
     ];
 
-    public const RINNOVI = [
-        'mensile' => 'Mensile',
-        'annuale' => 'Annuale',
-    ];
-
     protected function casts(): array
     {
         return [
-            'scadenza' => 'date',
             'costo' => 'decimal:2',
             'prezzo' => 'decimal:2',
-            'attivo' => 'boolean',
+            'costo_condiviso' => 'boolean',
+            'costo_mensile' => 'boolean',
         ];
     }
 
-    public function cliente(): BelongsTo
+    /** Righe delle scadenze clienti che usano questo servizio. */
+    public function righe(): HasMany
     {
-        return $this->belongsTo(Cliente::class);
-    }
-
-    public function contenitore(): BelongsTo
-    {
-        return $this->belongsTo(Contenitore::class);
-    }
-
-    /** Utile del rinnovo: prezzo al cliente meno costo del fornitore. */
-    public function utile(): float
-    {
-        return (float) $this->prezzo - (float) $this->costo;
+        return $this->hasMany(ScadenzaRiga::class);
     }
 }

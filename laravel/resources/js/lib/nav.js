@@ -8,5 +8,6 @@ export const NAV_LINKS = [
     { id: 'preventivi', label: 'Preventivi', icon: 'pencil', route: 'preventivi' },
     { id: 'fatture', label: 'Fatture', icon: 'send', route: 'fatture' },
     { id: 'spese', label: 'Spese', icon: 'listBullet', route: 'spese' },
-    { id: 'servizi', label: 'Scadenze servizi', icon: 'calendar', route: 'servizi' },
+    { id: 'scadenze', label: 'Scadenze', icon: 'calendar', route: 'scadenze' },
+    { id: 'servizi', label: 'Servizi', icon: 'listNumbered', route: 'servizi' },
 ];

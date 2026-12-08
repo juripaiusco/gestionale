@@ -7,6 +7,8 @@ use App\Models\Contenitore;
 use App\Models\Fattura;
 use App\Models\Preventivo;
 use App\Models\RegistrazioneOre;
+use App\Models\Scadenza;
+use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
 use App\Models\Spesa;
 use App\Models\User;
@@ -31,7 +33,9 @@ class DatabaseSeederTest extends TestCase
         $this->assertSame(18, RegistrazioneOre::count());
         $this->assertSame(3, Preventivo::count());
         $this->assertSame(6, Fattura::count());
-        $this->assertSame(3, Servizio::count());
+        $this->assertSame(2, Servizio::count());
+        $this->assertSame(3, Scadenza::count());
+        $this->assertSame(6, ScadenzaRiga::count());
         $this->assertSame(4, Spesa::count());
     }
 

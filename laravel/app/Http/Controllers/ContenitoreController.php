@@ -81,7 +81,7 @@ class ContenitoreController extends Controller
         }
 
         if ($this->haDocumenti($contenitore)) {
-            return back()->withErrors(['delete' => 'Il contenitore ha preventivi, fatture o servizi collegati: scollegali prima.']);
+            return back()->withErrors(['delete' => 'Il contenitore ha preventivi, fatture o scadenze collegati: scollegali prima.']);
         }
 
         $contenitore->delete();
@@ -114,7 +114,7 @@ class ContenitoreController extends Controller
             'cliente_id' => ['required', 'exists:clienti,id',
                 function (string $attribute, mixed $value, \Closure $fail) use ($contenitore): void {
                     if ($contenitore && (int) $value !== $contenitore->cliente_id && $this->haDocumenti($contenitore)) {
-                        $fail('Il contenitore ha preventivi, fatture o servizi collegati: non puoi cambiare cliente.');
+                        $fail('Il contenitore ha preventivi, fatture o scadenze collegati: non puoi cambiare cliente.');
                     }
                 }],
             'parent_id' => ['nullable', 'exists:contenitori,id',
@@ -136,9 +136,9 @@ class ContenitoreController extends Controller
         return $data;
     }
 
-    /** Preventivi, fatture o servizi agganciati: legano il contenitore al suo cliente. */
+    /** Preventivi, fatture o scadenze agganciati: legano il contenitore al suo cliente. */
     private function haDocumenti(Contenitore $contenitore): bool
     {
-        return $contenitore->preventivi()->exists() || $contenitore->fatture()->exists() || $contenitore->servizi()->exists();
+        return $contenitore->preventivi()->exists() || $contenitore->fatture()->exists() || $contenitore->scadenze()->exists();
     }
 }

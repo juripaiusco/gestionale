@@ -7,7 +7,7 @@ use App\Models\Contenitore;
 use App\Models\Fattura;
 use App\Models\Preventivo;
 use App\Models\RegistrazioneOre;
-use App\Models\Servizio;
+use App\Models\Scadenza;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -98,10 +98,10 @@ class ContenitoriTest extends TestCase
     /** @return array<string, array{class-string}> */
     public static function documentiCollegati(): array
     {
-        return ['fattura' => [Fattura::class], 'preventivo' => [Preventivo::class], 'servizio' => [Servizio::class]];
+        return ['fattura' => [Fattura::class], 'preventivo' => [Preventivo::class], 'scadenza' => [Scadenza::class]];
     }
 
-    /** @param  class-string<Fattura|Preventivo|Servizio>  $modello */
+    /** @param  class-string<Fattura|Preventivo|Scadenza>  $modello */
     #[DataProvider('documentiCollegati')]
     public function test_contenitore_with_linked_documents_cannot_be_deleted(string $modello): void
     {

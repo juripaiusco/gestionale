@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\Cliente;
 use App\Models\Servizio;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -14,16 +13,14 @@ class ServizioFactory extends Factory
     public function definition(): array
     {
         return [
-            'cliente_id' => Cliente::factory(),
-            'contenitore_id' => null,
-            'nome' => fake()->domainName(),
+            'nome' => 'Hosting '.fake()->unique()->word(),
+            'nome_cliente' => null,
             'tipo' => 'hosting',
             'fornitore' => fake()->company(),
-            'rinnovo' => 'annuale',
-            'scadenza' => now()->addDays(fake()->numberBetween(1, 365))->toDateString(),
             'costo' => 50,
             'prezzo' => 120,
-            'attivo' => true,
+            'costo_condiviso' => false,
+            'costo_mensile' => false,
         ];
     }
 }

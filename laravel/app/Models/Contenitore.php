@@ -67,9 +67,9 @@ class Contenitore extends Model
         return $this->hasMany(Fattura::class);
     }
 
-    public function servizi(): HasMany
+    public function scadenze(): HasMany
     {
-        return $this->hasMany(Servizio::class);
+        return $this->hasMany(Scadenza::class);
     }
 
     public function ore(): HasMany

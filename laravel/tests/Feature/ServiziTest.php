@@ -2,8 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\Cliente;
-use App\Models\Contenitore;
+use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -14,81 +13,62 @@ class ServiziTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_index_shows_services_expiring_within_30_days_with_profit(): void
+    public function test_index_lists_catalog_with_usage_count_and_filters_by_type(): void
     {
-        Servizio::factory()->create(['nome' => 'vicino.it', 'scadenza' => today()->addDays(5)->toDateString(), 'costo' => 10, 'prezzo' => 25]);
-        Servizio::factory()->create(['nome' => 'lontano.it', 'scadenza' => today()->addDays(90)->toDateString()]);
-        Servizio::factory()->create(['nome' => 'spento.it', 'scadenza' => today()->addDays(5)->toDateString(), 'attivo' => false]);
-        Servizio::factory()->create(['nome' => 'scaduto.it', 'scadenza' => today()->subDay()->toDateString()]);
+        $hosting = Servizio::factory()->create(['nome' => 'Hosting base', 'tipo' => 'hosting']);
+        ScadenzaRiga::factory()->count(2)->create(['servizio_id' => $hosting->id]);
+        Servizio::factory()->create(['nome' => 'Dominio .it', 'tipo' => 'dominio']);
 
         $this->actingAs(User::factory()->create())
-            ->get(route('servizi', ['stato' => 'in_scadenza']))
+            ->get(route('servizi', ['tipo' => 'hosting']))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Servizi/Index')
                 ->has('servizi.data', 1)
-                ->where('servizi.data.0.nome', 'vicino.it')
-                ->where('servizi.data.0.giorni', 5)
-                ->where('servizi.data.0.utile', 15));
+                ->where('servizi.data.0.nome', 'Hosting base')
+                ->where('servizi.data.0.utilizzi', 2));
     }
 
-    public function test_store_allows_internal_service_without_cliente(): void
+    public function test_store_creates_and_validates_servizio(): void
     {
-        $this->actingAs(User::factory()->create())
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
             ->post(route('servizi.store'), [
-                'nome' => 'Licenza interna',
-                'tipo' => 'licenza',
-                'rinnovo' => 'mensile',
-                'scadenza' => '2027-01-01',
-                'costo' => 12,
-                'prezzo' => 0,
-                'attivo' => true,
+                'nome' => 'Hosting condiviso',
+                'tipo' => 'hosting',
+                'costo' => 300,
+                'prezzo' => 150,
+                'costo_condiviso' => true,
             ])
             ->assertRedirect(route('servizi'));
 
-        $this->assertDatabaseHas('servizi', ['nome' => 'Licenza interna', 'cliente_id' => null]);
+        $this->assertDatabaseHas('servizi', ['nome' => 'Hosting condiviso', 'costo_condiviso' => true]);
+
+        $this->actingAs($user)
+            ->post(route('servizi.store'), ['nome' => '', 'tipo' => 'boh', 'costo' => -1, 'prezzo' => 1.555])
+            ->assertSessionHasErrors(['nome', 'tipo', 'costo', 'prezzo']);
     }
 
-    public function test_store_validates_type_and_renewal(): void
+    public function test_servizio_used_in_a_scadenza_cannot_be_deleted(): void
     {
+        $riga = ScadenzaRiga::factory()->create();
+
         $this->actingAs(User::factory()->create())
-            ->post(route('servizi.store'), ['nome' => 'X', 'tipo' => 'boh', 'rinnovo' => 'boh', 'scadenza' => '2027-01-01', 'costo' => 0, 'prezzo' => 0])
-            ->assertSessionHasErrors(['tipo', 'rinnovo']);
+            ->delete(route('servizi.destroy', $riga->servizio_id))
+            ->assertSessionHasErrors('delete');
+
+        $this->assertDatabaseHas('servizi', ['id' => $riga->servizio_id]);
     }
 
-    public function test_store_rejects_contenitore_of_another_cliente(): void
+    public function test_unused_servizio_can_be_deleted(): void
     {
-        $cliente = Cliente::factory()->create();
-        $altro = Contenitore::factory()->create();
+        $servizio = Servizio::factory()->create();
 
         $this->actingAs(User::factory()->create())
-            ->post(route('servizi.store'), [
-                'cliente_id' => $cliente->id,
-                'contenitore_id' => $altro->id,
-                'nome' => 'Hosting',
-                'tipo' => 'hosting',
-                'rinnovo' => 'annuale',
-                'scadenza' => '2027-01-01',
-                'costo' => 10,
-                'prezzo' => 20,
-            ])
-            ->assertSessionHasErrors('contenitore_id');
+            ->delete(route('servizi.destroy', $servizio))
+            ->assertRedirect(route('servizi'));
 
-        $this->assertDatabaseCount('servizi', 0);
-    }
-
-    public function test_store_rejects_contenitore_on_internal_service(): void
-    {
-        $this->actingAs(User::factory()->create())
-            ->post(route('servizi.store'), [
-                'contenitore_id' => Contenitore::factory()->create()->id,
-                'nome' => 'Licenza interna',
-                'tipo' => 'licenza',
-                'rinnovo' => 'annuale',
-                'scadenza' => '2027-01-01',
-                'costo' => 10,
-                'prezzo' => 0,
-            ])
-            ->assertSessionHasErrors('contenitore_id');
+        $this->assertModelMissing($servizio);
     }
 }

@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contenitore;
 use App\Models\Fattura;
-use App\Models\Servizio;
+use App\Models\Scadenza;
 use App\Models\Spesa;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -69,26 +69,26 @@ class DashboardController extends Controller
     }
 
     /**
-     * Rinnovi dei servizi attivi entro l'orizzonte, compresi quelli già scaduti.
+     * Scadenze attive dei clienti entro l'orizzonte, comprese quelle già passate.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function scadenze(): array
     {
-        $righe = Servizio::query()
+        $righe = Scadenza::query()
             ->where('attivo', true)
             ->where('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
             ->with('cliente:id,nome')
             ->get()
-            ->map(function (Servizio $s): array {
+            ->map(function (Scadenza $s): array {
                 $giorni = (int) today()->diffInDays($s->scadenza, false);
 
                 return [
                     'id' => $s->id,
                     'descrizione' => $s->nome,
-                    'cliente' => $s->cliente?->nome ?? 'Interno',
+                    'cliente' => $s->cliente->nome,
                     'giorni' => $giorni,
-                    'href' => route('servizi.edit', $s),
+                    'href' => route('scadenze.edit', $s),
                     ...$this->quando($giorni),
                 ];
             });
