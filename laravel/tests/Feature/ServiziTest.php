@@ -19,6 +19,7 @@ class ServiziTest extends TestCase
         Servizio::factory()->create(['nome' => 'vicino.it', 'scadenza' => today()->addDays(5)->toDateString(), 'costo' => 10, 'prezzo' => 25]);
         Servizio::factory()->create(['nome' => 'lontano.it', 'scadenza' => today()->addDays(90)->toDateString()]);
         Servizio::factory()->create(['nome' => 'spento.it', 'scadenza' => today()->addDays(5)->toDateString(), 'attivo' => false]);
+        Servizio::factory()->create(['nome' => 'scaduto.it', 'scadenza' => today()->subDay()->toDateString()]);
 
         $this->actingAs(User::factory()->create())
             ->get(route('servizi', ['stato' => 'in_scadenza']))

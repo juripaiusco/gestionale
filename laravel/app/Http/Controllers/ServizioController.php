@@ -29,7 +29,7 @@ class ServizioController extends Controller
             ->when($stato === 'attivi', fn ($q) => $q->where('attivo', true))
             ->when($stato === 'disattivi', fn ($q) => $q->where('attivo', false))
             ->when($stato === 'in_scadenza', fn ($q) => $q->where('attivo', true)
-                ->where('scadenza', '<=', today()->addDays(30)->toDateString()))
+                ->whereBetween('scadenza', [today()->toDateString(), today()->addDays(30)->toDateString()]))
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('nome', 'like', "%{$search}%")
                 ->orWhere('fornitore', 'like', "%{$search}%")
