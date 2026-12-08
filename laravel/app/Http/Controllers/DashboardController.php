@@ -2,45 +2,145 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cliente;
 use App\Models\Contenitore;
-use App\Models\RegistrazioneOre;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
+    /** Quanti elementi per blocco: il dettaglio è a un click. */
+    private const LIMITE = 6;
+
+    /** Orizzonte delle scadenze e delle spese in arrivo, in giorni. */
+    private const ORIZZONTE = 30;
+
     /**
-     * Cruscotto iniziale: numeri di base del nucleo dati e ultimi contenitori
-     * aperti con le ore usate. Le metriche vere arriveranno con i moduli.
+     * Cruscotto: progetti aperti, scadenze, fatture da incassare e spese in arrivo,
+     * con le cose urgenti in cima. Solo l'essenziale, niente grafici.
      */
     public function index(): Response
     {
-        $inizioMese = now()->startOfMonth()->toDateString();
+        return Inertia::render('Dashboard', [
+            'progetti' => $this->progettiAperti(),
+            'scadenze' => $this->scadenze(),
+            'fatture' => $this->fattureNonPagate(),
+            'spese' => $this->speseInArrivo(),
+        ]);
+    }
 
-        $contenitori = Contenitore::query()
+    /**
+     * Contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…), poi per deadline.
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     */
+    private function progettiAperti(): array
+    {
+        $righe = Contenitore::query()
             ->where('stato', 'aperto')
             ->with('cliente:id,nome')
             ->withSum('ore', 'ore')
-            ->latest('id')
-            ->limit(8)
             ->get()
             ->map(fn (Contenitore $c) => [
                 'id' => $c->id,
                 'codice' => $c->codice,
                 'cliente' => $c->cliente?->nome,
-                'tipo' => Contenitore::TIPI[$c->tipo] ?? $c->tipo,
+                'descrizione' => $c->descrizione,
                 'oreVendute' => $c->ore_vendute !== null ? (float) $c->ore_vendute : null,
                 'oreUsate' => $c->oreUsate(),
-            ]);
+                'deadline' => $c->data_fine?->format('d/m/Y'),
+                'deadlineIso' => $c->data_fine?->toDateString(),
+                'stato' => $c->avanzamento(),
+            ])
+            ->sortBy([
+                fn ($a, $b) => Contenitore::LIVELLI[$a['stato']['livello']] <=> Contenitore::LIVELLI[$b['stato']['livello']],
+                fn ($a, $b) => ($a['deadlineIso'] ?? '9999') <=> ($b['deadlineIso'] ?? '9999'),
+            ])
+            ->values();
 
-        return Inertia::render('Dashboard', [
-            'stats' => [
-                'clienti' => Cliente::count(),
-                'contenitoriAperti' => Contenitore::where('stato', 'aperto')->count(),
-                'oreMese' => (float) RegistrazioneOre::where('data', '>=', $inizioMese)->sum('ore'),
-            ],
-            'contenitori' => $contenitori,
+        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count(), 'esempio' => false];
+    }
+
+    /**
+     * Rinnovi di servizi e abbonamenti. DATI DI ESEMPIO: il modulo scadenze arriva con "Unione progetti".
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     */
+    private function scadenze(): array
+    {
+        $righe = collect([
+            ['descrizione' => 'Hosting sito', 'cliente' => 'Cliente di esempio A', 'giorni' => -2],
+            ['descrizione' => 'Dominio .it', 'cliente' => 'Cliente di esempio B', 'giorni' => 5],
+            ['descrizione' => 'Manutenzione annuale', 'cliente' => 'Cliente di esempio C', 'giorni' => 21],
+        ])->map(fn (array $r, int $i) => [...$r, 'id' => $i + 1, ...$this->quando($r['giorni'])]);
+
+        return $this->blocco($righe, esempio: true);
+    }
+
+    /**
+     * Fatture emesse e non incassate, prima le più in ritardo. DATI DI ESEMPIO: il modulo fatture arriva con "Unione progetti".
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     */
+    private function fattureNonPagate(): array
+    {
+        $righe = collect([
+            ['numero' => 'ES-1', 'cliente' => 'Cliente di esempio A', 'email' => null, 'importo' => 1200.0, 'giorni' => -34],
+            ['numero' => 'ES-2', 'cliente' => 'Cliente di esempio B', 'email' => null, 'importo' => 450.0, 'giorni' => -8],
+            ['numero' => 'ES-3', 'cliente' => 'Cliente di esempio C', 'email' => null, 'importo' => 800.0, 'giorni' => 12],
+        ])->map(fn (array $r, int $i) => [
+            ...$r,
+            'id' => $i + 1,
+            'ritardo' => max(0, -$r['giorni']),
+            ...$this->quando($r['giorni']),
         ]);
+
+        return $this->blocco($righe, esempio: true);
+    }
+
+    /**
+     * Spese da sostenere nei prossimi giorni. DATI DI ESEMPIO: il modulo spese arriva con "Unione progetti".
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     */
+    private function speseInArrivo(): array
+    {
+        $righe = collect([
+            ['descrizione' => 'F24 contributi', 'fornitore' => 'Erario', 'importo' => 900.0, 'giorni' => 3],
+            ['descrizione' => 'Rinnovo server', 'fornitore' => 'Fornitore di esempio', 'importo' => 240.0, 'giorni' => 10],
+            ['descrizione' => 'Licenze software', 'fornitore' => 'Fornitore di esempio', 'importo' => 60.0, 'giorni' => 25],
+        ])->map(fn (array $r, int $i) => [...$r, 'id' => $i + 1, ...$this->quando($r['giorni'])]);
+
+        return $this->blocco($righe, esempio: true);
+    }
+
+    /**
+     * Righe in ordine di urgenza (giorni crescenti) entro l'orizzonte.
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     */
+    private function blocco(Collection $righe, bool $esempio): array
+    {
+        $righe = $righe->filter(fn (array $r) => $r['giorni'] <= self::ORIZZONTE)->sortBy('giorni')->values();
+
+        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count(), 'esempio' => $esempio];
+    }
+
+    /**
+     * Data e livello di urgenza a partire dai giorni mancanti (negativi = scaduto).
+     *
+     * @return array{data: string, livello: string}
+     */
+    private function quando(int $giorni): array
+    {
+        return [
+            'data' => Carbon::today()->addDays($giorni)->format('d/m/Y'),
+            'livello' => match (true) {
+                $giorni < 0 => 'urgente',
+                $giorni <= 7 => 'attenzione',
+                default => 'ok',
+            },
+        ];
     }
 }

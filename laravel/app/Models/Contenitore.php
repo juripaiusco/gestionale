@@ -77,6 +77,40 @@ class Contenitore extends Model
         return $this->hasMany(RegistrazioneOre::class);
     }
 
+    /** Quota di ore usate oltre la quale un pacchetto senza deadline va rinnovato. */
+    public const SOGLIA_RINNOVO = 0.75;
+
+    /** Ordine di urgenza dei livelli di avanzamento (prima le cose urgenti). */
+    public const LIVELLI = ['urgente' => 0, 'attenzione' => 1, 'neutro' => 2, 'ok' => 3];
+
+    /**
+     * Stato di avanzamento come nella dashboard progetti aperti:
+     * scaduto, in scadenza (7 giorni), pacchetto esaurito o da rinnovare, in linea.
+     *
+     * @return array{etichetta: string, livello: string, giorni: int|null}
+     */
+    public function avanzamento(): array
+    {
+        $giorni = $this->data_fine ? (int) today()->diffInDays($this->data_fine, false) : null;
+
+        if ($giorni === null && $this->tipo === 'PKG') {
+            $quota = $this->ore_vendute > 0 ? $this->oreUsate() / (float) $this->ore_vendute : 0;
+
+            return match (true) {
+                $quota >= 1 => ['etichetta' => 'Esaurito', 'livello' => 'urgente', 'giorni' => null],
+                $quota >= self::SOGLIA_RINNOVO => ['etichetta' => 'Da rinnovare', 'livello' => 'attenzione', 'giorni' => null],
+                default => ['etichetta' => 'Pacchetto aperto', 'livello' => 'ok', 'giorni' => null],
+            };
+        }
+
+        return match (true) {
+            $giorni === null => ['etichetta' => 'Deadline da inserire', 'livello' => 'neutro', 'giorni' => null],
+            $giorni < 0 => ['etichetta' => 'Scaduto', 'livello' => 'urgente', 'giorni' => $giorni],
+            $giorni <= 7 => ['etichetta' => 'In scadenza', 'livello' => 'attenzione', 'giorni' => $giorni],
+            default => ['etichetta' => 'In linea', 'livello' => 'ok', 'giorni' => $giorni],
+        };
+    }
+
     /** Ore registrate (somma), calcolate: mai un campo scritto a mano. */
     public function oreUsate(): float
     {

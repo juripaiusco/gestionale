@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\RegistrazioneOre;
 use App\Models\User;
@@ -14,22 +13,40 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_dashboard_shows_core_counters(): void
+    public function test_open_projects_are_sorted_by_urgency_then_deadline(): void
     {
-        $contenitore = Contenitore::factory()->create();
-        Contenitore::factory()->create(['stato' => 'chiuso', 'cliente_id' => $contenitore->cliente_id]);
-        Cliente::factory()->create();
-        RegistrazioneOre::factory()->create(['contenitore_id' => $contenitore->id, 'ore' => 2, 'data' => now()->toDateString()]);
-        RegistrazioneOre::factory()->create(['contenitore_id' => $contenitore->id, 'ore' => 5, 'data' => now()->subMonths(2)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-OK', 'tipo' => 'PRJ', 'data_fine' => today()->addDays(30)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-SCADUTO', 'tipo' => 'PRJ', 'data_fine' => today()->subDay()->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-VICINO', 'tipo' => 'PRJ', 'data_fine' => today()->addDays(3)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-CHIUSO', 'stato' => 'chiuso']);
 
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard')
-                ->where('stats.clienti', 2)
-                ->where('stats.contenitoriAperti', 1)
-                ->where('stats.oreMese', 2)
-                ->has('contenitori', 1));
+                ->where('progetti.totale', 3)
+                ->where('progetti.righe.0.codice', 'PRJ-SCADUTO')
+                ->where('progetti.righe.0.stato.etichetta', 'Scaduto')
+                ->where('progetti.righe.1.codice', 'PRJ-VICINO')
+                ->where('progetti.righe.1.stato.etichetta', 'In scadenza')
+                ->where('progetti.righe.2.stato.etichetta', 'In linea')
+                ->where('fatture.esempio', true)
+                ->where('fatture.righe.0.ritardo', 34)
+                ->has('scadenze.righe')
+                ->has('spese.righe'));
+    }
+
+    public function test_package_without_deadline_is_flagged_by_used_hours(): void
+    {
+        $esaurito = Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $esaurito->id, 'ore' => 10]);
+        $daRinnovare = Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $daRinnovare->id, 'ore' => 8]);
+        $aperto = Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+
+        $this->assertSame('Esaurito', $esaurito->avanzamento()['etichetta']);
+        $this->assertSame('Da rinnovare', $daRinnovare->avanzamento()['etichetta']);
+        $this->assertSame('Pacchetto aperto', $aperto->avanzamento()['etichetta']);
     }
 }
