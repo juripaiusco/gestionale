@@ -6,6 +6,7 @@ use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\Fattura;
 use App\Models\RegistrazioneOre;
+use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -72,5 +73,23 @@ class DashboardTest extends TestCase
                 ->where('fatture.righe.1.numero', 'F-SENZA-SCADENZA')
                 ->where('fatture.righe.1.ritardo', 5)
                 ->where('fatture.righe.2.numero', 'F-POCO'));
+    }
+
+    public function test_upcoming_expenses_fall_back_to_category_without_description(): void
+    {
+        Spesa::factory()->create(['fornitore' => 'Enel', 'descrizione' => null, 'categoria' => 'altro', 'scadenza' => today()->addDays(10)->toDateString()]);
+        Spesa::factory()->create(['fornitore' => 'Erario', 'descrizione' => 'F24', 'scadenza' => today()->subDays(2)->toDateString()]);
+        Spesa::factory()->create(['scadenza' => today()->addDays(45)->toDateString()]);
+        Spesa::factory()->create(['scadenza' => today()->toDateString(), 'pagata_il' => today()->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('spese.totale', 2)
+                ->where('spese.righe.0.descrizione', 'F24')
+                ->where('spese.righe.0.livello', 'urgente')
+                ->where('spese.righe.1.descrizione', 'Altro')
+                ->where('spese.righe.1.fornitore', 'Enel'));
     }
 }

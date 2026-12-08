@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contenitore;
 use App\Models\Fattura;
+use App\Models\Spesa;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
@@ -115,19 +116,31 @@ class DashboardController extends Controller
     }
 
     /**
-     * Spese da sostenere nei prossimi giorni. DATI DI ESEMPIO: il modulo spese arriva con "Unione progetti".
+     * Spese da pagare entro l'orizzonte, comprese quelle già scadute.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
      */
     private function speseInArrivo(): array
     {
-        $righe = collect([
-            ['descrizione' => 'F24 contributi', 'fornitore' => 'Erario', 'importo' => 900.0, 'giorni' => 3],
-            ['descrizione' => 'Rinnovo server', 'fornitore' => 'Fornitore di esempio', 'importo' => 240.0, 'giorni' => 10],
-            ['descrizione' => 'Licenze software', 'fornitore' => 'Fornitore di esempio', 'importo' => 60.0, 'giorni' => 25],
-        ])->map(fn (array $r, int $i) => [...$r, 'id' => $i + 1, ...$this->quando($r['giorni'])]);
+        $righe = Spesa::query()
+            ->daPagare()
+            ->where('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
+            ->get()
+            ->map(function (Spesa $s): array {
+                $giorni = (int) today()->diffInDays($s->scadenza, false);
 
-        return $this->blocco($righe, esempio: true);
+                return [
+                    'id' => $s->id,
+                    'descrizione' => $s->descrizione ?: (Spesa::CATEGORIE[$s->categoria] ?? $s->categoria),
+                    'fornitore' => $s->fornitore,
+                    'importo' => (float) $s->importo,
+                    'giorni' => $giorni,
+                    'href' => route('spese.edit', $s),
+                    ...$this->quando($giorni),
+                ];
+            });
+
+        return $this->blocco($righe);
     }
 
     /**
