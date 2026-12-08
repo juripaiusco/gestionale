@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\Fattura;
 use App\Models\RegistrazioneOre;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -31,8 +33,6 @@ class DashboardTest extends TestCase
                 ->where('progetti.righe.1.codice', 'PRJ-VICINO')
                 ->where('progetti.righe.1.stato.etichetta', 'In scadenza')
                 ->where('progetti.righe.2.stato.etichetta', 'In linea')
-                ->where('fatture.esempio', true)
-                ->where('fatture.righe.0.ritardo', 34)
                 ->has('scadenze.righe')
                 ->has('spese.righe'));
     }
@@ -48,5 +48,29 @@ class DashboardTest extends TestCase
         $this->assertSame('Esaurito', $esaurito->avanzamento()['etichetta']);
         $this->assertSame('Da rinnovare', $daRinnovare->avanzamento()['etichetta']);
         $this->assertSame('Pacchetto aperto', $aperto->avanzamento()['etichetta']);
+    }
+
+    public function test_unpaid_invoices_are_listed_most_late_first(): void
+    {
+        $cliente = Cliente::factory()->create(['nome' => 'Rossi', 'email' => 'rossi@example.com']);
+        Fattura::factory()->create(['cliente_id' => $cliente->id, 'numero' => 'F-POCO', 'data' => today()->subDays(40)->toDateString(), 'scadenza' => today()->subDays(3)->toDateString()]);
+        Fattura::factory()->create(['cliente_id' => $cliente->id, 'numero' => 'F-MOLTO', 'data' => today()->subDays(60)->toDateString(), 'scadenza' => today()->subDays(20)->toDateString()]);
+        Fattura::factory()->create(['numero' => 'F-SENZA-SCADENZA', 'data' => today()->subDays(5)->toDateString(), 'scadenza' => null]);
+        Fattura::factory()->create(['numero' => 'F-LONTANA', 'scadenza' => today()->addDays(60)->toDateString()]);
+        Fattura::factory()->pagata()->create(['numero' => 'F-PAGATA', 'scadenza' => today()->subDays(30)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('fatture.totale', 3)
+                ->where('fatture.righe.0.numero', 'F-MOLTO')
+                ->where('fatture.righe.0.ritardo', 20)
+                ->where('fatture.righe.0.cliente', 'Rossi')
+                ->where('fatture.righe.0.email', 'rossi@example.com')
+                ->where('fatture.righe.0.livello', 'urgente')
+                ->where('fatture.righe.1.numero', 'F-SENZA-SCADENZA')
+                ->where('fatture.righe.1.ritardo', 5)
+                ->where('fatture.righe.2.numero', 'F-POCO'));
     }
 }

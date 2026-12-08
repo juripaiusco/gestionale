@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contenitore;
+use App\Models\Fattura;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
@@ -79,24 +80,38 @@ class DashboardController extends Controller
     }
 
     /**
-     * Fatture emesse e non incassate, prima le più in ritardo. DATI DI ESEMPIO: il modulo fatture arriva con "Unione progetti".
+     * Fatture emesse e non incassate, prima le più in ritardo.
+     * Senza scadenza la fattura è dovuta dalla data di emissione.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
      */
     private function fattureNonPagate(): array
     {
-        $righe = collect([
-            ['numero' => 'ES-1', 'cliente' => 'Cliente di esempio A', 'email' => null, 'importo' => 1200.0, 'giorni' => -34],
-            ['numero' => 'ES-2', 'cliente' => 'Cliente di esempio B', 'email' => null, 'importo' => 450.0, 'giorni' => -8],
-            ['numero' => 'ES-3', 'cliente' => 'Cliente di esempio C', 'email' => null, 'importo' => 800.0, 'giorni' => 12],
-        ])->map(fn (array $r, int $i) => [
-            ...$r,
-            'id' => $i + 1,
-            'ritardo' => max(0, -$r['giorni']),
-            ...$this->quando($r['giorni']),
-        ]);
+        $limite = today()->addDays(self::ORIZZONTE)->toDateString();
 
-        return $this->blocco($righe, esempio: true);
+        $righe = Fattura::query()
+            ->nonPagate()
+            ->with('cliente:id,nome,email')
+            ->where(fn ($q) => $q->where('scadenza', '<=', $limite)
+                ->orWhere(fn ($q) => $q->whereNull('scadenza')->where('data', '<=', $limite)))
+            ->get()
+            ->map(function (Fattura $f): array {
+                $giorni = (int) today()->diffInDays($f->scadenza ?? $f->data, false);
+
+                return [
+                    'id' => $f->id,
+                    'numero' => $f->numero,
+                    'cliente' => $f->cliente->nome,
+                    'email' => $f->cliente->email,
+                    'importo' => (float) $f->importo,
+                    'giorni' => $giorni,
+                    'ritardo' => max(0, -$giorni),
+                    'href' => route('fatture.edit', $f),
+                    ...$this->quando($giorni),
+                ];
+            });
+
+        return $this->blocco($righe);
     }
 
     /**
@@ -120,7 +135,7 @@ class DashboardController extends Controller
      *
      * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
      */
-    private function blocco(Collection $righe, bool $esempio): array
+    private function blocco(Collection $righe, bool $esempio = false): array
     {
         $righe = $righe->filter(fn (array $r) => $r['giorni'] <= self::ORIZZONTE)->sortBy('giorni')->values();
 

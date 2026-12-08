@@ -35,7 +35,7 @@ const urgenti = computed(() =>
 function sollecito(f) {
     const oggetto = encodeURIComponent(`Sollecito pagamento fattura ${f.numero}`);
     const testo = encodeURIComponent(`Buongiorno,\nla fattura ${f.numero} di ${euro(f.importo)} risulta scaduta da ${f.ritardo} giorni. Potete verificare il pagamento?\n\nGrazie`);
-    window.location.href = `mailto:${f.email ?? ''}?subject=${oggetto}&body=${testo}`;
+    window.location.href = `mailto:${encodeURIComponent(f.email ?? '')}?subject=${oggetto}&body=${testo}`;
 }
 </script>
 
@@ -95,17 +95,20 @@ function sollecito(f) {
             <!-- 3. Fatture non pagate -->
             <div class="card card-clip">
                 <div class="card-pad card-pad--flush">
-                    <WidgetHeader title="Fatture da incassare" sub="Chi sollecitare, prima i ritardi" />
+                    <WidgetHeader title="Fatture da incassare" sub="Chi sollecitare, prima i ritardi">
+                        <template #action>
+                            <Link :href="route('fatture', { stato: 'scaduta' })" class="btn btn-light btn-sm">Tutte <Icon name="arrowRight" :size="15" /></Link>
+                        </template>
+                    </WidgetHeader>
                 </div>
-                <p v-if="fatture.esempio" class="muted card-pad" style="padding-top: 0">Dati di esempio</p>
                 <table class="table">
                     <tbody>
                         <tr v-if="fatture.righe.length === 0"><td class="table-empty"><div class="table-empty__text">Tutto incassato</div></td></tr>
-                        <tr v-for="f in fatture.righe" :key="f.id">
+                        <tr v-for="f in fatture.righe" :key="f.id" class="tr-clickable" @click="router.get(f.href)">
                             <td><b>{{ f.cliente }}</b><div class="muted">{{ f.numero }} · {{ euro(f.importo) }}</div></td>
                             <td style="text-align: right">
                                 <span class="pill" :class="PILL[f.livello]"><span class="dot"></span>{{ f.ritardo ? `${f.ritardo} gg di ritardo` : quando(f.giorni) }}</span>
-                                <button v-if="f.ritardo" type="button" class="btn btn-light btn-sm" style="margin-left: .5rem" @click="sollecito(f)">Sollecita</button>
+                                <button v-if="f.ritardo" type="button" class="btn btn-light btn-sm" style="margin-left: .5rem" @click.stop="sollecito(f)">Sollecita</button>
                             </td>
                         </tr>
                     </tbody>
