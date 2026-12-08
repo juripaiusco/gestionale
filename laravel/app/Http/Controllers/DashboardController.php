@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contenitore;
 use App\Models\Fattura;
+use App\Models\Servizio;
 use App\Models\Spesa;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -35,7 +36,7 @@ class DashboardController extends Controller
     /**
      * Contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…), poi per deadline.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function progettiAperti(): array
     {
@@ -61,30 +62,42 @@ class DashboardController extends Controller
             ])
             ->values();
 
-        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count(), 'esempio' => false];
+        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count()];
     }
 
     /**
-     * Rinnovi di servizi e abbonamenti. DATI DI ESEMPIO: il modulo scadenze arriva con "Unione progetti".
+     * Rinnovi dei servizi attivi entro l'orizzonte, compresi quelli già scaduti.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function scadenze(): array
     {
-        $righe = collect([
-            ['descrizione' => 'Hosting sito', 'cliente' => 'Cliente di esempio A', 'giorni' => -2],
-            ['descrizione' => 'Dominio .it', 'cliente' => 'Cliente di esempio B', 'giorni' => 5],
-            ['descrizione' => 'Manutenzione annuale', 'cliente' => 'Cliente di esempio C', 'giorni' => 21],
-        ])->map(fn (array $r, int $i) => [...$r, 'id' => $i + 1, ...$this->quando($r['giorni'])]);
+        $righe = Servizio::query()
+            ->where('attivo', true)
+            ->where('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
+            ->with('cliente:id,nome')
+            ->get()
+            ->map(function (Servizio $s): array {
+                $giorni = (int) today()->diffInDays($s->scadenza, false);
 
-        return $this->blocco($righe, esempio: true);
+                return [
+                    'id' => $s->id,
+                    'descrizione' => $s->nome,
+                    'cliente' => $s->cliente?->nome ?? 'Interno',
+                    'giorni' => $giorni,
+                    'href' => route('servizi.edit', $s),
+                    ...$this->quando($giorni),
+                ];
+            });
+
+        return $this->blocco($righe);
     }
 
     /**
      * Fatture emesse e non incassate, prima le più in ritardo.
      * Senza scadenza la fattura è dovuta dalla data di emissione.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function fattureNonPagate(): array
     {
@@ -118,7 +131,7 @@ class DashboardController extends Controller
     /**
      * Spese da pagare entro l'orizzonte, comprese quelle già scadute.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function speseInArrivo(): array
     {
@@ -146,13 +159,13 @@ class DashboardController extends Controller
     /**
      * Righe in ordine di urgenza (giorni crescenti) entro l'orizzonte.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int, esempio: bool}
+     * @return array{righe: list<array<string, mixed>>, totale: int}
      */
-    private function blocco(Collection $righe, bool $esempio = false): array
+    private function blocco(Collection $righe): array
     {
         $righe = $righe->filter(fn (array $r) => $r['giorni'] <= self::ORIZZONTE)->sortBy('giorni')->values();
 
-        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count(), 'esempio' => $esempio];
+        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count()];
     }
 
     /**

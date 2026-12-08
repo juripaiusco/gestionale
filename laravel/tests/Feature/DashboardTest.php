@@ -6,6 +6,7 @@ use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\Fattura;
 use App\Models\RegistrazioneOre;
+use App\Models\Servizio;
 use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -91,5 +92,25 @@ class DashboardTest extends TestCase
                 ->where('spese.righe.0.livello', 'urgente')
                 ->where('spese.righe.1.descrizione', 'Altro')
                 ->where('spese.righe.1.fornitore', 'Enel'));
+    }
+
+    public function test_service_renewals_show_expired_first_and_internal_services(): void
+    {
+        Servizio::factory()->create(['nome' => 'rossi.it', 'scadenza' => today()->addDays(12)->toDateString()]);
+        Servizio::factory()->create(['nome' => 'Hosting scaduto', 'scadenza' => today()->subDays(4)->toDateString()]);
+        Servizio::factory()->create(['nome' => 'Licenza interna', 'cliente_id' => null, 'scadenza' => today()->addDays(20)->toDateString()]);
+        Servizio::factory()->create(['nome' => 'Spento', 'attivo' => false, 'scadenza' => today()->addDays(2)->toDateString()]);
+        Servizio::factory()->create(['nome' => 'Lontano', 'scadenza' => today()->addDays(90)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->missing('scadenze.esempio')
+                ->where('scadenze.totale', 3)
+                ->where('scadenze.righe.0.descrizione', 'Hosting scaduto')
+                ->where('scadenze.righe.0.livello', 'urgente')
+                ->where('scadenze.righe.1.descrizione', 'rossi.it')
+                ->where('scadenze.righe.2.cliente', 'Interno'));
     }
 }

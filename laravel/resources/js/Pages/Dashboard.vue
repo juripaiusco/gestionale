@@ -78,13 +78,16 @@ function sollecito(f) {
             <!-- 2. Scadenze -->
             <div class="card card-clip">
                 <div class="card-pad card-pad--flush">
-                    <WidgetHeader title="Scadenze" sub="Servizi e rinnovi, prossimi 30 giorni" />
+                    <WidgetHeader title="Scadenze" sub="Servizi e rinnovi, prossimi 30 giorni">
+                        <template #action>
+                            <Link :href="route('servizi', { stato: 'attivi' })" class="btn btn-light btn-sm">Tutte <Icon name="arrowRight" :size="15" /></Link>
+                        </template>
+                    </WidgetHeader>
                 </div>
-                <p v-if="scadenze.esempio" class="muted card-pad" style="padding-top: 0">Dati di esempio</p>
                 <table class="table">
                     <tbody>
                         <tr v-if="scadenze.righe.length === 0"><td class="table-empty"><div class="table-empty__text">Nessuna scadenza</div></td></tr>
-                        <tr v-for="s in scadenze.righe" :key="s.id">
+                        <tr v-for="s in scadenze.righe" :key="s.id" class="tr-clickable" @click="router.get(s.href)">
                             <td><b>{{ s.descrizione }}</b><div class="muted">{{ s.cliente }}</div></td>
                             <td style="text-align: right"><span class="pill" :class="PILL[s.livello]"><span class="dot"></span>{{ quando(s.giorni) }}</span></td>
                         </tr>
