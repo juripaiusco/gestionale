@@ -74,4 +74,20 @@ class PreventiviTest extends TestCase
 
         $this->assertDatabaseHas('clienti', ['id' => $preventivo->cliente_id]);
     }
+
+    public function test_store_rejects_case_only_duplicate_number(): void
+    {
+        $esistente = Preventivo::factory()->create(['numero' => 'P-2026-01']);
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('preventivi.store'), [
+                'cliente_id' => $esistente->cliente_id,
+                'numero' => 'p-2026-01',
+                'data' => '2026-12-01',
+                'oggetto' => 'Sito web',
+                'importo' => 1500,
+                'stato' => 'bozza',
+            ])
+            ->assertSessionHasErrors('numero');
+    }
 }

@@ -98,7 +98,7 @@ class SpesaController extends Controller
             'fornitore' => ['required', 'string', 'max:255'],
             'descrizione' => ['nullable', 'string', 'max:255'],
             'categoria' => ['required', Rule::in(array_keys(Spesa::CATEGORIE))],
-            'importo' => ['required', 'numeric', 'min:0', 'max:99999999'],
+            'importo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
             'scadenza' => ['required', 'date'],
             'pagata_il' => ['nullable', 'date'],
         ]);

@@ -102,14 +102,19 @@ class FatturaController extends Controller
 
     private function validated(Request $request, ?Fattura $fattura = null): array
     {
+        // Maiuscolo prima della validazione: l'unicità non deve dipendere dalla collation del DB.
+        if (is_string($request->input('numero'))) {
+            $request->merge(['numero' => mb_strtoupper($request->input('numero'))]);
+        }
+
         return $request->validate([
             'cliente_id' => ['required', 'exists:clienti,id'],
             'contenitore_id' => ['nullable', Rule::exists('contenitori', 'id')->where('cliente_id', $request->input('cliente_id'))],
             'numero' => ['required', 'string', 'max:30', Rule::unique('fatture', 'numero')->ignore($fattura?->id)],
             'data' => ['required', 'date'],
             'scadenza' => ['nullable', 'date', 'after_or_equal:data'],
-            'importo' => ['required', 'numeric', 'min:0', 'max:99999999'],
-            'pagata_il' => ['nullable', 'date'],
+            'importo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
+            'pagata_il' => ['nullable', 'date', 'after_or_equal:data'],
         ]);
     }
 }

@@ -117,8 +117,8 @@ class ServizioController extends Controller
             'fornitore' => ['nullable', 'string', 'max:255'],
             'rinnovo' => ['required', Rule::in(array_keys(Servizio::RINNOVI))],
             'scadenza' => ['required', 'date'],
-            'costo' => ['required', 'numeric', 'min:0', 'max:99999999'],
-            'prezzo' => ['required', 'numeric', 'min:0', 'max:99999999'],
+            'costo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
+            'prezzo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
             'attivo' => ['boolean'],
         ]);
     }

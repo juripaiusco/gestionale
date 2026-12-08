@@ -97,13 +97,18 @@ class PreventivoController extends Controller
 
     private function validated(Request $request, ?Preventivo $preventivo = null): array
     {
+        // Maiuscolo prima della validazione: l'unicità non deve dipendere dalla collation del DB.
+        if (is_string($request->input('numero'))) {
+            $request->merge(['numero' => mb_strtoupper($request->input('numero'))]);
+        }
+
         return $request->validate([
             'cliente_id' => ['required', 'exists:clienti,id'],
             'contenitore_id' => ['nullable', Rule::exists('contenitori', 'id')->where('cliente_id', $request->input('cliente_id'))],
             'numero' => ['required', 'string', 'max:30', Rule::unique('preventivi', 'numero')->ignore($preventivo?->id)],
             'data' => ['required', 'date'],
             'oggetto' => ['required', 'string', 'max:255'],
-            'importo' => ['required', 'numeric', 'min:0', 'max:99999999'],
+            'importo' => ['required', 'decimal:0,2', 'min:0', 'max:99999999'],
             'stato' => ['required', Rule::in(array_keys(Preventivo::STATI))],
         ]);
     }

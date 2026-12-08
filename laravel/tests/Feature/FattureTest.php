@@ -61,4 +61,33 @@ class FattureTest extends TestCase
             ])
             ->assertSessionHasErrors(['numero', 'scadenza']);
     }
+
+    public function test_store_normalizes_number_and_rejects_case_only_duplicates(): void
+    {
+        $esistente = Fattura::factory()->create(['numero' => 'FPR-1']);
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('fatture.store'), [
+                'cliente_id' => $esistente->cliente_id,
+                'numero' => 'fpr-1',
+                'data' => '2026-12-01',
+                'importo' => 100,
+            ])
+            ->assertSessionHasErrors('numero');
+    }
+
+    public function test_store_validates_amount_decimals_and_payment_date(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('fatture.store'), [
+                'cliente_id' => Cliente::factory()->create()->id,
+                'numero' => 'F-2026-02',
+                'data' => '2026-12-10',
+                'importo' => 100.125,
+                'pagata_il' => '2026-12-01',
+            ])
+            ->assertSessionHasErrors(['importo', 'pagata_il']);
+
+        $this->assertDatabaseCount('fatture', 0);
+    }
 }
