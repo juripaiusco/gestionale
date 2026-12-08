@@ -57,9 +57,19 @@ class Contenitore extends Model
         return $this->belongsTo(Contenitore::class, 'parent_id');
     }
 
+    public function preventivi(): HasMany
+    {
+        return $this->hasMany(Preventivo::class);
+    }
+
     public function fatture(): HasMany
     {
         return $this->hasMany(Fattura::class);
+    }
+
+    public function servizi(): HasMany
+    {
+        return $this->hasMany(Servizio::class);
     }
 
     public function ore(): HasMany

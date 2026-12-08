@@ -21,7 +21,7 @@ return new class extends Migration
         Schema::create('preventivi', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cliente_id')->constrained('clienti')->restrictOnDelete();
-            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->nullOnDelete();
+            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->restrictOnDelete();
             $table->string('numero', 30)->unique();
             $table->date('data');
             $table->string('oggetto');
@@ -35,7 +35,7 @@ return new class extends Migration
         Schema::create('fatture', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cliente_id')->constrained('clienti')->restrictOnDelete();
-            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->nullOnDelete();
+            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->restrictOnDelete();
             $table->string('numero', 30)->unique();
             $table->date('data');
             $table->date('scadenza')->nullable();
@@ -63,7 +63,7 @@ return new class extends Migration
         Schema::create('servizi', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cliente_id')->nullable()->constrained('clienti')->restrictOnDelete();
-            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->nullOnDelete();
+            $table->foreignId('contenitore_id')->nullable()->constrained('contenitori')->restrictOnDelete();
             $table->string('nome');
             $table->string('tipo', 20);
             $table->string('fornitore')->nullable();

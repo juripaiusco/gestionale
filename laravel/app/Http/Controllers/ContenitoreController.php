@@ -80,6 +80,10 @@ class ContenitoreController extends Controller
             return back()->withErrors(['delete' => 'Il contenitore ha ore registrate: eliminale prima.']);
         }
 
+        if ($contenitore->preventivi()->exists() || $contenitore->fatture()->exists() || $contenitore->servizi()->exists()) {
+            return back()->withErrors(['delete' => 'Il contenitore ha preventivi, fatture o servizi collegati: scollegali prima.']);
+        }
+
         $contenitore->delete();
 
         return redirect()->route('contenitori')->with('toast', 'Contenitore eliminato');
