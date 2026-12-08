@@ -111,9 +111,16 @@ class Contenitore extends Model
         };
     }
 
-    /** Ore registrate (somma), calcolate: mai un campo scritto a mano. */
+    /**
+     * Ore registrate (somma), calcolate: mai un campo scritto a mano.
+     * Usa `withSum('ore', 'ore')` se caricato (null = nessuna ora), altrimenti interroga il DB.
+     */
     public function oreUsate(): float
     {
-        return (float) ($this->ore_sum_ore ?? $this->ore()->sum('ore'));
+        if (array_key_exists('ore_sum_ore', $this->getAttributes())) {
+            return (float) $this->ore_sum_ore;
+        }
+
+        return (float) $this->ore()->sum('ore');
     }
 }

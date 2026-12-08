@@ -10,6 +10,7 @@ use App\Models\RegistrazioneOre;
 use App\Models\Servizio;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -147,5 +148,17 @@ class ContenitoriTest extends TestCase
             ->assertSessionHasNoErrors();
 
         $this->assertDatabaseHas('contenitori', ['id' => $contenitore->id, 'cliente_id' => $nuovo->id]);
+    }
+
+    public function test_used_hours_from_preloaded_sum_run_no_query_even_without_hours(): void
+    {
+        Contenitore::factory()->create();
+        $contenitore = Contenitore::withSum('ore', 'ore')->sole();
+
+        DB::enableQueryLog();
+        $ore = $contenitore->oreUsate();
+
+        $this->assertSame(0.0, $ore);
+        $this->assertCount(0, DB::getQueryLog());
     }
 }
