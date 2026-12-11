@@ -1,0 +1,41 @@
+/* ==========================================================================
+   framework-ui · utility (sottoinsieme volutamente piccolo, stile Bootstrap)
+   Nel gestionale per le utility generiche si continua a usare Tailwind:
+   queste servono quando il framework è usato da solo.
+   ========================================================================== */
+.ui-d-none { display: none !important; } .ui-d-block { display: block !important; } .ui-d-flex { display: flex !important; }
+.ui-d-grid { display: grid !important; } .ui-d-inline-flex { display: inline-flex !important; }
+.ui-flex-col { flex-direction: column !important; } .ui-flex-wrap { flex-wrap: wrap !important; } .ui-flex-1 { flex: 1 1 0% !important; }
+.ui-items-center { align-items: center !important; } .ui-items-start { align-items: flex-start !important; } .ui-items-end { align-items: flex-end !important; }
+.ui-justify-between { justify-content: space-between !important; } .ui-justify-center { justify-content: center !important; } .ui-justify-end { justify-content: flex-end !important; }
+.ui-ms-auto { margin-left: auto !important; } .ui-me-auto { margin-right: auto !important; } .ui-mx-auto { margin-inline: auto !important; }
+
+.ui-gap-1 { gap: 4px !important; } .ui-gap-2 { gap: 8px !important; } .ui-gap-3 { gap: 12px !important; } .ui-gap-4 { gap: 16px !important; } .ui-gap-5 { gap: 24px !important; } .ui-gap-6 { gap: 32px !important; }
+.ui-mt-0 { margin-top: 0 !important; } .ui-mt-1 { margin-top: 4px !important; } .ui-mt-2 { margin-top: 8px !important; } .ui-mt-3 { margin-top: 12px !important; } .ui-mt-4 { margin-top: 16px !important; } .ui-mt-5 { margin-top: 24px !important; } .ui-mt-6 { margin-top: 32px !important; } .ui-mt-7 { margin-top: 48px !important; } .ui-mt-8 { margin-top: 64px !important; }
+.ui-mb-0 { margin-bottom: 0 !important; } .ui-mb-2 { margin-bottom: 8px !important; } .ui-mb-3 { margin-bottom: 12px !important; } .ui-mb-4 { margin-bottom: 16px !important; } .ui-mb-5 { margin-bottom: 24px !important; } .ui-mb-6 { margin-bottom: 32px !important; }
+.ui-p-0 { padding: 0 !important; } .ui-p-3 { padding: 12px !important; } .ui-p-4 { padding: 16px !important; } .ui-p-5 { padding: 24px !important; } .ui-p-6 { padding: 32px !important; }
+
+.ui-text-start { text-align: left !important; } .ui-text-center { text-align: center !important; } .ui-text-end { text-align: right !important; }
+.ui-text-xs { font-size: var(--ui-text-xs) !important; } .ui-text-sm { font-size: var(--ui-text-sm) !important; } .ui-text-md { font-size: var(--ui-text-md) !important; } .ui-text-lg { font-size: var(--ui-text-lg) !important; }
+.ui-fw-300 { font-weight: 300 !important; } .ui-fw-400 { font-weight: 400 !important; } .ui-fw-500 { font-weight: 500 !important; } .ui-fw-600 { font-weight: 600 !important; }
+.ui-text-fg { color: var(--ui-fg) !important; } .ui-text-accent { color: var(--ui-accent) !important; }
+.ui-text-success { color: var(--ui-success) !important; } .ui-text-danger { color: var(--ui-danger) !important; } .ui-text-warning { color: var(--ui-warning) !important; } .ui-text-info { color: var(--ui-info) !important; }
+.ui-nowrap { white-space: nowrap !important; } .ui-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-w-100 { width: 100% !important; } .ui-h-100 { height: 100% !important; }
+.ui-rounded { border-radius: var(--ui-radius) !important; } .ui-rounded-pill { border-radius: var(--ui-radius-pill) !important; }
+.ui-relative { position: relative !important; }
+.ui-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* animazione d'ingresso (attivata da framework-ui.js con data-ui-reveal) */
+[data-ui-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--ui-dur-slow) ease, transform var(--ui-dur-slow) var(--ui-ease); }
+[data-ui-reveal].is-in { opacity: 1; transform: none; }
+/* parole che si colorano scorrendo (data-ui-wordfill) */
+[data-ui-wordfill] { color: var(--ui-fg-ghost); }
+[data-ui-wordfill] .ui-w { transition: color .25s linear; }
+[data-ui-wordfill] .ui-w.is-on { color: var(--ui-fg); }
+[data-ui-wordfill] .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
+  .ui-root *, .ui-root *::before, .ui-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>framework-ui · documentazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/framework-ui.css">
+<style>
+  /* stili della sola documentazione */
+  body { margin: 0; }
+  .doc-main { max-width: 1040px; }
+  .doc-sec { padding: 72px 0 8px; scroll-margin-top: 20px; }
+  .doc-sec > h2 { margin: 18px 0 10px; }
+  .doc-sec > p.ui-lead { max-width: 680px; margin-bottom: 26px; }
+  .doc-sub { margin: 34px 0 12px; }
+  .doc-example { padding: 40px 36px; border-radius: 30px; box-shadow: inset 0 0 0 1px var(--ui-line); position: relative; }
+  .doc-example + pre { margin: 14px 0 0; }
+  .doc-code { max-height: 260px; overflow: auto; padding: 18px 22px; border-radius: 20px; font: 12.5px/1.6 var(--ui-font-mono); color: var(--ui-fg-muted); box-shadow: var(--ui-inset); white-space: pre; tab-size: 2; }
+  .doc-code-toggle { margin-top: 12px; }
+  .doc-swatch { display: grid; gap: 10px; }
+  .doc-swatch i { display: block; height: 70px; border-radius: 20px; }
+  .doc-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px; }
+  .doc-hero { position: relative; overflow: hidden; border-radius: 36px; height: 420px; box-shadow: inset 0 0 0 1px var(--ui-line); }
+  .doc-hero canvas { position: absolute; inset: 0; }
+  .doc-hero .doc-hero-text { position: absolute; left: 44px; top: 52px; z-index: 1; max-width: 420px; }
+  .doc-anchor { color: var(--ui-fg-faint); margin-left: 8px; font-size: .6em; }
+  .doc-sidebar .ui-nav-link { height: 36px; font-size: 13.5px; }
+  @media (max-width: 1023px) { .doc-example { padding: 26px 20px; } }
+</style>
+</head>
+<body class="ui-root">
+<div class="ui-app">
+  <aside class="ui-sidebar doc-sidebar">
+    <a class="ui-brand" href="#top"><span class="ui-mark"></span>framework-ui</a>
+    <nav class="ui-nav-group" id="doc-nav"><span class="ui-label">Fondamenta</span></nav>
+    <div class="ui-sidebar-foot ui-cluster"><button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle>Chiaro / scuro</button></div>
+  </aside>
+
+  <main class="ui-app-main doc-main" id="top">
+    <div class="ui-sec-head"><span class="ui-label">framework-ui · v0.1</span><span class="ui-label">stile acqua ferma</span></div>
+    <h1 class="ui-display ui-mt-7">Componenti per<br>il gestionale <span class="ui-dim">e gli altri progetti.</span></h1>
+    <p class="ui-lead ui-mt-5" style="max-width:620px">Superfici grigio perla, rilievi morbidi, testo leggero. Stessa struttura di Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Tutto è guidato da variabili CSS: il tema scuro è una ridefinizione dei token.</p>
+    <div class="ui-btn-group ui-mt-6">
+      <a class="ui-btn ui-btn-primary ui-btn-lg" href="#buttons">Vedi i componenti <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <button class="ui-btn ui-btn-soft ui-btn-lg" onclick="FrameworkUI.toast('Una goccia è caduta. Nessun numero si è rotto.')"><span class="ui-dish"></span>Prova un toast</button>
+    </div>
+
+    <!-- ===================================================== FONDAMENTA -->
+    <section class="doc-sec" id="install" data-group="Fondamenta" data-title="Installazione">
+      <div class="ui-sec-head"><span class="ui-label">Fondamenta</span><span class="ui-label">01</span></div>
+      <h2>Installazione</h2>
+      <p class="ui-lead">Un CSS, un JS per i comportamenti e un JS opzionale per gli effetti WebGL. Nessuna dipendenza, nessuna build.</p>
+      <pre class="doc-code">&lt;link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="framework-ui/css/framework-ui.css"&gt;
+
+&lt;body class="ui-root"&gt;  &lt;!-- oppure .ui-root su un singolo contenitore --&gt;
+  …
+  &lt;script src="framework-ui/js/framework-ui.js"&gt;&lt;/script&gt;
+  &lt;script src="framework-ui/js/effects.js"&gt;&lt;/script&gt;   &lt;!-- solo se usi data-ui-water --&gt;
+&lt;/body&gt;</pre>
+    </section>
+
+    <section class="doc-sec" id="colors" data-group="Fondamenta" data-title="Colori e token">
+      <h2>Colori e token</h2>
+      <p class="ui-lead">Pochi colori e silenziosi: la profondità la danno luce e ombra. I nomi semantici sono quelli di Bootstrap (primary, success, danger…).</p>
+      <div class="doc-tokens">
+        <div class="doc-swatch"><i style="background:var(--ui-bg);box-shadow:var(--ui-raise)"></i><span class="ui-label">--ui-bg</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-bg);box-shadow:var(--ui-inset)"></i><span class="ui-label">--ui-inset</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-surface-ink)"></i><span class="ui-label">--ui-primary</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-accent)"></i><span class="ui-label">--ui-accent</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-fg-muted)"></i><span class="ui-label">--ui-fg-muted</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-info-bg);box-shadow:inset 0 0 0 1px var(--ui-info)"></i><span class="ui-label">info</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-success-bg);box-shadow:inset 0 0 0 1px var(--ui-success)"></i><span class="ui-label">success</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-warning-bg);box-shadow:inset 0 0 0 1px var(--ui-warning)"></i><span class="ui-label">warning</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-danger-bg);box-shadow:inset 0 0 0 1px var(--ui-danger)"></i><span class="ui-label">danger</span></div>
+      </div>
+      <h4 class="doc-sub">Rilievo e incasso</h4>
+      <div class="doc-example"><div class="ui-cluster" style="--ui-gap:36px">
+        <div class="ui-raised-sm" style="width:90px;height:90px;border-radius:24px"></div>
+        <div class="ui-raised" style="width:90px;height:90px;border-radius:24px"></div>
+        <div class="ui-sunken" style="width:90px;height:90px;border-radius:24px"></div>
+        <div class="ui-sunken-lg" style="width:150px;height:90px;border-radius:999px"></div>
+        <span class="ui-dish"></span><span class="ui-dish ui-dish-md">1</span><span class="ui-dish ui-dish-lg"></span><span class="ui-orb"></span>
+      </div></div>
+    </section>
+
+    <section class="doc-sec" id="type" data-group="Fondamenta" data-title="Tipografia">
+      <h2>Tipografia</h2>
+      <p class="ui-lead">Inter leggero (300) con tracking stretto per i titoli, etichette maiuscole spaziate per l'ordine, numeri tabulari.</p>
+      <div class="doc-example ui-stack" style="--ui-gap:18px">
+        <div class="ui-display">Ogni numero rotto <span class="ui-dim">parte da una goccia.</span></div>
+        <h1>Titolo h1 · Built for still water.</h1>
+        <h2>Titolo h2 · I team lo sanno da noi.</h2>
+        <h3>Titolo h3</h3><h4>Titolo h4</h4><h5>Titolo h5</h5><h6>Titolo h6</h6>
+        <p class="ui-big">Paragrafo grande: la maggior parte degli strumenti suona ogni allarme.</p>
+        <p class="ui-lead">Lead: Lentic osserva il magazzino come acqua ferma.</p>
+        <p>Testo corrente, 15px. <a class="ui-link" href="#">Link con freccia <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
+        <div class="ui-cluster"><span class="ui-label">Etichetta</span><span class="ui-num ui-text-lg">1.380,50</span><span class="ui-mono">PKG-2026-ACME-01</span><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></div>
+        <div class="ui-engraved" style="font-size:120px">lentic</div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="layout" data-group="Fondamenta" data-title="Layout e griglia">
+      <h2>Layout e griglia</h2>
+      <p class="ui-lead">Griglia a 12 colonne come Bootstrap (<span class="ui-mono">ui-row</span>, <span class="ui-mono">ui-col-md-6</span>…), più stack, cluster, bento e testata di sezione.</p>
+      <div class="doc-example ui-stack">
+        <div class="ui-sec-head"><span class="ui-label">Proof</span><span class="ui-label">212 data teams · 2026</span></div>
+        <div class="ui-row">
+          <div class="ui-col-md-4"><div class="ui-sunken" style="height:64px;border-radius:18px"></div></div>
+          <div class="ui-col-md-4"><div class="ui-sunken" style="height:64px;border-radius:18px"></div></div>
+          <div class="ui-col-md-4"><div class="ui-sunken" style="height:64px;border-radius:18px"></div></div>
+          <div class="ui-col-md-8"><div class="ui-sunken" style="height:64px;border-radius:18px"></div></div>
+          <div class="ui-col-md-4"><div class="ui-sunken" style="height:64px;border-radius:18px"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== COMPONENTI -->
+    <section class="doc-sec" id="buttons" data-group="Componenti" data-title="Bottoni">
+      <div class="ui-sec-head"><span class="ui-label">Componenti</span><span class="ui-label">02</span></div>
+      <h2>Bottoni</h2>
+      <p class="ui-lead">Primario a pillola nera, soft in rilievo, varianti semantiche che restano calme: colore nel testo, non nel fondo.</p>
+      <div class="doc-example ui-stack" style="--ui-gap:26px">
+        <div class="ui-btn-group">
+          <button class="ui-btn ui-btn-primary">Prenota una demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+          <button class="ui-btn ui-btn-soft"><span class="ui-dish"></span>Prova un null</button>
+          <button class="ui-btn ui-btn-ghost">Ghost</button>
+          <button class="ui-btn ui-btn-outline">Outline</button>
+          <a class="ui-btn ui-btn-link" href="#">Tutte le funzioni <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        </div>
+        <div class="ui-btn-group">
+          <button class="ui-btn ui-btn-success">Approva</button>
+          <button class="ui-btn ui-btn-warning">Sollecita</button>
+          <button class="ui-btn ui-btn-danger">Elimina</button>
+          <button class="ui-btn ui-btn-info">Dettagli</button>
+          <button class="ui-btn ui-btn-danger is-solid">Elimina definitivamente</button>
+        </div>
+        <div class="ui-btn-group">
+          <button class="ui-btn ui-btn-primary ui-btn-sm">Piccolo</button>
+          <button class="ui-btn ui-btn-primary">Normale</button>
+          <button class="ui-btn ui-btn-primary ui-btn-lg">Grande</button>
+          <button class="ui-btn ui-btn-primary is-loading">Salva</button>
+          <button class="ui-btn ui-btn-soft" disabled>Disabilitato</button>
+        </div>
+        <div class="ui-btn-group" style="gap:24px">
+          <button class="ui-btn ui-btn-soft ui-btn-icon" aria-label="Aggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-lg" aria-label="Aggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-xl" aria-label="Aggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+          <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-xl is-active" aria-label="Rimuovi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+          <button class="ui-close" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="forms" data-group="Componenti" data-title="Form">
+      <h2>Form</h2>
+      <p class="ui-lead">I campi sono incassati nella superficie; al focus compare l'alone azzurro dell'acqua.</p>
+      <div class="doc-example">
+        <form class="ui-form-grid" onsubmit="return false">
+          <label class="ui-field"><span class="ui-form-label">Ragione sociale</span><input class="ui-input" placeholder="Acme S.r.l."></label>
+          <label class="ui-field"><span class="ui-form-label">Codice cliente</span><input class="ui-input is-invalid" value="acme 01"><span class="ui-feedback">Solo maiuscole e numeri, senza spazi.</span></label>
+          <label class="ui-field"><span class="ui-form-label">Tipo contenitore</span><select class="ui-select"><option>PKG · Pacchetto ore</option><option>PRJ · Progetto</option><option>ABB · Abbonamento</option></select></label>
+          <label class="ui-field"><span class="ui-form-label">Importo</span><span class="ui-input-group"><span class="ui-input-group-text">€</span><input class="ui-input" inputmode="decimal" value="350,00"><span class="ui-input-group-text">+ IVA</span></span></label>
+          <label class="ui-field"><span class="ui-form-label">Cerca</span><span class="ui-input-group"><span class="ui-input-group-text"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input class="ui-input" placeholder="Cliente, fattura, codice…"><span class="ui-input-group-text"><span class="ui-kbd">⌘K</span></span></span></label>
+          <label class="ui-field"><span class="ui-form-label">Ore stimate</span><input class="ui-range" type="range" min="0" max="40" value="12"><span class="ui-help">Il pacchetto si chiude a 40 ore.</span></label>
+          <label class="ui-field is-wide"><span class="ui-form-label">Note</span><textarea class="ui-textarea" placeholder="Richiesta arrivata per telefono…"></textarea></label>
+          <fieldset class="ui-fieldset"><legend class="ui-form-label">Avvisi</legend>
+            <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Email al cliente</label>
+            <label class="ui-check"><input type="checkbox"><span class="ui-check-box"></span>Promemoria in calendario</label>
+          </fieldset>
+          <fieldset class="ui-fieldset"><legend class="ui-form-label">Fatturazione</legend>
+            <label class="ui-check ui-check-radio"><input type="radio" name="fat" checked><span class="ui-check-box"></span>A fine pacchetto</label>
+            <label class="ui-check ui-check-radio"><input type="radio" name="fat"><span class="ui-check-box"></span>Anticipata</label>
+          </fieldset>
+          <div class="ui-cluster" style="--ui-gap:28px">
+            <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Rinnovo automatico</label>
+            <label class="ui-switch"><input type="checkbox"><span class="ui-switch-track"></span>Bozza</label>
+          </div>
+          <div class="ui-segmented" data-ui-tabs>
+            <button class="is-active" data-ui-target="#none">Tutti <span class="ui-badge">24</span></button><button data-ui-target="#none">Aperti</button><button data-ui-target="#none">Scaduti</button>
+          </div>
+          <label class="ui-drop is-wide"><input type="file" multiple><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span>Trascina qui il PDF dell'offerta o <b>scegli un file</b></span><span class="ui-help" data-ui-files></span></label>
+          <div class="ui-btn-group is-wide"><button class="ui-btn ui-btn-primary">Salva cliente</button><button class="ui-btn ui-btn-ghost" type="reset">Annulla</button></div>
+        </form>
+      </div>
+      <h4 class="doc-sub">Switch grande (card Breakers)</h4>
+      <div class="doc-example"><label class="ui-switch ui-switch-lg"><input type="checkbox"><span class="ui-switch-track"></span></label></div>
+    </section>
+
+    <section class="doc-sec" id="cards" data-group="Componenti" data-title="Card e bento">
+      <h2>Card e bento</h2>
+      <p class="ui-lead">Card in rilievo con etichetta e numero in alto, illustrazione al centro, didascalia in basso. Si compongono in griglie bento.</p>
+      <div class="doc-example">
+        <div class="ui-bento ui-bento-7-5">
+          <article class="ui-card">
+            <header class="ui-card-head"><span class="ui-label">Progetti aperti</span><span class="ui-label">01</span></header>
+            <div class="ui-card-art"><div class="ui-dial is-alive" style="--size:230px"><i></i><i></i><div class="ui-dial-value"><b><span data-ui-count="6">6</span><small>aperti</small></b><span class="ui-label">2 in scadenza<br>questa settimana</span></div></div></div>
+            <p class="ui-card-caption">Un ritardo a monte, quattordici consegne a valle.</p>
+          </article>
+          <article class="ui-card">
+            <header class="ui-card-head"><span class="ui-label">Monitor</span><span class="ui-label">02</span></header>
+            <div class="ui-card-art"><div class="ui-tiles" style="--tile:92px"><button class="ui-tile" data-ui-pressable aria-pressed="true"></button><button class="ui-tile" data-ui-pressable aria-pressed="true"></button><button class="ui-tile" data-ui-pressable aria-pressed="true"></button><button class="ui-tile" data-ui-pressable aria-pressed="false"></button></div></div>
+            <p class="ui-card-caption">Quattro controlli, accesi da soli.</p>
+          </article>
+        </div>
+        <div class="ui-bento ui-mt-5">
+          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Da incassare</span><span class="ui-stat-value ui-stat-value-sm">€ <span data-ui-count="4820">4.820</span></span><span class="ui-kpi-delta is-down">↓ 3 fatture scadute</span></div></article>
+          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore del mese</span><span class="ui-stat-value ui-stat-value-sm"><span data-ui-count="96.5" data-ui-dec="1">96,5</span><small>h</small></span><span class="ui-kpi-delta is-up">↑ 12% su novembre</span></div></article>
+          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Baseline</span><div class="ui-bars has-baseline" style="height:70px;gap:9px"><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar is-track" style="width:16px;--h:60%"></i></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="stats" data-group="Componenti" data-title="Statistiche">
+      <h2>Statistiche</h2>
+      <p class="ui-lead">Righe numeriche con indice incassato, numero tabulare grande e descrizione. Il numero conta quando entra in vista.</p>
+      <div class="doc-example">
+        <ul class="ui-stats">
+          <li class="ui-stat-row"><span class="ui-dish ui-dish-md">1</span><span class="ui-stat-value"><span data-ui-count="94">94</span><small>%</small></span><p>delle scadenze gestite prima che il cliente chiamasse</p></li>
+          <li class="ui-stat-row"><span class="ui-dish ui-dish-md">2</span><span class="ui-stat-value"><span data-ui-count="1380">1.380</span></span><p>ore registrate quest'anno</p></li>
+          <li class="ui-stat-row"><span class="ui-dish ui-dish-md">3</span><span class="ui-stat-value is-accent"><span data-ui-count="0" data-ui-from="24">0</span></span><p>fatture partite con un numero sbagliato</p></li>
+        </ul>
+      </div>
+      <h4 class="doc-sub">Avanzamento</h4>
+      <div class="doc-example ui-row ui-items-center">
+        <div class="ui-col-md-8 ui-stack">
+          <div class="ui-progress" style="--v:72%"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress is-warning" style="--v:91%"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress ui-progress-sm is-ink" style="--v:35%"><div class="ui-progress-bar"></div></div>
+        </div>
+        <div class="ui-col-md-4 ui-cluster" style="--ui-gap:24px"><div class="ui-ring" style="--v:64"><b>64%</b></div><div class="ui-ring" style="--v:91;--r-c:var(--ui-warning);--size:90px;--t:9px"><b style="font-size:18px">91</b></div></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="tables" data-group="Componenti" data-title="Tabelle">
+      <h2>Tabelle</h2>
+      <p class="ui-lead">Righe separate da linee sottili, intestazioni come etichette, numeri allineati a destra in cifre tabulari.</p>
+      <div class="doc-example">
+        <div class="ui-table-wrap"><table class="ui-table ui-table-hover">
+          <thead><tr><th><button class="ui-sort is-asc">Cliente</button></th><th>Contenitore</th><th>Stato</th><th class="is-num"><button class="ui-sort">Ore</button></th><th class="is-num">Importo</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="is-strong">Modelplanet</td><td><span class="ui-badge ui-badge-code">PKG-2026-MODELPLANET-01</span></td><td><span class="ui-badge ui-badge-success ui-badge-dot">Aperto</span></td><td class="is-num">18,5 / 20</td><td class="is-num">€ 350,00</td><td class="ui-text-end"><div class="ui-dropdown"><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" data-ui-toggle="dropdown" aria-label="Azioni">⋯</button><div class="ui-dropdown-menu is-end"><button class="ui-dropdown-item">Registra ore</button><button class="ui-dropdown-item">Apri contenitore</button><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item is-danger">Chiudi pacchetto</button></div></div></td></tr>
+            <tr><td class="is-strong">Gustarti</td><td><span class="ui-badge ui-badge-code">PRJ-2026-GUSTARTI-02</span></td><td><span class="ui-badge ui-badge-warning ui-badge-dot">In attesa</span></td><td class="is-num">6,0</td><td class="is-num">€ 1.200,00</td><td></td></tr>
+            <tr class="is-selected"><td class="is-strong">Emporio SD</td><td><span class="ui-badge ui-badge-code">ABB-2026-EMPORIO-01</span></td><td><span class="ui-badge ui-badge-danger ui-badge-dot">Scaduto</span></td><td class="is-num">—</td><td class="is-num">€ 480,00</td><td></td></tr>
+          </tbody>
+        </table></div>
+        <nav class="ui-split ui-mt-5"><span class="ui-small ui-muted">3 di 48 contenitori</span>
+          <ul class="ui-pagination"><li><a class="ui-page is-disabled" href="#">‹</a></li><li><a class="ui-page is-active" href="#">1</a></li><li><a class="ui-page" href="#">2</a></li><li><a class="ui-page" href="#">3</a></li><li><a class="ui-page" href="#">›</a></li></ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="badges" data-group="Componenti" data-title="Badge e chip">
+      <h2>Badge e chip</h2>
+      <div class="doc-example ui-stack">
+        <div class="ui-cluster"><span class="ui-badge">Neutro</span><span class="ui-badge ui-badge-primary">Primario</span><span class="ui-badge ui-badge-info">Info</span><span class="ui-badge ui-badge-success">Pagata</span><span class="ui-badge ui-badge-warning">Da sollecitare</span><span class="ui-badge ui-badge-danger">Scaduta</span><span class="ui-badge ui-badge-soft">Soft</span><span class="ui-badge ui-badge-inset">Inset</span><span class="ui-badge ui-badge-success ui-badge-dot ui-badge-lg">Online</span></div>
+        <div class="ui-cluster"><span class="ui-chip">Laravel<button aria-label="Rimuovi"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8"/></svg></button></span><span class="ui-chip">Urgente<button aria-label="Rimuovi"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8"/></svg></button></span></div>
+        <div class="ui-cluster"><span class="ui-avatars"><span class="ui-avatar">JP</span><span class="ui-avatar">DV</span><span class="ui-avatar">CF</span></span><span class="ui-avatar ui-avatar-lg">MR</span><span class="ui-avatar ui-avatar-sm">A</span></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="alerts" data-group="Componenti" data-title="Alert e toast">
+      <h2>Alert e toast</h2>
+      <div class="doc-example ui-stack">
+        <div class="ui-alert ui-alert-info" role="alert"><div><span class="ui-alert-title">Pacchetto quasi esaurito</span>Modelplanet ha usato 18,5 ore su 20.</div><button class="ui-close" data-ui-dismiss="alert" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <div class="ui-alert ui-alert-success" role="alert"><div><span class="ui-alert-title">Fattura inviata</span>La 14/2026 è partita allo SDI.</div></div>
+        <div class="ui-alert ui-alert-warning" role="alert"><div>Tre fatture da sollecitare questa settimana.</div></div>
+        <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
+        <div class="ui-btn-group"><button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Ore registrate: 1,5 h su PKG-2026-MODELPLANET-01')">Toast</button><button class="ui-btn ui-btn-primary" onclick="FrameworkUI.toast('Salvato.', {variant:'dark'})">Toast scuro</button></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="nav" data-group="Navigazione" data-title="Topbar e menu">
+      <div class="ui-sec-head"><span class="ui-label">Navigazione</span><span class="ui-label">03</span></div>
+      <h2>Topbar e menu</h2>
+      <div class="doc-example">
+        <header class="ui-topbar">
+          <a class="ui-brand" href="#"><span class="ui-mark"></span>gestionale</a>
+          <span class="ui-vr ui-hide-mobile"></span>
+          <div class="ui-status ui-hide-mobile"><span class="ui-dish is-live"></span><b>14:02 · fattura 14/2026</b><span class="ui-label">Ultimo invio · 6 min fa</span></div>
+          <span class="ui-vr ui-hide-mobile"></span>
+          <nav class="ui-menu ui-hide-mobile"><ul><li><a class="is-active" href="#">Clienti</a></li><li><a href="#">Contenitori</a></li><li><a href="#">Ore</a></li></ul><span class="ui-label">Lavoro</span></nav>
+          <div class="ui-topbar-end"><a href="#">Esci</a><a class="ui-btn ui-btn-primary" href="#">Nuova offerta</a></div>
+        </header>
+      </div>
+      <h4 class="doc-sub">Sidebar</h4>
+      <div class="doc-example" style="padding:0;overflow:hidden">
+        <div style="display:grid;grid-template-columns:240px 1fr;min-height:360px">
+          <aside class="ui-sidebar" style="position:static;height:auto">
+            <a class="ui-brand" href="#"><span class="ui-mark ui-mark-sm"></span>gestionale</a>
+            <nav class="ui-nav-group"><span class="ui-label">Lavoro</span>
+              <a class="ui-nav-link is-active" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg>Oggi<span class="ui-badge">7</span></a>
+              <a class="ui-nav-link" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="4"/></svg>Clienti</a>
+              <a class="ui-nav-link" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h12M4 10h12M4 14h7"/></svg>Fatture<span class="ui-badge ui-badge-danger">3</span></a>
+            </nav>
+          </aside>
+          <div class="ui-p-6"><span class="ui-label">Contenuto</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="tabs" data-group="Navigazione" data-title="Tab, breadcrumb, stepper">
+      <h2>Tab, breadcrumb, stepper</h2>
+      <div class="doc-example ui-stack" style="--ui-gap:34px">
+        <ol class="ui-breadcrumb"><li><a href="#">Clienti</a></li><li><a href="#">Modelplanet</a></li><li aria-current="page">PKG-2026-MODELPLANET-01</li></ol>
+        <div>
+          <div class="ui-tabs" data-ui-tabs><button class="ui-tab is-active" data-ui-target="#t1">Panoramica</button><button class="ui-tab" data-ui-target="#t2">Ore</button><button class="ui-tab" data-ui-target="#t3">Fatture</button></div>
+          <div class="ui-tab-panel" id="t1">18,5 ore usate su 20. Fatturazione a fine pacchetto.</div>
+          <div class="ui-tab-panel" id="t2" hidden><ul class="ui-timeline"><li class="is-active"><time>11 dic · 1,5 h</time>Newsletter di dicembre</li><li><time>4 dic · 2 h</time>Design system</li></ul></div>
+          <div class="ui-tab-panel" id="t3" hidden>Nessuna fattura emessa.</div>
+        </div>
+        <ol class="ui-steps"><li class="ui-step is-done">Richiesta</li><li class="ui-step is-done">Offerta</li><li class="ui-step is-current">Approvazione</li><li class="ui-step">Fattura</li></ol>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="dropdown" data-group="Navigazione" data-title="Dropdown e lista">
+      <h2>Dropdown e lista</h2>
+      <div class="doc-example ui-row">
+        <div class="ui-col-md-5"><div class="ui-dropdown"><button class="ui-btn ui-btn-soft" data-ui-toggle="dropdown" aria-expanded="false">Azioni ▾</button>
+          <div class="ui-dropdown-menu" role="menu"><span class="ui-dropdown-header ui-label">Contenitore</span><button class="ui-dropdown-item">Registra ore<span class="ui-kbd">R</span></button><button class="ui-dropdown-item">Duplica</button><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item is-danger">Elimina</button></div></div></div>
+        <div class="ui-col-md-7"><ul class="ui-list ui-list-inset"><li>Modelplanet<span class="ui-list-meta">18,5 h</span></li><li>Gustarti<span class="ui-list-meta">6 h</span></li><li>Emporio SD<span class="ui-list-meta">scaduto</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="overlays" data-group="Navigazione" data-title="Modal e pannelli">
+      <h2>Modal e pannelli</h2>
+      <div class="doc-example"><div class="ui-btn-group">
+        <button class="ui-btn ui-btn-primary" data-ui-toggle="modal" data-ui-target="#demo-modal">Apri modal</button>
+        <button class="ui-btn ui-btn-soft" data-ui-toggle="offcanvas" data-ui-target="#demo-off">Apri pannello</button>
+        <dialog class="ui-modal" id="demo-modal" aria-labelledby="dm-t">
+          <div class="ui-modal-head"><h3 class="ui-modal-title" id="dm-t">Chiudere il pacchetto?</h3><button class="ui-close" data-ui-dismiss="modal" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+          <div class="ui-modal-body">Le 1,5 ore rimaste resteranno sul pacchetto come credito.</div>
+          <div class="ui-modal-foot"><button class="ui-btn ui-btn-ghost" data-ui-dismiss="modal">Annulla</button><button class="ui-btn ui-btn-primary" data-ui-dismiss="modal">Chiudi pacchetto</button></div>
+        </dialog>
+        <div class="ui-offcanvas" id="demo-off" aria-hidden="true">
+          <div class="ui-modal-head"><h3 class="ui-modal-title">Registra ore</h3><button class="ui-close" data-ui-dismiss="offcanvas" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+          <div class="ui-modal-body ui-stack"><label class="ui-field"><span class="ui-form-label">Ore</span><input class="ui-input" value="1,5"></label><label class="ui-field"><span class="ui-form-label">Descrizione</span><textarea class="ui-textarea"></textarea></label></div>
+          <div class="ui-modal-foot"><button class="ui-btn ui-btn-primary ui-btn-block" data-ui-dismiss="offcanvas">Salva</button></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="doc-sec" id="loading" data-group="Feedback" data-title="Caricamento e vuoti">
+      <div class="ui-sec-head"><span class="ui-label">Feedback</span><span class="ui-label">04</span></div>
+      <h2>Caricamento, vuoti, tooltip</h2>
+      <div class="doc-example ui-row ui-items-center">
+        <div class="ui-col-md-4 ui-cluster" style="--ui-gap:26px"><span class="ui-spinner"></span><span class="ui-spinner ui-spinner-lg"></span><span class="ui-drop-loader"></span></div>
+        <div class="ui-col-md-4 ui-stack" style="--ui-gap:10px"><span class="ui-skeleton ui-skeleton-title"></span><span class="ui-skeleton"></span><span class="ui-skeleton" style="width:70%"></span></div>
+        <div class="ui-col-md-4 ui-cluster"><button class="ui-btn ui-btn-soft" data-ui-tip="Fatturazione a fine pacchetto">Tooltip</button><button class="ui-btn ui-btn-ghost" data-ui-tip="Sotto" data-ui-tip-pos="bottom">Sotto</button></div>
+        <div class="ui-col-12"><div class="ui-empty"><span class="ui-empty-mark"></span><h4>Acqua ferma</h4><p>Nessuna scadenza nei prossimi 7 giorni.</p><button class="ui-btn ui-btn-soft ui-btn-sm">Vedi il mese</button></div></div>
+      </div>
+      <h4 class="doc-sub">Accordion</h4>
+      <div class="doc-example"><div class="ui-accordion" data-ui-accordion>
+        <div class="ui-accordion-item is-open"><button class="ui-accordion-head" aria-expanded="true">Come si calcolano le ore residue?</button><div class="ui-accordion-body"><div>Ore del pacchetto meno le registrazioni collegate al codice contenitore.</div></div></div>
+        <div class="ui-accordion-item"><button class="ui-accordion-head" aria-expanded="false">Quando parte il sollecito?</button><div class="ui-accordion-body"><div>Tre giorni dopo la scadenza della fattura, come bozza da confermare.</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- ===================================================== EFFETTI -->
+    <section class="doc-sec" id="water" data-group="Effetti" data-title="Acqua (WebGL)">
+      <div class="ui-sec-head"><span class="ui-label">Effetti</span><span class="ui-label">05</span></div>
+      <h2>Acqua (WebGL)</h2>
+      <p class="ui-lead">L'increspatura dell'hero e la superficie liquida del pannello finale, riutilizzabili con un attributo. Si fermano fuori dallo schermo.</p>
+      <div class="doc-hero"><canvas class="ui-water" data-ui-water="ripple" data-cx=".66" data-cy=".52" data-scale=".72"></canvas>
+        <div class="doc-hero-text"><h2 class="ui-display" style="font-size:54px">Acqua <span class="ui-dim">ferma.</span></h2><p class="ui-lead ui-mt-4">data-ui-water="ripple"</p></div></div>
+      <div class="ui-pill-panel has-canvas ui-mt-6" style="min-height:220px"><canvas class="ui-water" data-ui-water="liquid" data-cx=".86" data-cy=".4"></canvas>
+        <h3 class="ui-h2" style="font-size:40px">Ogni mattina.<br><span class="ui-dim">Ferma.</span></h3><a class="ui-btn ui-btn-primary ui-btn-lg ui-ms-auto" href="#">Prenota</a></div>
+      <h4 class="doc-sub">Parole che si colorano scorrendo</h4>
+      <p class="ui-big" data-ui-wordfill data-ui-dim="8">La maggior parte degli strumenti suona ogni allarme quando qualcosa si rompe. Questo resta zitto finché un numero non si muove, poi lo segue fino a chi può sistemarlo.</p>
+    </section>
+    <div style="height:30vh"></div>
+  </main>
+</div>
+
+<script src="../js/framework-ui.js"></script>
+<script src="../js/effects.js"></script>
+<script>
+  /* sola documentazione: indice laterale e codice di ogni esempio */
+  (() => {
+    const nav = document.getElementById('doc-nav');
+    let group = 'Fondamenta';
+    document.querySelectorAll('.doc-sec').forEach((s) => {
+      if (s.dataset.group !== group) { group = s.dataset.group; const l = document.createElement('span'); l.className = 'ui-label'; l.style.marginTop = '14px'; l.textContent = group; nav.append(l); }
+      const a = document.createElement('a'); a.className = 'ui-nav-link'; a.href = '#' + s.id; a.textContent = s.dataset.title; nav.append(a);
+    });
+    const links = [...nav.querySelectorAll('a')];
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.doc-sec').forEach((s) => io.observe(s));
+    const clean = (html) => { const lines = html.replace(/^\n+|\s+$/g, '').split('\n'); const pad = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length)); return lines.map((l) => l.slice(pad)).join('\n'); };
+    document.querySelectorAll('.doc-example').forEach((ex) => {
+      const pre = document.createElement('pre'); pre.className = 'doc-code'; pre.hidden = true; pre.textContent = clean(ex.innerHTML);
+      const b = document.createElement('button'); b.className = 'ui-btn ui-btn-ghost ui-btn-sm doc-code-toggle'; b.textContent = 'Mostra codice';
+      b.onclick = () => { pre.hidden = !pre.hidden; b.textContent = pre.hidden ? 'Mostra codice' : 'Nascondi codice'; };
+      ex.after(b, pre);
+    });
+  })();
+</script>
+</body>
+</html>

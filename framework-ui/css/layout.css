@@ -1,0 +1,50 @@
+/* ==========================================================================
+   framework-ui · layout
+   Container, griglia a 12 colonne (stessi nomi di Bootstrap con prefisso),
+   stack/cluster e testata di sezione.
+   Breakpoint: sm 576 · md 768 · lg 1024 · xl 1248
+   ========================================================================== */
+.ui-container { width: min(var(--ui-container), 100% - 2 * var(--ui-gutter)); margin-inline: auto; }
+.ui-container-fluid { width: 100%; padding-inline: var(--ui-gutter); }
+
+/* ---------- griglia ---------- */
+.ui-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--ui-gap, var(--ui-gutter)); }
+.ui-row > * { grid-column: span 12; min-width: 0; }
+.ui-col-1 { grid-column: span 1; }  .ui-col-2 { grid-column: span 2; }  .ui-col-3 { grid-column: span 3; }
+.ui-col-4 { grid-column: span 4; }  .ui-col-5 { grid-column: span 5; }  .ui-col-6 { grid-column: span 6; }
+.ui-col-7 { grid-column: span 7; }  .ui-col-8 { grid-column: span 8; }  .ui-col-9 { grid-column: span 9; }
+.ui-col-10 { grid-column: span 10; } .ui-col-11 { grid-column: span 11; } .ui-col-12 { grid-column: span 12; }
+@media (min-width: 576px) {
+  .ui-col-sm-3 { grid-column: span 3; } .ui-col-sm-4 { grid-column: span 4; } .ui-col-sm-6 { grid-column: span 6; } .ui-col-sm-12 { grid-column: span 12; }
+}
+@media (min-width: 768px) {
+  .ui-col-md-3 { grid-column: span 3; } .ui-col-md-4 { grid-column: span 4; } .ui-col-md-5 { grid-column: span 5; }
+  .ui-col-md-6 { grid-column: span 6; } .ui-col-md-7 { grid-column: span 7; } .ui-col-md-8 { grid-column: span 8; } .ui-col-md-12 { grid-column: span 12; }
+}
+@media (min-width: 1024px) {
+  .ui-col-lg-2 { grid-column: span 2; } .ui-col-lg-3 { grid-column: span 3; } .ui-col-lg-4 { grid-column: span 4; }
+  .ui-col-lg-5 { grid-column: span 5; } .ui-col-lg-6 { grid-column: span 6; } .ui-col-lg-7 { grid-column: span 7; }
+  .ui-col-lg-8 { grid-column: span 8; } .ui-col-lg-9 { grid-column: span 9; } .ui-col-lg-12 { grid-column: span 12; }
+}
+@media (max-width: 767px) {
+  .ui-row > [class*="ui-col-"]:not([class*="ui-col-sm-"]) { grid-column: span 12; }
+}
+
+/* bento: griglia di card con larghezze libere (come "Built for still water") */
+.ui-bento { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ui-bento-7-5 { grid-template-columns: 7fr 5fr; }
+@media (max-width: 767px) { .ui-bento-7-5 { grid-template-columns: 1fr; } }
+
+/* ---------- stack e cluster ---------- */
+.ui-stack   { display: flex; flex-direction: column; gap: var(--ui-gap, 16px); }
+.ui-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-gap, 12px); }
+.ui-split   { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-gap, 16px); }
+.ui-center  { display: grid; place-items: center; }
+
+/* ---------- testata di sezione: linea + etichette ai lati ---------- */
+.ui-sec-head { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ui-line); padding-top: 17.5px; }
+.ui-section { padding-block: var(--ui-space-9); }
+.ui-section-sm { padding-block: var(--ui-space-7); }
+
+/* separatore verticale (nav, footer) */
+.ui-vr { width: 1px; align-self: stretch; min-height: 24px; background: var(--ui-line); flex: none; }

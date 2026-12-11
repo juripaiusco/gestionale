@@ -1,0 +1,16 @@
+/* ==========================================================================
+   framework-ui — punto d'ingresso unico
+   Ordine: token → base → layout → componenti → utility
+   Uso: @import "…/framework-ui/css/framework-ui.css";  oppure <link>.
+   ========================================================================== */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components/buttons.css");
+@import url("./components/surfaces.css");
+@import url("./components/forms.css");
+@import url("./components/feedback.css");
+@import url("./components/navigation.css");
+@import url("./components/data.css");
+@import url("./components/overlays.css");
+@import url("./utilities.css");

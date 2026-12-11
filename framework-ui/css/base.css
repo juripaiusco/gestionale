@@ -1,0 +1,71 @@
+/* ==========================================================================
+   framework-ui · base (reboot leggero + tipografia)
+   Si applica solo dentro .ui-root (o a tutta la pagina se la classe è su
+   <html>/<body>), così non tocca le parti dell'app che non lo usano.
+   ========================================================================== */
+.ui-root {
+  background: var(--ui-bg);
+  color: var(--ui-fg-2);
+  font-family: var(--ui-font);
+  font-size: var(--ui-text-base);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.ui-root *,
+.ui-root *::before,
+.ui-root *::after { box-sizing: border-box; }
+.ui-root :where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, dl, dd) { margin: 0; }
+.ui-root :where(ul[class], ol[class]) { padding: 0; list-style: none; }
+.ui-root :where(a) { color: inherit; text-decoration: none; }
+.ui-root :where(img, svg, canvas, video) { display: block; max-width: 100%; }
+.ui-root :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.ui-root :where(button) { background: none; border: 0; padding: 0; cursor: pointer; }
+.ui-root :where(table) { border-collapse: collapse; }
+.ui-root ::selection { background: var(--ui-accent-soft); color: var(--ui-fg); }
+.ui-root :focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- titoli: leggeri, tracking stretto ---------- */
+.ui-root :where(h1, .ui-h1, h2, .ui-h2, h3, .ui-h3, h4, .ui-h4, h5, .ui-h5, h6, .ui-h6) {
+  color: var(--ui-fg); font-weight: 300; text-wrap: balance;
+}
+.ui-display { font-size: clamp(44px, 5.4vw, var(--ui-text-3xl)); line-height: 1; font-weight: 300; letter-spacing: var(--ui-track-display); color: var(--ui-fg); }
+.ui-root :where(h1), .ui-h1 { font-size: clamp(34px, 3.6vw, var(--ui-text-2xl)); line-height: 1.2; letter-spacing: -.043em; }
+.ui-root :where(h2), .ui-h2 { font-size: clamp(28px, 2.6vw, var(--ui-text-xl)); line-height: 1.18; letter-spacing: -.045em; }
+.ui-root :where(h3), .ui-h3 { font-size: 26px; line-height: 1.25; letter-spacing: var(--ui-track-heading); }
+.ui-root :where(h4), .ui-h4 { font-size: var(--ui-text-lg); line-height: 1.38; letter-spacing: -.02em; font-weight: 400; }
+.ui-root :where(h5), .ui-h5 { font-size: var(--ui-text-md); line-height: 1.45; letter-spacing: -.01em; font-weight: 500; }
+.ui-root :where(h6), .ui-h6 { font-size: var(--ui-text-sm); line-height: 1.45; font-weight: 600; }
+/* seconda metà del titolo in grigio: <h1>Ogni numero <span class="ui-dim">parte da una goccia.</span></h1> */
+.ui-dim { color: var(--ui-fg-muted); }
+
+.ui-lead { font-size: var(--ui-text-md); line-height: 1.6; color: var(--ui-fg-muted); }
+.ui-big  { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.21; font-weight: 300; letter-spacing: -.034em; color: var(--ui-fg); }
+.ui-small, .ui-root small { font-size: var(--ui-text-xs); }
+.ui-muted   { color: var(--ui-fg-muted) !important; }
+.ui-subtle  { color: var(--ui-fg-subtle) !important; }
+
+/* etichetta maiuscola spaziata: "PROOF", "KEPT STILL FOR" */
+.ui-label {
+  display: inline-block; font-size: var(--ui-text-2xs); line-height: 13px; font-weight: 600;
+  letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle); white-space: nowrap;
+}
+.ui-num { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ui-mono { font-family: var(--ui-font-mono); font-size: .92em; letter-spacing: 0; }
+.ui-kbd {
+  display: inline-flex; align-items: center; min-width: 22px; height: 22px; padding: 0 6px; justify-content: center;
+  font: 600 11px/1 var(--ui-font-mono); color: var(--ui-fg-muted); border-radius: 7px;
+  background: var(--ui-bg); box-shadow: var(--ui-raise-xs);
+}
+.ui-link { color: var(--ui-fg); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: gap var(--ui-dur) var(--ui-ease); }
+.ui-link:hover { gap: 14px; }
+.ui-link svg { width: 14px; height: 14px; }
+.ui-hr { border: 0; border-top: 1px solid var(--ui-line); margin: var(--ui-space-5) 0; }
+
+/* testo inciso (wordmark del footer) */
+.ui-engraved {
+  color: var(--ui-bg); font-weight: 650; letter-spacing: -.077em; line-height: 1;
+  text-shadow: -1.5px -1.5px 1px var(--ui-lo), 1.5px 1.5px 1px var(--ui-hi);
+}

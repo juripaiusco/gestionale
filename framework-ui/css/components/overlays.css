@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Overlay: modal, offcanvas (pannello laterale), backdrop
+   ========================================================================== */
+.ui-backdrop {
+  position: fixed; inset: 0; z-index: 1040; background: rgba(205, 204, 212, .55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+[data-ui-theme="dark"] .ui-backdrop { background: rgba(10, 10, 12, .6); }
+.ui-backdrop.is-open { opacity: 1; visibility: visible; }
+
+/* ---------- modal (usa <dialog> oppure un div) ---------- */
+.ui-modal {
+  position: fixed; z-index: 1055; inset: 0; margin: auto; width: min(560px, calc(100vw - 32px)); height: fit-content; max-height: calc(100vh - 48px);
+  padding: 0; border: 0; border-radius: 30px; background: var(--ui-bg); color: var(--ui-fg-2);
+  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 rgba(255, 255, 255, .7);
+  display: flex; flex-direction: column; overflow: hidden;
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); transition: opacity .3s, transform .4s var(--ui-ease), visibility .3s;
+}
+.ui-modal::backdrop { background: rgba(205, 204, 212, .55); backdrop-filter: blur(6px); }
+.ui-modal[open], .ui-modal.is-open { opacity: 1; visibility: visible; transform: none; }
+.ui-modal-lg { width: min(860px, calc(100vw - 32px)); }
+.ui-modal-sm { width: min(400px, calc(100vw - 32px)); }
+.ui-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 28px 0; }
+.ui-modal-title { font-size: 26px; line-height: 1.2; font-weight: 300; letter-spacing: -.035em; color: var(--ui-fg); }
+.ui-modal-body { padding: 18px 28px; overflow: auto; color: var(--ui-fg-muted); }
+.ui-modal-foot { display: flex; justify-content: flex-end; gap: 12px; padding: 8px 28px 26px; }
+
+/* ---------- offcanvas ---------- */
+.ui-offcanvas {
+  position: fixed; z-index: 1055; top: 12px; bottom: 12px; right: 12px; width: min(440px, calc(100vw - 24px));
+  display: flex; flex-direction: column; border-radius: 30px; background: var(--ui-bg);
+  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 rgba(255, 255, 255, .7);
+  transform: translateX(calc(100% + 24px)); transition: transform .5s var(--ui-ease); visibility: hidden;
+}
+.ui-offcanvas.is-start { right: auto; left: 12px; transform: translateX(calc(-100% - 24px)); }
+.ui-offcanvas.is-open { transform: none; visibility: visible; }
+.ui-offcanvas .ui-modal-body { flex: 1; }

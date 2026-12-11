@@ -1,0 +1,194 @@
+/* ==========================================================================
+   framework-ui · tokens
+   Stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi,
+   tipografia Inter leggera con tracking stretto, accenti quasi neri.
+   Tutti i componenti usano SOLO queste variabili: per un tema nuovo
+   basta ridefinirle (vedi tema scuro in fondo).
+   ========================================================================== */
+:root,
+[data-ui-theme="light"] {
+  /* ---------- superfici ---------- */
+  --ui-bg:            #e7e6eb;   /* sfondo pagina e superfici "a filo" */
+  --ui-bg-raised:     #efeef2;   /* elementi in rilievo (gradiente chiaro) */
+  --ui-bg-raised-2:   #f5f5f8;
+  --ui-bg-sunken:     #e2e1e6;   /* fondo di campi e tracce incassate */
+  --ui-surface-ink:   #101013;   /* bottone primario, tooltip */
+
+  /* ---------- testo ---------- */
+  --ui-fg:            #0f0f12;   /* titoli, numeri */
+  --ui-fg-2:          #2d2d32;   /* testo corrente */
+  --ui-fg-muted:      #65656b;   /* paragrafi secondari */
+  --ui-fg-subtle:     #77777d;   /* etichette maiuscole */
+  --ui-fg-faint:      #a09fa5;   /* placeholder, disabilitato */
+  --ui-fg-ghost:      #c4c3c8;   /* testo "non ancora rivelato" */
+  --ui-fg-on-ink:     #ffffff;
+
+  /* ---------- linee ---------- */
+  --ui-line:          rgba(30, 30, 50, .11);
+  --ui-line-strong:   rgba(30, 30, 50, .18);
+
+  /* ---------- luce e ombra (cuore del neumorfismo) ---------- */
+  --ui-hi:            rgba(255, 255, 255, .92);   /* luce da alto-sinistra */
+  --ui-lo:            rgba(150, 150, 170, .42);   /* ombra in basso-destra */
+  --ui-lo-soft:       rgba(150, 150, 170, .26);
+
+  --ui-raise-xs: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
+  --ui-raise-sm: -4px -4px 9px var(--ui-hi), 5px 6px 11px var(--ui-lo);
+  --ui-raise:    -6px -6px 14px var(--ui-hi), 8px 11px 20px var(--ui-lo), inset 1px 1px 1px rgba(255, 255, 255, .9);
+  --ui-raise-lg: -10px -10px 24px rgba(255, 255, 255, .6), 12px 16px 30px var(--ui-lo-soft), 0 1px 2px rgba(150, 150, 170, .12), inset 1px 1px 0 rgba(255, 255, 255, .7);
+  --ui-inset-sm: inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
+  --ui-inset:    inset 6px 7px 13px rgba(150, 150, 170, .38), inset -6px -6px 12px var(--ui-hi);
+  --ui-inset-lg: inset 9px 11px 20px rgba(150, 150, 170, .36), inset -9px -10px 20px var(--ui-hi), 0 1px 0 rgba(255, 255, 255, .7);
+  --ui-shadow-ink: inset 0 1px 0 rgba(255, 255, 255, .16), 0 12px 20px -8px rgba(10, 10, 20, .5), 0 3px 6px rgba(10, 10, 20, .18);
+  --ui-shadow-pop: 0 24px 60px -18px rgba(40, 40, 60, .38), 0 6px 18px rgba(40, 40, 60, .12);
+
+  /* ---------- colori semantici (stessi nomi di Bootstrap 5) ---------- */
+  --ui-primary:       #101013;   /* azione principale: inchiostro */
+  --ui-primary-h:     #2a2a30;
+  --ui-secondary:     #65656b;
+  --ui-accent:        #3c4b72;   /* blu ardesia (numeri, link, focus) */
+  --ui-accent-soft:   rgba(170, 200, 238, .5);   /* alone azzurro dell'acqua */
+  --ui-info:          #4a6fa5;
+  --ui-success:       #3f7a5a;
+  --ui-warning:       #a7752a;
+  --ui-danger:        #b04a4a;
+  --ui-light:         #f5f5f8;
+  --ui-dark:          #101013;
+  /* tinte per badge/alert (fondo, bordo, testo) */
+  --ui-info-bg:    #dde6f2;  --ui-info-fg:    #33507e;
+  --ui-success-bg: #dce9e1;  --ui-success-fg: #2f6447;
+  --ui-warning-bg: #f1e6d2;  --ui-warning-fg: #84591a;
+  --ui-danger-bg:  #f1dcdc;  --ui-danger-fg:  #8e3434;
+  --ui-neutral-bg: #dedde3;  --ui-neutral-fg: #4b4b51;
+
+  /* ---------- tipografia ---------- */
+  --ui-font:       Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font-mono:  ui-monospace, "SF Mono", Menlo, monospace;
+  --ui-text-2xs:   10.5px;   /* etichette maiuscole */
+  --ui-text-xs:    12.5px;
+  --ui-text-sm:    14px;
+  --ui-text-base:  15px;
+  --ui-text-md:    17px;
+  --ui-text-lg:    21px;
+  --ui-text-xl:    34px;
+  --ui-text-2xl:   46px;
+  --ui-text-3xl:   78px;
+  --ui-track-display: -.05em;  /* titoli grandi */
+  --ui-track-heading: -.035em;
+  --ui-track-label:    .12em;  /* etichette maiuscole */
+
+  /* ---------- forme ---------- */
+  --ui-radius-xs:  8px;
+  --ui-radius-sm:  12px;
+  --ui-radius:     18px;
+  --ui-radius-lg:  30px;   /* card */
+  --ui-radius-pill: 999px;
+
+  /* ---------- spaziatura (base 4px) ---------- */
+  --ui-space-1: 4px;  --ui-space-2: 8px;   --ui-space-3: 12px; --ui-space-4: 16px;
+  --ui-space-5: 24px; --ui-space-6: 32px;  --ui-space-7: 48px; --ui-space-8: 64px;
+  --ui-space-9: 96px; --ui-space-10: 128px;
+
+  /* ---------- controlli ---------- */
+  --ui-control-h-sm: 34px;
+  --ui-control-h:    44px;
+  --ui-control-h-lg: 52px;
+
+  /* ---------- layout ---------- */
+  --ui-container: 1200px;
+  --ui-gutter:    24px;
+
+  /* ---------- movimento ---------- */
+  --ui-ease:      cubic-bezier(.2, .7, .2, 1);
+  --ui-ease-io:   cubic-bezier(.6, 0, .2, 1);
+  --ui-dur:       .35s;
+  --ui-dur-slow:  .9s;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Tema scuro — attivo con data-ui-theme="dark" oppure, se il tema non è
+   forzato, seguendo il dispositivo.
+   ========================================================================== */
+[data-ui-theme="dark"] {
+  --ui-bg:          #1d1e22;
+  --ui-bg-raised:   #24252a;
+  --ui-bg-raised-2: #2a2b31;
+  --ui-bg-sunken:   #18191c;
+  --ui-surface-ink: #f1f1f4;
+  --ui-fg:          #f3f3f6;
+  --ui-fg-2:        #d9d9de;
+  --ui-fg-muted:    #a3a3aa;
+  --ui-fg-subtle:   #8a8a91;
+  --ui-fg-faint:    #66666d;
+  --ui-fg-ghost:    #47474e;
+  --ui-fg-on-ink:   #111114;
+  --ui-line:        rgba(255, 255, 255, .08);
+  --ui-line-strong: rgba(255, 255, 255, .14);
+  --ui-hi:          rgba(255, 255, 255, .045);
+  --ui-lo:          rgba(0, 0, 0, .5);
+  --ui-lo-soft:     rgba(0, 0, 0, .38);
+  --ui-raise-xs: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
+  --ui-raise-sm: -4px -4px 9px var(--ui-hi), 5px 6px 11px var(--ui-lo);
+  --ui-inset-sm: inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
+  --ui-raise:    -6px -6px 14px var(--ui-hi), 8px 11px 20px var(--ui-lo), inset 1px 1px 1px rgba(255, 255, 255, .05);
+  --ui-raise-lg: -10px -10px 24px rgba(255, 255, 255, .03), 12px 16px 30px var(--ui-lo-soft), inset 1px 1px 0 rgba(255, 255, 255, .05);
+  --ui-inset:    inset 6px 7px 13px rgba(0, 0, 0, .45), inset -6px -6px 12px var(--ui-hi);
+  --ui-inset-lg: inset 9px 11px 20px rgba(0, 0, 0, .45), inset -9px -10px 20px var(--ui-hi), 0 1px 0 rgba(255, 255, 255, .03);
+  --ui-shadow-ink: 0 10px 20px -8px rgba(0, 0, 0, .7);
+  --ui-shadow-pop: 0 24px 60px -18px rgba(0, 0, 0, .7), 0 6px 18px rgba(0, 0, 0, .4);
+  --ui-primary:   #f1f1f4;
+  --ui-primary-h: #ffffff;
+  --ui-accent:    #9fb3df;
+  --ui-info-bg:    #22304a; --ui-info-fg:    #a9c1ec;
+  --ui-success-bg: #1f3529; --ui-success-fg: #9ed3b3;
+  --ui-warning-bg: #3a2f1c; --ui-warning-fg: #e2bf86;
+  --ui-danger-bg:  #3c2324; --ui-danger-fg:  #eba5a5;
+  --ui-neutral-bg: #2b2c31; --ui-neutral-fg: #c4c4ca;
+  --ui-light:   #2a2b31;
+  --ui-dark:    #f1f1f4;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ui-theme="light"]) {
+    --ui-bg:          #1d1e22;
+    --ui-bg-raised:   #24252a;
+    --ui-bg-raised-2: #2a2b31;
+    --ui-bg-sunken:   #18191c;
+    --ui-surface-ink: #f1f1f4;
+    --ui-fg:          #f3f3f6;
+    --ui-fg-2:        #d9d9de;
+    --ui-fg-muted:    #a3a3aa;
+    --ui-fg-subtle:   #8a8a91;
+    --ui-fg-faint:    #66666d;
+    --ui-fg-ghost:    #47474e;
+    --ui-fg-on-ink:   #111114;
+    --ui-line:        rgba(255, 255, 255, .08);
+    --ui-line-strong: rgba(255, 255, 255, .14);
+    --ui-hi:          rgba(255, 255, 255, .045);
+    --ui-lo:          rgba(0, 0, 0, .5);
+    --ui-lo-soft:     rgba(0, 0, 0, .38);
+    --ui-raise-xs: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
+  --ui-raise-sm: -4px -4px 9px var(--ui-hi), 5px 6px 11px var(--ui-lo);
+  --ui-inset-sm: inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
+  --ui-raise:    -6px -6px 14px var(--ui-hi), 8px 11px 20px var(--ui-lo), inset 1px 1px 1px rgba(255, 255, 255, .05);
+    --ui-raise-lg: -10px -10px 24px rgba(255, 255, 255, .03), 12px 16px 30px var(--ui-lo-soft), inset 1px 1px 0 rgba(255, 255, 255, .05);
+    --ui-inset:    inset 6px 7px 13px rgba(0, 0, 0, .45), inset -6px -6px 12px var(--ui-hi);
+    --ui-inset-lg: inset 9px 11px 20px rgba(0, 0, 0, .45), inset -9px -10px 20px var(--ui-hi), 0 1px 0 rgba(255, 255, 255, .03);
+    --ui-shadow-ink: 0 10px 20px -8px rgba(0, 0, 0, .7);
+    --ui-shadow-pop: 0 24px 60px -18px rgba(0, 0, 0, .7), 0 6px 18px rgba(0, 0, 0, .4);
+    --ui-primary:   #f1f1f4;
+    --ui-primary-h: #ffffff;
+    --ui-accent:    #9fb3df;
+    --ui-info-bg:    #22304a; --ui-info-fg:    #a9c1ec;
+    --ui-success-bg: #1f3529; --ui-success-fg: #9ed3b3;
+    --ui-warning-bg: #3a2f1c; --ui-warning-fg: #e2bf86;
+    --ui-danger-bg:  #3c2324; --ui-danger-fg:  #eba5a5;
+    --ui-neutral-bg: #2b2c31; --ui-neutral-fg: #c4c4ca;
+    --ui-light:   #2a2b31;
+    --ui-dark:    #f1f1f4;
+    color-scheme: dark;
+  }
+}
