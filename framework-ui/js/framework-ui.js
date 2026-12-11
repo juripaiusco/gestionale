@@ -16,6 +16,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
+  if (typeof document === 'undefined' || global.FrameworkUI?.init) return; // SSR o già caricato
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -85,8 +86,8 @@
       else closeOverlay(box);
     }
   });
-  document.addEventListener('cancel', (e) => { if (e.target.classList?.contains('ui-modal')) { e.preventDefault(); closeOverlay(e.target); } }, true);
-  document.addEventListener('click', (e) => { if (e.target.tagName === 'DIALOG' && e.target.classList.contains('ui-modal')) closeOverlay(e.target); });
+  document.addEventListener('cancel', (e) => { if (e.target.classList?.contains('ui-modal') && !e.target.hasAttribute('data-ui-vue')) { e.preventDefault(); closeOverlay(e.target); } }, true);
+  document.addEventListener('click', (e) => { if (e.target.tagName === 'DIALOG' && e.target.classList.contains('ui-modal') && !e.target.hasAttribute('data-ui-vue')) closeOverlay(e.target); });
 
   /* ---------------- toast ---------------- */
   function toastHost() {
@@ -224,5 +225,5 @@
   function init(root = document) { initTabs(root); initDrop(root); initObserve(root); initWordfill(root); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.FrameworkUI = { init, toast, open: openOverlay, close: closeOverlay, count, setTheme };
-})(window);
+  global.FrameworkUI = Object.assign(global.FrameworkUI || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme });
+})(typeof window !== 'undefined' ? window : globalThis);

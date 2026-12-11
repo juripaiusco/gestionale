@@ -1,0 +1,32 @@
+<script setup>
+// Card in rilievo: etichetta e numero in alto, contenuto, didascalia in basso.
+// <UiCard label="Monitor" index="02" caption="Quattro controlli, accesi da soli."> … </UiCard>
+defineProps({
+    label: { type: String, default: null },
+    index: { type: [String, Number], default: null },
+    caption: { type: String, default: null },
+    size: { type: String, default: null }, // sm
+    variant: { type: String, default: null }, // flat | inset
+    art: { type: Boolean, default: false }, // centra il contenuto come illustrazione
+    hoverable: { type: Boolean, default: false },
+    tag: { type: String, default: 'article' },
+});
+</script>
+
+<template>
+    <component
+        :is="tag"
+        class="ui-card"
+        :class="[size && `ui-card-${size}`, variant && `ui-card-${variant}`, { 'is-hoverable': hoverable }]"
+    >
+        <header v-if="label || index !== null || $slots.head" class="ui-card-head">
+            <slot name="head">
+                <span class="ui-label">{{ label }}</span>
+                <span v-if="index !== null" class="ui-label">{{ index }}</span>
+            </slot>
+        </header>
+        <div :class="art ? 'ui-card-art' : 'ui-card-body'"><slot /></div>
+        <p v-if="caption || $slots.caption" class="ui-card-caption"><slot name="caption">{{ caption }}</slot></p>
+        <footer v-if="$slots.foot" class="ui-card-foot"><slot name="foot" /></footer>
+    </component>
+</template>

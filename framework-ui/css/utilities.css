@@ -39,3 +39,7 @@
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   .ui-root *, .ui-root *::before, .ui-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* transizioni usate dai componenti Vue */
+.ui-fade-enter-active, .ui-fade-leave-active { transition: opacity var(--ui-dur) ease, transform var(--ui-dur) var(--ui-ease); }
+.ui-fade-enter-from, .ui-fade-leave-to { opacity: 0; transform: translateY(6px); }

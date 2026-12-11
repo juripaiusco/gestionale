@@ -14,6 +14,7 @@
 }
 .ui-btn svg { width: 14px; height: 14px; flex: none; }
 .ui-btn:disabled, .ui-btn.is-disabled { opacity: .45; pointer-events: none; }
+.ui-btn.is-loading:disabled { opacity: 1; }
 
 .ui-btn-sm { --b-h: var(--ui-control-h-sm); padding: 0 16px; font-size: 13px; gap: 8px; }
 .ui-btn-lg { --b-h: var(--ui-control-h-lg); padding: 0 26px; font-size: 14.5px; }

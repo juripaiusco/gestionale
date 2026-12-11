@@ -1,7 +1,7 @@
 /* ==========================================================================
    framework-ui · tokens
    Stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi,
-   tipografia Inter leggera con tracking stretto, accenti quasi neri.
+   tipografia Figtree leggera con tracking stretto, accenti quasi neri.
    Tutti i componenti usano SOLO queste variabili: per un tema nuovo
    basta ridefinirle (vedi tema scuro in fondo).
    ========================================================================== */
@@ -62,7 +62,7 @@
   --ui-neutral-bg: #dedde3;  --ui-neutral-fg: #4b4b51;
 
   /* ---------- tipografia ---------- */
-  --ui-font:       Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font:       Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui-font-mono:  ui-monospace, "SF Mono", Menlo, monospace;
   --ui-text-2xs:   10.5px;   /* etichette maiuscole */
   --ui-text-xs:    12.5px;
@@ -73,7 +73,7 @@
   --ui-text-xl:    34px;
   --ui-text-2xl:   46px;
   --ui-text-3xl:   78px;
-  --ui-track-display: -.05em;  /* titoli grandi */
+  --ui-track-display: -.04em;  /* titoli grandi */
   --ui-track-heading: -.035em;
   --ui-track-label:    .12em;  /* etichette maiuscole */
 

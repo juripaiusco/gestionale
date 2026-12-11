@@ -1,6 +1,6 @@
 # framework-ui
 
-Libreria di componenti in stile "acqua ferma", ricavata dalla landing Lentic: superfici grigio perla, rilievi neumorfici morbidi, Inter leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Libreria di componenti in stile "acqua ferma", ricavata dalla landing Lentic: superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 
@@ -25,6 +25,9 @@ framework-ui/
 ├─ js/
 │  ├─ framework-ui.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, conteggi…)
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
+├─ vue/
+│  ├─ index.js                export di tutti i componenti + plugin app.use(FrameworkUI)
+│  └─ components/             53 componenti Vue 3 (<script setup>), più useToast, useField, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -33,7 +36,7 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 ## Uso
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="framework-ui/css/framework-ui.css">
 
 <body class="ui-root">
@@ -60,6 +63,49 @@ import '../../../framework-ui/js/framework-ui.js';
 ```
 
 Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `FrameworkUI.init(el)` per tab, drop zone, conteggi e reveal. Dropdown, modal, accordion e toast funzionano per delega e non hanno bisogno di init. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
+
+## Componenti Vue
+
+Stessi componenti, pronti per Vue 3 (nessuna dipendenza oltre a `vue`; Inertia è opzionale). Richiedono comunque il CSS del framework; `framework-ui.js` non serve.
+
+```js
+// resources/js/app.js
+import FrameworkUI from '../../../framework-ui/vue/index.js';
+createApp({ render: () => h(App, props) }).use(plugin).use(FrameworkUI).mount(el);
+```
+
+oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue';`
+
+```vue
+<UiField label="Ragione sociale" :error="form.errors.ragione_sociale">
+    <UiInput v-model="form.ragione_sociale" />
+</UiField>
+
+<UiTable :columns="colonne" :rows="clienti.data" v-model:sort="ordine">
+    <template #cell-stato="{ value }"><UiBadge variant="success" dot>{{ value }}</UiBadge></template>
+</UiTable>
+
+<UiModal v-model="conferma" title="Chiudere il pacchetto?">
+    Le ore rimaste restano come credito.
+    <template #foot="{ close }">
+        <UiButton variant="ghost" @click="close">Annulla</UiButton>
+        <UiButton @click="chiudi">Chiudi pacchetto</UiButton>
+    </template>
+</UiModal>
+```
+
+| Gruppo | Componenti |
+|---|---|
+| Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href) · `UiClose` |
+| Form | `UiField` (label, help, error: collega id e aria) · `UiInput` (slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCheckbox` (anche `radio` e array) · `UiSwitch` · `UiRange` · `UiFileDrop` · `UiSegmented` |
+| Superfici | `UiCard` (label, index, caption, art, slot `#foot`) · `UiSecHead` |
+| Feedback | `UiBadge` · `UiChip` · `UiAlert` · `UiToasts` + `useToast()` · `UiProgress` · `UiRing` · `UiSpinner` · `UiSkeleton` · `UiEmpty` · `UiTooltip` |
+| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` + `UiDropdownDivider` |
+| Overlay | `UiModal` (su `<dialog>`) · `UiOffcanvas` |
+| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` · `UiAvatar` |
+| Effetti | `UiWater` (WebGL) · `UiWordFill` · direttiva `v-reveal` |
+
+Link con Inertia: `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono SSR-safe: tutto ciò che tocca il browser parte in `onMounted`.
 
 ## Componenti (equivalenti Bootstrap)
 

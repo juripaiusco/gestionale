@@ -1,0 +1,33 @@
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+
+// Paragrafo grande le cui parole si colorano mentre scorri. dim = quante parole iniziali restano grigie.
+const props = defineProps({
+    text: { type: String, required: true },
+    dim: { type: Number, default: 0 },
+    tag: { type: String, default: 'p' },
+});
+
+const el = ref(null);
+const lit = ref(0);
+const words = computed(() => props.text.trim().split(/\s+/));
+
+function update() {
+    const r = el.value.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    lit.value = Math.round(p * words.value.length * 1.08);
+}
+
+onMounted(() => {
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+});
+onBeforeUnmount(() => window.removeEventListener('scroll', update));
+</script>
+
+<template>
+    <component :is="tag" ref="el" class="ui-big" data-ui-wordfill>
+        <template v-for="(w, i) in words" :key="i"><span class="ui-w" :class="{ 'is-dim': i < dim, 'is-on': i < lit }">{{ w }}</span>{{ ' ' }}</template>
+    </component>
+</template>
