@@ -7,7 +7,7 @@ const props = defineProps({
     max: { type: Number, default: 100 },
     variant: { type: String, default: null },
     size: { type: String, default: null }, // sm
-    label: { type: String, default: null },
+    ariaLabel: { type: String, default: null },
 });
 
 const percent = computed(() => Math.max(0, Math.min(100, (props.value / props.max) * 100)));
@@ -22,7 +22,7 @@ const percent = computed(() => Math.max(0, Math.min(100, (props.value / props.ma
         :aria-valuenow="value"
         aria-valuemin="0"
         :aria-valuemax="max"
-        :aria-label="label"
+        :aria-label="ariaLabel"
     >
         <div class="ui-progress-bar" />
     </div>

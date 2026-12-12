@@ -329,8 +329,8 @@
       const multi = sel.multiple, creatable = sel.hasAttribute('data-ui-creatable');
       const id = 'ui-cb-' + (++uid);
       const box = document.createElement('div');
-      box.className = 'ui-combobox' + (multi ? ' is-multiple' : '');
-      box.innerHTML = `<div class="ui-combobox-control"><input class="ui-combobox-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}" autocomplete="off" placeholder="${esc(sel.dataset.uiPlaceholder || 'Cerca…')}"><span class="ui-combobox-caret"></span></div><div class="ui-popup"><ul class="ui-listbox" role="listbox" id="${id}"${multi ? ' aria-multiselectable="true"' : ''}></ul></div>`;
+      box.className = 'ui-combobox' + (multi ? ' is-multiple' : '') + (sel.disabled ? ' is-disabled' : '');
+      box.innerHTML = `<div class="ui-combobox-control"><input class="ui-combobox-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}" autocomplete="off" placeholder="${esc(sel.dataset.uiPlaceholder || 'Cerca…')}"${sel.disabled ? ' disabled' : ''}><span class="ui-combobox-caret"></span></div><div class="ui-popup"><ul class="ui-listbox" role="listbox" id="${id}"${multi ? ' aria-multiselectable="true"' : ''}></ul></div>`;
       sel.after(box); sel.hidden = true;
       const input = box.querySelector('input'), list = box.querySelector('.ui-listbox'), control = box.firstElementChild;
       // etichetta: <label for="id"> oppure <label> che contiene il select (usa il suo testo .ui-form-label)
@@ -486,6 +486,7 @@
       };
       if (src.id) { vis.id = src.id + '-dp'; document.querySelector(`label[for="${src.id}"]`)?.setAttribute('for', vis.id); }
       if (src.required) vis.required = true;
+      if (src.disabled) { vis.disabled = true; btn.disabled = true; group.classList.add('is-disabled'); }
       const get = () => fromISO(src.value);
       const set = (d) => { src.value = d ? toISO(d) : ''; vis.value = toIT(d); invalid(false); src.dispatchEvent(new Event('change', { bubbles: true })); };
       const close = (refocus) => { box.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) vis.focus(); };

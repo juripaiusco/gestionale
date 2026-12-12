@@ -107,16 +107,16 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue
 
 | Gruppo | Componenti |
 |---|---|
-| Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href; con `href` + `disabled` diventa un link non attivabile, in `loading` resta focusabile e ignora i clic) · `UiClose` |
-| Form | `UiField` (label, help, error, `required` con asterisco, `group` per più controlli: collega id, `aria-describedby`, `aria-invalid`) · `UiInput` (size, pill, valid, slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max; una data scritta male mostra l'errore invece di sparire) · `UiCheckbox` (anche `radio` e array, `ariaLabel`) · `UiSwitch` (`ariaLabel`) · `UiRange` · `UiFileDrop` · `UiSegmented` (radiogroup con frecce, `label`) |
-| Superfici | `UiCard` (label, index, caption, art, slot `#foot`) · `UiSecHead` |
-| Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` · `UiRing` (`label`) · `UiSpinner` · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
-| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`label`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` + `UiDropdownDivider` |
+| Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href, `as`; con `href` + `disabled` diventa un link non attivabile, in `loading` resta focusabile e ignora i clic) · `UiClose` (`ariaLabel`) |
+| Form | `UiField` (label, help, error, `required` con asterisco, `group` per più controlli: collega id, `aria-describedby`, `aria-invalid`) · `UiInput` (size, pill, valid, invalid, disabled, slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, disabled, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max, disabled; una data scritta male mostra l'errore invece di sparire) · `UiCheckbox` (anche `radio` e array, `ariaLabel`) · `UiSwitch` (`ariaLabel`) · `UiRange` · `UiFileDrop` (`disabled`, `invalid`) · `UiSegmented` (radiogroup con frecce, `disabled`, `ariaLabel`) |
+| Superfici | `UiCard` (label, index, caption, art, `as`, slot `#foot`) · `UiSecHead` |
+| Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` (`ariaLabel`) · `UiRing` (`ariaLabel`) · `UiSpinner` (`ariaLabel`) · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
+| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` e `UiOffcanvas` (entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
 | Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` obbligatorie per il nome di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` · `UiAvatar` |
 | Effetti (solo landing) | `UiWater` (WebGL) · `UiWordFill` · direttiva `v-reveal` |
 
-Link con Inertia: `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono SSR-safe: tutto ciò che tocca il browser parte in `onMounted`.
+Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono SSR-safe: tutto ciò che tocca il browser parte in `onMounted`.
 
 ## Componenti (equivalenti Bootstrap)
 

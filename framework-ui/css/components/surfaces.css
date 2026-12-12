@@ -10,7 +10,7 @@
 .ui-dish {
   display: inline-grid; place-items: center; flex: none; width: 14px; height: 14px; border-radius: 50%;
   background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
-  font-size: 8.5px; font-weight: 600; color: var(--ui-fg-faint);
+  font-size: 10px; font-weight: 600; color: var(--ui-fg-subtle);
 }
 .ui-dish-md { width: 23px; height: 23px; }
 .ui-dish-lg { width: 32px; height: 32px; font-size: 11px; }

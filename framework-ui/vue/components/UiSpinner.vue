@@ -3,7 +3,7 @@
 defineProps({
     variant: { type: String, default: 'ring' },
     size: { type: String, default: null }, // lg
-    label: { type: String, default: 'Caricamento' },
+    ariaLabel: { type: String, default: 'Caricamento' },
 });
 </script>
 
@@ -11,6 +11,6 @@ defineProps({
     <span
         :class="variant === 'drop' ? 'ui-drop-loader' : ['ui-spinner', size && `ui-spinner-${size}`]"
         role="status"
-        :aria-label="label"
+        :aria-label="ariaLabel"
     />
 </template>

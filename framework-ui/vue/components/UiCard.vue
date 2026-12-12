@@ -9,13 +9,13 @@ defineProps({
     variant: { type: String, default: null }, // flat | inset
     art: { type: Boolean, default: false }, // centra il contenuto come illustrazione
     hoverable: { type: Boolean, default: false },
-    tag: { type: String, default: 'article' },
+    as: { type: [String, Object], default: 'article' },
 });
 </script>
 
 <template>
     <component
-        :is="tag"
+        :is="as"
         class="ui-card"
         :class="[size && `ui-card-${size}`, variant && `ui-card-${variant}`, { 'is-hoverable': hoverable }]"
     >

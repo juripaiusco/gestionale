@@ -2,12 +2,13 @@
 import { computed } from 'vue';
 
 // Controllo segmentato / filtri a pillola: un gruppo di radio.
-// options: [{ value, label, count? }]. label dà il nome al gruppo (consigliato).
+// options: [{ value, label, count?, disabled? }]. ariaLabel dà il nome al gruppo (consigliato).
 // Tastiera come i radio nativi: un solo Tab entra nel gruppo, le frecce cambiano scelta.
 const props = defineProps({
     modelValue: { type: [String, Number, null], default: null },
     options: { type: Array, required: true },
-    label: { type: String, default: null },
+    disabled: { type: Boolean, default: false },
+    ariaLabel: { type: String, default: null },
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -30,16 +31,17 @@ function onKey(event) {
 </script>
 
 <template>
-    <div class="ui-segmented" role="radiogroup" :aria-label="label">
+    <div class="ui-segmented" :class="{ 'is-disabled': disabled }" role="radiogroup" :aria-label="ariaLabel" :aria-disabled="disabled || undefined">
         <button
             v-for="o in items"
             :key="o.value"
             type="button"
             role="radio"
+            :disabled="disabled || o.disabled || undefined"
             :aria-checked="o.value === modelValue"
-            :tabindex="o.value === focusable ? 0 : -1"
+            :tabindex="disabled || o.disabled ? -1 : (o.value === focusable ? 0 : -1)"
             :class="{ 'is-active': o.value === modelValue }"
-            @click="$emit('update:modelValue', o.value)"
+            @click="!disabled && !o.disabled && $emit('update:modelValue', o.value)"
             @keydown="onKey"
         >
             {{ o.label }}

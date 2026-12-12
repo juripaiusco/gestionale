@@ -10,6 +10,7 @@ const props = defineProps({
     max: { type: String, default: null },
     placeholder: { type: String, default: 'gg/mm/aaaa' },
     invalid: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false },
     id: { type: String, default: null },
     required: { type: Boolean, default: false },
 });
@@ -156,24 +157,25 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 
 <template>
     <div ref="root" class="ui-datepicker" :class="{ 'is-open': open }">
-        <span class="ui-input-group" :class="{ 'is-invalid': hasError }">
+        <span class="ui-input-group" :class="{ 'is-invalid': hasError, 'is-disabled': disabled }">
             <input
                 :id="id"
                 v-model="text"
                 class="ui-input"
                 inputmode="numeric"
                 autocomplete="off"
+                :disabled="disabled || undefined"
                 :placeholder="placeholder"
                 :aria-invalid="hasError || undefined"
                 :aria-describedby="describe"
                 :aria-required="required || undefined"
                 :required="$props.required || undefined"
                 @change="commitText"
-                @keydown.down.prevent="show(true)"
+                @keydown.down.prevent="!disabled && show(true)"
                 @keydown.esc="onEsc"
                 @keydown.enter.prevent="commitText"
             />
-            <button type="button" class="ui-datepicker-toggle" aria-label="Apri calendario" aria-haspopup="dialog" :aria-expanded="open" @click="open ? close() : show(true)">
+            <button type="button" class="ui-datepicker-toggle" :disabled="disabled || undefined" aria-label="Apri calendario" aria-haspopup="dialog" :aria-expanded="open" @click="!disabled && (open ? close() : show(true))">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="3.5" width="11" height="10" rx="2.5" /><path d="M2.5 7h11M5.5 2v3M10.5 2v3" /></svg>
             </button>
         </span>

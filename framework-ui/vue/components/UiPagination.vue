@@ -6,7 +6,7 @@ const props = defineProps({
     page: { type: Number, required: true },
     pages: { type: Number, required: true },
     window: { type: Number, default: 1 },
-    label: { type: String, default: 'Paginazione' },
+    ariaLabel: { type: String, default: 'Paginazione' },
 });
 
 const emit = defineEmits(['update:page']);
@@ -31,7 +31,7 @@ function go(p) {
 </script>
 
 <template>
-    <nav :aria-label="label">
+    <nav :aria-label="ariaLabel">
         <ul class="ui-pagination">
             <li><button type="button" class="ui-page" :class="{ 'is-disabled': page <= 1 }" :disabled="page <= 1" aria-label="Pagina precedente" @click="go(page - 1)">‹</button></li>
             <li v-for="(p, i) in list" :key="i">

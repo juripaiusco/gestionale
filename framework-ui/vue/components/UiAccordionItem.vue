@@ -6,13 +6,13 @@ const props = defineProps({
     open: { type: Boolean, default: false },
 });
 
-defineEmits(['toggle']);
+defineEmits(['update:open']);
 
 const name = inject('uiAccordionName', null);
 </script>
 
 <template>
-    <details class="ui-accordion-item" :name="name || undefined" :open="props.open" @toggle="$emit('toggle', $event.target.open)">
+    <details class="ui-accordion-item" :name="name || undefined" :open="props.open" @toggle="$emit('update:open', $event.target.open)">
         <summary class="ui-accordion-head">{{ title }}</summary>
         <div class="ui-accordion-body"><slot /></div>
     </details>

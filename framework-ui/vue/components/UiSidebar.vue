@@ -7,7 +7,7 @@ import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
 // Esc, il fondo o un link lo chiudono; il focus torna al bottone.
 const props = defineProps({
     open: { type: Boolean, default: false },
-    label: { type: String, default: 'Menu principale' },
+    ariaLabel: { type: String, default: 'Menu principale' },
 });
 
 const emit = defineEmits(['update:open']);
@@ -80,7 +80,7 @@ function onClick(e) {
         :class="{ 'is-open': open }"
         :role="open ? 'dialog' : undefined"
         :aria-modal="open ? 'true' : undefined"
-        :aria-label="open ? label : undefined"
+        :aria-label="open ? ariaLabel : undefined"
         @keydown="onKey"
         @click="onClick"
     >

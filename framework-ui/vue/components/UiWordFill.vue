@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 const props = defineProps({
     text: { type: String, required: true },
     dim: { type: Number, default: 0 },
-    tag: { type: String, default: 'p' },
+    as: { type: [String, Object], default: 'p' },
 });
 
 const el = ref(null);
@@ -41,7 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', queue));
 </script>
 
 <template>
-    <component :is="tag" ref="el" class="ui-big" data-ui-wordfill>
+    <component :is="as" ref="el" class="ui-big" data-ui-wordfill>
         <template v-for="(w, i) in words" :key="i"><span class="ui-w" :class="{ 'is-dim': i < dim, 'is-on': i < lit }">{{ w }}</span>{{ ' ' }}</template>
     </component>
 </template>

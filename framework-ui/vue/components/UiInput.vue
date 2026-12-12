@@ -10,6 +10,7 @@ const props = defineProps({
     pill: { type: Boolean, default: false },
     invalid: { type: Boolean, default: false },
     valid: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false },
     id: { type: String, default: null },
     required: { type: Boolean, default: false },
 });
@@ -21,7 +22,11 @@ const { id, invalid, describedBy, required } = useField(props);
 </script>
 
 <template>
-    <span v-if="$slots.prefix || $slots.suffix" class="ui-input-group">
+    <span
+        v-if="$slots.prefix || $slots.suffix"
+        class="ui-input-group"
+        :class="[size && `ui-input-${size}`, { 'ui-input-pill': pill, 'is-invalid': invalid, 'is-valid': valid, 'is-disabled': disabled }]"
+    >
         <span v-if="$slots.prefix" class="ui-input-group-text"><slot name="prefix" /></span>
         <input
             v-bind="$attrs"
@@ -29,6 +34,7 @@ const { id, invalid, describedBy, required } = useField(props);
             class="ui-input"
             :type="type"
             :value="modelValue"
+            :disabled="disabled || undefined"
             :aria-invalid="invalid || undefined"
             :aria-describedby="describedBy"
             :aria-required="required || undefined"
@@ -45,6 +51,7 @@ const { id, invalid, describedBy, required } = useField(props);
         :class="[size && `ui-input-${size}`, { 'ui-input-pill': pill, 'is-invalid': invalid, 'is-valid': valid }]"
         :type="type"
         :value="modelValue"
+        :disabled="disabled || undefined"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
         :aria-required="required || undefined"

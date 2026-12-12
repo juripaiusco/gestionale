@@ -95,7 +95,10 @@
 .ui-accordion-head:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 4px; }
 .ui-accordion-head::after {
   content: ""; margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: var(--ui-raise-xs);
-  background: var(--ui-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236e6e74' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 3.5v9M3.5 8h9'/%3E%3C/svg%3E") center / 13px no-repeat;
+  background:
+    linear-gradient(var(--ui-fg-subtle), var(--ui-fg-subtle)) center / 11px 1.6px no-repeat,
+    linear-gradient(var(--ui-fg-subtle), var(--ui-fg-subtle)) center / 1.6px 11px no-repeat,
+    var(--ui-bg);
   transition: transform var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur);
 }
 .ui-accordion-item[open] > .ui-accordion-head::after { transform: rotate(45deg); box-shadow: var(--ui-inset-sm); }

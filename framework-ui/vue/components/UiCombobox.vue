@@ -14,6 +14,7 @@ const props = defineProps({
     placeholder: { type: String, default: 'Cerca…' },
     empty: { type: String, default: 'Nessun risultato' },
     invalid: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false },
     id: { type: String, default: null },
     required: { type: Boolean, default: false },
 });
@@ -55,6 +56,9 @@ function highlight(label) {
 }
 
 function show() {
+    if (props.disabled) {
+        return;
+    }
     if (!open.value) {
         open.value = true;
         active.value = 0;
@@ -70,7 +74,7 @@ function hide() {
 }
 
 function pick(row) {
-    if (!row || row.disabled) {
+    if (props.disabled || !row || row.disabled) {
         return;
     }
     if (row.create) {
@@ -91,6 +95,9 @@ function pick(row) {
 }
 
 function remove(value) {
+    if (props.disabled) {
+        return;
+    }
     emit('update:modelValue', selected.value.filter((v) => v !== value));
 }
 
@@ -139,12 +146,12 @@ const display = computed(() => {
 </script>
 
 <template>
-    <div class="ui-combobox" :class="{ 'is-open': open, 'is-multiple': multiple, 'is-invalid': invalid }">
-        <div class="ui-combobox-control" @mousedown.self.prevent="input.focus(); show()">
+    <div class="ui-combobox" :class="{ 'is-open': open, 'is-multiple': multiple, 'is-invalid': invalid, 'is-disabled': disabled }">
+        <div class="ui-combobox-control" @mousedown.self.prevent="!disabled && (input.focus(), show())">
             <template v-if="multiple">
                 <span v-for="item in selectedItems" :key="item.value" class="ui-chip">
                     {{ item.label }}
-                    <button type="button" :aria-label="`Rimuovi ${item.label}`" @mousedown.prevent @click="remove(item.value)">
+                    <button type="button" :disabled="disabled || undefined" :aria-label="`Rimuovi ${item.label}`" @mousedown.prevent @click="remove(item.value)">
                         <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8" /></svg>
                     </button>
                 </span>
@@ -156,6 +163,7 @@ const display = computed(() => {
                 role="combobox"
                 autocomplete="off"
                 aria-autocomplete="list"
+                :disabled="disabled || undefined"
                 :aria-expanded="open"
                 :aria-controls="listId"
                 :aria-activedescendant="open && rows.length ? `${listId}-${active}` : undefined"

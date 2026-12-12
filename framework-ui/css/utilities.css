@@ -12,10 +12,10 @@
 .ui-justify-between { justify-content: space-between; } .ui-justify-center { justify-content: center; } .ui-justify-end { justify-content: flex-end; }
 .ui-ms-auto { margin-left: auto; } .ui-me-auto { margin-right: auto; } .ui-mx-auto { margin-inline: auto; }
 
-.ui-gap-1 { gap: 4px; } .ui-gap-2 { gap: 8px; } .ui-gap-3 { gap: 12px; } .ui-gap-4 { gap: 16px; } .ui-gap-5 { gap: 24px; } .ui-gap-6 { gap: 32px; }
-.ui-mt-0 { margin-top: 0; } .ui-mt-1 { margin-top: 4px; } .ui-mt-2 { margin-top: 8px; } .ui-mt-3 { margin-top: 12px; } .ui-mt-4 { margin-top: 16px; } .ui-mt-5 { margin-top: 24px; } .ui-mt-6 { margin-top: 32px; } .ui-mt-7 { margin-top: 48px; } .ui-mt-8 { margin-top: 64px; }
-.ui-mb-0 { margin-bottom: 0; } .ui-mb-2 { margin-bottom: 8px; } .ui-mb-3 { margin-bottom: 12px; } .ui-mb-4 { margin-bottom: 16px; } .ui-mb-5 { margin-bottom: 24px; } .ui-mb-6 { margin-bottom: 32px; }
-.ui-p-0 { padding: 0; } .ui-p-3 { padding: 12px; } .ui-p-4 { padding: 16px; } .ui-p-5 { padding: 24px; } .ui-p-6 { padding: 32px; }
+.ui-gap-1 { gap: var(--ui-space-1); } .ui-gap-2 { gap: var(--ui-space-2); } .ui-gap-3 { gap: var(--ui-space-3); } .ui-gap-4 { gap: var(--ui-space-4); } .ui-gap-5 { gap: var(--ui-space-5); } .ui-gap-6 { gap: var(--ui-space-6); }
+.ui-mt-0 { margin-top: 0; } .ui-mt-1 { margin-top: var(--ui-space-1); } .ui-mt-2 { margin-top: var(--ui-space-2); } .ui-mt-3 { margin-top: var(--ui-space-3); } .ui-mt-4 { margin-top: var(--ui-space-4); } .ui-mt-5 { margin-top: var(--ui-space-5); } .ui-mt-6 { margin-top: var(--ui-space-6); } .ui-mt-7 { margin-top: var(--ui-space-7); } .ui-mt-8 { margin-top: var(--ui-space-8); }
+.ui-mb-0 { margin-bottom: 0; } .ui-mb-2 { margin-bottom: var(--ui-space-2); } .ui-mb-3 { margin-bottom: var(--ui-space-3); } .ui-mb-4 { margin-bottom: var(--ui-space-4); } .ui-mb-5 { margin-bottom: var(--ui-space-5); } .ui-mb-6 { margin-bottom: var(--ui-space-6); }
+.ui-p-0 { padding: 0; } .ui-p-3 { padding: var(--ui-space-3); } .ui-p-4 { padding: var(--ui-space-4); } .ui-p-5 { padding: var(--ui-space-5); } .ui-p-6 { padding: var(--ui-space-6); }
 
 .ui-text-start { text-align: left; } .ui-text-center { text-align: center; } .ui-text-end { text-align: right; }
 .ui-text-xs { font-size: var(--ui-text-xs); } .ui-text-sm { font-size: var(--ui-text-sm); } .ui-text-md { font-size: var(--ui-text-md); } .ui-text-lg { font-size: var(--ui-text-lg); }
@@ -61,9 +61,21 @@
   .ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-combobox-control, .ui-drop, .ui-segmented,
   .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-ring, .ui-tile,
   .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
-  .ui-list-inset, .ui-table-inset, .ui-chip { border: 1px solid CanvasText; }
+  .ui-list-inset, .ui-table-inset, .ui-chip, .ui-badge, .ui-kbd, .ui-avatar, .ui-pill-panel,
+  [data-ui-tip]::after, .ui-step::before, .ui-timeline > li::before { border: 1px solid CanvasText; }
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
+  .ui-btn-primary, .ui-btn-dark, .ui-btn.is-solid { border: 2px solid ButtonText; }
   .ui-btn-link, .ui-input-group .ui-input { border: 0; }
+
+  /* errori e validazione */
+  .ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,
+  .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"], .ui-textarea[aria-invalid="true"],
+  .ui-input-group.is-invalid, .ui-combobox.is-invalid .ui-combobox-control { border: 2px solid Mark; }
+
+  /* thumb range e caret combobox */
+  .ui-range::-webkit-slider-thumb { forced-color-adjust: none; background: ButtonText; border: 2px solid Canvas; }
+  .ui-range::-moz-range-thumb { forced-color-adjust: none; background: ButtonText; border: 2px solid Canvas; }
+  .ui-combobox-caret { forced-color-adjust: none; background-color: CanvasText; }
 
   /* stati selezionati e attivi */
   .ui-nav-link.is-active, .ui-nav-link[aria-current="page"], .ui-page.is-active, .ui-page[aria-current="page"],
@@ -72,6 +84,8 @@
   .ui-check input:checked + .ui-check-box, .ui-day[aria-selected="true"], .ui-step.is-done::before, .ui-tile[aria-pressed="true"] {
     forced-color-adjust: none; background: Highlight; color: HighlightText;
   }
+  .ui-day.is-today::after { forced-color-adjust: none; background: Highlight; }
+  .ui-day[aria-selected="true"].is-today::after { background: HighlightText; }
   .ui-check input:checked + .ui-check-box::after { border-color: HighlightText; }
   .ui-check-radio input:checked + .ui-check-box::after { background: HighlightText; }
   .ui-switch-track::after, .ui-tile::after { forced-color-adjust: none; background: CanvasText; }

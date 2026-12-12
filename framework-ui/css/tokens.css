@@ -29,7 +29,6 @@
   --ui-fg-muted:      light-dark(#57575d, #a3a3aa);   /* paragrafi secondari */
   --ui-fg-subtle:     light-dark(#626268, #919197);   /* etichette maiuscole, placeholder */
   --ui-fg-faint:      light-dark(#a09fa5, #66666d);   /* disabilitato, decorazioni (non per testo da leggere) */
-  --ui-fg-ghost:      light-dark(#c4c3c8, #47474e);   /* testo "non ancora rivelato" */
   --ui-fg-on-ink:     light-dark(#ffffff, #111114);
 
   /* ---------- linee ---------- */
@@ -74,24 +73,28 @@
   --ui-backdrop:      light-dark(rgba(205, 204, 212, .72), rgba(10, 10, 12, .66));
   --ui-shimmer:       light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .06));
   --ui-track-start:   light-dark(#d9dfea, #3a4256);   /* inizio del gradiente delle barre di avanzamento */
+  --ui-mark-arc:      light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .24));
+  --ui-mark-arc-soft: light-dark(rgba(255, 255, 255, .3), rgba(255, 255, 255, .08));
 
   /* ---------- colori semantici (stessi nomi di Bootstrap 5) ----------
      Usati come TESTO su superfici perla: tutti ≥ 4.5:1. */
-  --ui-primary:       light-dark(#101013, #f1f1f4);   /* azione principale: inchiostro */
+  --ui-primary:       var(--ui-surface-ink);          /* azione principale: inchiostro */
   --ui-primary-h:     light-dark(#2a2a30, #ffffff);
-  --ui-secondary:     light-dark(#57575d, #a3a3aa);
+  --ui-secondary:     var(--ui-fg-muted);
   --ui-accent:        light-dark(#3c4b72, #9fb3df);   /* blu ardesia (numeri, link, focus) */
   --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro dell'acqua */
   --ui-info:          light-dark(#436596, #7f9dc8);
   --ui-success:       light-dark(#396f52, #64ad86);
   --ui-warning:       light-dark(#855d22, #c58f3c);
   --ui-danger:        light-dark(#a64646, #d18787);
-  --ui-light:         light-dark(#f5f5f8, #2a2b31);
-  --ui-dark:          light-dark(#101013, #f1f1f4);
+  --ui-light:         var(--ui-bg-raised-2);
+  --ui-dark:          var(--ui-surface-ink);
   /* varianti piene (bottoni di conferma): testo bianco ≥ 4.5:1 in entrambi i temi */
-  --ui-success-solid: #396f52;
-  --ui-danger-solid:  #a64646;
-  --ui-on-solid:      #ffffff;
+  --ui-success-solid:   #396f52;
+  --ui-success-solid-h: #2f5c44;
+  --ui-danger-solid:    #a64646;
+  --ui-danger-solid-h:  #8f3a3a;
+  --ui-on-solid:        #ffffff;
   /* tinte per badge/alert (fondo, testo) */
   --ui-info-bg:    light-dark(#dde6f2, #22304a);  --ui-info-fg:    light-dark(#33507e, #a9c1ec);
   --ui-success-bg: light-dark(#dce9e1, #1f3529);  --ui-success-fg: light-dark(#2f6447, #9ed3b3);
@@ -149,11 +152,22 @@
   /* ---------- layout ---------- */
   --ui-container: 1200px;
   --ui-gutter:    24px;
+  --ui-gap:       var(--ui-space-4);
+
+  /* ---------- livelli (z-index) ---------- */
+  --ui-z-sticky:   20;
+  --ui-z-backdrop: 1040;
+  --ui-z-sidebar:  1045;
+  --ui-z-popup:    1050;
+  --ui-z-modal:    1055;
+  --ui-z-popover:  1060;
+  --ui-z-tooltip:  1070;
+  --ui-z-toast:    1080;
 
   /* ---------- movimento ---------- */
   --ui-ease:      cubic-bezier(.2, .7, .2, 1);
-  --ui-ease-io:   cubic-bezier(.6, 0, .2, 1);
   --ui-ease-back: cubic-bezier(.34, 1.56, .64, 1);   /* leggero rimbalzo all'arrivo (switch, spunte) */
+  --ui-dur-fast:  .18s;
   --ui-dur:       .35s;
   --ui-dur-slow:  .9s;
 }

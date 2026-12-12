@@ -17,6 +17,7 @@ const props = defineProps({
     dish: { type: Boolean, default: false },
     arrow: { type: Boolean, default: false },
     href: { type: String, default: null },
+    as: { type: [String, Object], default: null },
     type: { type: String, default: 'button' },
 });
 
@@ -28,7 +29,7 @@ const rest = computed(() => {
 });
 
 function onClick(e) {
-    if (props.loading) {
+    if (props.loading || props.disabled) {
         e.preventDefault();
         return;
     }
@@ -45,19 +46,28 @@ const classes = computed(() => [
         'is-solid': props.solid,
         'is-active': props.active,
         'is-loading': props.loading,
-        'is-disabled': props.disabled && props.href,
+        'is-disabled': props.disabled && (props.href || props.as),
     },
 ]);
 </script>
 
 <template>
-    <a v-if="href && !disabled" v-bind="rest" :href="href" :class="classes" @click="onClick">
+    <component
+        :is="as || 'a'"
+        v-if="(href || as) && !disabled"
+        v-bind="rest"
+        :href="href"
+        :class="classes"
+        :aria-disabled="loading || undefined"
+        :aria-busy="loading || undefined"
+        @click="onClick"
+    >
         <span v-if="dish" class="ui-dish" />
         <slot />
         <svg v-if="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>
-    </a>
+    </component>
     <!-- link disabilitato: niente href, quindi non è attivabile né raggiungibile con Tab -->
-    <a v-else-if="href" v-bind="rest" :class="classes" role="link" aria-disabled="true">
+    <a v-else-if="href || as" v-bind="rest" :class="classes" role="link" aria-disabled="true">
         <span v-if="dish" class="ui-dish" />
         <slot />
         <svg v-if="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>

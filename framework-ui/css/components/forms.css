@@ -1,8 +1,8 @@
 /* ==========================================================================
    Form: campo, textarea, select, gruppo, checkbox, radio, switch, range,
    file, validazione, ricerca, segmented
-   I campi sono INCASSATI nella superficie, con un filo a 3:1 che li rende
-   riconoscibili; al focus: anello --ui-focus + alone azzurro.
+   I campi sono INCASSATI nella superficie (solo ombra, senza filo);
+   al focus: anello --ui-focus + alone azzurro.
    ========================================================================== */
 .ui-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ui-field > .ui-label, .ui-form-label { color: var(--ui-fg-subtle); }
@@ -18,8 +18,12 @@
   appearance: none; -webkit-appearance: none;
 }
 .ui-input::placeholder, .ui-textarea::placeholder { color: var(--ui-fg-subtle); opacity: 1; }
-.ui-input:focus, .ui-select:focus, .ui-textarea:focus {
+.ui-input:focus-visible, .ui-select:focus-visible, .ui-textarea:focus-visible {
   outline: 2px solid var(--ui-focus); outline-offset: 2px;
+  box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
+}
+.ui-input:focus:not(:focus-visible), .ui-textarea:focus:not(:focus-visible) {
+  outline: none;
   box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
 }
 .ui-input-sm, .ui-select.ui-input-sm { height: var(--ui-control-h-sm); border-radius: var(--ui-radius-field-sm); padding: 0 14px; font-size: var(--ui-text-sm); }
@@ -31,12 +35,23 @@
 
 .ui-select {
   padding-right: 44px; cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236e6e74' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: right 16px center; background-size: 14px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ui-fg-subtle) 50%),
+    linear-gradient(135deg, var(--ui-fg-subtle) 50%, transparent 50%);
+  background-position: right 21px center, right 16px center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
 }
 
 /* validazione: aggiungi .is-invalid / .is-valid al campo, poi .ui-feedback */
-.ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid, .ui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
+.ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,
+.ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"], .ui-textarea[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field);
+}
+.ui-input.is-invalid:focus, .ui-select.is-invalid:focus, .ui-textarea.is-invalid:focus,
+.ui-input[aria-invalid="true"]:focus, .ui-select[aria-invalid="true"]:focus, .ui-textarea[aria-invalid="true"]:focus {
+  box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field), var(--ui-focus-halo);
+}
 .ui-input.is-valid, .ui-select.is-valid, .ui-textarea.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset-field); }
 .ui-feedback { font-size: var(--ui-text-xs); color: var(--ui-danger); }
 .ui-feedback.is-valid { color: var(--ui-success); }
@@ -45,9 +60,16 @@
 
 /* gruppo: prefisso/suffisso dentro la stessa conca */
 .ui-input-group { display: flex; align-items: center; height: var(--ui-control-h); border-radius: var(--ui-radius-field); box-shadow: var(--ui-inset-field); background: var(--ui-bg); transition: box-shadow var(--ui-dur); }
+.ui-input-group.ui-input-sm { height: var(--ui-control-h-sm); border-radius: var(--ui-radius-field-sm); }
+.ui-input-group.ui-input-lg { height: var(--ui-control-h-lg); border-radius: var(--ui-radius); }
+.ui-input-group.ui-input-pill { border-radius: var(--ui-radius-pill); }
 .ui-input-group.is-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
-.ui-input-group:focus-within { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
-.ui-input-group .ui-input, .ui-input-group .ui-input:focus { box-shadow: none; background: transparent; height: 100%; outline: none; }
+.ui-input-group.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset-field); }
+.ui-input-group.is-disabled { opacity: .55; cursor: not-allowed; }
+.ui-input-group:has(.ui-input:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-input-group:has(.ui-input:focus:not(:focus-visible)) { box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-input-group.is-invalid:has(.ui-input:focus) { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-input-group .ui-input, .ui-input-group .ui-input:focus, .ui-input-group .ui-input:focus-visible { box-shadow: none; background: transparent; height: 100%; outline: none; }
 .ui-input-group-text { padding: 0 0 0 18px; color: var(--ui-fg-subtle); font-size: var(--ui-text-sm); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .ui-input-group-text:last-child { padding: 0 18px 0 0; }
 .ui-input-group svg { width: 16px; height: 16px; }
@@ -84,7 +106,7 @@
   content: ""; position: absolute; top: calc((var(--s-h) - var(--s-k)) / 2); left: calc((var(--s-h) - var(--s-k)) / 2);
   width: var(--s-k); height: var(--s-k); border-radius: 50%;
   background: var(--ui-orb);
-  box-shadow: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
+  box-shadow: var(--ui-raise-xs);
   transition: left .22s var(--ui-ease-back);
 }
 .ui-switch input:checked + .ui-switch-track::after { left: calc(var(--s-w) - var(--s-k) - (var(--s-h) - var(--s-k)) / 2); }
@@ -111,8 +133,14 @@
 
 /* ---------- range ---------- */
 .ui-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: var(--ui-radius-pill); background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); }
-.ui-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-orb); box-shadow: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo); cursor: grab; }
-.ui-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--ui-orb); box-shadow: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo); }
+.ui-range:focus-visible { outline: none; }
+.ui-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ui-orb); box-shadow: var(--ui-raise-xs); cursor: grab; }
+.ui-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--ui-orb); box-shadow: var(--ui-raise-xs); cursor: grab; }
+.ui-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-range:disabled { opacity: .45; cursor: not-allowed; }
+.ui-range:disabled::-webkit-slider-thumb { cursor: not-allowed; }
+.ui-range:disabled::-moz-range-thumb { cursor: not-allowed; }
 
 /* ---------- file ---------- */
 /* l'input resta nel DOM (nascosto alla vista, non alla tastiera): Tab lo raggiunge, Invio/Spazio apre la scelta file */
@@ -120,8 +148,10 @@
   position: relative; display: grid; place-items: center; gap: 8px; text-align: center; padding: 34px 24px; border-radius: var(--ui-radius-panel); cursor: pointer;
   box-shadow: var(--ui-inset-field); color: var(--ui-fg-muted); font-size: var(--ui-text-sm); transition: box-shadow var(--ui-dur);
 }
-.ui-drop.is-over, .ui-drop:hover { box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
-.ui-drop:focus-within, .ui-drop:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-drop.is-over, .ui-drop:hover:not(.is-disabled) { box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-drop:has(input:focus-visible), .ui-drop:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-drop.is-disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.ui-drop.is-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
 .ui-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 .ui-drop svg { width: 26px; height: 26px; color: var(--ui-fg-subtle); }
 
@@ -131,8 +161,9 @@
   height: 34px; padding: 0 16px; border-radius: var(--ui-radius-pill); display: inline-flex; align-items: center; gap: 8px;
   font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); cursor: pointer; transition: background var(--ui-dur), box-shadow var(--ui-dur), color var(--ui-dur);
 }
+.ui-segmented > button:disabled, .ui-segmented input:disabled + label, .ui-segmented.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
 .ui-segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ui-segmented input:focus-visible + label { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"] {
   color: var(--ui-fg); font-weight: 600; background: linear-gradient(180deg, var(--ui-bg-raised-2), var(--ui-bg-raised)); box-shadow: var(--ui-raise-xs);
 }
