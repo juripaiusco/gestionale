@@ -102,18 +102,18 @@
   --ui-danger-bg:  light-dark(#f1dcdc, #3c2324);  --ui-danger-fg:  light-dark(#8e3434, #eba5a5);
   --ui-neutral-bg: light-dark(#dedde3, #2b2c31);  --ui-neutral-fg: light-dark(#45454b, #c4c4ca);
 
-  /* ---------- tipografia ---------- */
+  /* ---------- tipografia (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) ---------- */
   --ui-font:       Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui-font-mono:  ui-monospace, "SF Mono", Menlo, monospace;
-  --ui-text-2xs:   11px;     /* etichette maiuscole */
-  --ui-text-xs:    12.5px;
-  --ui-text-sm:    14px;
-  --ui-text-base:  15px;
-  --ui-text-md:    17px;
-  --ui-text-lg:    21px;
-  --ui-text-xl:    34px;
-  --ui-text-2xl:   46px;
-  --ui-text-3xl:   78px;
+  --ui-text-2xs:   0.6875rem;   /* 11px — etichette maiuscole */
+  --ui-text-xs:    0.78125rem;  /* 12.5px */
+  --ui-text-sm:    0.875rem;    /* 14px */
+  --ui-text-base:  0.9375rem;   /* 15px */
+  --ui-text-md:    1.0625rem;   /* 17px */
+  --ui-text-lg:    1.3125rem;   /* 21px */
+  --ui-text-xl:    2.125rem;    /* 34px */
+  --ui-text-2xl:   2.875rem;    /* 46px */
+  --ui-text-3xl:   4.875rem;    /* 78px */
   --ui-track-display: -.04em;  /* titoli grandi */
   --ui-track-heading: -.035em;
   --ui-track-label:    .12em;  /* etichette maiuscole */
@@ -145,14 +145,13 @@
   --ui-cell-py:   16px;   /* celle di tabella */
   --ui-cell-px:   16px;
   --ui-topbar-h:  88px;
-  --ui-h1-size:   clamp(34px, 3.6vw, var(--ui-text-2xl));
-  --ui-h2-size:   clamp(28px, 2.6vw, var(--ui-text-xl));
-  --ui-h3-size:   26px;
+  --ui-h1-size:   clamp(2.125rem, 3.6vw, var(--ui-text-2xl));
+  --ui-h2-size:   clamp(1.75rem, 2.6vw, var(--ui-text-xl));
+  --ui-h3-size:   1.625rem;
 
   /* ---------- layout ---------- */
   --ui-container: 1200px;
   --ui-gutter:    24px;
-  --ui-gap:       var(--ui-space-4);
 
   /* ---------- livelli (z-index) ---------- */
   --ui-z-sticky:   20;
@@ -184,7 +183,7 @@
   --ui-cell-py:      9px;
   --ui-cell-px:      12px;
   --ui-topbar-h:     60px;
-  --ui-h1-size:      28px;
-  --ui-h2-size:      22px;
-  --ui-h3-size:      18px;
+  --ui-h1-size:      1.75rem;
+  --ui-h2-size:      1.375rem;
+  --ui-h3-size:      1.125rem;
 }

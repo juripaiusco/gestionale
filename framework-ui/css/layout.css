@@ -26,8 +26,8 @@
   .ui-col-lg-5 { grid-column: span 5; } .ui-col-lg-6 { grid-column: span 6; } .ui-col-lg-7 { grid-column: span 7; }
   .ui-col-lg-8 { grid-column: span 8; } .ui-col-lg-9 { grid-column: span 9; } .ui-col-lg-12 { grid-column: span 12; }
 }
-@media (max-width: 767px) {
-  .ui-row > [class*="ui-col-"]:not([class*="ui-col-sm-"]) { grid-column: span 12; }
+@media (min-width: 1248px) {
+  .ui-col-xl-3 { grid-column: span 3; } .ui-col-xl-4 { grid-column: span 4; } .ui-col-xl-6 { grid-column: span 6; } .ui-col-xl-8 { grid-column: span 8; } .ui-col-xl-12 { grid-column: span 12; }
 }
 
 /* bento: griglia di card con larghezze libere (come "Built for still water") */
@@ -38,7 +38,7 @@
 /* ---------- stack e cluster ---------- */
 .ui-stack   { display: flex; flex-direction: column; gap: var(--ui-gap, 16px); }
 .ui-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-gap, 12px); }
-.ui-split   { display: flex; align-items: center; justify-content: space-between; gap: var(--ui-gap, 16px); }
+.ui-split   { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ui-gap, 16px); }
 .ui-center  { display: grid; place-items: center; }
 
 /* ---------- testata di sezione: linea + etichette ai lati ---------- */

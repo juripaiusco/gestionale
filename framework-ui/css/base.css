@@ -25,8 +25,8 @@
 .ui-root :where(button) { background: none; border: 0; padding: 0; cursor: pointer; }
 .ui-root :where(table) { border-collapse: collapse; }
 .ui-root ::selection { background: var(--ui-accent-soft); color: var(--ui-fg); }
-/* focus anche negli elementi che il JS appende a <body> (toast, backdrop) se .ui-root sta su un contenitore */
-:is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas) :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
+/* focus anche negli elementi che il JS appende a <body> (toast, backdrop, popup) se .ui-root sta su un contenitore */
+:is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-popover, .ui-popup) :focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 3px; }
 
 /* la topbar fissa non copre l'elemento a fuoco né le ancore */
 :root:has(.ui-topbar.is-sticky) { scroll-padding-top: calc(var(--ui-topbar-h) + 8px); }
@@ -35,7 +35,7 @@
 .ui-root :where(h1, .ui-h1, h2, .ui-h2, h3, .ui-h3, h4, .ui-h4, h5, .ui-h5, h6, .ui-h6) {
   color: var(--ui-fg); font-weight: 300; text-wrap: balance;
 }
-.ui-display { font-size: clamp(44px, 5.4vw, var(--ui-text-3xl)); line-height: 1; font-weight: 300; letter-spacing: var(--ui-track-display); color: var(--ui-fg); }
+.ui-display { font-size: clamp(2.75rem, 5.4vw, var(--ui-text-3xl)); line-height: 1; font-weight: 300; letter-spacing: var(--ui-track-display); color: var(--ui-fg); }
 .ui-root :where(h1), .ui-h1 { font-size: var(--ui-h1-size); line-height: 1.2; letter-spacing: -.035em; }
 .ui-root :where(h2), .ui-h2 { font-size: var(--ui-h2-size); line-height: 1.18; letter-spacing: -.035em; }
 .ui-root :where(h3), .ui-h3 { font-size: var(--ui-h3-size); line-height: 1.25; letter-spacing: var(--ui-track-heading); }
@@ -48,12 +48,12 @@
 .ui-root :where(p, li, .ui-lead) { text-wrap: pretty; }
 
 .ui-lead { font-size: var(--ui-text-md); line-height: 1.6; color: var(--ui-fg-muted); }
-.ui-big  { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.21; font-weight: 300; letter-spacing: -.034em; color: var(--ui-fg); }
+.ui-big  { font-size: clamp(1.625rem, 2.8vw, 2.5rem); line-height: 1.21; font-weight: 300; letter-spacing: -.034em; color: var(--ui-fg); }
 .ui-small, .ui-root small { font-size: var(--ui-text-xs); }
 
 /* etichetta maiuscola spaziata: "PROOF", "KEPT STILL FOR" */
 .ui-label {
-  display: inline-block; font-size: var(--ui-text-2xs); line-height: 13px; font-weight: 600;
+  display: inline-block; font-size: var(--ui-text-2xs); line-height: 1.25; font-weight: 600;
   letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle); white-space: nowrap;
 }
 .ui-num { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
@@ -63,9 +63,9 @@
   font: 600 11px/1 var(--ui-font-mono); color: var(--ui-fg-muted); border-radius: 7px;
   background: var(--ui-bg); box-shadow: var(--ui-raise-xs);
 }
-.ui-link { color: var(--ui-fg); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: gap var(--ui-dur) var(--ui-ease); }
-.ui-link:hover { gap: 14px; }
-.ui-link svg { width: 14px; height: 14px; }
+.ui-link { color: var(--ui-fg); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.ui-link svg { width: 14px; height: 14px; transition: transform var(--ui-dur) var(--ui-ease); }
+.ui-link:hover svg { transform: translateX(3px); }
 .ui-hr { border: 0; border-top: 1px solid var(--ui-line); margin: var(--ui-space-5) 0; }
 
 /* testo inciso (wordmark del footer) */

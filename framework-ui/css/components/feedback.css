@@ -48,9 +48,9 @@
 .ui-toast {
   pointer-events: auto; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 18px; border-radius: var(--ui-radius-pop);
   background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi); font-size: var(--ui-text-sm); color: var(--ui-fg-2);
-  animation: ui-toast-in .5s var(--ui-ease) both;
+  animation: ui-toast-in var(--ui-dur) var(--ui-ease) both;
 }
-.ui-toast.is-leaving { animation: ui-toast-out .35s ease both; }
+.ui-toast.is-leaving { animation: ui-toast-out var(--ui-dur-fast) ease both; }
 .ui-toast-dark { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); box-shadow: var(--ui-shadow-pop); }
 .ui-toast .ui-close { margin-left: auto; flex: none; }
 .ui-toast .ui-btn { flex: none; margin-left: auto; }
@@ -67,7 +67,7 @@
 .ui-progress-bar {
   height: 100%; width: var(--v, 0%); border-radius: inherit; min-width: 6px;
   background: linear-gradient(90deg, var(--ui-track-start), var(--p-c, var(--ui-accent)));
-  transition: width 1.2s var(--ui-ease);
+  transition: width var(--ui-dur-slow) var(--ui-ease);
 }
 .ui-progress-sm { height: 8px; padding: 2px; }
 .ui-progress.is-success { --p-c: var(--ui-success); } .ui-progress.is-warning { --p-c: var(--ui-warning); } .ui-progress.is-danger { --p-c: var(--ui-danger); }

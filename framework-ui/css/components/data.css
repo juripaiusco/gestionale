@@ -20,7 +20,7 @@
 .ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { background: var(--ui-row-selected); color: var(--ui-fg); }
 /* intestazione ordinabile */
 .ui-sort { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.ui-sort::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); opacity: .35; }
+.ui-sort::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); opacity: .65; }
 .ui-sort.is-asc::after { transform: rotate(-135deg) translateY(-1px); opacity: 1; }
 .ui-sort.is-desc::after { opacity: 1; }
 /* tabella dentro una conca */
@@ -108,7 +108,7 @@
 .ui-accordion-item[open] > .ui-accordion-head::after { transform: rotate(45deg); box-shadow: var(--ui-inset-sm); }
 .ui-accordion-body { color: var(--ui-fg-muted); padding-bottom: 22px; }
 /* apertura animata dove il browser lo consente (Chrome 131+, Safari 26+) */
-.ui-accordion-item::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ui-ease), content-visibility .45s allow-discrete; }
+.ui-accordion-item::details-content { block-size: 0; overflow: hidden; transition: block-size var(--ui-dur) var(--ui-ease), content-visibility var(--ui-dur) allow-discrete; }
 .ui-accordion-item[open]::details-content { block-size: auto; }
 
 /* ---------- barre (card Baseline): mini grafico in rilievo ---------- */

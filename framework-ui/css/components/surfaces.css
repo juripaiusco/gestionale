@@ -62,8 +62,8 @@ a.ui-card:hover, .ui-card.is-hoverable:hover { transform: translateY(-2px); }
   display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 12px 4px;
   border-bottom: 1px solid var(--ui-line); color: var(--ui-fg-2);
 }
-a.ui-list-item, .ui-list-item.is-action { transition: background var(--ui-dur), padding var(--ui-dur); border-radius: 0; }
-a.ui-list-item:hover, .ui-list-item.is-action:hover { padding-left: 12px; background: linear-gradient(90deg, var(--ui-row-hover), transparent); }
+a.ui-list-item, .ui-list-item.is-action { transition: background var(--ui-dur), color var(--ui-dur); border-radius: 0; }
+a.ui-list-item:hover, .ui-list-item.is-action:hover { color: var(--ui-fg); background: linear-gradient(90deg, var(--ui-row-hover), transparent); }
 .ui-list-item.is-active { color: var(--ui-fg); font-weight: 500; }
 .ui-list .ui-list-meta, .ui-list-item .ui-list-meta { margin-left: auto; color: var(--ui-fg-subtle); font-size: var(--ui-text-xs); white-space: nowrap; }
 .ui-list-inset { border: 0; border-radius: var(--ui-radius-panel); padding: 6px 18px; box-shadow: var(--ui-inset-field); }

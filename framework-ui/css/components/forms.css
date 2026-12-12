@@ -85,7 +85,7 @@
 .ui-check-box::after {
   content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px;
   border: solid var(--ui-fg); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.4); opacity: 0;
-  transition: transform .2s var(--ui-ease-back), opacity .15s;
+  transition: transform var(--ui-dur-fast) var(--ui-ease-back), opacity var(--ui-dur-fast);
 }
 /* spuntata: resta incassata, il segno è la spunta scura (un solo elemento pieno per area: il bottone primario) */
 .ui-check input:checked + .ui-check-box::after { opacity: 1; transform: rotate(45deg) scale(1); }
@@ -100,16 +100,16 @@
 .ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ui-switch-track {
   position: relative; flex: none; width: var(--s-w); height: var(--s-h); border-radius: var(--ui-radius-pill);
-  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color .2s, box-shadow .2s;
+  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
 }
 .ui-switch-track::after {
   content: ""; position: absolute; top: calc((var(--s-h) - var(--s-k)) / 2); left: calc((var(--s-h) - var(--s-k)) / 2);
   width: var(--s-k); height: var(--s-k); border-radius: 50%;
   background: var(--ui-orb);
   box-shadow: var(--ui-raise-xs);
-  transition: left .22s var(--ui-ease-back);
+  transition: transform var(--ui-dur-fast) var(--ui-ease-back);
 }
-.ui-switch input:checked + .ui-switch-track::after { left: calc(var(--s-w) - var(--s-k) - (var(--s-h) - var(--s-k)) / 2); }
+.ui-switch input:checked + .ui-switch-track::after { transform: translateX(calc(var(--s-w) - var(--s-h))); }
 /* acceso: la pista usa lo schema opposto, quindi diventa la pista spenta dell'altro tema
    (fondo e rientro sono light-dark() e seguono il color-scheme); il pomello (::after)
    torna allo schema della pagina e resta com'è */

@@ -16,7 +16,7 @@
   padding: 0; border: 0; border-radius: var(--ui-radius-lg); background: var(--ui-bg); color: var(--ui-fg-2);
   box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
   display: flex; flex-direction: column; overflow: hidden;
-  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); transition: opacity .3s, transform .4s var(--ui-ease), visibility .3s;
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); transition: opacity var(--ui-dur), transform var(--ui-dur) var(--ui-ease), visibility var(--ui-dur);
 }
 .ui-modal::backdrop { background: var(--ui-backdrop); }
 .ui-modal[open], .ui-modal.is-open { opacity: 1; visibility: visible; transform: none; }
@@ -34,7 +34,7 @@
   position: fixed; z-index: var(--ui-z-modal); top: 12px; bottom: 12px; right: 12px; width: min(440px, calc(100vw - 24px));
   display: flex; flex-direction: column; border-radius: var(--ui-radius-lg); background: var(--ui-bg);
   box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
-  transform: translateX(calc(100% + 24px)); transition: transform .5s var(--ui-ease); visibility: hidden;
+  transform: translateX(calc(100% + 24px)); transition: transform var(--ui-dur) var(--ui-ease); visibility: hidden;
 }
 .ui-offcanvas.is-start { right: auto; left: 12px; transform: translateX(calc(-100% - 24px)); }
 .ui-offcanvas.is-open, .ui-offcanvas[open] { transform: none; visibility: visible; }
