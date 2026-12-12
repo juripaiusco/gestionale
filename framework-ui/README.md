@@ -1,6 +1,6 @@
 # framework-ui
 
-Libreria di componenti in stile "acqua ferma", ricavata dalla landing Lentic: superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Libreria di componenti in stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 
@@ -10,10 +10,10 @@ CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Larave
 framework-ui/
 ├─ css/
 │  ├─ framework-ui.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
-│  ├─ tokens.css              variabili: colori, luce/ombra, tipografia, raggi, spazi, tema scuro
+│  ├─ tokens.css              variabili: colori chiaro/scuro, luce/ombra, tipografia, raggi, spazi, densità
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
-│  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion
+│  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion / forced-colors
 │  └─ components/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
 │     ├─ surfaces.css         rilievo, incasso, dish, orb, card, pannello pillola, list group, acqua
@@ -32,7 +32,9 @@ framework-ui/
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
-Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mostra codice" e c'è il pulsante per il tema scuro.
+Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mostra codice" (HTML e Vue, con "Copia"), l'indice si filtra con la ricerca e dalla barra laterale si cambiano tema e densità.
+
+**Browser**: il tema usa `light-dark()`, quindi servono Chrome/Edge 123, Safari 17.5 o Firefox 120 (2024 in poi).
 
 ## Uso
 
@@ -71,7 +73,7 @@ e in `resources/js/app.js`:
 import '../../../framework-ui/js/framework-ui.js';
 ```
 
-Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `FrameworkUI.init(el)` per tab, drop zone, conteggi e reveal. Dropdown, modal, accordion e toast funzionano per delega e non hanno bisogno di init. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
+Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `FrameworkUI.init(el)` per tab, tooltip, dropdown, drop zone, combobox, date, conteggi e reveal. Modal, offcanvas, accordion e toast funzionano per delega e non hanno bisogno di init; i dropdown aprono anche senza, ma i ruoli ARIA arrivano con `init`. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
 
 ## Componenti Vue
 
@@ -105,14 +107,14 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue
 
 | Gruppo | Componenti |
 |---|---|
-| Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href) · `UiClose` |
-| Form | `UiField` (label, help, error: collega id e aria) · `UiInput` (slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max) · `UiCheckbox` (anche `radio` e array) · `UiSwitch` · `UiRange` · `UiFileDrop` · `UiSegmented` |
+| Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href; con `href` + `disabled` diventa un link non attivabile, in `loading` resta focusabile e ignora i clic) · `UiClose` |
+| Form | `UiField` (label, help, error, `required` con asterisco, `group` per più controlli: collega id, `aria-describedby`, `aria-invalid`) · `UiInput` (size, pill, valid, slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max; una data scritta male mostra l'errore invece di sparire) · `UiCheckbox` (anche `radio` e array, `ariaLabel`) · `UiSwitch` (`ariaLabel`) · `UiRange` · `UiFileDrop` · `UiSegmented` (radiogroup con frecce, `label`) |
 | Superfici | `UiCard` (label, index, caption, art, slot `#foot`) · `UiSecHead` |
-| Feedback | `UiBadge` · `UiChip` · `UiAlert` · `UiToasts` + `useToast()` · `UiProgress` · `UiRing` · `UiSpinner` · `UiSkeleton` · `UiEmpty` · `UiTooltip` |
-| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` + `UiDropdownDivider` |
-| Overlay | `UiModal` (su `<dialog>`) · `UiOffcanvas` |
-| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` · `UiAvatar` |
-| Effetti | `UiWater` (WebGL) · `UiWordFill` · direttiva `v-reveal` |
+| Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` · `UiRing` (`label`) · `UiSpinner` · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
+| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`label`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` + `UiDropdownDivider` |
+| Overlay | `UiModal` e `UiOffcanvas` (entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
+| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` obbligatorie per il nome di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` · `UiAvatar` |
+| Effetti (solo landing) | `UiWater` (WebGL) · `UiWordFill` · direttiva `v-reveal` |
 
 Link con Inertia: `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono SSR-safe: tutto ciò che tocca il browser parte in `onMounted`.
 
@@ -125,54 +127,83 @@ Link con Inertia: `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdown
 | `.form-control .form-select .form-label .form-text` | `.ui-input .ui-select .ui-textarea .ui-form-label .ui-help` |
 | `.input-group` · `.form-check` · `.form-switch` · `.form-range` | `.ui-input-group` · `.ui-check` (+`.ui-check-radio`) · `.ui-switch` (+`-lg`) · `.ui-range` |
 | `.is-invalid .invalid-feedback` | `.is-invalid .is-valid .ui-feedback` |
-| `.btn-group` (toggle) / nav-pills | `.ui-segmented` |
+| `.btn-group` (toggle) / nav-pills | `.ui-segmented` con radio: `<div class="ui-segmented" role="radiogroup" aria-label="…"><input type="radio" id="a"><label for="a">…</label>…</div>` |
 | `.card .card-header/.card-body/.card-footer` | `.ui-card .ui-card-head .ui-card-body .ui-card-art .ui-card-foot .ui-card-caption` |
 | `.list-group` | `.ui-list` (+`.ui-list-inset`) |
 | `.badge` | `.ui-badge` + `-primary -info -success -warning -danger -soft -inset -dot -code` · `.ui-chip` |
 | `.alert` | `.ui-alert` + `-info -success -warning -danger` (+`.ui-alert-solid`) |
-| `.toast` | `FrameworkUI.toast('testo', {variant:'dark'})` |
+| `.toast` | `FrameworkUI.toast('testo', { variant: 'dark', timeout: 5000, action: 'Annulla', onAction() {…} })` |
 | `.progress` · `.spinner-border` · `.placeholder` | `.ui-progress` + `.ui-ring` · `.ui-spinner` + `.ui-drop-loader` · `.ui-skeleton` |
-| `.tooltip` / `.popover` | `data-ui-tip="…"` · `.ui-popover` |
+| `.tooltip` / `.popover` | `data-ui-tip="…"` (`data-ui-tip-pos="bottom"`) · `.ui-popover` + `.ui-popover-title` |
 | `.navbar` | `.ui-topbar` con `.ui-brand .ui-status .ui-menu .ui-vr` |
 | `.nav-tabs` | `.ui-tabs .ui-tab` + `data-ui-tabs` |
 | `.breadcrumb` · `.pagination` | `.ui-breadcrumb` · `.ui-pagination .ui-page` |
 | `.dropdown` | `.ui-dropdown .ui-dropdown-menu .ui-dropdown-item` + `data-ui-toggle="dropdown"` |
-| `.modal` · `.offcanvas` | `.ui-modal` (meglio su `<dialog>`) · `.ui-offcanvas` + `data-ui-toggle` / `data-ui-dismiss` |
+| `.modal` · `.offcanvas` | `<dialog class="ui-modal">` · `<dialog class="ui-offcanvas">` (`.is-start` a sinistra) + `data-ui-toggle` / `data-ui-dismiss`; un `<div>` funziona ancora (ruolo e trappola del focus li mette il JS) |
 | `.accordion` | `.ui-accordion` con `<details class="ui-accordion-item">` + `<summary class="ui-accordion-head">`; stesso `name` = una voce aperta alla volta (nativo, senza JS) |
 | combobox (v6) | `<select data-ui-combobox [multiple] [data-ui-creatable]>` · Vue `UiCombobox` |
 | datepicker (v6) | `<input data-ui-datepicker value="2026-12-24" [min] [max]>` · Vue `UiDatepicker` (v-model ISO) |
 | `.table .table-hover` | `.ui-table .ui-table-hover` (+`-sm`, `-inset`, `.ui-sort`, `.is-num`) |
 | `.container .row .col-md-6` | `.ui-container .ui-row .ui-col-md-6` (+`.ui-bento`, `.ui-stack`, `.ui-cluster`, `.ui-split`) |
 
-Componenti nuovi, presi dalla landing: `.ui-sec-head` (linea + etichette), `.ui-label`, `.ui-display` + `.ui-dim`, `.ui-stats .ui-stat-row .ui-stat-value`, `.ui-kpi`, `.ui-dial` (quadrante ad anelli), `.ui-tiles .ui-tile` (tessere on/off), `.ui-bars .ui-bar` (barre baseline), `.ui-timeline`, `.ui-steps`, `.ui-avatar`, `.ui-empty`, `.ui-pill-panel`, `.ui-logos`, `.ui-engraved`, `.ui-dish`, `.ui-orb`, `.ui-mark`.
+Componenti senza equivalente in Bootstrap: `.ui-sec-head` (linea + etichette), `.ui-label`, `.ui-display` + `.ui-dim`, `.ui-stats .ui-stat-row .ui-stat-value`, `.ui-kpi`, `.ui-dial` (quadrante ad anelli), `.ui-tiles .ui-tile` (tessere on/off), `.ui-bars .ui-bar` (barre baseline), `.ui-timeline`, `.ui-steps`, `.ui-avatar`, `.ui-empty`, `.ui-dish`, `.ui-orb`, `.ui-mark`, `.ui-app` + `.ui-app-menu` (sidebar che diventa pannello sotto i 1024px).
+
+Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`, `.ui-engraved`, `.ui-switch-lg`, `.ui-btn-icon.ui-btn-xl`, `data-ui-wordfill`, `data-ui-water`.
 
 ## Attributi JS
 
 | Attributo | Effetto |
 |---|---|
 | `data-ui-toggle="dropdown"` | apre il `.ui-dropdown` padre (frecce ↑↓, Esc per chiudere) |
-| `data-ui-toggle="modal\|offcanvas"` + `data-ui-target="#id"` | apre il pannello |
+| `data-ui-toggle="modal\|offcanvas"` + `data-ui-target="#id"` | apre il pannello; Esc e il fondo lo chiudono, il focus torna al bottone |
+| `data-ui-toggle="sidebar"` (`data-ui-target` facoltativo) su `.ui-app-menu` | sotto i 1024px apre la `.ui-sidebar` dell'app come pannello |
 | `data-ui-dismiss="modal\|offcanvas\|alert\|toast"` | chiude il contenitore |
-| `data-ui-tabs` su `.ui-tabs` / `.ui-segmented` | tab con `data-ui-target` sui pannelli |
+| `data-ui-tabs` su `.ui-tabs` | tab con `data-ui-target` sui pannelli (frecce, Home/Fine) |
+| `data-ui-tip="…"` | tooltip; il testo diventa la descrizione accessibile del controllo |
 | `select[data-ui-combobox]` (`multiple`, `data-ui-creatable`, `data-ui-placeholder`, `data-meta` sulle option) | ricerca con selezione singola/multipla e valori nuovi; il `<select>` resta nel form ed è sempre aggiornato (evento `ui:create` per i valori nuovi) |
 | `input[data-ui-datepicker]` (`min`, `max` in ISO) | calendario italiano; l'input originale resta nel form con la data ISO, l'utente vede e digita gg/mm/aaaa |
 | `data-ui-pressable` su `.ui-tile` | interruttore (aria-pressed) |
 | `data-ui-count="1380"` (`data-ui-from`, `data-ui-dec`) | conta quando entra in vista, formattato in italiano |
 | `data-ui-reveal` | entra in dissolvenza |
 | `data-ui-wordfill` (`data-ui-dim="8"`) | le parole si colorano scorrendo |
-| `data-ui-theme-toggle` | alterna chiaro/scuro e lo ricorda |
+| `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
 | `data-ui-water="ripple\|liquid"` (`data-cx`, `data-cy`, `data-scale`) | effetto acqua WebGL (`effects.js`) |
 
 API: `FrameworkUI.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.water(canvas, opts)`.
 
 ## Temi
 
-Tutto passa dalle variabili di `tokens.css`. Il tema scuro segue il dispositivo; per forzarlo usa `data-ui-theme="dark"` o `"light"` su `<html>`. Per un brand diverso basta ridefinire `--ui-bg`, `--ui-surface-ink`, `--ui-accent` e le coppie `--ui-*-bg / --ui-*-fg`.
+Tutto passa dalle variabili di `tokens.css`, scritte una volta sola come `light-dark(chiaro, scuro)`. Il tema segue il dispositivo; per forzarlo usa `data-ui-theme="dark"` o `"light"` su `<html>` o su un contenitore. Per un brand diverso basta ridefinire `--ui-bg`, `--ui-surface-ink`, `--ui-accent` e le coppie `--ui-*-bg / --ui-*-fg`.
+
+Token da conoscere oltre a colori e ombre:
+
+| Token | Uso |
+|---|---|
+| `--ui-focus` | contorno di focus (2px) di tutti i controlli |
+| `--ui-field-edge` · `--ui-inset-field` | filo sottile (circa 3:1) e incasso dei campi |
+| `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
+| `--ui-success-solid` · `--ui-danger-solid` · `--ui-on-solid` | fondi pieni dei bottoni `.is-solid` |
+| `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |
+| `--ui-radius-field` · `--ui-radius-pop` · `--ui-radius-panel` | raggi di campi, popup, tabelle e liste |
+| `--ui-control-h(-sm/-lg)` · `--ui-item-h` · `--ui-card-pad` · `--ui-cell-py/px` · `--ui-topbar-h` · `--ui-h1/2/3-size` | misure che cambiano con la densità |
+
+### Densità
+
+`data-ui-density="compact"` su `<html>` (o su un contenitore) porta i controlli a 32/36/44px, le voci di menu a 34px, le righe di tabella a circa 38px, il padding delle card a 20px e i titoli alla scala da applicazione (28/22/18px). È pensata per le schermate di lavoro del gestionale; la densità normale resta il default.
+
+## Accessibilità
+
+- Contrasto WCAG 2.2 AA in chiaro e scuro: testo ≥ 4.5:1, bordi dei campi e indicatori ≥ 3:1.
+- Focus sempre visibile (`--ui-focus`), anche su toast e pannelli appesi al `<body>`.
+- Con il contrasto elevato di Windows (`forced-colors`) campi, card, stati selezionati e tracce restano disegnati con i colori di sistema.
+- Tastiera: frecce, Home/Fine ed Esc su dropdown, tab, segmented, combobox e calendario; Esc dentro un menu non chiude il modal che lo contiene.
+- `prefers-reduced-motion`: niente animazioni decorative; spinner e caricamenti continuano, più lenti.
+- Target di almeno 24px, anche per la rimozione dei chip.
 
 ## Regole di stile
 
 - Profondità con luce e ombra, non con bordi: campi e tracce **incassati**, azioni e card **in rilievo**.
-- Un solo elemento scuro per area: il bottone primario.
+- Un solo elemento scuro per area: il bottone primario. Checkbox spuntate e passi completati restano incassati, con il segno scuro.
 - Colori semantici nel testo o in tinte chiare, mai pieni salvo conferme distruttive (`.is-solid`).
-- Titoli leggeri (300) con tracking negativo; etichette maiuscole 10.5px spaziate; numeri sempre tabulari.
+- Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
