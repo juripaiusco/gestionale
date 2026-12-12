@@ -82,6 +82,7 @@
   --ui-secondary:     light-dark(#57575d, #a3a3aa);
   --ui-accent:        light-dark(#3c4b72, #9fb3df);   /* blu ardesia (numeri, link, focus) */
   --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro dell'acqua */
+  --ui-switch-on:     light-dark(#d4e4fa, #39445c);   /* pista dello switch acceso: più luminosa della superficie */
   --ui-info:          light-dark(#436596, #7f9dc8);
   --ui-success:       light-dark(#396f52, #64ad86);
   --ui-warning:       light-dark(#855d22, #c58f3c);
@@ -153,6 +154,7 @@
   /* ---------- movimento ---------- */
   --ui-ease:      cubic-bezier(.2, .7, .2, 1);
   --ui-ease-io:   cubic-bezier(.6, 0, .2, 1);
+  --ui-ease-back: cubic-bezier(.34, 1.56, .64, 1);   /* leggero rimbalzo all'arrivo (switch, spunte) */
   --ui-dur:       .35s;
   --ui-dur-slow:  .9s;
 }
