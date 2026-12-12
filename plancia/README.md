@@ -208,7 +208,8 @@ Token da conoscere oltre a colori e ombre:
 
 ## Regole di stile
 
-- Profondità con luce e ombra, non con bordi: campi e tracce **incassati**, azioni e card **in rilievo**.
+- Profondità con luce e ombra, non con bordi. Le superfici sono **piatte**: card e contenitori di sezione senza ombra né bordo, separati dallo spazio. Il **rilievo esterno** segnala ciò che chiede attenzione (`.ui-card.is-alert`, `<UiCard alert>`) e le azioni; l'**incasso** va a campi, tracce e contenitori di dati.
+- Niente sfumature su barre e tracce: tinta unita.
 - Un solo elemento scuro per area: il bottone primario. Checkbox spuntate e passi completati restano incassati, con il segno scuro.
 - Colori semantici nel testo o in tinte chiare, mai pieni salvo conferme distruttive (`.is-solid`).
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
