@@ -36,8 +36,8 @@
 }
 
 /* validazione: aggiungi .is-invalid / .is-valid al campo, poi .ui-feedback */
-.ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid, .ui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset); }
-.ui-input.is-valid, .ui-select.is-valid, .ui-textarea.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset); }
+.ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid, .ui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
+.ui-input.is-valid, .ui-select.is-valid, .ui-textarea.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset-field); }
 .ui-feedback { font-size: var(--ui-text-xs); color: var(--ui-danger); }
 .ui-feedback.is-valid { color: var(--ui-success); }
 /* asterisco dei campi obbligatori (decorativo: l'obbligo lo dice required / aria-required) */
@@ -45,7 +45,7 @@
 
 /* gruppo: prefisso/suffisso dentro la stessa conca */
 .ui-input-group { display: flex; align-items: center; height: var(--ui-control-h); border-radius: var(--ui-radius-field); box-shadow: var(--ui-inset-field); background: var(--ui-bg); transition: box-shadow var(--ui-dur); }
-.ui-input-group.is-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset); }
+.ui-input-group.is-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
 .ui-input-group:focus-within { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
 .ui-input-group .ui-input, .ui-input-group .ui-input:focus { box-shadow: none; background: transparent; height: 100%; outline: none; }
 .ui-input-group-text { padding: 0 0 0 18px; color: var(--ui-fg-subtle); font-size: var(--ui-text-sm); white-space: nowrap; display: flex; align-items: center; gap: 8px; }

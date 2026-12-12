@@ -56,7 +56,7 @@
   --ui-inset-lg: inset 9px 11px 20px light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset -9px -10px 20px var(--ui-hi), 0 1px 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
   /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
-  --ui-inset-field:    var(--ui-inset);
+  --ui-inset-field:    var(--ui-inset-sm);
   --ui-inset-field-sm: var(--ui-inset-sm);
   --ui-shadow-ink: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 12px 20px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 3px 6px light-dark(rgba(10, 10, 20, .18), transparent);
   --ui-shadow-ink-press: 0 4px 10px -4px light-dark(rgba(10, 10, 20, .45), rgba(0, 0, 0, .6));
