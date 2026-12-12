@@ -1,6 +1,6 @@
 /* ==========================================================================
-   framework-ui.js — comportamenti dei componenti, senza dipendenze.
-   Tutto si attiva con attributi data-ui-*; chiamare FrameworkUI.init(root)
+   plancia.js — comportamenti dei componenti, senza dipendenze.
+   Tutto si attiva con attributi data-ui-*; chiamare Plancia.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
    data-ui-toggle="dropdown"                 apre/chiude il .ui-dropdown padre (frecce, Home/Fine, Esc)
@@ -18,7 +18,7 @@
    ========================================================================== */
 (function (global) {
   'use strict';
-  if (typeof document === 'undefined' || global.FrameworkUI?.init) return; // SSR o già caricato
+  if (typeof document === 'undefined' || global.Plancia?.init) return; // SSR o già caricato
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let uid = 0; // id univoci per aria-controls / aria-labelledby
@@ -195,7 +195,7 @@
     return h;
   }
   function dismissToast(t) { clearTimeout(t._timer); t.classList.add('is-leaving'); setTimeout(() => t.remove(), 350); }
-  /** FrameworkUI.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
+  /** Plancia.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
       Il timer si ferma con il mouse sopra o il focus dentro. */
   function toast(message, { variant = '', timeout = 5000, html = false, action = '', onAction = null } = {}) {
     const t = document.createElement('div');
@@ -615,5 +615,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.FrameworkUI = Object.assign(global.FrameworkUI || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme });
+  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme });
 })(typeof window !== 'undefined' ? window : globalThis);

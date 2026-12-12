@@ -1,4 +1,4 @@
-# framework-ui
+# Plancia
 
 Libreria di componenti in stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -7,9 +7,9 @@ CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Larave
 ## Struttura
 
 ```
-framework-ui/
+plancia/
 ├─ css/
-│  ├─ framework-ui.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
+│  ├─ plancia.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
 │  ├─ tokens.css              variabili: colori chiaro/scuro, luce/ombra, tipografia, raggi, spazi, densità
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
@@ -24,10 +24,10 @@ framework-ui/
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     └─ overlays.css         backdrop, modal, offcanvas
 ├─ js/
-│  ├─ framework-ui.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
+│  ├─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
 ├─ vue/
-│  ├─ index.js                export di tutti i componenti + plugin app.use(FrameworkUI)
+│  ├─ index.js                export di tutti i componenti + plugin app.use(Plancia)
 │  └─ components/             55 componenti Vue 3 (<script setup>), più useToast, useField, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
@@ -40,12 +40,12 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="framework-ui/css/framework-ui.css">
+<link rel="stylesheet" href="plancia/css/plancia.css">
 
 <body class="ui-root">
   <button class="ui-btn ui-btn-primary">Salva</button>
-  <script src="framework-ui/js/framework-ui.js"></script>
-  <script src="framework-ui/js/effects.js"></script> <!-- solo se usi data-ui-water -->
+  <script src="plancia/js/plancia.js"></script>
+  <script src="plancia/js/effects.js"></script> <!-- solo se usi data-ui-water -->
 </body>
 ```
 
@@ -61,7 +61,7 @@ La cartella è alla radice del repo, fuori da `laravel/`. In `resources/css/app.
 
 ```css
 @layer theme, base, ui, components, utilities;
-@import '../../../framework-ui/css/framework-ui.css';
+@import '../../../plancia/css/plancia.css';
 @import 'tailwindcss';
 ```
 
@@ -70,22 +70,22 @@ La prima riga fissa l'ordine dei layer: il preflight di Tailwind (`base`) sta so
 e in `resources/js/app.js`:
 
 ```js
-import '../../../framework-ui/js/framework-ui.js';
+import '../../../plancia/js/plancia.js';
 ```
 
-Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `FrameworkUI.init(el)` per tab, tooltip, dropdown, drop zone, combobox, date, conteggi e reveal. Modal, offcanvas, accordion e toast funzionano per delega e non hanno bisogno di init; i dropdown aprono anche senza, ma i ruoli ARIA arrivano con `init`. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
+Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `Plancia.init(el)` per tab, tooltip, dropdown, drop zone, combobox, date, conteggi e reveal. Modal, offcanvas, accordion e toast funzionano per delega e non hanno bisogno di init; i dropdown aprono anche senza, ma i ruoli ARIA arrivano con `init`. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
 
 ## Componenti Vue
 
-Stessi componenti, pronti per Vue 3 (nessuna dipendenza oltre a `vue`; Inertia è opzionale). Richiedono comunque il CSS del framework; `framework-ui.js` non serve.
+Stessi componenti, pronti per Vue 3 (nessuna dipendenza oltre a `vue`; Inertia è opzionale). Richiedono comunque il CSS del framework; `plancia.js` non serve.
 
 ```js
 // resources/js/app.js
-import FrameworkUI from '../../../framework-ui/vue/index.js';
-createApp({ render: () => h(App, props) }).use(plugin).use(FrameworkUI).mount(el);
+import Plancia from '../../../plancia/vue/index.js';
+createApp({ render: () => h(App, props) }).use(plugin).use(Plancia).mount(el);
 ```
 
-oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue';`
+oppure import puntuale: `import { UiButton, UiTable } from '…/plancia/vue';`
 
 ```vue
 <UiField label="Ragione sociale" :error="form.errors.ragione_sociale">
@@ -122,7 +122,7 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 
 ## Componenti (equivalenti Bootstrap)
 
-| Bootstrap | framework-ui |
+| Bootstrap | Plancia |
 |---|---|
 | `.btn .btn-primary` / `-secondary` / `-outline-*` / `-link` | `.ui-btn .ui-btn-primary` / `-soft` / `-outline` / `-ghost` / `-link`; semantici `-success -warning -danger -info` (`.is-solid` per i pieni) |
 | `.btn-sm .btn-lg` · `.btn-close` | `.ui-btn-sm .ui-btn-lg .ui-btn-block .ui-btn-icon .ui-btn-xl` · `.ui-close` |
@@ -134,7 +134,7 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 | `.list-group` | `.ui-list` (+`.ui-list-inset`) |
 | `.badge` | `.ui-badge` + `-primary -info -success -warning -danger -soft -inset -dot -code` · `.ui-chip` |
 | `.alert` | `.ui-alert` + `-info -success -warning -danger` (+`.ui-alert-solid`) |
-| `.toast` | `FrameworkUI.toast('testo', { variant: 'dark', timeout: 5000, action: 'Annulla', onAction() {…} })` |
+| `.toast` | `Plancia.toast('testo', { variant: 'dark', timeout: 5000, action: 'Annulla', onAction() {…} })` |
 | `.progress` · `.spinner-border` · `.placeholder` | `.ui-progress` + `.ui-ring` · `.ui-spinner` + `.ui-drop-loader` · `.ui-skeleton` |
 | `.tooltip` / `.popover` | `data-ui-tip="…"` (`data-ui-tip-pos="bottom"`) · `.ui-popover` + `.ui-popover-title` |
 | `.navbar` | `.ui-topbar` con `.ui-brand .ui-status .ui-menu .ui-vr` |
@@ -171,7 +171,7 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
 | `data-ui-water="ripple\|liquid"` (`data-cx`, `data-cy`, `data-scale`) | effetto acqua WebGL (`effects.js`) |
 
-API: `FrameworkUI.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.water(canvas, opts)`.
+API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.water(canvas, opts)`.
 
 ## Temi
 

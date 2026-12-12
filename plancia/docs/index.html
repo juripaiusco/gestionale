@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>framework-ui · documentazione</title>
+<title>Plancia · documentazione</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/framework-ui.css">
+<link rel="stylesheet" href="../css/plancia.css">
 <style>
   /* stili della sola documentazione */
   body { margin: 0; }
@@ -40,7 +40,7 @@
 <body class="ui-root">
 <div class="ui-app">
   <aside class="ui-sidebar doc-sidebar">
-    <a class="ui-brand" href="#top"><span class="ui-mark"></span>framework-ui</a>
+    <a class="ui-brand" href="#top"><span class="ui-mark"></span>Plancia</a>
     <input class="ui-input ui-input-sm" type="search" id="doc-search" placeholder="Cerca un componente (/)" aria-label="Cerca un componente" aria-controls="doc-nav" autocomplete="off">
     <p id="doc-search-empty" class="ui-small ui-muted" hidden aria-live="polite">Nessuna voce trovata.</p>
     <nav class="ui-nav-group" id="doc-nav" aria-label="Sezioni della documentazione"></nav>
@@ -52,7 +52,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">framework-ui · v0.2</span><span class="ui-label">stile acqua ferma</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.2</span><span class="ui-label">stile acqua ferma</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici grigio perla, rilievi morbidi, testo leggero. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -63,11 +63,11 @@
       <h2>Installazione</h2>
       <p class="ui-lead">Un CSS, un JS per i comportamenti e, solo per le landing, un JS per l'acqua WebGL. Nessuna dipendenza, nessuna build.</p>
       <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&amp;display=swap" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="framework-ui/css/framework-ui.css"&gt;
+&lt;link rel="stylesheet" href="plancia/css/plancia.css"&gt;
 
 &lt;body class="ui-root"&gt;  &lt;!-- oppure .ui-root su un singolo contenitore --&gt;
   …
-  &lt;script src="framework-ui/js/framework-ui.js"&gt;&lt;/script&gt;
+  &lt;script src="plancia/js/plancia.js"&gt;&lt;/script&gt;
 &lt;/body&gt;</pre>
       <div class="doc-code-bar"><button class="ui-btn ui-btn-soft ui-btn-sm doc-copy" id="doc-copy-install">Copia</button></div>
       <p class="doc-note ui-mt-4">Il tema usa <span class="ui-mono">light-dark()</span>: servono Chrome/Edge 123, Safari 17.5 o Firefox 120.</p>
@@ -196,7 +196,7 @@
       <h2>Campi</h2>
       <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone dell'acqua.</p>
       <div class="doc-example">
-        <form class="ui-form-grid" onsubmit="FrameworkUI.toast('Esempio inviato.'); return false">
+        <form class="ui-form-grid" onsubmit="Plancia.toast('Esempio inviato.'); return false">
           <label class="ui-field"><span class="ui-form-label">Ragione sociale<span class="ui-required" aria-hidden="true">*</span></span><input class="ui-input" placeholder="Studio Neri S.r.l." required></label>
           <label class="ui-field"><span class="ui-form-label">Codice cliente</span><input class="ui-input is-invalid" value="neri 01" aria-invalid="true" aria-describedby="doc-err-codice"><span class="ui-feedback" id="doc-err-codice">Solo maiuscole e numeri, senza spazi.</span></label>
           <label class="ui-field"><span class="ui-form-label">Tipo contenitore</span><select class="ui-select"><option>PKG · Pacchetto ore</option><option>PRJ · Progetto</option><option>ABB · Abbonamento</option><option>INV · Intervento</option><option>INT · Interno</option><option>MKT · Marketing</option></select></label>
@@ -374,9 +374,9 @@
         <div class="ui-alert ui-alert-warning"><div><span class="ui-alert-title">Da sollecitare</span>Tre fatture scadono questa settimana.</div></div>
         <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
         <div class="ui-btn-group">
-          <button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
-          <button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ FrameworkUI.toast('Registrazione ripristinata.') }})">Toast con azione</button>
-          <button class="ui-btn ui-btn-primary" onclick="FrameworkUI.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
+          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
+          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ Plancia.toast('Registrazione ripristinata.') }})">Toast con azione</button>
+          <button class="ui-btn ui-btn-primary" onclick="Plancia.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
         </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiAlert variant="info" title="Pacchetto quasi esaurito" dismissible&gt;
@@ -669,7 +669,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
   </main>
 </div>
 
-<script src="../js/framework-ui.js"></script>
+<script src="../js/plancia.js"></script>
 <script src="../js/effects.js"></script>
 <script>
   /* sola documentazione: indice e ricerca, ancore, densità, codice HTML/Vue con «Copia» */
@@ -715,8 +715,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     // copia blocco installazione
     document.getElementById('doc-copy-install')?.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(document.getElementById('doc-install-code').textContent); FrameworkUI.toast('Codice copiato.'); }
-      catch (_) { FrameworkUI.toast('Copia non riuscita: seleziona il codice a mano.'); }
+      try { await navigator.clipboard.writeText(document.getElementById('doc-install-code').textContent); Plancia.toast('Codice copiato.'); }
+      catch (_) { Plancia.toast('Copia non riuscita: seleziona il codice a mano.'); }
     });
 
     // voce attiva mentre si scorre
@@ -764,8 +764,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       const copy = document.createElement('button'); copy.className = 'ui-btn ui-btn-soft ui-btn-sm doc-copy'; copy.textContent = 'Copia'; copy.hidden = true;
       copy.onclick = async () => {
         const shown = [...wrap.querySelectorAll('pre')].find((p) => !p.hidden);
-        try { await navigator.clipboard.writeText(shown.textContent); FrameworkUI.toast('Codice copiato.'); }
-        catch (_) { FrameworkUI.toast('Copia non riuscita: seleziona il codice a mano.'); }
+        try { await navigator.clipboard.writeText(shown.textContent); Plancia.toast('Codice copiato.'); }
+        catch (_) { Plancia.toast('Copia non riuscita: seleziona il codice a mano.'); }
       };
       bar.append(copy);
       ex.after(bar, wrap);

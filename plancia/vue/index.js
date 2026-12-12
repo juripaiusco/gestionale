@@ -1,7 +1,7 @@
 /**
- * framework-ui · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
- * Uso puntuale:  import { UiButton, UiCard } from '…/framework-ui/vue';
- * Uso globale:   app.use(FrameworkUI)  → registra tutti i componenti e la direttiva v-reveal.
+ * Plancia · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
+ * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
 import UiAccordion from './components/UiAccordion.vue';
 import UiAccordionItem from './components/UiAccordionItem.vue';

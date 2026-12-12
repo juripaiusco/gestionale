@@ -16,7 +16,7 @@ const canvas = ref(null);
 const water = ref(null);
 
 onMounted(() => {
-    water.value = window.FrameworkUI?.water(canvas.value, { ...props }) ?? null;
+    water.value = window.Plancia?.water(canvas.value, { ...props }) ?? null;
 });
 
 // libera contesto WebGL e osservatori quando il componente sparisce
