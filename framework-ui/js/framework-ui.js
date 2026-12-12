@@ -3,11 +3,12 @@
    Tutto si attiva con attributi data-ui-*; chiamare FrameworkUI.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
-   data-ui-toggle="dropdown"                 apre/chiude il .ui-dropdown padre
+   data-ui-toggle="dropdown"                 apre/chiude il .ui-dropdown padre (frecce, Home/Fine, Esc)
    data-ui-toggle="modal"     data-ui-target="#id"   apre un .ui-modal (<dialog> o div)
    data-ui-toggle="offcanvas" data-ui-target="#id"   apre un .ui-offcanvas
+   data-ui-toggle="sidebar" [data-ui-target]        sotto i 1024px apre la .ui-sidebar come pannello
    data-ui-dismiss="modal|offcanvas|alert|toast"     chiude il contenitore
-   data-ui-tabs (su .ui-tabs / .ui-segmented)       tab con [data-ui-target]
+   data-ui-tabs (su .ui-tabs)                       tab con [data-ui-target] → pannello
    data-ui-count="1380" data-ui-dec="1"             conta all'ingresso in vista
    <select data-ui-combobox [multiple] [data-ui-creatable]>   ricerca + selezione
    <input data-ui-datepicker value="2026-12-24">      calendario italiano (valore ISO)
@@ -20,10 +21,32 @@
   if (typeof document === 'undefined' || global.FrameworkUI?.init) return; // SSR o già caricato
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let uid = 0; // id univoci per aria-controls / aria-labelledby
 
-  /* ---------------- dropdown ---------------- */
-  function closeDropdowns(except) {
-    $$('.ui-dropdown.is-open').forEach((d) => { if (d !== except) { d.classList.remove('is-open'); d.querySelector('[data-ui-toggle="dropdown"]')?.setAttribute('aria-expanded', 'false'); } });
+  /* ---------------- dropdown ----------------
+     Menu di azioni: il trigger ha aria-haspopup/aria-expanded, le voci
+     role="menuitem"; frecce, Home/Fine, Esc (torna al trigger), Tab chiude. */
+  const toggleOf = (d) => d.querySelector('[data-ui-toggle="dropdown"]');
+  function initDropdowns(root) {
+    $$('.ui-dropdown', root).forEach((d) => {
+      if (d._uiDrop) return; d._uiDrop = true;
+      const t = toggleOf(d), menu = d.querySelector('.ui-dropdown-menu');
+      if (t) { t.setAttribute('aria-haspopup', 'menu'); t.setAttribute('aria-expanded', String(d.classList.contains('is-open'))); }
+      if (menu) {
+        menu.setAttribute('role', 'menu');
+        if (t && !menu.hasAttribute('aria-labelledby')) { t.id ||= 'ui-dd-' + (++uid); menu.setAttribute('aria-labelledby', t.id); }
+        $$('.ui-dropdown-item', menu).forEach((i) => { i.setAttribute('role', 'menuitem'); i.tabIndex = -1; });
+      }
+      d.addEventListener('focusout', (e) => { if (d.classList.contains('is-open') && !d.contains(e.relatedTarget)) closeDropdowns(); });
+    });
+  }
+  function closeDropdowns(except, refocus) {
+    $$('.ui-dropdown.is-open').forEach((d) => {
+      if (d === except) return;
+      d.classList.remove('is-open');
+      const t = toggleOf(d); t?.setAttribute('aria-expanded', 'false');
+      if (refocus) t?.focus();
+    });
   }
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-ui-toggle="dropdown"]');
@@ -37,16 +60,25 @@
       return;
     }
     if (!e.target.closest('.ui-dropdown-menu')) closeDropdowns();
-    else if (e.target.closest('.ui-dropdown-item')) closeDropdowns();
+    else if (e.target.closest('.ui-dropdown-item')) closeDropdowns(null, true);
   });
   document.addEventListener('keydown', (e) => {
+    const openDd = document.activeElement?.closest?.('.ui-dropdown.is-open');
     const menu = document.activeElement?.closest?.('.ui-dropdown-menu');
-    if (menu && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+    if (menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
       e.preventDefault();
-      const items = $$('.ui-dropdown-item', menu), i = items.indexOf(document.activeElement);
-      items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+      const items = $$('.ui-dropdown-item:not(:disabled)', menu), i = items.indexOf(document.activeElement);
+      const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+      items[(next + items.length) % items.length]?.focus();
     }
-    if (e.key === 'Escape') { closeDropdowns(); closeOverlay(); }
+    if (e.key !== 'Escape') return;
+    // Esc nasconde il tooltip visibile (WCAG 1.4.13), poi il menu aperto, poi l'overlay
+    const tip = [...document.querySelectorAll('[data-ui-tip]:not([data-ui-tip-hidden])')].find((t) => t.matches(':hover, :focus-within'));
+    if (tip) { e.preventDefault(); e.stopPropagation(); hideTip(tip); return; }
+    // Esc chiude prima il menu aperto, senza chiudere il modal che lo contiene
+    if (openDd) { e.preventDefault(); e.stopPropagation(); closeDropdowns(null, true); return; }
+    const top = stack[stack.length - 1];
+    if (top && top.tagName !== 'DIALOG') { e.preventDefault(); closeOverlay(top); }
   });
 
   /* ---------------- modal & offcanvas ---------------- */
@@ -55,11 +87,23 @@
     if (!backdrop) { backdrop = document.createElement('div'); backdrop.className = 'ui-backdrop'; backdrop.addEventListener('click', () => closeOverlay()); document.body.appendChild(backdrop); }
     return backdrop;
   }
+  // nome accessibile dal titolo interno (.ui-modal-title), se manca
+  function labelOverlay(el) {
+    if (el.hasAttribute('aria-label') || el.hasAttribute('aria-labelledby')) return;
+    const title = el.querySelector('.ui-modal-title');
+    if (title) { title.id ||= 'ui-ov-' + (++uid); el.setAttribute('aria-labelledby', title.id); }
+  }
   function openOverlay(el, opener) {
     if (!el) return;
     el._opener = opener || document.activeElement;
+    labelOverlay(el);
     if (el.tagName === 'DIALOG') { el.showModal(); }
-    else { getBackdrop().classList.add('is-open'); el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); }
+    else {
+      // pannello <div>: semantica di dialog modale, focus intrappolato (vedi keydown Tab)
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      getBackdrop().classList.add('is-open'); el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
+    }
+    if (opener?.dataset?.uiToggle === 'sidebar') opener.setAttribute('aria-expanded', 'true');
     stack.push(el);
     document.documentElement.style.overflow = 'hidden';
     setTimeout(() => el.querySelector('[autofocus], input, select, textarea, button:not(.ui-close)')?.focus(), 60);
@@ -68,6 +112,11 @@
   function closeOverlay(el = stack[stack.length - 1]) {
     if (!el) return;
     if (el.tagName === 'DIALOG') el.close();
+    else if (el.classList.contains('ui-sidebar')) {
+      // la sidebar torna navigazione normale: niente aria-hidden, così resta leggibile sopra i 1024px
+      el.classList.remove('is-open'); el.removeAttribute('role'); el.removeAttribute('aria-modal'); el.removeAttribute('aria-hidden');
+      if (el._opener?.dataset?.uiToggle === 'sidebar') el._opener.setAttribute('aria-expanded', 'false');
+    }
     else { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); }
     stack = stack.filter((x) => x !== el);
     if (!stack.some((x) => x.tagName !== 'DIALOG')) backdrop?.classList.remove('is-open');
@@ -76,8 +125,11 @@
     el.dispatchEvent(new CustomEvent('ui:close'));
   }
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-ui-toggle="modal"], [data-ui-toggle="offcanvas"]');
-    if (t) { e.preventDefault(); openOverlay(document.querySelector(t.dataset.uiTarget), t); return; }
+    const t = e.target.closest('[data-ui-toggle="modal"], [data-ui-toggle="offcanvas"], [data-ui-toggle="sidebar"]');
+    if (t) { e.preventDefault(); openOverlay(document.querySelector(t.dataset.uiTarget || '.ui-app > .ui-sidebar'), t); return; }
+    // sidebar aperta come pannello: un link la chiude
+    const navOpen = e.target.closest('.ui-sidebar.is-open a[href]');
+    if (navOpen) closeOverlay(navOpen.closest('.ui-sidebar'));
     const d = e.target.closest('[data-ui-dismiss]');
     if (d) {
       const kind = d.dataset.uiDismiss;
@@ -87,29 +139,60 @@
       else closeOverlay(box);
     }
   });
-  document.addEventListener('cancel', (e) => { if (e.target.classList?.contains('ui-modal') && !e.target.hasAttribute('data-ui-vue')) { e.preventDefault(); closeOverlay(e.target); } }, true);
-  document.addEventListener('click', (e) => { if (e.target.tagName === 'DIALOG' && e.target.classList.contains('ui-modal') && !e.target.hasAttribute('data-ui-vue')) closeOverlay(e.target); });
+  // trappola del focus per i pannelli <div> (i <dialog> modali lo fanno da soli)
+  const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type=hidden]), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
+  document.addEventListener('keydown', (e) => {
+    const top = stack[stack.length - 1];
+    if (e.key !== 'Tab' || !top || top.tagName === 'DIALOG') return;
+    const f = $$(FOCUSABLE, top).filter((x) => x.offsetParent !== null);
+    if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1];
+    if (!top.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // allargando la finestra oltre i 1024px la sidebar aperta come pannello si chiude
+  matchMedia('(min-width: 1024px)').addEventListener('change', (m) => { if (m.matches) stack.filter((x) => x.classList.contains('ui-sidebar')).forEach((x) => closeOverlay(x)); });
+  // <dialog> modal e offcanvas: Esc e clic sul fondo passano da closeOverlay (focus restituito, stack pulito)
+  const ownDialog = (el) => el?.tagName === 'DIALOG' && el.matches('.ui-modal, .ui-offcanvas') && !el.hasAttribute('data-ui-vue');
+  document.addEventListener('cancel', (e) => { if (ownDialog(e.target)) { e.preventDefault(); closeOverlay(e.target); } }, true);
+  document.addEventListener('click', (e) => { if (ownDialog(e.target)) closeOverlay(e.target); });
 
   /* ---------------- toast ---------------- */
+  // la regione live esiste prima del primo messaggio, così viene annunciato
   function toastHost() {
     let h = document.querySelector('.ui-toasts');
     if (!h) { h = document.createElement('div'); h.className = 'ui-toasts'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); document.body.appendChild(h); }
     return h;
   }
-  function dismissToast(t) { t.classList.add('is-leaving'); setTimeout(() => t.remove(), 350); }
-  /** FrameworkUI.toast('Salvato', {variant:'dark', timeout:4000}) */
-  function toast(message, { variant = '', timeout = 4200, html = false } = {}) {
+  function dismissToast(t) { clearTimeout(t._timer); t.classList.add('is-leaving'); setTimeout(() => t.remove(), 350); }
+  /** FrameworkUI.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
+      Il timer si ferma con il mouse sopra o il focus dentro. */
+  function toast(message, { variant = '', timeout = 5000, html = false, action = '', onAction = null } = {}) {
     const t = document.createElement('div');
     t.className = 'ui-toast' + (variant ? ' ui-toast-' + variant : '');
     const span = document.createElement('span');
     if (html) span.innerHTML = message; else span.textContent = message;
     t.append(span);
+    if (action) {
+      const a = document.createElement('button');
+      a.type = 'button'; a.className = 'ui-btn ui-btn-sm ' + (variant === 'dark' ? 'ui-btn-ghost' : 'ui-btn-soft'); a.textContent = action;
+      a.addEventListener('click', () => { onAction?.(); dismissToast(t); });
+      t.append(a);
+    }
     const x = document.createElement('button');
     x.className = 'ui-close'; x.setAttribute('aria-label', 'Chiudi'); x.dataset.uiDismiss = 'toast';
     x.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
     t.append(x);
     toastHost().append(t);
-    if (timeout) setTimeout(() => t.isConnected && dismissToast(t), timeout);
+    if (timeout) {
+      const arm = () => { clearTimeout(t._timer); t._timer = setTimeout(() => t.isConnected && dismissToast(t), timeout); };
+      const hold = () => clearTimeout(t._timer);
+      t.addEventListener('pointerenter', hold); t.addEventListener('focusin', hold);
+      t.addEventListener('pointerleave', () => { if (!t.contains(document.activeElement)) arm(); });
+      t.addEventListener('focusout', (e) => { if (!t.contains(e.relatedTarget) && !t.matches(':hover')) arm(); });
+      arm();
+    }
     return t;
   }
 
@@ -119,19 +202,26 @@
       if (bar._uiTabs) return; bar._uiTabs = true;
       const tabs = $$('[data-ui-target]', bar);
       bar.setAttribute('role', 'tablist');
+      tabs.forEach((t) => {
+        t.setAttribute('role', 'tab'); t.id ||= 'ui-tab-' + (++uid);
+        const p = document.querySelector(t.dataset.uiTarget);
+        if (p) { p.id ||= 'ui-panel-' + uid; t.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); p.tabIndex = 0; }
+      });
       const select = (tab) => {
         tabs.forEach((t) => {
           const on = t === tab;
-          t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.setAttribute('role', 'tab'); t.tabIndex = on ? 0 : -1;
+          t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
           const p = document.querySelector(t.dataset.uiTarget); if (p) p.hidden = !on;
         });
         bar.dispatchEvent(new CustomEvent('ui:change', { detail: { tab } }));
       };
       tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); select(t); }));
       bar.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         const i = tabs.indexOf(document.activeElement); if (i < 0) return;
-        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); select(n);
+        const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        const n = tabs[(k + tabs.length) % tabs.length]; n.focus(); select(n);
       });
       select(tabs.find((t) => t.classList.contains('is-active')) || tabs[0]);
     });
@@ -154,7 +244,8 @@
       ['dragenter', 'dragover'].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('is-over'); }));
       ['dragleave', 'drop'].forEach((ev) => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('is-over'); }));
       z.addEventListener('drop', (e) => { if (input) { input.files = e.dataTransfer.files; show(input.files); input.dispatchEvent(new Event('change', { bubbles: true })); } });
-      z.addEventListener('click', () => input?.click());
+      // dentro una <label> il clic apre già la scelta file: qui solo per i contenitori <div>
+      z.addEventListener('click', (e) => { if (z.tagName !== 'LABEL' && e.target !== input) input?.click(); });
       input?.addEventListener('change', () => show(input.files));
     });
   }
@@ -180,31 +271,45 @@
   }
   function initObserve(root) { $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => observer().observe(el)); }
 
-  const fills = [];
+  let fills = [];
   function initWordfill(root) {
     $$('[data-ui-wordfill]', root).forEach((el) => {
       if (el._uiFill) return; el._uiFill = true;
       const dim = +(el.dataset.uiDim || 0);
       const words = el.textContent.trim().split(/\s+/);
       el.innerHTML = words.map((w, i) => `<span class="ui-w${i < dim ? ' is-dim' : ''}">${w.replace(/</g, '&lt;')}</span>`).join(' ');
-      fills.push(el); fillWords();
+      fills.push(el); queueFill();
     });
   }
+  // un solo calcolo per frame: prima tutte le letture di layout, poi le scritture
+  let fillQueued = false;
+  function queueFill() { if (!fillQueued && fills.length) { fillQueued = true; requestAnimationFrame(fillWords); } }
   function fillWords() {
-    fills.forEach((el) => {
-      const r = el.getBoundingClientRect(), vh = innerHeight, ws = el.querySelectorAll('.ui-w');
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const n = Math.round(p * ws.length * 1.08);
+    fillQueued = false;
+    fills = fills.filter((el) => el.isConnected);
+    const vh = innerHeight;
+    const lit = fills.map((el) => {
+      const r = el.getBoundingClientRect();
+      return Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+    });
+    fills.forEach((el, k) => {
+      const ws = el.querySelectorAll('.ui-w'), n = Math.round(lit[k] * ws.length * 1.08);
       ws.forEach((w, i) => w.classList.toggle('is-on', i < n));
     });
   }
-  addEventListener('scroll', fillWords, { passive: true });
+  addEventListener('scroll', queueFill, { passive: true });
 
   /* ---------------- tema ---------------- */
   const THEME_KEY = 'ui-theme';
+  // i bottoni data-ui-theme-toggle dicono se il tema scuro è attivo (aria-pressed)
+  function syncThemeToggles() {
+    const dark = (document.documentElement.dataset.uiTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    $$('[data-ui-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+  }
   function setTheme(t) {
     if (t) document.documentElement.dataset.uiTheme = t; else delete document.documentElement.dataset.uiTheme;
     try { t ? localStorage.setItem(THEME_KEY, t) : localStorage.removeItem(THEME_KEY); } catch (_) { /* storage non disponibile */ }
+    syncThemeToggles();
   }
   try { const saved = localStorage.getItem(THEME_KEY); if (saved) document.documentElement.dataset.uiTheme = saved; } catch (_) { /* storage non disponibile */ }
   document.addEventListener('click', (e) => {
@@ -218,7 +323,6 @@
      Il <select> resta nel form (nascosto) e viene tenuto in sincronia. */
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  let uid = 0;
   function initCombobox(root) {
     $$('select[data-ui-combobox]', root).forEach((sel) => {
       if (sel._uiCombo) return; sel._uiCombo = true;
@@ -228,8 +332,12 @@
       box.className = 'ui-combobox' + (multi ? ' is-multiple' : '');
       box.innerHTML = `<div class="ui-combobox-control"><input class="ui-combobox-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}" autocomplete="off" placeholder="${esc(sel.dataset.uiPlaceholder || 'Cerca…')}"><span class="ui-combobox-caret"></span></div><div class="ui-popup"><ul class="ui-listbox" role="listbox" id="${id}"${multi ? ' aria-multiselectable="true"' : ''}></ul></div>`;
       sel.after(box); sel.hidden = true;
-      if (sel.id) { box.querySelector('input').id = sel.id + '-cb'; document.querySelector(`label[for="${sel.id}"]`)?.setAttribute('for', sel.id + '-cb'); }
       const input = box.querySelector('input'), list = box.querySelector('.ui-listbox'), control = box.firstElementChild;
+      // etichetta: <label for="id"> oppure <label> che contiene il select (usa il suo testo .ui-form-label)
+      if (sel.id) { input.id = sel.id + '-cb'; document.querySelector(`label[for="${sel.id}"]`)?.setAttribute('for', input.id); }
+      const wrap = sel.closest('label'), cap = wrap?.querySelector('.ui-form-label, .ui-label');
+      if (cap) { cap.id ||= id + '-label'; input.setAttribute('aria-labelledby', cap.id); list.setAttribute('aria-labelledby', cap.id); }
+      else if (sel.getAttribute('aria-label')) { input.setAttribute('aria-label', sel.getAttribute('aria-label')); list.setAttribute('aria-label', sel.getAttribute('aria-label')); }
       let active = -1, shown = [];
       const opts = () => [...sel.options].filter((o) => o.value !== '');
       const label = (o) => o.textContent.trim();
@@ -265,7 +373,7 @@
         if (items[i]) { input.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
       }
       function open() { if (box.classList.contains('is-open')) return; box.classList.add('is-open'); input.setAttribute('aria-expanded', 'true'); active = 0; render(); }
-      function close() { box.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); if (multi) input.value = ''; renderChips(); }
+      function close() { box.classList.remove('is-open'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); if (multi) input.value = ''; renderChips(); }
       function changed() { sel.dispatchEvent(new Event('change', { bubbles: true })); renderChips(); if (box.classList.contains('is-open')) render(); }
       function pick(i) {
         const li = list.querySelectorAll('.ui-option')[i]; if (!li || li.getAttribute('aria-disabled') === 'true') return;
@@ -289,7 +397,7 @@
         if (e.key === 'ArrowDown') { e.preventDefault(); open(); setActive((active + 1) % Math.max(n, 1)); }
         else if (e.key === 'ArrowUp') { e.preventDefault(); open(); setActive((active - 1 + n) % Math.max(n, 1)); }
         else if (e.key === 'Enter' && box.classList.contains('is-open')) { e.preventDefault(); pick(active); }
-        else if (e.key === 'Escape') { e.stopPropagation(); close(); }
+        else if (e.key === 'Escape' && box.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); close(); }
         else if (e.key === 'Backspace' && multi && !input.value && sel.selectedOptions.length) { const o = [...sel.selectedOptions].pop(); o.selected = false; changed(); }
       });
       sel.addEventListener('change', renderChips);
@@ -302,6 +410,7 @@
      L'input originale resta (nascosto) con la data ISO; l'utente vede gg/mm/aaaa. */
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   const DOW = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
+  const DOW_FULL = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
   const pad2 = (n) => String(n).padStart(2, '0');
   const toISO = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const fromISO = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
@@ -317,24 +426,34 @@
   /** Costruisce il calendario dentro `el`; ritorna { render(viewDate) }. */
   function calendar(el, { get, set, min, max, onClose }) {
     let view = get() || new Date(); let focus = new Date(view);
+    const titleId = 'ui-cal-' + (++uid);
+    el.setAttribute('aria-labelledby', titleId); el.removeAttribute('aria-label');
     const same = (a, b) => a && b && a.toDateString() === b.toDateString();
     function render(keepFocus) {
       const y = view.getFullYear(), m = view.getMonth();
       const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
       const sel = get(), today = new Date();
-      let cells = DOW.map((d) => `<span class="ui-calendar-dow" aria-hidden="true">${d}</span>`).join('');
-      for (let i = 0; i < 42; i++) {
-        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
-        const iso = toISO(d), off = (min && iso < min) || (max && iso > max);
-        const cls = ['ui-day', d.getMonth() !== m && 'is-outside', same(d, today) && 'is-today', (d.getDay() % 6 === 0) && 'is-weekend'].filter(Boolean).join(' ');
-        cells += `<button type="button" class="${cls}" data-iso="${iso}" aria-label="${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}" aria-selected="${!!same(d, sel)}" tabindex="${same(d, focus) ? 0 : -1}"${off ? ' disabled' : ''}>${d.getDate()}</button>`;
+      // griglia ARIA: righe (display: contents) di celle; aria-selected sulla cella, oggi = aria-current
+      let cells = `<div class="ui-calendar-row" role="row">${DOW.map((d, k) => `<span class="ui-calendar-dow" role="columnheader" aria-label="${DOW_FULL[k]}">${d}</span>`).join('')}</div>`;
+      for (let w = 0; w < 6; w++) {
+        cells += '<div class="ui-calendar-row" role="row">';
+        for (let k = 0; k < 7; k++) {
+          const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + k);
+          const iso = toISO(d), off = (min && iso < min) || (max && iso > max);
+          const cls = ['ui-day', d.getMonth() !== m && 'is-outside', same(d, today) && 'is-today', (d.getDay() % 6 === 0) && 'is-weekend'].filter(Boolean).join(' ');
+          cells += `<button type="button" role="gridcell" class="${cls}" data-iso="${iso}" aria-label="${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}" aria-selected="${!!same(d, sel)}"${same(d, today) ? ' aria-current="date"' : ''} tabindex="${same(d, focus) ? 0 : -1}"${off ? ' disabled' : ''}>${d.getDate()}</button>`;
+        }
+        cells += '</div>';
       }
-      el.innerHTML = `<div class="ui-calendar-head"><button type="button" class="ui-calendar-nav" data-nav="-1" aria-label="Mese precedente">${ICON_L}</button><span class="ui-calendar-title" aria-live="polite">${MESI[m]} ${y}</span><button type="button" class="ui-calendar-nav" data-nav="1" aria-label="Mese successivo">${ICON_R}</button></div><div class="ui-calendar-grid" role="grid">${cells}</div><div class="ui-calendar-foot"><button type="button" data-act="today">Oggi</button><button type="button" data-act="clear">Cancella</button></div>`;
-      if (keepFocus) el.querySelector('.ui-day[tabindex="0"]')?.focus();
+      el.innerHTML = `<div class="ui-calendar-head"><button type="button" class="ui-calendar-nav" data-nav="-1" aria-label="Mese precedente">${ICON_L}</button><span class="ui-calendar-title" id="${titleId}" aria-live="polite">${MESI[m]} ${y}</span><button type="button" class="ui-calendar-nav" data-nav="1" aria-label="Mese successivo">${ICON_R}</button></div><div class="ui-calendar-grid" role="grid" aria-labelledby="${titleId}">${cells}</div><div class="ui-calendar-foot"><button type="button" data-act="today">Oggi</button><button type="button" data-act="clear">Cancella</button></div>`;
+      if (keepFocus === true) el.querySelector('.ui-day[tabindex="0"]')?.focus();
+      else if (keepFocus) el.querySelector(keepFocus)?.focus();
     }
+    // tiene il focus dentro min/max: le frecce non finiscono su giorni disabilitati
+    const clamp = (d) => { const iso = toISO(d); return min && iso < min ? fromISO(min) : max && iso > max ? fromISO(max) : d; };
     el.addEventListener('click', (e) => {
       const nav = e.target.closest('[data-nav]'), day = e.target.closest('.ui-day'), act = e.target.closest('[data-act]');
-      if (nav) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.nav, 1); focus = new Date(view); render(); }
+      if (nav) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.nav, 1); focus = new Date(view); render(`[data-nav="${nav.dataset.nav}"]`); }
       if (day) { set(fromISO(day.dataset.iso)); onClose(true); }
       if (act?.dataset.act === 'today') { set(new Date()); onClose(true); }
       if (act?.dataset.act === 'clear') { set(null); onClose(true); }
@@ -346,6 +465,7 @@
       else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); focus = new Date(focus.getFullYear(), focus.getMonth() + (e.key === 'PageUp' ? -1 : 1), focus.getDate()); }
       else if (e.key === 'Escape') { onClose(true); return; }
       else return;
+      focus = clamp(focus);
       view = new Date(focus.getFullYear(), focus.getMonth(), 1); render(true);
     });
     return { render(d, keepFocus) { view = new Date((d || get() || new Date()).getFullYear(), (d || get() || new Date()).getMonth(), 1); focus = d || get() || new Date(); render(keepFocus); } };
@@ -354,25 +474,59 @@
     $$('input[data-ui-datepicker]', root).forEach((src) => {
       if (src._uiDate) return; src._uiDate = true;
       const box = document.createElement('div'); box.className = 'ui-datepicker';
-      box.innerHTML = `<span class="ui-input-group"><input class="ui-input" inputmode="numeric" placeholder="gg/mm/aaaa" autocomplete="off"><button type="button" class="ui-datepicker-toggle" aria-label="Apri calendario" aria-haspopup="dialog" aria-expanded="false">${ICON_CAL}</button></span><div class="ui-popup ui-calendar" role="dialog" aria-label="Scegli una data"></div>`;
+      const hid = 'ui-dp-' + (++uid);
+      box.innerHTML = `<span class="ui-input-group"><input class="ui-input" inputmode="numeric" placeholder="gg/mm/aaaa" autocomplete="off" aria-describedby="${hid}-fmt"><button type="button" class="ui-datepicker-toggle" aria-label="Apri calendario" aria-haspopup="dialog" aria-expanded="false">${ICON_CAL}</button></span><span class="ui-sr-only" id="${hid}-fmt">Formato gg/mm/aaaa</span><span class="ui-feedback" id="${hid}-err" hidden>Data non valida: scrivi gg/mm/aaaa.</span><div class="ui-popup ui-calendar" role="dialog"></div>`;
       src.after(box); src.type = 'hidden';
       const vis = box.querySelector('.ui-input'), btn = box.querySelector('.ui-datepicker-toggle'), pop = box.querySelector('.ui-calendar');
+      const group = box.querySelector('.ui-input-group'), err = box.querySelector('.ui-feedback');
+      const invalid = (on) => {
+        group.classList.toggle('is-invalid', on); err.hidden = !on;
+        if (on) { vis.setAttribute('aria-invalid', 'true'); vis.setAttribute('aria-describedby', `${hid}-fmt ${hid}-err`); }
+        else { vis.removeAttribute('aria-invalid'); vis.setAttribute('aria-describedby', `${hid}-fmt`); }
+      };
       if (src.id) { vis.id = src.id + '-dp'; document.querySelector(`label[for="${src.id}"]`)?.setAttribute('for', vis.id); }
       if (src.required) vis.required = true;
       const get = () => fromISO(src.value);
-      const set = (d) => { src.value = d ? toISO(d) : ''; vis.value = toIT(d); src.dispatchEvent(new Event('change', { bubbles: true })); };
+      const set = (d) => { src.value = d ? toISO(d) : ''; vis.value = toIT(d); invalid(false); src.dispatchEvent(new Event('change', { bubbles: true })); };
       const close = (refocus) => { box.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); if (refocus) vis.focus(); };
+      // Esc dentro il calendario non deve chiudere anche il modal che lo contiene
+      pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); } });
       const cal = calendar(pop, { get, set, min: src.min, max: src.max, onClose: close });
       const open = (focusDay) => { box.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); cal.render(get(), focusDay); };
       vis.value = toIT(get());
       btn.addEventListener('click', () => (box.classList.contains('is-open') ? close() : open(true)));
-      vis.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || (e.altKey && e.key === 'ArrowDown')) { e.preventDefault(); open(true); } if (e.key === 'Escape') close(); if (e.key === 'Enter') { const d = fromIT(vis.value); if (d) { e.preventDefault(); set(d); close(); } } });
-      vis.addEventListener('change', () => { const d = fromIT(vis.value); if (d || !vis.value) set(d); else vis.value = toIT(get()); });
+      vis.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); open(true); }
+        if (e.key === 'Escape' && box.classList.contains('is-open')) { e.preventDefault(); e.stopPropagation(); close(); }
+        if (e.key === 'Enter') { const d = fromIT(vis.value); if (d) { e.preventDefault(); set(d); close(); } }
+      });
+      // data scritta a mano non valida: resta nel campo con un messaggio, non viene annullata in silenzio
+      vis.addEventListener('change', () => { const d = fromIT(vis.value); if (d || !vis.value) set(d); else invalid(true); });
       document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) close(); });
     });
   }
 
-  function init(root = document) { initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); }
+  /* ---------------- tooltip: testo come descrizione accessibile ---------------- */
+  function hideTip(t) {
+    t.setAttribute('data-ui-tip-hidden', '');
+    const show = () => { t.removeAttribute('data-ui-tip-hidden'); t.removeEventListener('mouseleave', show); t.removeEventListener('focusout', show); };
+    t.addEventListener('mouseleave', show); t.addEventListener('focusout', show);
+  }
+  function initTips(root) {
+    $$('[data-ui-tip]', root).forEach((t) => {
+      if (t.dataset.uiTipReady) return;
+      t.dataset.uiTipReady = '1';
+      const target = t.matches(FOCUSABLE) ? t : t.querySelector(FOCUSABLE);
+      if (!target) return;
+      const d = document.createElement('span');
+      d.className = 'ui-sr-only'; d.id = `ui-tip-${++uid}`; d.textContent = t.dataset.uiTip;
+      // fuori dal bersaglio, altrimenti il testo entrerebbe nel suo nome accessibile
+      if (target === t) t.after(d); else t.append(d);
+      target.setAttribute('aria-describedby', [target.getAttribute('aria-describedby'), d.id].filter(Boolean).join(' '));
+    });
+  }
+
+  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
   global.FrameworkUI = Object.assign(global.FrameworkUI || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme });

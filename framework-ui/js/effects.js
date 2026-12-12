@@ -6,7 +6,10 @@
    oppure FrameworkUI.water(canvas, { mode:'ripple', cx:.6, cy:.5, scale:1 }).
    Il canvas disegna il colore di --ui-bg ai bordi, quindi si fonde con la
    pagina. Si mette in pausa fuori dallo schermo e rispetta
-   prefers-reduced-motion. Senza WebGL2 non disegna nulla.
+   prefers-reduced-motion (anche se cambia a pagina aperta). Senza WebGL2,
+   o se il contesto si perde, non disegna nulla e la pagina resta intatta.
+   water() restituisce { drop, set, destroy }: chiama destroy() quando il
+   canvas viene rimosso (in Vue lo fa UiWater).
    "ripple": increspatura in prospettiva ricostruita dai fotogrammi del
    riferimento (anelli che si allargano, una goccia ogni 3 secondi).
    "liquid": superficie vista dall'alto con anelli deformati (pannello CTA).
@@ -76,10 +79,14 @@ void main(){
   o = vec4((uBg + vec3(c))/255., 1.);
 }`;
 
+  // colore di --ui-bg già risolto dal browser (light-dark() compreso) per l'elemento
   function bgColor(el) {
-    const v = getComputedStyle(el).getPropertyValue('--ui-bg').trim() || '#e7e6eb';
-    const c = document.createElement('canvas').getContext('2d'); c.fillStyle = v; c.fillRect(0, 0, 1, 1);
-    const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]];
+    const prev = el.style.color;
+    el.style.color = 'var(--ui-bg, #e7e6eb)';
+    const m = getComputedStyle(el).color.match(/[\d.]+/g) || [231, 230, 235];
+    el.style.color = prev;
+    const srgb = /color\(srgb/.test(getComputedStyle(el).color);
+    return m.slice(0, 3).map((v) => (srgb ? +v * 255 : +v));
   }
 
   function water(canvas, opts = {}) {
@@ -88,12 +95,20 @@ void main(){
     if (!gl) { canvas.classList.add('is-unsupported'); return null; }
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
     const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, mode === 'liquid' ? FS_LIQUID : FS_RIPPLE));
-    gl.linkProgram(pr); gl.useProgram(pr);
+    try {
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, mode === 'liquid' ? FS_LIQUID : FS_RIPPLE));
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    } catch (err) {
+      console.warn('[framework-ui] acqua non disponibile:', err);
+      canvas.classList.add('is-unsupported'); return null;
+    }
+    gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = (n) => gl.getUniformLocation(pr, n);
+    const uloc = {};
+    const U = (n) => (n in uloc ? uloc[n] : (uloc[n] = gl.getUniformLocation(pr, n)));
     if (mode !== 'liquid') {
       const n = K.length / 3, data = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) { data[i * 4] = K[i * 3]; data[i * 4 + 1] = K[i * 3 + 1]; data[i * 4 + 2] = K[i * 3 + 2]; }
@@ -127,17 +142,31 @@ void main(){
       gl.uniform1f(U('uGain'), gain * (1 + 0.35 * b * b));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    layout(); draw(performance.now());
-    new ResizeObserver(() => { layout(); draw(performance.now()); }).observe(canvas);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); draw(performance.now()); });
-    new MutationObserver(() => { layout(); draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui-theme'] });
-    let vis = false, raf = 0;
-    const tick = (now) => { draw(now); if (vis) raf = requestAnimationFrame(tick); };
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(tick); }, { rootMargin: '100px' }).observe(canvas);
-    }
+    let vis = false, raf = 0, lost = false;
+    const redraw = () => { if (!lost) { layout(); draw(performance.now()); } };
+    const tick = (now) => { if (lost) return; draw(now); if (vis && !motion.matches) raf = requestAnimationFrame(tick); };
+    const restart = () => { cancelAnimationFrame(raf); if (vis && !lost && !motion.matches) raf = requestAnimationFrame(tick); else redraw(); };
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    redraw();
+    const ro = new ResizeObserver(redraw); ro.observe(canvas);
+    const mo = new MutationObserver(redraw); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui-theme'] });
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; restart(); }, { rootMargin: '100px' }); io.observe(canvas);
+    scheme.addEventListener('change', redraw);
+    motion.addEventListener('change', restart);
+    // contesto perso (GPU occupata, scheda in background a lungo): il canvas si nasconde senza errori
+    const onLost = (e) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); canvas.classList.remove('is-on'); };
+    canvas.addEventListener('webglcontextlost', onLost);
     canvas.classList.add('is-on');
-    return { canvas, drop() { boostT = performance.now() / 1000; }, set(v) { Object.assign(o, v); layout(); } };
+    const destroy = () => {
+      cancelAnimationFrame(raf); lost = true;
+      ro.disconnect(); mo.disconnect(); io.disconnect();
+      scheme.removeEventListener('change', redraw); motion.removeEventListener('change', restart);
+      canvas.removeEventListener('webglcontextlost', onLost);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      delete canvas._uiWater;
+    };
+    return { canvas, drop() { boostT = performance.now() / 1000; }, set(v) { Object.assign(o, v); redraw(); }, destroy };
   }
 
   function initWater(root = document) {
