@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { useField } from './useField.js';
+import { enterEl, leaveEl } from './useMotion.js';
 
 // Ricerca + selezione singola o multipla, con valori nuovi opzionali.
 // options: stringhe oppure { value, label, meta?, disabled? }.
@@ -193,14 +194,14 @@ const display = computed(() => {
 <template>
     <div ref="root" class="ui-combobox" :class="{ 'is-open': open, 'is-multiple': multiple, 'is-invalid': invalid, 'is-disabled': disabled }">
         <div class="ui-combobox-control" @mousedown.self.prevent="!disabled && (input.focus(), show())">
-            <template v-if="multiple">
+            <TransitionGroup v-if="multiple" :css="false" @enter="(el, done) => enterEl(el, 'x').then(done)" @leave="(el, done) => leaveEl(el, 'x').then(done)">
                 <span v-for="item in selectedItems" :key="item.value" class="ui-chip">
                     {{ item.label }}
                     <button type="button" :disabled="disabled || undefined" :aria-label="`Rimuovi ${item.label}`" @mousedown.prevent @click="remove(item.value)">
                         <svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8" /></svg>
                     </button>
                 </span>
-            </template>
+            </TransitionGroup>
             <input
                 :id="id"
                 ref="input"

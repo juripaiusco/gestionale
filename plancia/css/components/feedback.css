@@ -23,14 +23,15 @@
 .ui-badge-code { font-family: var(--ui-font-mono); font-weight: 500; letter-spacing: 0; }
 
 /* chip rimovibile */
-.ui-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 14px; border-radius: var(--ui-radius-pill); font-size: 13px; background: var(--ui-bg); box-shadow: var(--ui-raise-xs); color: var(--ui-fg-2); }
+.ui-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 14px; border-radius: var(--ui-radius-pill); font-size: 13px; background: var(--ui-bg); box-shadow: var(--ui-m-raise-xs); color: var(--ui-fg-2); transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease); }
 .ui-chip button { width: 24px; height: 24px; margin-right: -4px; border-radius: 50%; display: grid; place-items: center; color: var(--ui-fg-subtle); box-shadow: var(--ui-inset-sm); }
 .ui-chip button svg { width: 9px; height: 9px; }
 
 /* ---------- alert ---------- */
 .ui-alert {
   position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--ui-radius-pop);
-  background: var(--ui-bg); box-shadow: var(--ui-inset-field); color: var(--ui-fg-2); font-size: var(--ui-text-sm); line-height: 1.55;
+  background: var(--ui-bg); box-shadow: var(--ui-m-inset-sm); color: var(--ui-fg-2); font-size: var(--ui-text-sm); line-height: 1.55;
+  transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
 }
 .ui-alert::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--a-c, var(--ui-fg-subtle)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 18%, transparent); }
 .ui-alert-title { display: block; font-weight: 600; color: var(--ui-fg); margin-bottom: 2px; }
@@ -48,9 +49,8 @@
 .ui-toast {
   pointer-events: auto; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 18px; border-radius: var(--ui-radius-pop);
   background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi); font-size: var(--ui-text-sm); color: var(--ui-fg-2);
-  animation: ui-toast-in var(--ui-dur) var(--ui-ease) both;
+  transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease), scale var(--ui-dur) var(--ui-ease);
 }
-.ui-toast.is-leaving { animation: ui-toast-out var(--ui-dur-fast) ease both; }
 .ui-toast-dark { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); box-shadow: var(--ui-shadow-pop); }
 .ui-toast .ui-close { margin-left: auto; flex: none; }
 .ui-toast .ui-btn { flex: none; margin-left: auto; }
@@ -59,8 +59,16 @@
 .ui-toast-dark .ui-btn-ghost:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); box-shadow: none; }
 .ui-toast-dark .ui-close { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); color: var(--ui-fg-on-ink); box-shadow: none; }
 .ui-toast-dark .ui-close:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 20%, transparent); color: var(--ui-fg-on-ink); }
-@keyframes ui-toast-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-@keyframes ui-toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- a filo della pagina: comparsa e uscita ----------
+   .is-flat porta chip, alert e toast al piano della pagina (ombre a distanza zero,
+   trasparenti). Comparsa: lo spazio si apre, poi la superficie sale (o, l'alert,
+   sprofonda nel suo incasso). Uscita: torna a filo, poi lo spazio si chiude.
+   Lo spazio lo apre e chiude plancia.js / useMotion.js. */
+:is(.ui-chip, .ui-alert, .ui-toast).is-flat { opacity: 0; pointer-events: none; transition-duration: var(--ui-dur-fast); transition-timing-function: ease-in; }
+.ui-chip.is-flat, .ui-alert.is-flat { box-shadow: var(--ui-m-flat); }
+.ui-alert-solid.is-flat { box-shadow: none; }
+.ui-toast.is-flat { scale: .98; box-shadow: 0 0 0 0 light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4)), inset 0 0 0 var(--ui-edge-hi); }
 
 /* ---------- progress ---------- */
 .ui-progress { height: 12px; padding: 3px; border-radius: var(--ui-radius-pill); background: var(--ui-bg); box-shadow: var(--ui-inset-sm); overflow: hidden; }

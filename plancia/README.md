@@ -28,7 +28,7 @@ plancia/
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
 ├─ vue/
 │  ├─ index.js                export di tutti i componenti + plugin app.use(Plancia)
-│  └─ components/             55 componenti Vue 3 (<script setup>), più useToast, useField, vReveal
+│  └─ components/             55 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -214,3 +214,5 @@ Token da conoscere oltre a colori e ombre:
 - Colori semantici nel testo o in tinte chiare, mai pieni salvo conferme distruttive (`.is-solid`).
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
+- Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
+- Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).

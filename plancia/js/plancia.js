@@ -23,6 +23,89 @@
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let uid = 0; // id univoci per aria-controls / aria-labelledby
 
+  /* ---------------- comparsa e uscita "a filo della pagina" ----------------
+     Chip, alert e toast. Gemello di vue/components/useMotion.js: se cambi uno, cambia l'altro.
+     Comparsa: lo spazio si apre, poi la superficie lascia .is-flat e sale (o affonda nel
+     suo incasso). Uscita: torna a filo, poi lo spazio si chiude e le vicine scorrono. */
+  const EASE = 'cubic-bezier(.2, .7, .2, 1)', SPACE_MS = 260;
+  const seconds = (el, name) => (parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0) * 1000;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // asse y (alert, toast): l'altezza si apre o si chiude e il contenuto sotto scorre col flusso
+  function spaceFrames(el) {
+    const cs = getComputedStyle(el), parent = el.parentElement ? getComputedStyle(el.parentElement) : null;
+    const gap = parent && /flex|grid/.test(parent.display) ? parseFloat(parent.rowGap) || 0 : 0;
+    const open = { height: el.offsetHeight + 'px', paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, marginTop: cs.marginTop, marginBottom: cs.marginBottom };
+    const shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', marginTop: '0px', marginBottom: '0px' };
+    shut[el.nextElementSibling ? 'marginBottom' : 'marginTop'] = -gap + 'px'; // il gap da togliere sta dopo, o prima se è l'ultimo
+    return { open, shut };
+  }
+  function animateSpace(el, from, to, clipMargin) {
+    const keep = el.style.cssText;
+    // in uscita taglia al bordo (il testo che sfuma non passa sotto le vicine);
+    // in entrata lascia un margine all'ombra che sta crescendo
+    Object.assign(el.style, { overflow: 'hidden', boxSizing: 'border-box', flexShrink: '0' });
+    if (clipMargin) { el.style.overflow = 'clip'; el.style.overflowClipMargin = clipMargin; }
+    return el.animate([from, to], { duration: SPACE_MS, easing: EASE }).finished.then(() => { el.style.cssText = keep; });
+  }
+  // asse x (chip in un campo che va a capo): FLIP delle vicine e dell'altezza del contenitore
+  function flip(els, change) {
+    const parent = els[0].parentElement, sibs = [...parent.children].filter((c) => !els.includes(c));
+    const box = (n) => n.getBoundingClientRect();
+    const before = sibs.map(box), hBefore = box(parent).height;
+    change();
+    const after = sibs.map(box), hAfter = box(parent).height;
+    const runs = [];
+    sibs.forEach((n, k) => {
+      const dx = before[k].left - after[k].left, dy = before[k].top - after[k].top;
+      if ((dx || dy) && after[k].width) runs.push(n.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: SPACE_MS, easing: EASE }).finished);
+    });
+    if (Math.abs(hAfter - hBefore) > .5) runs.push(parent.animate([{ boxSizing: 'border-box', height: hBefore + 'px' }, { boxSizing: 'border-box', height: hAfter + 'px' }], { duration: SPACE_MS, easing: EASE }).finished);
+    return Promise.all(runs);
+  }
+  async function enterEl(el, axis = 'y') {
+    if (reduce()) return;
+    el.classList.add('is-flat');
+    if (axis === 'x') return enterX(el);
+    const { open, shut } = spaceFrames(el);
+    const space = animateSpace(el, shut, open, '24px');
+    await sleep(SPACE_MS * .5); // sale mentre lo spazio finisce di aprirsi
+    if (!el._leaving) el.classList.remove('is-flat'); // chiuso mentre entrava: resta a filo
+    await space;
+  }
+  // le chip aggiunte insieme entrano insieme: le vicine si misurano una volta, prima di tutte
+  const pendingX = new Map();
+  function enterX(el) {
+    const parent = el.parentElement;
+    return new Promise((resolve) => {
+      let batch = pendingX.get(parent);
+      if (!batch) {
+        batch = { els: [], done: [] }; pendingX.set(parent, batch);
+        queueMicrotask(async () => {
+          pendingX.delete(parent);
+          batch.els.forEach((e) => { e.style.display = 'none'; });
+          const space = flip(batch.els, () => batch.els.forEach((e) => { e.style.display = ''; }));
+          await sleep(SPACE_MS * .5);
+          batch.els.forEach((e) => { if (!e._leaving) e.classList.remove('is-flat'); });
+          await space;
+          batch.done.forEach((r) => r());
+        });
+      }
+      batch.els.push(el); batch.done.push(resolve);
+    });
+  }
+  async function leaveEl(el, axis = 'y') {
+    if (el._leaving) return el._leaving;
+    el._leaving = (async () => {
+      if (!reduce()) {
+        el.classList.add('is-flat');
+        if (axis === 'x') { await sleep(seconds(el, '--ui-dur-fast')); await flip([el], () => { el.style.display = 'none'; }); }
+        else { await sleep(seconds(el, '--ui-dur-fast') * .6); const { open, shut } = spaceFrames(el); await animateSpace(el, open, shut); }
+      }
+      el.remove();
+    })();
+    return el._leaving;
+  }
+
   /* ---------------- dropdown ----------------
      Menu di azioni: il trigger ha aria-haspopup/aria-expanded, le voci
      role="menuitem"; frecce, Home/Fine, Esc (torna al trigger), Tab chiude. */
@@ -160,7 +243,7 @@
     if (d) {
       const kind = d.dataset.uiDismiss;
       const box = d.closest({ modal: '.ui-modal', offcanvas: '.ui-offcanvas', alert: '.ui-alert', toast: '.ui-toast' }[kind]);
-      if (kind === 'alert' && box) { box.style.transition = 'opacity .3s'; box.style.opacity = '0'; setTimeout(() => box.remove(), 300); }
+      if (kind === 'alert' && box) leaveEl(box, 'y');
       else if (kind === 'toast' && box) dismissToast(box);
       else closeOverlay(box);
     }
@@ -194,7 +277,7 @@
     if (!h) { h = document.createElement('div'); h.className = 'ui-toasts'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); document.body.appendChild(h); }
     return h;
   }
-  function dismissToast(t) { clearTimeout(t._timer); t.classList.add('is-leaving'); setTimeout(() => t.remove(), 350); }
+  function dismissToast(t) { clearTimeout(t._timer); leaveEl(t, 'y'); }
   /** Plancia.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
       Il timer si ferma con il mouse sopra o il focus dentro. */
   function toast(message, { variant = '', timeout = 5000, html = false, action = '', onAction = null } = {}) {
@@ -215,6 +298,7 @@
     x.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
     t.append(x);
     toastHost().append(t);
+    enterEl(t, 'y');
     if (timeout) {
       const arm = () => { clearTimeout(t._timer); t._timer = setTimeout(() => t.isConnected && dismissToast(t), timeout); };
       const hold = () => clearTimeout(t._timer);
@@ -390,15 +474,23 @@
       let active = -1, shown = [];
       const opts = () => [...sel.options].filter((o) => o.value !== '');
       const label = (o) => o.textContent.trim();
+      // chip per valore: si creano solo quelle nuove e si tolgono solo quelle deselezionate,
+      // così compare (o esce) soltanto l'etichetta che cambia
+      let chipsReady = false;
       function renderChips() {
-        control.querySelectorAll('.ui-chip').forEach((c) => c.remove());
         if (!multi) { const o = sel.selectedOptions[0]; if (document.activeElement !== input) input.value = o && o.value !== '' ? label(o) : ''; return; }
+        const want = new Set([...sel.selectedOptions].map((o) => o.value));
+        const have = new Map($$(':scope > .ui-chip', control).filter((c) => !c._leaving).map((c) => [c.dataset.value, c]));
+        have.forEach((c, v) => { if (!want.has(v)) leaveEl(c, 'x'); });
         [...sel.selectedOptions].forEach((o) => {
-          const c = document.createElement('span'); c.className = 'ui-chip';
+          if (have.has(o.value)) return;
+          const c = document.createElement('span'); c.className = 'ui-chip'; c.dataset.value = o.value;
           c.innerHTML = `${esc(label(o))}<button type="button" aria-label="Rimuovi ${esc(label(o))}"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8"/></svg></button>`;
           c.querySelector('button').onclick = (e) => { e.stopPropagation(); o.selected = false; changed(); };
           control.insertBefore(c, input);
+          if (chipsReady) enterEl(c, 'x');
         });
+        chipsReady = true;
       }
       function render() {
         const q = norm(input.value.trim());

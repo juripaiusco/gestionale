@@ -15,13 +15,8 @@ export function useToast() {
     function dismiss(id) {
         clearTimeout(timers.get(id)?.handle);
         timers.delete(id);
-        const item = state.items.find((t) => t.id === id);
-        if (item) {
-            item.leaving = true;
-            setTimeout(() => {
-                state.items = state.items.filter((t) => t.id !== id);
-            }, 350);
-        }
+        // l'uscita (a filo, poi la pila si ricompatta) la anima <UiToasts> con useMotion.js
+        state.items = state.items.filter((t) => t.id !== id);
     }
 
     function arm(id) {
@@ -47,7 +42,7 @@ export function useToast() {
 
     function toast(message, { variant = '', timeout = 5000, action = '', onAction = null } = {}) {
         const id = ++seq;
-        state.items.push({ id, message, variant, action, onAction, leaving: false });
+        state.items.push({ id, message, variant, action, onAction });
         if (timeout) {
             timers.set(id, { timeout, handle: null });
             arm(id);
