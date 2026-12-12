@@ -88,14 +88,21 @@
   transition: left .22s var(--ui-ease-back);
 }
 .ui-switch input:checked + .ui-switch-track::after { left: calc(var(--s-w) - var(--s-k) - (var(--s-h) - var(--s-k)) / 2); }
-/* acceso: la pista usa lo schema opposto, quindi diventa lo switch spento dell'altro tema
-   (pista, rientro e pomello: tutti i token sono light-dark() e seguono il color-scheme) */
+/* acceso: la pista usa lo schema opposto, quindi diventa la pista spenta dell'altro tema
+   (fondo e rientro sono light-dark() e seguono il color-scheme); il pomello (::after)
+   torna allo schema della pagina e resta com'è */
 .ui-switch input:checked + .ui-switch-track { color-scheme: dark; }
+.ui-switch input:checked + .ui-switch-track::after { color-scheme: light; }
+/* sulla pista dell'altro tema il riflesso chiaro del pomello sembrerebbe un alone: resta solo l'ombra */
+.ui-switch input:checked + .ui-switch-track::after { box-shadow: 3px 4px 7px var(--ui-lo); }
 [data-ui-theme="dark"] .ui-switch input:checked + .ui-switch-track { color-scheme: light; }
+[data-ui-theme="dark"] .ui-switch input:checked + .ui-switch-track::after { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-ui-theme="light"]) .ui-switch input:checked + .ui-switch-track { color-scheme: light; }
+  :root:not([data-ui-theme="light"]) .ui-switch input:checked + .ui-switch-track::after { color-scheme: dark; }
 }
 [data-ui-theme="light"] .ui-switch input:checked + .ui-switch-track { color-scheme: dark; }
+[data-ui-theme="light"] .ui-switch input:checked + .ui-switch-track::after { color-scheme: light; }
 .ui-switch input:focus-visible + .ui-switch-track { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-switch input:disabled ~ * { opacity: .45; }
 .ui-switch-lg { --s-w: 231px; --s-h: 86px; --s-k: 70px; }
