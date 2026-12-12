@@ -9,7 +9,7 @@ defineProps({
 </script>
 
 <template>
-    <nav class="ui-menu">
+    <nav class="ui-menu" :aria-label="label || undefined">
         <ul>
             <li v-for="item in items" :key="item.href + item.label">
                 <component :is="as" :href="item.href" :class="{ 'is-active': item.active }" :aria-current="item.active ? 'page' : undefined">{{ item.label }}</component>

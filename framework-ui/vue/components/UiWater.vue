@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import '../../js/effects.js';
 
 // Superficie d'acqua WebGL2: mode "ripple" (increspatura in prospettiva) o "liquid".
@@ -18,6 +18,9 @@ const water = ref(null);
 onMounted(() => {
     water.value = window.FrameworkUI?.water(canvas.value, { ...props }) ?? null;
 });
+
+// libera contesto WebGL e osservatori quando il componente sparisce
+onBeforeUnmount(() => water.value?.destroy?.());
 
 defineExpose({ drop: () => water.value?.drop() });
 </script>

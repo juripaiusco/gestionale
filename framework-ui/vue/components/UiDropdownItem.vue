@@ -17,6 +17,7 @@ defineEmits(['click']);
         class="ui-dropdown-item"
         :class="{ 'is-danger': danger }"
         role="menuitem"
+        tabindex="-1"
         @click="$emit('click', $event)"
     >
         <slot name="icon" />

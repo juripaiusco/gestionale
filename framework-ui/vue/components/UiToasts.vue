@@ -2,7 +2,19 @@
 import UiClose from './UiClose.vue';
 import { useToast } from './useToast.js';
 
-const { toasts, dismiss } = useToast();
+const { toasts, dismiss, pause, resume, act } = useToast();
+
+function onFocusOut(e, id) {
+    if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(':hover')) {
+        resume(id);
+    }
+}
+
+function onLeave(e, id) {
+    if (!e.currentTarget.contains(document.activeElement)) {
+        resume(id);
+    }
+}
 </script>
 
 <template>
@@ -13,8 +25,13 @@ const { toasts, dismiss } = useToast();
                 :key="t.id"
                 class="ui-toast"
                 :class="[t.variant && `ui-toast-${t.variant}`, { 'is-leaving': t.leaving }]"
+                @pointerenter="pause(t.id)"
+                @pointerleave="onLeave($event, t.id)"
+                @focusin="pause(t.id)"
+                @focusout="onFocusOut($event, t.id)"
             >
                 <span>{{ t.message }}</span>
+                <button v-if="t.action" type="button" class="ui-btn ui-btn-sm" :class="t.variant === 'dark' ? 'ui-btn-ghost' : 'ui-btn-soft'" @click="act(t.id)">{{ t.action }}</button>
                 <UiClose @click="dismiss(t.id)" />
             </div>
         </div>

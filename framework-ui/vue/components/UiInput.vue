@@ -11,12 +11,13 @@ const props = defineProps({
     invalid: { type: Boolean, default: false },
     valid: { type: Boolean, default: false },
     id: { type: String, default: null },
+    required: { type: Boolean, default: false },
 });
 
 defineEmits(['update:modelValue']);
 defineOptions({ inheritAttrs: false });
 
-const { id, invalid, describedBy } = useField(props);
+const { id, invalid, describedBy, required } = useField(props);
 </script>
 
 <template>
@@ -30,6 +31,8 @@ const { id, invalid, describedBy } = useField(props);
             :value="modelValue"
             :aria-invalid="invalid || undefined"
             :aria-describedby="describedBy"
+            :aria-required="required || undefined"
+            :required="$props.required || undefined"
             @input="$emit('update:modelValue', $event.target.value)"
         />
         <span v-if="$slots.suffix" class="ui-input-group-text"><slot name="suffix" /></span>
@@ -44,6 +47,8 @@ const { id, invalid, describedBy } = useField(props);
         :value="modelValue"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
+        :aria-required="required || undefined"
+        :required="$props.required || undefined"
         @input="$emit('update:modelValue', $event.target.value)"
     />
 </template>

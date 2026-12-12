@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { useField } from './useField.js';
 
 // Data con calendario italiano (settimana da lunedì). v-model in formato ISO "2026-12-24",
@@ -11,12 +11,14 @@ const props = defineProps({
     placeholder: { type: String, default: 'gg/mm/aaaa' },
     invalid: { type: Boolean, default: false },
     id: { type: String, default: null },
+    required: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['update:modelValue']);
 
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const DOW = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
+const DOW_FULL = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
 const pad = (n) => String(n).padStart(2, '0');
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fromISO = (s) => {
@@ -33,7 +35,11 @@ function fromIT(s) {
     return d.getMonth() === +m[2] - 1 ? d : null;
 }
 
-const { id, invalid, describedBy } = useField(props);
+const { id, invalid, describedBy, required } = useField(props);
+const uid = `ui-dp-${useId()}`;
+const textError = ref(false); // data scritta a mano non valida
+const hasError = computed(() => invalid.value || textError.value);
+const describe = computed(() => [`${uid}-fmt`, textError.value && `${uid}-err`, describedBy.value].filter(Boolean).join(' '));
 const root = ref(null);
 const grid = ref(null);
 const open = ref(false);
@@ -42,10 +48,12 @@ const focus = ref(fromISO(props.modelValue) || new Date());
 
 watch(() => props.modelValue, (v) => {
     text.value = toIT(fromISO(v));
+    textError.value = false;
 });
 
 const view = computed(() => new Date(focus.value.getFullYear(), focus.value.getMonth(), 1));
 const title = computed(() => `${MESI[view.value.getMonth()]} ${view.value.getFullYear()}`);
+const weeks = computed(() => Array.from({ length: 6 }, (_, w) => days.value.slice(w * 7, w * 7 + 7)));
 const days = computed(() => {
     const first = view.value;
     const start = new Date(first.getFullYear(), first.getMonth(), 1 - ((first.getDay() + 6) % 7));
@@ -99,16 +107,22 @@ function month(dir) {
     focus.value = new Date(focus.value.getFullYear(), focus.value.getMonth() + dir, 1);
 }
 
+// tiene il focus dentro min/max: le frecce non finiscono su giorni disabilitati
+function clamp(d) {
+    const iso = toISO(d);
+    if (props.min && iso < props.min) {
+        return fromISO(props.min);
+    }
+    return props.max && iso > props.max ? fromISO(props.max) : d;
+}
+
 function onGridKey(event) {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
     const f = focus.value;
     if (step) {
-        focus.value = new Date(f.getFullYear(), f.getMonth(), f.getDate() + step);
+        focus.value = clamp(new Date(f.getFullYear(), f.getMonth(), f.getDate() + step));
     } else if (event.key === 'PageUp' || event.key === 'PageDown') {
-        focus.value = new Date(f.getFullYear(), f.getMonth() + (event.key === 'PageUp' ? -1 : 1), f.getDate());
-    } else if (event.key === 'Escape') {
-        close(true);
-        return;
+        focus.value = clamp(new Date(f.getFullYear(), f.getMonth() + (event.key === 'PageUp' ? -1 : 1), f.getDate()));
     } else {
         return;
     }
@@ -123,7 +137,17 @@ function commitText() {
     } else if (!text.value.trim()) {
         emit('update:modelValue', null);
     } else {
-        text.value = toIT(fromISO(props.modelValue));
+        // resta nel campo con un messaggio: niente annullamento silenzioso
+        textError.value = true;
+    }
+}
+
+// Esc chiude il calendario senza chiudere anche il modal che lo contiene
+function onEsc(event) {
+    if (open.value) {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
     }
 }
 
@@ -132,7 +156,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 
 <template>
     <div ref="root" class="ui-datepicker" :class="{ 'is-open': open }">
-        <span class="ui-input-group" :class="{ 'is-invalid': invalid }">
+        <span class="ui-input-group" :class="{ 'is-invalid': hasError }">
             <input
                 :id="id"
                 v-model="text"
@@ -140,41 +164,51 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
                 inputmode="numeric"
                 autocomplete="off"
                 :placeholder="placeholder"
-                :aria-invalid="invalid || undefined"
-                :aria-describedby="describedBy"
+                :aria-invalid="hasError || undefined"
+                :aria-describedby="describe"
+                :aria-required="required || undefined"
+                :required="$props.required || undefined"
                 @change="commitText"
                 @keydown.down.prevent="show(true)"
-                @keydown.esc="close()"
+                @keydown.esc="onEsc"
                 @keydown.enter.prevent="commitText"
             />
             <button type="button" class="ui-datepicker-toggle" aria-label="Apri calendario" aria-haspopup="dialog" :aria-expanded="open" @click="open ? close() : show(true)">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="3.5" width="11" height="10" rx="2.5" /><path d="M2.5 7h11M5.5 2v3M10.5 2v3" /></svg>
             </button>
         </span>
-        <div class="ui-popup ui-calendar" role="dialog" aria-label="Scegli una data" @keydown.esc="close(true)">
+        <span :id="`${uid}-fmt`" class="ui-sr-only">Formato gg/mm/aaaa</span>
+        <span v-if="textError" :id="`${uid}-err`" class="ui-feedback">Data non valida: scrivi gg/mm/aaaa.</span>
+        <div class="ui-popup ui-calendar" role="dialog" :aria-labelledby="`${uid}-title`" @keydown.esc="onEsc">
             <div class="ui-calendar-head">
                 <button type="button" class="ui-calendar-nav" aria-label="Mese precedente" @click="month(-1)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
                 </button>
-                <span class="ui-calendar-title" aria-live="polite">{{ title }}</span>
+                <span :id="`${uid}-title`" class="ui-calendar-title" aria-live="polite">{{ title }}</span>
                 <button type="button" class="ui-calendar-nav" aria-label="Mese successivo" @click="month(1)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
                 </button>
             </div>
-            <div ref="grid" class="ui-calendar-grid" role="grid" @keydown="onGridKey">
-                <span v-for="d in DOW" :key="d" class="ui-calendar-dow" aria-hidden="true">{{ d }}</span>
-                <button
-                    v-for="d in days"
-                    :key="d.iso"
-                    type="button"
-                    class="ui-day"
-                    :class="{ 'is-outside': d.outside, 'is-today': d.today, 'is-weekend': d.weekend }"
-                    :aria-label="d.label"
-                    :aria-selected="d.selected"
-                    :tabindex="d.focus ? 0 : -1"
-                    :disabled="d.disabled"
-                    @click="choose(fromISO(d.iso))"
-                >{{ d.day }}</button>
+            <div ref="grid" class="ui-calendar-grid" role="grid" :aria-labelledby="`${uid}-title`" @keydown="onGridKey">
+                <div class="ui-calendar-row" role="row">
+                    <span v-for="(d, k) in DOW" :key="d" class="ui-calendar-dow" role="columnheader" :aria-label="DOW_FULL[k]">{{ d }}</span>
+                </div>
+                <div v-for="(week, w) in weeks" :key="w" class="ui-calendar-row" role="row">
+                    <button
+                        v-for="d in week"
+                        :key="d.iso"
+                        type="button"
+                        role="gridcell"
+                        class="ui-day"
+                        :class="{ 'is-outside': d.outside, 'is-today': d.today, 'is-weekend': d.weekend }"
+                        :aria-label="d.label"
+                        :aria-selected="d.selected"
+                        :aria-current="d.today ? 'date' : undefined"
+                        :tabindex="d.focus ? 0 : -1"
+                        :disabled="d.disabled"
+                        @click="choose(fromISO(d.iso))"
+                    >{{ d.day }}</button>
+                </div>
             </div>
             <div class="ui-calendar-foot">
                 <button type="button" @click="choose(new Date())">Oggi</button>

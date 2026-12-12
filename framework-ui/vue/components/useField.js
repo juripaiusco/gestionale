@@ -1,8 +1,9 @@
 import { computed, inject } from 'vue';
 
 /**
- * Collega un controllo al UiField che lo contiene (id, stato di errore, aria-describedby).
- * @param {{ id?: string|null, invalid?: boolean }} props
+ * Collega un controllo al UiField che lo contiene (id, errore, aria-describedby, obbligatorio).
+ * aria-describedby c'è solo quando il campo ha davvero un aiuto o un errore.
+ * @param {{ id?: string|null, invalid?: boolean, required?: boolean }} props
  */
 export function useField(props) {
     const field = inject('uiField', null);
@@ -10,6 +11,7 @@ export function useField(props) {
     return {
         id: computed(() => props.id || field?.id || undefined),
         invalid: computed(() => props.invalid || !!field?.hasError()),
-        describedBy: computed(() => field?.describedBy),
+        describedBy: computed(() => field?.describedBy?.()),
+        required: computed(() => !!props.required || !!field?.required?.()),
     };
 }

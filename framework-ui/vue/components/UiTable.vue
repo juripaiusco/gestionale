@@ -1,7 +1,10 @@
 <script setup>
+import { computed, getCurrentInstance } from 'vue';
+
 // Tabella dati. columns: [{ key, label, num?, sortable?, strong? }].
 // Ordinamento controllato: v-model:sort="{ key: 'ore', dir: 'asc' }" (il server ordina).
 // Celle personalizzate: <template #cell-stato="{ row }">…</template>
+// Con @row-click le righe diventano raggiungibili da tastiera (Tab, Invio, Spazio).
 const props = defineProps({
     columns: { type: Array, required: true },
     rows: { type: Array, default: () => [] },
@@ -15,6 +18,15 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:sort', 'row-click']);
+const instance = getCurrentInstance();
+const clickable = computed(() => Boolean(instance?.vnode.props?.onRowClick));
+
+function onRowKey(e, row) {
+    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        emit('row-click', row);
+    }
+}
 
 function toggleSort(col) {
     const dir = props.sort?.key === col.key && props.sort.dir === 'asc' ? 'desc' : 'asc';
@@ -42,7 +54,9 @@ function sortClass(col) {
                     v-for="row in rows"
                     :key="row[rowKey]"
                     :class="{ 'is-selected': selected !== null && row[rowKey] === selected }"
+                    :tabindex="clickable ? 0 : undefined"
                     @click="emit('row-click', row)"
+                    @keydown="clickable && onRowKey($event, row)"
                 >
                     <td v-for="col in columns" :key="col.key" :class="{ 'is-num': col.num, 'is-strong': col.strong }">
                         <slot :name="`cell-${col.key}`" :row="row" :value="row[col.key]">{{ row[col.key] }}</slot>

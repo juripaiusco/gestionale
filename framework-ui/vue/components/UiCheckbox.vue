@@ -6,6 +6,7 @@ const props = defineProps({
     radio: { type: Boolean, default: false },
     name: { type: String, default: null },
     disabled: { type: Boolean, default: false },
+    ariaLabel: { type: String, default: null },
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -35,7 +36,7 @@ function onChange(event) {
 
 <template>
     <label class="ui-check" :class="{ 'ui-check-radio': radio }">
-        <input :type="radio ? 'radio' : 'checkbox'" :name="name" :checked="isChecked()" :disabled="disabled" @change="onChange" />
+        <input :type="radio ? 'radio' : 'checkbox'" :name="name" :checked="isChecked()" :disabled="disabled" :aria-label="ariaLabel" @change="onChange" />
         <span class="ui-check-box" />
         <slot />
     </label>

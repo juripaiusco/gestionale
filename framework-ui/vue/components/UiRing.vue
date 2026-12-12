@@ -8,6 +8,7 @@ const props = defineProps({
     size: { type: Number, default: 120 },
     thickness: { type: Number, default: 12 },
     color: { type: String, default: null }, // es. 'var(--ui-warning)'
+    label: { type: String, default: 'Avanzamento' }, // nome letto dagli screen reader
 });
 
 const percent = computed(() => Math.max(0, Math.min(100, (props.value / props.max) * 100)));
@@ -20,7 +21,7 @@ const style = computed(() => ({
 </script>
 
 <template>
-    <div class="ui-ring" :style="style" role="progressbar" :aria-valuenow="value" aria-valuemin="0" :aria-valuemax="max">
+    <div class="ui-ring" :style="style" role="progressbar" :aria-label="label" :aria-valuenow="value" aria-valuemin="0" :aria-valuemax="max">
         <b :style="{ fontSize: `${Math.round(size * 0.2)}px` }"><slot>{{ Math.round(percent) }}%</slot></b>
     </div>
 </template>

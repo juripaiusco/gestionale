@@ -10,11 +10,12 @@ const props = defineProps({
     size: { type: String, default: null },
     invalid: { type: Boolean, default: false },
     id: { type: String, default: null },
+    required: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['update:modelValue']);
 
-const { id, invalid, describedBy } = useField(props);
+const { id, invalid, describedBy, required } = useField(props);
 const items = computed(() => props.options.map((o) => (typeof o === 'object' ? o : { value: o, label: o })));
 
 function onChange(event) {
@@ -30,6 +31,8 @@ function onChange(event) {
         :class="[size && `ui-input-${size}`, { 'is-invalid': invalid }]"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
+        :aria-required="required || undefined"
+        :required="$props.required || undefined"
         @change="onChange"
     >
         <option v-if="placeholder" value="" disabled :selected="modelValue === null || modelValue === ''">{{ placeholder }}</option>

@@ -4,9 +4,11 @@ import UiClose from './UiClose.vue';
 
 // Finestra modale su <dialog> nativo (focus, Esc e backdrop gestiti dal browser).
 // <UiModal v-model="aperta" title="Chiudere il pacchetto?"> … <template #foot>…</template></UiModal>
+// Senza title (testata nello slot #head) passa aria-label: il dialog deve avere un nome.
 const props = defineProps({
     modelValue: { type: Boolean, default: false },
     title: { type: String, default: null },
+    ariaLabel: { type: String, default: null },
     size: { type: String, default: null }, // sm | lg
     closeOnBackdrop: { type: Boolean, default: true },
 });
@@ -53,6 +55,7 @@ onBeforeUnmount(() => dialog.value?.open && dialog.value.close());
             class="ui-modal ui-root"
             :class="size && `ui-modal-${size}`"
             :aria-labelledby="title ? titleId : undefined"
+            :aria-label="title ? undefined : ariaLabel"
             @cancel.prevent="close"
             @click="onBackdrop"
         >

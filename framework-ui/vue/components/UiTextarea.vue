@@ -6,11 +6,12 @@ const props = defineProps({
     rows: { type: Number, default: 4 },
     invalid: { type: Boolean, default: false },
     id: { type: String, default: null },
+    required: { type: Boolean, default: false },
 });
 
 defineEmits(['update:modelValue']);
 
-const { id, invalid, describedBy } = useField(props);
+const { id, invalid, describedBy, required } = useField(props);
 </script>
 
 <template>
@@ -22,6 +23,8 @@ const { id, invalid, describedBy } = useField(props);
         :value="modelValue"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
+        :aria-required="required || undefined"
+        :required="$props.required || undefined"
         @input="$emit('update:modelValue', $event.target.value)"
     />
 </template>

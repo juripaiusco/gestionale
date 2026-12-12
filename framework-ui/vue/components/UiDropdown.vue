@@ -1,13 +1,29 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 
 // Menu a tendina. Slot #trigger riceve { toggle, open }; slot default con UiDropdownItem.
 // <UiDropdown align="end"><template #trigger="{ toggle }"><UiButton variant="soft" @click="toggle">Azioni</UiButton></template> … </UiDropdown>
+// Il trigger riceve da solo aria-haspopup, aria-expanded e aria-controls.
+// Tastiera: frecce, Home/Fine, Esc (torna al trigger), Tab chiude.
 defineProps({ align: { type: String, default: 'start' } });
 
 const open = ref(false);
 const root = ref(null);
 const menu = ref(null);
+const menuId = `ui-dd-${useId()}`;
+
+const items = () => [...(menu.value?.querySelectorAll('.ui-dropdown-item:not(:disabled)') ?? [])];
+const trigger = () => root.value?.querySelector('button, a[href], [tabindex]:not([tabindex="-1"])');
+
+function syncTrigger() {
+    const t = trigger();
+    if (!t || menu.value?.contains(t)) {
+        return;
+    }
+    t.setAttribute('aria-haspopup', 'menu');
+    t.setAttribute('aria-expanded', String(open.value));
+    t.setAttribute('aria-controls', menuId);
+}
 
 function onOutside(event) {
     if (!root.value?.contains(event.target)) {
@@ -15,42 +31,58 @@ function onOutside(event) {
     }
 }
 
-function close() {
+function close(refocus = false) {
+    const wasOpen = open.value;
     open.value = false;
     document.removeEventListener('pointerdown', onOutside);
+    if (wasOpen && refocus === true) {
+        trigger()?.focus();
+    }
 }
 
 async function toggle() {
-    open.value = !open.value;
     if (open.value) {
-        document.addEventListener('pointerdown', onOutside);
-        await nextTick();
-        menu.value?.querySelector('.ui-dropdown-item')?.focus({ preventScroll: true });
-    } else {
         close();
+        return;
     }
+    open.value = true;
+    document.addEventListener('pointerdown', onOutside);
+    await nextTick();
+    items()[0]?.focus({ preventScroll: true });
 }
 
 function onKey(event) {
-    const items = [...(menu.value?.querySelectorAll('.ui-dropdown-item') ?? [])];
-    const i = items.indexOf(document.activeElement);
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    const list = items();
+    const i = list.indexOf(document.activeElement);
+    const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[event.key];
+    if (open.value && next !== undefined && list.length) {
         event.preventDefault();
-        items[(i + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus();
+        list[(next + list.length) % list.length].focus();
     }
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && open.value) {
+        // non far chiudere anche il modal che contiene il menu
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+    }
+}
+
+function onFocusOut(event) {
+    if (open.value && !root.value?.contains(event.relatedTarget)) {
         close();
     }
 }
 
-onBeforeUnmount(close);
+watch(open, syncTrigger, { flush: 'post' });
+onMounted(syncTrigger);
+onBeforeUnmount(() => close());
 defineExpose({ close, toggle });
 </script>
 
 <template>
-    <div ref="root" class="ui-dropdown" :class="{ 'is-open': open }" @keydown="onKey">
+    <div ref="root" class="ui-dropdown" :class="{ 'is-open': open }" @keydown="onKey" @focusout="onFocusOut">
         <slot name="trigger" :toggle="toggle" :open="open" />
-        <div ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" @click="close">
+        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" @click="close(true)">
             <slot :close="close" />
         </div>
     </div>

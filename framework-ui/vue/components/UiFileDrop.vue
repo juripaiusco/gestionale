@@ -30,14 +30,14 @@ function onDrop(event) {
         :class="{ 'is-over': over }"
         role="button"
         tabindex="0"
-        @click="input.click()"
+        @click="$event.target !== input && input.click()"
         @keydown.enter.space.prevent="input.click()"
         @dragenter.prevent="over = true"
         @dragover.prevent="over = true"
         @dragleave.prevent="over = false"
         @drop.prevent="onDrop"
     >
-        <input ref="input" type="file" :accept="accept" :multiple="multiple" @change="pick($event.target.files)" />
+        <input ref="input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" @change="pick($event.target.files)" />
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
         <span>{{ text }} <b>{{ action }}</b></span>
         <span v-if="modelValue.length" class="ui-help">{{ modelValue.map((f) => f.name).join(', ') }}</span>

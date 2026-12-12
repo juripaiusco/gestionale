@@ -15,11 +15,12 @@ const props = defineProps({
     empty: { type: String, default: 'Nessun risultato' },
     invalid: { type: Boolean, default: false },
     id: { type: String, default: null },
+    required: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['update:modelValue', 'create', 'search']);
 
-const { id, invalid, describedBy } = useField(props);
+const { id, invalid, describedBy, required } = useField(props);
 const listId = `ui-cb-${useId()}`;
 const input = ref(null);
 const list = ref(null);
@@ -110,7 +111,10 @@ function onKey(event) {
     } else if (event.key === 'Enter' && open.value) {
         event.preventDefault();
         pick(rows.value[active.value]);
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && open.value) {
+        // chiude la lista senza chiudere anche il modal che la contiene
+        event.preventDefault();
+        event.stopPropagation();
         hide();
     } else if (event.key === 'Backspace' && props.multiple && !query.value && selected.value.length) {
         remove(selected.value[selected.value.length - 1]);
@@ -157,6 +161,7 @@ const display = computed(() => {
                 :aria-activedescendant="open && rows.length ? `${listId}-${active}` : undefined"
                 :aria-invalid="invalid || undefined"
                 :aria-describedby="describedBy"
+                :aria-required="required || undefined"
                 :placeholder="multiple && selected.length ? '' : placeholder"
                 :value="display"
                 @focus="show"
