@@ -35,11 +35,13 @@
 
 .ui-select {
   padding-right: 44px; cursor: pointer;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--ui-fg-subtle) 50%),
-    linear-gradient(135deg, var(--ui-fg-subtle) 50%, transparent 50%);
-  background-position: right 21px center, right 16px center;
-  background-size: 5px 5px, 5px 5px;
+  /* freccia a tratto come il caret della combobox (V 9 × 4,5px), disegnata con due
+     gradienti perché segua il tema: un'immagine SVG non può usare light-dark() */
+  --sel-c: var(--ui-fg-subtle);
+  --sel-line: transparent calc(50% - 1px), var(--sel-c) calc(50% - .4px) calc(50% + .4px), transparent calc(50% + 1px);
+  background-image: linear-gradient(45deg, var(--sel-line)), linear-gradient(135deg, var(--sel-line));
+  background-position: right 23.5px center, right 19.5px center;
+  background-size: 4.5px 4.5px;
   background-repeat: no-repeat;
 }
 
