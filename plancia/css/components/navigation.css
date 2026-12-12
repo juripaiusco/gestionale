@@ -9,11 +9,11 @@
   position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--ui-bg);
   box-shadow: var(--ui-raise-sm);
 }
-.ui-mark::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; box-shadow: var(--ui-inset-sm), inset 3px 3px 6px var(--ui-lo-soft); }
+.ui-mark::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; box-shadow: var(--ui-inset-sm), inset calc(3px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-lo-soft); }
 .ui-mark::after {
   content: ""; position: absolute; left: 14px; top: 13px; width: 16px; height: 16px; border-radius: 50%;
   border: 2.5px solid var(--ui-mark-arc); border-right-color: transparent; border-bottom-color: var(--ui-mark-arc-soft);
-  transform: rotate(-15deg); box-shadow: -1px -1px 2px var(--ui-lo-soft);
+  transform: rotate(-15deg); box-shadow: calc(-1px * var(--ui-depth)) calc(-1px * var(--ui-depth)) calc(2px * var(--ui-depth)) var(--ui-lo-soft);
 }
 .ui-mark-sm { width: 32px; height: 32px; }
 .ui-mark-sm::before { inset: 5px; } .ui-mark-sm::after { left: 10px; top: 9px; width: 12px; height: 12px; border-width: 2px; }

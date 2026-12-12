@@ -171,7 +171,7 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
 | `data-ui-water="ripple\|liquid"` (`data-cx`, `data-cy`, `data-scale`) | effetto acqua WebGL (`effects.js`) |
 
-API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.water(canvas, opts)`.
+API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.wake()` (riproduce il risveglio), `.water(canvas, opts)`.
 
 ## Temi
 
@@ -189,6 +189,7 @@ Token da conoscere oltre a colori e ombre:
 | `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |
 | `--ui-radius-field` · `--ui-radius-pop` · `--ui-radius-panel` | raggi di campi, popup, tabelle e liste |
 | `--ui-z-sticky` … `--ui-z-toast` | scala livelli z-index centralizzata (da 20 a 1080) |
+| `--ui-depth` · `--ui-depth-alert` | profondità (0 piatto, 1 pieno) che moltiplica la geometria di tutte le ombre; animate dal risveglio. `--ui-raise-lg-alert` è il rilievo delle card in allarme |
 | `--ui-dur-fast` · `--ui-dur` · `--ui-dur-slow` | durate delle transizioni (0.18s / 0.35s / 0.9s) |
 | `--ui-control-h(-sm/-lg)` · `--ui-item-h` · `--ui-card-pad` · `--ui-cell-py/px` · `--ui-topbar-h` · `--ui-h1/2/3-size` | misure che cambiano con la densità (scala tipografica in `rem` per zoom 200%) |
 
@@ -203,7 +204,7 @@ Token da conoscere oltre a colori e ombre:
 - Focus sempre visibile (`--ui-focus`), anche su toast e pannelli appesi al `<body>`.
 - Con il contrasto elevato di Windows (`forced-colors`) campi, card, stati selezionati e tracce restano disegnati con i colori di sistema.
 - Tastiera: frecce, Home/Fine ed Esc su dropdown, tab, segmented, combobox e calendario; Esc dentro un menu non chiude il modal che lo contiene.
-- `prefers-reduced-motion`: niente animazioni decorative; spinner e caricamenti continuano, più lenti.
+- `prefers-reduced-motion`: niente animazioni decorative né risveglio (rilievi pieni dal primo frame); spinner e caricamenti continuano, più lenti.
 - Target di almeno 24px, anche per la rimozione dei chip.
 
 ## Regole di stile
@@ -215,4 +216,5 @@ Token da conoscere oltre a colori e ombre:
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
+- **Risveglio**: all'apertura del documento la pagina parte tutta piatta; dopo 0,15 s incassi e rilievi prendono forma (0,45 s), poi le card in allarme si staccano dal piano (0,65 s, da 0,6 s), così l'occhio finisce sul dato che chiede attenzione. È solo CSS (`ui-wake` su `:root`, `tokens.css`), gira una volta per caricamento (non a ogni visita Inertia) e intanto le transizioni dei componenti sono ferme (`.ui-waking`, messa da `plancia.js` o dal plugin Vue). `<html data-ui-wake="off">` lo spegne. Le ombre nuove vanno scritte con la geometria moltiplicata per `var(--ui-depth)` (o `--ui-depth-alert` per ciò che è in allarme), altrimenti restano fuori dal risveglio.
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).

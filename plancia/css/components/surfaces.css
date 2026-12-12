@@ -18,7 +18,7 @@
 .ui-orb {
   display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%;
   background: var(--ui-orb);
-  box-shadow: -2px -2px 5px var(--ui-hi), 3px 5px 8px var(--ui-lo);
+  box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo);
 }
 
 /* ---------- card ---------- */
@@ -33,7 +33,7 @@
    Quando diventa allarme la card si solleva dal piano (stessa lista a distanza zero).
    Chi ha un rilievo esterno sta sopra le vicine: la sua ombra si posa sulle card piatte
    come sul piano, invece di essere tagliata da quelle che seguono nel DOM. */
-.ui-card.is-alert { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-raise-lg); }
+.ui-card.is-alert { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-raise-lg-alert); }
 .ui-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .ui-card-body { flex: 1; padding-top: 20px; }
 .ui-card-art  { flex: 1; display: grid; place-items: center; min-height: 180px; padding: 20px 0; }
@@ -47,7 +47,7 @@
 /* cliccabili: all'hover salgono di mezzo rilievo, senza spostarsi; quelle in allarme restano al massimo */
 a.ui-card, .ui-card.is-hoverable { transition-duration: var(--ui-dur), 0s; transition-delay: 0s, var(--ui-dur); }
 a.ui-card:hover, .ui-card.is-hoverable:hover { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-m-lg-lift); }
-a.ui-card.is-alert:hover, .ui-card.is-hoverable.is-alert:hover { box-shadow: var(--ui-raise-lg); }
+a.ui-card.is-alert:hover, .ui-card.is-hoverable.is-alert:hover { box-shadow: var(--ui-raise-lg-alert); }
 
 /* ---------- pannello pillola incassato (barra loghi, call-to-action) ---------- */
 .ui-pill-panel {

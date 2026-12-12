@@ -40,6 +40,8 @@
 :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
 
 @media (prefers-reduced-motion: reduce) {
+  /* niente risveglio: rilievi e incassi pieni dal primo frame */
+  :root { animation: none; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }
@@ -104,3 +106,8 @@
   .ui-ring::before { forced-color-adjust: none; }
   .ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }
+
+/* durante il risveglio (tokens.css) le transizioni restano ferme: la profondità cambia
+   a ogni frame e altrimenti le ripartirebbe di continuo (plancia.js / useMotion.js)
+   (gli elementi data-ui-reveal tengono la loro entrata: muovono opacità e posizione, non ombre) */
+.ui-waking *:not([data-ui-reveal]), .ui-waking *::before, .ui-waking *::after { transition: none !important; }

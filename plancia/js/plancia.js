@@ -15,6 +15,7 @@
    data-ui-reveal                                   entra in dissolvenza
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
+   Plancia.wake()                                   riproduce il risveglio (piatto → rilievo, alert per ultimi)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -704,8 +705,33 @@
     });
   }
 
+  /* ---------------- risveglio all'apertura ----------------
+     L'animazione è solo CSS (tokens.css, ui-wake su :root). Qui si spengono le transizioni
+     mentre gira: la profondità cambia a ogni frame e farebbe ripartire le transizioni di
+     box-shadow dei componenti, che inseguirebbero il valore in ritardo.
+     Gemello di watchWake in vue/components/useMotion.js. wake() lo riproduce. */
+  let wakeRun = null;
+  function watchWake() {
+    const root = document.documentElement;
+    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
+    if (!run) return;
+    root.classList.add('ui-waking');
+    wakeRun = run;
+    // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
+    const done = () => { if (wakeRun === run) root.classList.remove('ui-waking'); };
+    run.finished.then(done, done);
+  }
+  function wake() {
+    const root = document.documentElement;
+    root.style.animation = 'none';
+    void root.offsetWidth; // riparte da capo
+    root.style.animation = '';
+    watchWake();
+  }
+  watchWake();
+
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme });
+  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake });
 })(typeof window !== 'undefined' ? window : globalThis);

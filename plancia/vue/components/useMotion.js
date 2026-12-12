@@ -138,3 +138,39 @@ export async function leaveEl(el, axis = 'y') {
     await animateSpace(el, open, shut);
     el.style.display = 'none'; // evita un frame a piena misura prima che Vue lo tolga
 }
+
+/**
+ * Risveglio all'apertura (animazione CSS ui-wake su :root, vedi tokens.css):
+ * mentre gira spegne le transizioni (.ui-waking), che altrimenti ripartirebbero a ogni
+ * frame inseguendo la profondità. Gemello di watchWake in js/plancia.js.
+ * Il plugin Vue lo chiama da solo; wake() riproduce il risveglio.
+ */
+let wakeRun = null;
+
+export function watchWake() {
+    if (typeof document === 'undefined') {
+        return;
+    }
+    const root = document.documentElement;
+    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
+    if (!run) {
+        return;
+    }
+    root.classList.add('ui-waking');
+    wakeRun = run;
+    // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
+    const done = () => {
+        if (wakeRun === run) {
+            root.classList.remove('ui-waking');
+        }
+    };
+    run.finished.then(done, done);
+}
+
+export function wake() {
+    const root = document.documentElement;
+    root.style.animation = 'none';
+    void root.offsetWidth; // riparte da capo
+    root.style.animation = '';
+    watchWake();
+}

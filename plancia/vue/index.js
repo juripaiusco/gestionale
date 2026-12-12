@@ -61,6 +61,7 @@ import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vReveal } from './components/vReveal.js';
+import { wake } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -121,10 +122,18 @@ export {
     useToast,
     useField,
     vReveal,
+    wake,
 };
 
 export default {
     install(app) {
+        // con Inertia il contenuto arriva al mount, dopo che il CSS ha già avviato il risveglio:
+        // si riparte dal piatto al primo frame dopo il render, così si vede tutto.
+        // Se la pagina arriva già disegnata dal server (SSR), il risveglio è già partito
+        // sul contenuto: ripartire lo farebbe ricadere piatto, quindi si lascia correre.
+        if (typeof document !== 'undefined' && !document.body?.querySelector('[class*="ui-"]')) {
+            requestAnimationFrame(wake);
+        }
         app.component('UiAccordion', UiAccordion);
         app.component('UiAccordionItem', UiAccordionItem);
         app.component('UiAlert', UiAlert);

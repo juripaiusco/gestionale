@@ -55,9 +55,9 @@
 .ui-dial::before, .ui-dial::after, .ui-dial > i {
   content: ""; position: absolute; border-radius: 50%; inset: 0;
 }
-.ui-dial::before { box-shadow: -10px -10px 22px var(--ui-hi), 10px 12px 26px var(--ui-lo); }
+.ui-dial::before { box-shadow: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(22px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(26px * var(--ui-depth)) var(--ui-lo); }
 .ui-dial::after  { inset: 9%; box-shadow: var(--ui-inset); }
-.ui-dial > i:nth-of-type(1) { inset: 18%; box-shadow: -6px -6px 14px var(--ui-hi), 7px 9px 16px var(--ui-lo); }
+.ui-dial > i:nth-of-type(1) { inset: 18%; box-shadow: calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo); }
 .ui-dial > i:nth-of-type(2) { inset: 27%; box-shadow: var(--ui-inset); }
 .ui-dial.is-alive > i { animation: ui-dial-breathe 6s ease-in-out infinite; }
 .ui-dial.is-alive > i:nth-of-type(2) { animation-delay: -3s; }
@@ -117,7 +117,7 @@
 .ui-bar {
   /* su spazi stretti le barre si assottigliano invece di far scorrere (lo scroll tagliava ombre e linea di base) */
   width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-pill); flex: 0 1 auto; min-width: 6px;
-  background: linear-gradient(90deg, var(--ui-bg-raised), var(--ui-bg)); box-shadow: -3px -2px 6px var(--ui-hi), 4px 6px 9px var(--ui-lo), inset 1px 1px 0 var(--ui-hi);
+  background: linear-gradient(90deg, var(--ui-bg-raised), var(--ui-bg)); box-shadow: calc(-3px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-hi), calc(4px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-hi);
   transition: height 1.2s var(--ui-ease);
 }
 .ui-bar.is-track { background: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
@@ -132,14 +132,14 @@
   --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg);
   position: relative; width: var(--tile, 96px); aspect-ratio: 1; border-radius: 30%; cursor: pointer;
   background: linear-gradient(150deg, var(--ui-g-top) 0%, var(--ui-g-bot) 100%);
-  box-shadow: -6px -6px 14px var(--ui-hi), 8px 14px 22px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 1px 1px 1px var(--ui-hi);
+  box-shadow: calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(14px * var(--ui-depth)) calc(22px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) var(--ui-hi);
   transition: box-shadow .45s var(--ui-ease), --ui-g-top .45s var(--ui-ease), --ui-g-bot .45s var(--ui-ease);
 }
-.ui-tile:hover { box-shadow: -8px -8px 18px var(--ui-hi), 10px 17px 26px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 1px 1px 1px var(--ui-hi); }
+.ui-tile:hover { box-shadow: calc(-8px * var(--ui-depth)) calc(-8px * var(--ui-depth)) calc(18px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(17px * var(--ui-depth)) calc(26px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) var(--ui-hi); }
 /* premuta (accesa): affonda già sotto il dito, poi il cambio di stato la porta all'incasso pieno */
-.ui-tile:not(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 2px 2px 5px var(--ui-lo-in), inset -2px -2px 5px var(--ui-hi); transition-duration: var(--ui-dur-press); }
+.ui-tile:not(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2px * var(--ui-depth)) calc(2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo-in), inset calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi); transition-duration: var(--ui-dur-press); }
 /* premuta (spenta): l'incasso si fa più profondo */
-.ui-tile:is(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 5px 6px 11px var(--ui-lo-in), inset -4px -4px 9px var(--ui-hi); transition-duration: var(--ui-dur-press); }
-.ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: -2px -2px 5px var(--ui-hi), 3px 5px 8px var(--ui-lo); opacity: 0; scale: .6; transition: opacity .45s var(--ui-ease), scale .45s var(--ui-ease); }
+.ui-tile:is(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo-in), inset calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi); transition-duration: var(--ui-dur-press); }
+.ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo); opacity: 0; scale: .6; transition: opacity .45s var(--ui-ease), scale .45s var(--ui-ease); }
 .ui-tile.is-off, .ui-tile[aria-pressed="false"] { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 .ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }
