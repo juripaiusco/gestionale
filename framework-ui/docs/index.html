@@ -731,7 +731,6 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     const applyDensity = (compact) => {
       if (compact) document.documentElement.dataset.uiDensity = 'compact'; else delete document.documentElement.dataset.uiDensity;
       dens.setAttribute('aria-pressed', String(compact));
-      dens.textContent = compact ? 'Densità compatta: attiva' : 'Densità normale';
     };
     const savedDens = localStorage.getItem('ui-density');
     applyDensity(savedDens === null ? true : savedDens === 'compact');
