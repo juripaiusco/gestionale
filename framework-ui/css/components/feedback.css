@@ -30,7 +30,7 @@
 /* ---------- alert ---------- */
 .ui-alert {
   position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--ui-radius-pop);
-  background: var(--ui-bg); box-shadow: var(--ui-inset); color: var(--ui-fg-2); font-size: var(--ui-text-sm); line-height: 1.55;
+  background: var(--ui-bg); box-shadow: var(--ui-inset-field); color: var(--ui-fg-2); font-size: var(--ui-text-sm); line-height: 1.55;
 }
 .ui-alert::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--a-c, var(--ui-fg-subtle)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 18%, transparent); }
 .ui-alert-title { display: block; font-weight: 600; color: var(--ui-fg); margin-bottom: 2px; }

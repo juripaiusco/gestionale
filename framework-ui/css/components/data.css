@@ -24,7 +24,7 @@
 .ui-sort.is-asc::after { transform: rotate(-135deg) translateY(-1px); opacity: 1; }
 .ui-sort.is-desc::after { opacity: 1; }
 /* tabella dentro una conca */
-.ui-table-inset { box-shadow: var(--ui-inset); padding: 18px 8px 4px; }
+.ui-table-inset { box-shadow: var(--ui-inset-field); padding: 18px 8px 4px; }
 .ui-table-inset tr:last-child td { border-bottom: 0; }
 
 /* ---------- righe statistiche (94% · 1,380 · 3.1M · 0) ---------- */

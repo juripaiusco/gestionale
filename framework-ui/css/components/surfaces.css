@@ -66,7 +66,7 @@ a.ui-list-item, .ui-list-item.is-action { transition: background var(--ui-dur), 
 a.ui-list-item:hover, .ui-list-item.is-action:hover { padding-left: 12px; background: linear-gradient(90deg, var(--ui-row-hover), transparent); }
 .ui-list-item.is-active { color: var(--ui-fg); font-weight: 500; }
 .ui-list .ui-list-meta, .ui-list-item .ui-list-meta { margin-left: auto; color: var(--ui-fg-subtle); font-size: var(--ui-text-xs); white-space: nowrap; }
-.ui-list-inset { border: 0; border-radius: var(--ui-radius-panel); padding: 6px 18px; box-shadow: var(--ui-inset); }
+.ui-list-inset { border: 0; border-radius: var(--ui-radius-panel); padding: 6px 18px; box-shadow: var(--ui-inset-field); }
 .ui-list-inset > li:last-child { border-bottom: 0; }
 
 /* ---------- superficie d'acqua (js/effects.js) ---------- */
