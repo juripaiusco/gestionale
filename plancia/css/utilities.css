@@ -43,7 +43,9 @@
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }
-  :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop), :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* gli pseudo-elementi non valgono dentro :is(): vanno scritti a parte (pomelli, pallini, spunte) */
+  :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop), :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *,
+  :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *::before, :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   /* il "sto caricando" deve arrivare comunque: gli indicatori restano visibili senza movimenti bruschi */
   .ui-spinner, .ui-btn.is-loading::after { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
   .ui-drop-loader::before { animation: none !important; opacity: 1; transform: scale(.6); }

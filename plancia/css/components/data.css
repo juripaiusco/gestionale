@@ -126,11 +126,20 @@
 /* ---------- tessere (card Monitors) ---------- */
 .ui-tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), var(--tile, 96px)); gap: calc(var(--tile, 96px) * .24); }
 .ui-tile {
+  /* accesa = in rilievo, spenta = incassata. Le due liste hanno la stessa struttura
+     (vedi --ui-m-* in tokens.css): al clic la tessera affonda attraverso il piano
+     della pagina e risale, senza scatti. Il gradiente si spegne via --ui-g-*. */
+  --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg);
   position: relative; width: var(--tile, 96px); aspect-ratio: 1; border-radius: 30%; cursor: pointer;
-  background: linear-gradient(150deg, var(--ui-bg-raised-2) 0%, var(--ui-bg-raised) 55%, var(--ui-bg) 100%);
-  box-shadow: -6px -6px 14px var(--ui-hi), 8px 14px 22px var(--ui-lo), inset 1px 1px 1px var(--ui-hi);
-  transition: box-shadow .6s var(--ui-ease), background .6s;
+  background: linear-gradient(150deg, var(--ui-g-top) 0%, var(--ui-g-bot) 100%);
+  box-shadow: -6px -6px 14px var(--ui-hi), 8px 14px 22px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 1px 1px 1px var(--ui-hi);
+  transition: box-shadow .45s var(--ui-ease), --ui-g-top .45s var(--ui-ease), --ui-g-bot .45s var(--ui-ease);
 }
-.ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: -2px -2px 5px var(--ui-hi), 3px 5px 8px var(--ui-lo); opacity: 0; scale: .6; transition: opacity .5s, scale .5s; }
-.ui-tile.is-off, .ui-tile[aria-pressed="false"] { background: var(--ui-bg); box-shadow: var(--ui-inset); }
+.ui-tile:hover { box-shadow: -8px -8px 18px var(--ui-hi), 10px 17px 26px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 1px 1px 1px var(--ui-hi); }
+/* premuta (accesa): affonda già sotto il dito, poi il cambio di stato la porta all'incasso pieno */
+.ui-tile:not(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 2px 2px 5px var(--ui-lo-in), inset -2px -2px 5px var(--ui-hi); transition-duration: var(--ui-dur-press); }
+/* premuta (spenta): l'incasso si fa più profondo */
+.ui-tile:is(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 5px 6px 11px var(--ui-lo-in), inset -4px -4px 9px var(--ui-hi); transition-duration: var(--ui-dur-press); }
+.ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: -2px -2px 5px var(--ui-hi), 3px 5px 8px var(--ui-lo); opacity: 0; scale: .6; transition: opacity .45s var(--ui-ease), scale .45s var(--ui-ease); }
+.ui-tile.is-off, .ui-tile[aria-pressed="false"] { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 .ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }

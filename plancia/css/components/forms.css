@@ -102,23 +102,26 @@
 .ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ui-switch-track {
   position: relative; flex: none; width: var(--s-w); height: var(--s-h); border-radius: var(--ui-radius-pill);
-  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
+  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color .3s var(--ui-ease), box-shadow .3s var(--ui-ease);
 }
 .ui-switch-track::after {
   content: ""; position: absolute; top: calc((var(--s-h) - var(--s-k)) / 2); left: calc((var(--s-h) - var(--s-k)) / 2);
   width: var(--s-k); height: var(--s-k); border-radius: 50%;
   background: var(--ui-orb);
   box-shadow: var(--ui-raise-xs);
-  transition: transform var(--ui-dur-fast) var(--ui-ease-back);
+  transition: transform .3s var(--ui-ease), box-shadow var(--ui-dur-press) var(--ui-ease);
 }
 .ui-switch input:checked + .ui-switch-track::after { transform: translateX(calc(var(--s-w) - var(--s-h))); }
+/* premuto: il pomello si abbassa verso la pista */
+.ui-switch:active .ui-switch-track::after { box-shadow: -1px -1px 2px var(--ui-hi), 1px 1.5px 3px var(--ui-lo); }
 /* acceso: la pista usa lo schema opposto, quindi diventa la pista spenta dell'altro tema
    (fondo e rientro sono light-dark() e seguono il color-scheme); il pomello (::after)
    torna allo schema della pagina e resta com'è */
 .ui-switch input:checked + .ui-switch-track { color-scheme: dark; }
 .ui-switch input:checked + .ui-switch-track::after { color-scheme: light; }
 /* sulla pista dell'altro tema il riflesso chiaro del pomello sembrerebbe un alone: resta solo l'ombra */
-.ui-switch input:checked + .ui-switch-track::after { box-shadow: 3px 4px 7px var(--ui-lo); }
+.ui-switch input:checked + .ui-switch-track::after { box-shadow: 0 0 0 var(--ui-hi), 3px 4px 7px var(--ui-lo); }
+.ui-switch:active input:checked + .ui-switch-track::after { box-shadow: 0 0 0 var(--ui-hi), 1px 1.5px 3px var(--ui-lo); }
 [data-ui-theme="dark"] .ui-switch input:checked + .ui-switch-track { color-scheme: light; }
 [data-ui-theme="dark"] .ui-switch input:checked + .ui-switch-track::after { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
@@ -167,13 +170,19 @@
 .ui-segmented > button, .ui-segmented > a, .ui-segmented label {
   height: calc(var(--ui-control-h) - var(--ui-seg-pad) * 2); padding: 0 14px; border-radius: var(--ui-radius-pill);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-  font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); cursor: pointer; transition: background var(--ui-dur), box-shadow var(--ui-dur), color var(--ui-dur);
+  font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); cursor: pointer;
+  /* piatta nella pista; la voce scelta sale dal piano, quella lasciata ci rientra */
+  --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg);
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot)); box-shadow: var(--ui-m-flat);
+  transition: box-shadow var(--ui-dur) var(--ui-ease), --ui-g-top var(--ui-dur) var(--ui-ease), --ui-g-bot var(--ui-dur) var(--ui-ease), color var(--ui-dur);
 }
+.ui-segmented > :is(button, a):not(.is-active, [aria-selected="true"], [aria-checked="true"]):hover, .ui-segmented input:not(:checked) + label:hover { color: var(--ui-fg-2); box-shadow: var(--ui-m-raise-xxs); }
+.ui-segmented > button:active, .ui-segmented > a:active, .ui-segmented label:active { box-shadow: var(--ui-m-inset-sm); transition-duration: var(--ui-dur-press); }
 .ui-segmented > button:disabled, .ui-segmented input:disabled + label, .ui-segmented.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
 .ui-segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"] {
-  color: var(--ui-fg); font-weight: 600; background: linear-gradient(180deg, var(--ui-bg-raised-2), var(--ui-bg-raised)); box-shadow: var(--ui-raise-xs);
+  color: var(--ui-fg); font-weight: 600; --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
 }
 .ui-segmented .ui-badge { height: 18px; padding: 0 6px; font-size: var(--ui-text-2xs); }
 

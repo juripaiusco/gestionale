@@ -12,6 +12,11 @@
    · data-ui-theme="light" | "dark" lo forza (su <html> o su un contenitore).
    Richiede light-dark(): Chrome/Edge 123, Safari 17.5, Firefox 120.
    ========================================================================== */
+/* capi dei gradienti di rilievo: registrati come colori, così si interpolano
+   (un linear-gradient non si anima). Piatto = entrambi --ui-bg. */
+@property --ui-g-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
+@property --ui-g-bot { syntax: "<color>"; inherits: false; initial-value: transparent; }
+
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }
 [data-ui-theme="dark"]  { color-scheme: dark; }
@@ -58,8 +63,31 @@
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
   --ui-inset-field:    var(--ui-inset-sm);
   --ui-inset-field-sm: inset 1.5px 1.5px 3px var(--ui-lo), inset -1.5px -1.5px 3px var(--ui-hi);
-  --ui-shadow-ink: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 12px 20px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 3px 6px light-dark(rgba(10, 10, 20, .18), transparent);
-  --ui-shadow-ink-press: 0 4px 10px -4px light-dark(rgba(10, 10, 20, .45), rgba(0, 0, 0, .6));
+  /* ---------- liste "in movimento": sale / affonda ----------
+     Quattro posti fissi [esterna luce, esterna ombra, interna ombra, interna luce].
+     I posti inutili stanno a distanza zero col colore pieno: tra due liste cambia
+     solo la geometria, quindi la superficie si stacca dalla pagina o ci affonda
+     passando dal piano, invece di comparire in dissolvenza o scattare
+     (esterna ↔ inset non si interpola). Da usare su tutto ciò che cambia stato. */
+  --ui-m-flat:       0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-xxs:  -1px -1px 3px var(--ui-hi), 1.5px 2px 4px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-xs:   -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-sm:   -4px -4px 9px var(--ui-hi), 5px 6px 11px var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-soft:    -6px -6px 14px var(--ui-hi), 7px 9px 18px var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 1px 0 var(--ui-hi);
+  --ui-m-raise-soft-hi: -8px -8px 18px var(--ui-hi), 10px 13px 24px var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 1px 0 var(--ui-hi);
+  --ui-m-raise-sem:     -5px -5px 12px var(--ui-hi), 6px 8px 16px var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-sem-hi:  -7px -7px 16px var(--ui-hi), 9px 12px 21px var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-inset-sm:   0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
+  --ui-m-inset:      0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 3.5px 4px 8px var(--ui-lo-in), inset -3.5px -3.5px 7px var(--ui-hi);
+  /* rilievo delle card in allarme: stessa struttura di --ui-raise-lg, a zero e a mezza altezza (hover) */
+  --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(rgba(150, 150, 170, .12), transparent), inset 0 0 0 var(--ui-edge-hi);
+  --ui-m-lg-lift: -5px -5px 12px light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), 6px 8px 16px var(--ui-lo-soft), 0 1px 2px light-dark(rgba(150, 150, 170, .12), transparent), inset 1px 1px 0 var(--ui-edge-hi);
+
+  /* inchiostro: quattro posti [filo di luce, ombra lunga, ombra corta, incasso]; premuto affonda come gli altri */
+  --ui-ink-in: light-dark(rgba(0, 0, 0, .55), rgba(0, 0, 0, .35));
+  --ui-shadow-ink: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 12px 20px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 3px 6px light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-hi: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 16px 26px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 5px 9px light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 0 0 -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(10, 10, 20, .18), transparent), inset 2px 3px 7px var(--ui-ink-in);
   --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));
 
   /* ---------- sfere e pomelli (switch, range, tessere, orb) ---------- */
@@ -167,6 +195,7 @@
   /* ---------- movimento ---------- */
   --ui-ease:      cubic-bezier(.2, .7, .2, 1);
   --ui-ease-back: cubic-bezier(.34, 1.56, .64, 1);   /* leggero rimbalzo all'arrivo (switch, spunte) */
+  --ui-dur-press: .12s;   /* affondo al clic: subito; il rilascio usa --ui-dur */
   --ui-dur-fast:  .18s;
   --ui-dur:       .35s;
   --ui-dur-slow:  .9s;
