@@ -36,7 +36,7 @@ function onDocKey(e) {
 
 watch(
     () => props.open,
-    async (isOpen) => {
+    async (isOpen, wasOpen) => {
         if (isOpen) {
             opener = document.activeElement;
             wide?.addEventListener('change', onWide);
@@ -45,7 +45,8 @@ watch(
             await nextTick();
             const first = [...(el.value?.querySelectorAll(FOCUSABLE) ?? [])].find((n) => n.offsetParent !== null);
             (first || el.value)?.focus();
-        } else {
+        } else if (wasOpen) {
+            // solo alla chiusura vera: al montaggio (immediate) non tocca lo scroll bloccato da altri overlay
             wide?.removeEventListener('change', onWide);
             document.removeEventListener('keydown', onDocKey);
             document.documentElement.style.overflow = '';
