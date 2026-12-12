@@ -66,7 +66,7 @@
 .ui-progress { height: 12px; padding: 3px; border-radius: var(--ui-radius-pill); background: var(--ui-bg); box-shadow: var(--ui-inset-sm); overflow: hidden; }
 .ui-progress-bar {
   height: 100%; width: var(--v, 0%); border-radius: inherit; min-width: 6px;
-  background: linear-gradient(90deg, var(--ui-track-start), var(--p-c, var(--ui-accent)));
+  background: var(--p-c, var(--ui-accent));
   transition: width var(--ui-dur-slow) var(--ui-ease);
 }
 .ui-progress-sm { height: 8px; padding: 2px; }
