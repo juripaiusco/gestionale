@@ -11,7 +11,7 @@
 }
 
 /* ============================================================
-   FaPer3 — design token (fonte di verità: colors_and_type.css
+   Gestionale — design token (fonte di verità: colors_and_type.css
    del bundle Claude Design). Usare le CSS var qui sotto.
    ============================================================ */
 :root, .theme-light {
@@ -277,8 +277,8 @@ html, body{ background: var(--bg-canvas); color: var(--fg1); }
 }
 
 /* ============================================================
-   FaPer3 — App shell (sidebar + topbar) e componenti dashboard
-   Porting da kit.css del bundle Claude Design "FaPer3 - WebApp".
+   Gestionale — App shell (sidebar + topbar) e componenti dashboard
+   Porting da kit.css del bundle Claude Design.
    ============================================================ */
 *{ box-sizing: border-box; }
 .app{ min-height: 100vh; display: flex; flex-direction: column; background: var(--g100); }
@@ -957,7 +957,7 @@ a.notif-item:hover{ background: var(--g50); }
 }
 
 /* ============================================================
-   Gestionale — marchio testuale (al posto del logo FaPer3,
+   Gestionale — marchio testuale (al posto di un logo,
    finché non c'è un nome e un logo definitivi).
    ============================================================ */
 .sb-brand{ display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }

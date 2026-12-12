@@ -128,8 +128,8 @@
       <h2>Densità</h2>
       <p class="ui-lead">Di serie i controlli sono alti 44px e le card larghe. Per liste, tabelle e form lunghi del gestionale c'è la densità compatta: controlli 32/36/44px, righe di tabella da circa 38px, titoli più piccoli.</p>
       <div class="doc-example ui-row">
-        <div class="ui-col-md-6 ui-stack"><span class="ui-label">Normale</span><input class="ui-input" value="Modelplanet" aria-label="Cliente, densità normale"><div class="ui-btn-group"><button class="ui-btn ui-btn-primary">Salva</button><button class="ui-btn ui-btn-ghost">Annulla</button></div></div>
-        <div class="ui-col-md-6 ui-stack" data-ui-density="compact"><span class="ui-label">Compatta</span><input class="ui-input" value="Modelplanet" aria-label="Cliente, densità compatta"><div class="ui-btn-group"><button class="ui-btn ui-btn-primary">Salva</button><button class="ui-btn ui-btn-ghost">Annulla</button></div></div>
+        <div class="ui-col-md-6 ui-stack"><span class="ui-label">Normale</span><input class="ui-input" value="Bianchi Srl" aria-label="Cliente, densità normale"><div class="ui-btn-group"><button class="ui-btn ui-btn-primary">Salva</button><button class="ui-btn ui-btn-ghost">Annulla</button></div></div>
+        <div class="ui-col-md-6 ui-stack" data-ui-density="compact"><span class="ui-label">Compatta</span><input class="ui-input" value="Bianchi Srl" aria-label="Cliente, densità compatta"><div class="ui-btn-group"><button class="ui-btn ui-btn-primary">Salva</button><button class="ui-btn ui-btn-ghost">Annulla</button></div></div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;!-- su tutta l'app: in app.blade.php --&gt;
 &lt;html data-ui-density="compact"&gt;
@@ -258,7 +258,7 @@
       <div class="doc-example"><div class="ui-form-grid">
         <label class="ui-field"><span class="ui-form-label">Piccolo</span><input class="ui-input ui-input-sm" value="1,5"></label>
         <label class="ui-field"><span class="ui-form-label">Grande</span><input class="ui-input ui-input-lg" value="1,5"></label>
-        <label class="ui-field"><span class="ui-form-label">Sola lettura</span><input class="ui-input" value="PKG-2026-MODELPLANET-01" readonly></label>
+        <label class="ui-field"><span class="ui-form-label">Sola lettura</span><input class="ui-input" value="PKG-2026-BIANCHI-01" readonly></label>
         <label class="ui-field"><span class="ui-form-label">Disabilitato</span><input class="ui-input" value="Chiuso il 30/11" disabled></label>
         <label class="ui-field"><span class="ui-form-label">Partita IVA</span><input class="ui-input is-valid" value="01234567890" aria-describedby="doc-ok-iva"><span class="ui-feedback is-valid" id="doc-ok-iva">Partita IVA verificata.</span></label>
         <label class="ui-field"><span class="ui-form-label">Email</span><input class="ui-input is-invalid" type="email" value="info@" aria-invalid="true" aria-describedby="doc-err-mail"><span class="ui-feedback" id="doc-err-mail">Manca il dominio dopo la @.</span></label>
@@ -280,7 +280,7 @@
       <div class="doc-example"><div class="ui-form-grid">
         <label class="ui-field"><span class="ui-form-label">Cliente</span>
           <select data-ui-combobox data-ui-placeholder="Cerca un cliente" name="cliente">
-            <option value=""></option><option value="1" data-meta="MODELPLANET">Modelplanet</option><option value="2" data-meta="GUSTARTI">Gustarti</option><option value="3" data-meta="VERLATA">Verlata</option><option value="4" data-meta="EMPORIOSD">Emporio SD</option><option value="5" data-meta="FAPER3">FaPer3</option>
+            <option value=""></option><option value="1" data-meta="BIANCHI">Bianchi Srl</option><option value="2" data-meta="VERDI">Forno Verdi</option><option value="3" data-meta="ROSSI">Cantina Rossi</option><option value="4" data-meta="NERI">Bottega Neri</option><option value="5" data-meta="TREPINI">Tre Pini</option>
           </select></label>
         <label class="ui-field"><span class="ui-form-label">Etichette</span>
           <select data-ui-combobox multiple data-ui-creatable data-ui-placeholder="Aggiungi etichette" name="tag[]">
@@ -292,7 +292,7 @@
       <script type="text/plain" class="doc-vue">&lt;UiField label="Cliente"&gt;
     &lt;UiCombobox v-model="form.cliente_id" :options="clienti" placeholder="Cerca un cliente" /&gt;
 &lt;/UiField&gt;
-&lt;!-- clienti: [{ value: 1, label: 'Modelplanet', meta: 'MODELPLANET' }, …] --&gt;
+&lt;!-- clienti: [{ value: 1, label: 'Bianchi Srl', meta: 'BIANCHI' }, …] --&gt;
 
 &lt;UiField label="Etichette" help="Invio per aggiungere, Backspace per togliere l'ultima."&gt;
     &lt;UiCombobox v-model="form.tag" :options="tag" multiple creatable @create="aggiungiTag" /&gt;
@@ -340,8 +340,8 @@
 &lt;/UiCard&gt;</script>
       <h3 class="doc-sub ui-h4">Liste</h3>
       <div class="doc-example ui-row">
-        <div class="ui-col-md-6"><ul class="ui-list"><li>Modelplanet<span class="ui-list-meta">18,5 h</span></li><li>Gustarti<span class="ui-list-meta">6 h</span></li><li>Emporio SD<span class="ui-list-meta">scaduto</span></li></ul></div>
-        <div class="ui-col-md-6"><ul class="ui-list ui-list-inset"><li>Modelplanet<span class="ui-list-meta">18,5 h</span></li><li>Gustarti<span class="ui-list-meta">6 h</span></li><li>Emporio SD<span class="ui-list-meta">scaduto</span></li></ul></div>
+        <div class="ui-col-md-6"><ul class="ui-list"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
+        <div class="ui-col-md-6"><ul class="ui-list ui-list-inset"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
       </div>
     </section>
 
@@ -351,7 +351,7 @@
       <h2>Badge e chip</h2>
       <p class="ui-lead">Badge in tinte chiare per gli stati, codici in monospazio, chip rimovibili per i filtri.</p>
       <div class="doc-example ui-stack">
-        <div class="ui-cluster"><span class="ui-badge">Neutro</span><span class="ui-badge ui-badge-primary">Primario</span><span class="ui-badge ui-badge-info">Info</span><span class="ui-badge ui-badge-success">Pagata</span><span class="ui-badge ui-badge-warning">Da sollecitare</span><span class="ui-badge ui-badge-danger">Scaduta</span><span class="ui-badge ui-badge-soft">Soft</span><span class="ui-badge ui-badge-inset">Inset</span><span class="ui-badge ui-badge-code">PKG-2026-MODELPLANET-01</span><span class="ui-badge ui-badge-success ui-badge-dot ui-badge-lg">Aperto</span></div>
+        <div class="ui-cluster"><span class="ui-badge">Neutro</span><span class="ui-badge ui-badge-primary">Primario</span><span class="ui-badge ui-badge-info">Info</span><span class="ui-badge ui-badge-success">Pagata</span><span class="ui-badge ui-badge-warning">Da sollecitare</span><span class="ui-badge ui-badge-danger">Scaduta</span><span class="ui-badge ui-badge-soft">Soft</span><span class="ui-badge ui-badge-inset">Inset</span><span class="ui-badge ui-badge-code">PKG-2026-BIANCHI-01</span><span class="ui-badge ui-badge-success ui-badge-dot ui-badge-lg">Aperto</span></div>
         <div class="ui-cluster"><span class="ui-chip">Laravel<button aria-label="Rimuovi Laravel"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8"/></svg></button></span><span class="ui-chip">Urgente<button aria-label="Rimuovi Urgente"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.5"><path d="M2 2l6 6M8 2 2 8"/></svg></button></span></div>
         <div class="ui-cluster"><span class="ui-avatars"><span class="ui-avatar">JP</span><span class="ui-avatar">DV</span><span class="ui-avatar">CF</span></span><span class="ui-avatar ui-avatar-lg">MR</span><span class="ui-avatar ui-avatar-sm">A</span></div>
       </div>
@@ -365,18 +365,18 @@
       <h2>Alert e toast</h2>
       <p class="ui-lead">Gli alert fissi della pagina non annunciano nulla; <span class="ui-mono">role="alert"</span> solo per gli errori comparsi dopo un'azione. I toast si fermano con il mouse sopra o il focus dentro e possono avere un'azione.</p>
       <div class="doc-example ui-stack">
-        <div class="ui-alert ui-alert-info"><div><span class="ui-alert-title">Pacchetto quasi esaurito</span>Modelplanet ha usato 18,5 ore su 20.</div><button class="ui-close" data-ui-dismiss="alert" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <div class="ui-alert ui-alert-info"><div><span class="ui-alert-title">Pacchetto quasi esaurito</span>Bianchi Srl ha usato 18,5 ore su 20.</div><button class="ui-close" data-ui-dismiss="alert" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
         <div class="ui-alert ui-alert-success" role="status"><div><span class="ui-alert-title">Fattura inviata</span>La 14/2026 è partita allo SDI.</div></div>
         <div class="ui-alert ui-alert-warning"><div><span class="ui-alert-title">Da sollecitare</span>Tre fatture scadono questa settimana.</div></div>
         <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
         <div class="ui-btn-group">
-          <button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Ore registrate: 1,5 h su PKG-2026-MODELPLANET-01')">Toast</button>
+          <button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
           <button class="ui-btn ui-btn-soft" onclick="FrameworkUI.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ FrameworkUI.toast('Registrazione ripristinata.') }})">Toast con azione</button>
           <button class="ui-btn ui-btn-primary" onclick="FrameworkUI.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
         </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiAlert variant="info" title="Pacchetto quasi esaurito" dismissible&gt;
-    Modelplanet ha usato 18,5 ore su 20.
+    Bianchi Srl ha usato 18,5 ore su 20.
 &lt;/UiAlert&gt;
 &lt;UiAlert variant="danger" solid role="alert" title="Non posso eliminare il cliente"&gt;…&lt;/UiAlert&gt;
 
@@ -393,14 +393,14 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <p class="ui-lead">Barre incassate e anelli: ogni indicatore ha un nome e un valore leggibili dagli screen reader.</p>
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-8 ui-stack">
-          <div class="ui-progress" style="--v:72%" role="progressbar" aria-label="Ore usate, Modelplanet" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
-          <div class="ui-progress is-warning" style="--v:91%" role="progressbar" aria-label="Ore usate, Gustarti" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress" style="--v:72%" role="progressbar" aria-label="Ore usate, Bianchi Srl" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress is-warning" style="--v:91%" role="progressbar" aria-label="Ore usate, Forno Verdi" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
           <div class="ui-progress ui-progress-sm is-ink" style="--v:35%" role="progressbar" aria-label="Budget marketing" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
         </div>
-        <div class="ui-col-md-4 ui-cluster" style="--ui-gap:24px"><div class="ui-ring" style="--v:64" role="progressbar" aria-label="Ore del mese" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><b>64%</b></div><div class="ui-ring" style="--v:91;--r-c:var(--ui-warning);--size:90px;--t:9px" role="progressbar" aria-label="Pacchetto Gustarti" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><b style="font-size:18px">91</b></div></div>
+        <div class="ui-col-md-4 ui-cluster" style="--ui-gap:24px"><div class="ui-ring" style="--v:64" role="progressbar" aria-label="Ore del mese" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><b>64%</b></div><div class="ui-ring" style="--v:91;--r-c:var(--ui-warning);--size:90px;--t:9px" role="progressbar" aria-label="Pacchetto Forno Verdi" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><b style="font-size:18px">91</b></div></div>
       </div>
-      <script type="text/plain" class="doc-vue">&lt;UiProgress :value="18.5" :max="20" label="Ore usate, Modelplanet" /&gt;
-&lt;UiProgress :value="91" variant="warning" label="Ore usate, Gustarti" /&gt;
+      <script type="text/plain" class="doc-vue">&lt;UiProgress :value="18.5" :max="20" label="Ore usate, Bianchi Srl" /&gt;
+&lt;UiProgress :value="91" variant="warning" label="Ore usate, Forno Verdi" /&gt;
 &lt;UiRing :value="64" label="Ore del mese" /&gt;</script>
     </section>
 
@@ -487,7 +487,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     <section class="doc-sec" id="tabs" data-group="Navigazione" data-title="Tab, breadcrumb, stepper" data-keys="tabs schede breadcrumb percorso stepper passi paginazione pagination">
       <h2>Tab, breadcrumb, stepper</h2>
       <div class="doc-example ui-stack" style="--ui-gap:32px">
-        <nav aria-label="Percorso"><ol class="ui-breadcrumb"><li><a href="#">Clienti</a></li><li><a href="#">Modelplanet</a></li><li aria-current="page">PKG-2026-MODELPLANET-01</li></ol></nav>
+        <nav aria-label="Percorso"><ol class="ui-breadcrumb"><li><a href="#">Clienti</a></li><li><a href="#">Bianchi Srl</a></li><li aria-current="page">PKG-2026-BIANCHI-01</li></ol></nav>
         <div>
           <div class="ui-tabs" data-ui-tabs><button class="ui-tab is-active" data-ui-target="#t1">Panoramica</button><button class="ui-tab" data-ui-target="#t2">Ore</button><button class="ui-tab" data-ui-target="#t3">Fatture</button></div>
           <div class="ui-tab-panel" id="t1">18,5 ore usate su 20. Fatturazione a fine pacchetto.</div>
@@ -497,7 +497,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         <ol class="ui-steps"><li class="ui-step is-done">Richiesta</li><li class="ui-step is-done">Offerta</li><li class="ui-step is-current" aria-current="step">Approvazione</li><li class="ui-step">Fattura</li></ol>
         <nav aria-label="Paginazione"><ul class="ui-pagination"><li><a class="ui-page is-disabled" role="link" aria-disabled="true" aria-label="Pagina precedente">‹</a></li><li><a class="ui-page is-active" href="#" aria-current="page" aria-label="Pagina 1">1</a></li><li><a class="ui-page" href="#" aria-label="Pagina 2">2</a></li><li><a class="ui-page" href="#" aria-label="Pagina 3">3</a></li><li><a class="ui-page" href="#" aria-label="Pagina successiva">›</a></li></ul></nav>
       </div>
-      <script type="text/plain" class="doc-vue">&lt;UiBreadcrumb :as="Link" :items="[{ label: 'Clienti', href: '/clienti' }, { label: 'PKG-2026-MODELPLANET-01' }]" /&gt;
+      <script type="text/plain" class="doc-vue">&lt;UiBreadcrumb :as="Link" :items="[{ label: 'Clienti', href: '/clienti' }, { label: 'PKG-2026-BIANCHI-01' }]" /&gt;
 
 &lt;UiTabs v-model="tab" :tabs="[{ value: 'panoramica', label: 'Panoramica' }, { value: 'ore', label: 'Ore' }]"&gt;
     &lt;template #panoramica&gt;18,5 ore usate su 20.&lt;/template&gt;
@@ -566,9 +566,9 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         <div class="ui-table-wrap"><table class="ui-table ui-table-hover">
           <thead><tr><th aria-sort="ascending"><button class="ui-sort is-asc">Cliente</button></th><th>Contenitore</th><th>Stato</th><th class="is-num"><button class="ui-sort">Ore</button></th><th class="is-num">Importo</th><th><span class="ui-sr-only">Azioni</span></th></tr></thead>
           <tbody>
-            <tr><td class="is-strong">Modelplanet</td><td><span class="ui-badge ui-badge-code">PKG-2026-MODELPLANET-01</span></td><td><span class="ui-badge ui-badge-success ui-badge-dot">Aperto</span></td><td class="is-num">18,5 / 20</td><td class="is-num">€ 350,00</td><td class="ui-text-end"><div class="ui-dropdown"><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" data-ui-toggle="dropdown" aria-label="Azioni per Modelplanet"><span aria-hidden="true">⋯</span></button><div class="ui-dropdown-menu is-end"><button class="ui-dropdown-item">Registra ore</button><button class="ui-dropdown-item">Apri contenitore</button><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item is-danger">Chiudi pacchetto</button></div></div></td></tr>
-            <tr><td class="is-strong">Gustarti</td><td><span class="ui-badge ui-badge-code">PRJ-2026-GUSTARTI-02</span></td><td><span class="ui-badge ui-badge-warning ui-badge-dot">In attesa</span></td><td class="is-num">6,0</td><td class="is-num">€ 1.200,00</td><td></td></tr>
-            <tr aria-selected="true"><td class="is-strong">Emporio SD</td><td><span class="ui-badge ui-badge-code">ABB-2026-EMPORIO-01</span></td><td><span class="ui-badge ui-badge-danger ui-badge-dot">Scaduto</span></td><td class="is-num">—</td><td class="is-num">€ 480,00</td><td></td></tr>
+            <tr><td class="is-strong">Bianchi Srl</td><td><span class="ui-badge ui-badge-code">PKG-2026-BIANCHI-01</span></td><td><span class="ui-badge ui-badge-success ui-badge-dot">Aperto</span></td><td class="is-num">18,5 / 20</td><td class="is-num">€ 350,00</td><td class="ui-text-end"><div class="ui-dropdown"><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" data-ui-toggle="dropdown" aria-label="Azioni per Bianchi Srl"><span aria-hidden="true">⋯</span></button><div class="ui-dropdown-menu is-end"><button class="ui-dropdown-item">Registra ore</button><button class="ui-dropdown-item">Apri contenitore</button><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item is-danger">Chiudi pacchetto</button></div></div></td></tr>
+            <tr><td class="is-strong">Forno Verdi</td><td><span class="ui-badge ui-badge-code">PRJ-2026-VERDI-02</span></td><td><span class="ui-badge ui-badge-warning ui-badge-dot">In attesa</span></td><td class="is-num">6,0</td><td class="is-num">€ 1.200,00</td><td></td></tr>
+            <tr aria-selected="true"><td class="is-strong">Bottega Neri</td><td><span class="ui-badge ui-badge-code">ABB-2026-NERI-01</span></td><td><span class="ui-badge ui-badge-danger ui-badge-dot">Scaduto</span></td><td class="is-num">—</td><td class="is-num">€ 480,00</td><td></td></tr>
           </tbody>
         </table></div>
         <p class="ui-small ui-muted ui-mt-4">3 di 48 contenitori</p>

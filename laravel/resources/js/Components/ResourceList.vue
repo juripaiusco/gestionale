@@ -1,5 +1,5 @@
 <script setup>
-// Lista di tabella riusabile (stile FaPer3): ricerca, ordinamento colonne,
+// Lista di tabella riusabile: ricerca, ordinamento colonne,
 // paginazione, riga cliccabile per modificare, eliminazione con conferma.
 // Le celle si personalizzano con lo slot #cell-<chiave>.
 import { computed, ref } from 'vue';

@@ -5,7 +5,7 @@ La documentazione di progetto vive nel vault `juripaiusco/gestionale-vault`.
 
 ## Stack
 
-Struttura ripresa da FaPer3: Laravel 13 (PHP 8.5), Fortify per l'autenticazione, Inertia + Vue 3, Vite, Tailwind 4.
+Laravel 13 (PHP 8.5), Fortify per l'autenticazione, Inertia + Vue 3, Vite, Tailwind 4.
 
 ## Avvio in locale
 

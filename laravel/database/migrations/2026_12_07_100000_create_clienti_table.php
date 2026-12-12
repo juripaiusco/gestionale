@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('clienti', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
-            // Sigla usata nei codici contenitore (es. MODELPLANET).
+            // Sigla usata nei codici contenitore (es. BIANCHI).
             $table->string('codice', 50)->unique();
             $table->string('email')->nullable();
             $table->string('telefono', 50)->nullable();

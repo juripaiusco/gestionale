@@ -31,7 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Viste di autenticazione costruite a mano come pagine Inertia 3 (design ripreso da FaPer3).
+        // Viste di autenticazione costruite a mano come pagine Inertia 3.
         Fortify::loginView(fn () => Inertia::render('Auth/Login', [
             'canResetPassword' => true,
             'canRegister' => ! User::query()->exists(),

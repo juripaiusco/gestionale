@@ -30,7 +30,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
 </template>
 
 <style scoped>
-/* Shell pagina auth — layout "split" del design ripreso da FaPer3 */
+/* Shell pagina auth — layout "split" */
 .auth-split {
     min-height: 100vh;
     display: grid;

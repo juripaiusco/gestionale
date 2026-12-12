@@ -40,7 +40,7 @@ function save() {
                 <FieldRow id="cl-nome" label="Nome *" :error="form.errors.nome">
                     <input id="cl-nome" v-model="form.nome" class="control" type="text" autocomplete="off" />
                 </FieldRow>
-                <FieldRow id="cl-codice" label="Codice *" help="Solo lettere e numeri, es. MODELPLANET" :error="form.errors.codice">
+                <FieldRow id="cl-codice" label="Codice *" help="Solo lettere e numeri, es. BIANCHI" :error="form.errors.codice">
                     <input id="cl-codice" v-model="form.codice" class="control" type="text" autocomplete="off" style="text-transform: uppercase" />
                 </FieldRow>
                 <div class="acc-field-row">

@@ -19,7 +19,7 @@
 .ui-badge-lg { height: 30px; padding: 0 14px; font-size: 13px; }
 /* puntino di stato */
 .ui-badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-/* codice (es. PKG-2026-MODELPLANET-01) */
+/* codice (es. PKG-2026-BIANCHI-01) */
 .ui-badge-code { font-family: var(--ui-font-mono); font-weight: 500; letter-spacing: 0; }
 
 /* chip rimovibile */

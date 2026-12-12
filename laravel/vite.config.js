@@ -12,7 +12,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                // Figtree = font UI del prodotto (design system ripreso da FaPer3).
+                // Figtree = font UI del prodotto.
                 // Montserrat (--font-brand) si aggiungerà quando una pagina
                 // userà davvero il display brand; sul login non è renderizzato.
                 bunny('Figtree', {
