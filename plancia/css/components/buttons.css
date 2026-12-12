@@ -33,8 +33,15 @@
 .ui-btn-soft:hover, .ui-btn-secondary:hover, .ui-btn-light:hover { box-shadow: -3px -3px 8px var(--ui-hi), 4px 5px 10px var(--ui-lo-soft); }
 .ui-btn-soft:active, .ui-btn-secondary:active, .ui-btn-light:active, .ui-btn-soft.is-active { background: var(--ui-bg); box-shadow: var(--ui-inset); }
 
-.ui-btn-ghost { background: transparent; color: var(--ui-fg-2); }
-.ui-btn-ghost:hover { background: var(--ui-bg); box-shadow: var(--ui-raise-sm); }
+/* ghost: a filo della pagina; all'hover si solleva. A riposo ha le stesse ombre di
+   --ui-raise-sm a distanza zero (invisibili, colore già pieno): la transizione anima
+   solo la distanza, così il pulsante si stacca dalla pagina invece di "comparire". */
+.ui-btn-ghost {
+  background: transparent; color: var(--ui-fg-2);
+  box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo);
+  transition-duration: var(--ui-dur-fast); transition-timing-function: var(--ui-ease);
+}
+.ui-btn-ghost:hover { background: var(--ui-bg); box-shadow: var(--ui-raise-sm); transition-duration: var(--ui-dur); }
 .ui-btn-ghost:active { background: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
 .ui-btn-outline { background: transparent; color: var(--ui-fg-2); box-shadow: inset 0 0 0 1px var(--ui-line-strong); }
 .ui-btn-outline:hover { box-shadow: inset 0 0 0 1px var(--ui-fg-subtle); color: var(--ui-fg); }

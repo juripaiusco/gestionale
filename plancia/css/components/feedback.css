@@ -55,7 +55,7 @@
 .ui-toast .ui-close { margin-left: auto; flex: none; }
 .ui-toast .ui-btn { flex: none; margin-left: auto; }
 .ui-toast .ui-btn + .ui-close { margin-left: 0; }
-.ui-toast-dark .ui-btn-ghost { color: var(--ui-fg-on-ink); }
+.ui-toast-dark .ui-btn-ghost { color: var(--ui-fg-on-ink); box-shadow: none; }
 .ui-toast-dark .ui-btn-ghost:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); box-shadow: none; }
 .ui-toast-dark .ui-close { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); color: var(--ui-fg-on-ink); box-shadow: none; }
 .ui-toast-dark .ui-close:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 20%, transparent); color: var(--ui-fg-on-ink); }
