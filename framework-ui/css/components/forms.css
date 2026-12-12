@@ -156,9 +156,15 @@
 .ui-drop svg { width: 26px; height: 26px; color: var(--ui-fg-subtle); }
 
 /* ---------- segmented control / filter tabs ---------- */
-.ui-segmented { display: inline-flex; padding: 5px; gap: 4px; border-radius: var(--ui-radius-pill); box-shadow: var(--ui-inset-field-sm); background: var(--ui-bg); }
+.ui-segmented {
+  display: inline-flex; align-items: center; max-width: 100%;
+  padding: var(--ui-seg-pad); gap: 4px; border-radius: var(--ui-radius-pill);
+  box-shadow: var(--ui-inset-field-sm); background: var(--ui-bg);
+}
+@media (max-width: 575px) { .ui-segmented { overflow-x: auto; scrollbar-width: none; } }
 .ui-segmented > button, .ui-segmented > a, .ui-segmented label {
-  height: 34px; padding: 0 16px; border-radius: var(--ui-radius-pill); display: inline-flex; align-items: center; gap: 8px;
+  height: calc(var(--ui-control-h) - var(--ui-seg-pad) * 2); padding: 0 14px; border-radius: var(--ui-radius-pill);
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); cursor: pointer; transition: background var(--ui-dur), box-shadow var(--ui-dur), color var(--ui-dur);
 }
 .ui-segmented > button:disabled, .ui-segmented input:disabled + label, .ui-segmented.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
@@ -171,6 +177,7 @@
 
 /* layout dei form */
 .ui-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.ui-form-grid > .ui-segmented { justify-self: start; align-self: center; }
 .ui-form-grid .is-wide { grid-column: 1 / -1; }
 @media (max-width: 767px) { .ui-form-grid { grid-template-columns: 1fr; } }
 .ui-fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }

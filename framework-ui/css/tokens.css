@@ -56,7 +56,7 @@
   /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
   --ui-inset-field:    var(--ui-inset-sm);
-  --ui-inset-field-sm: var(--ui-inset-sm);
+  --ui-inset-field-sm: inset 1.5px 1.5px 3px var(--ui-lo), inset -1.5px -1.5px 3px var(--ui-hi);
   --ui-shadow-ink: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 12px 20px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 3px 6px light-dark(rgba(10, 10, 20, .18), transparent);
   --ui-shadow-ink-press: 0 4px 10px -4px light-dark(rgba(10, 10, 20, .45), rgba(0, 0, 0, .6));
   --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));
@@ -139,6 +139,7 @@
   --ui-control-h:    44px;
   --ui-control-h-lg: 52px;
   --ui-item-h:       40px;   /* voci di menu, opzioni, paginazione, nav laterale */
+  --ui-seg-pad:      5px;    /* margine interno dei filtri .ui-segmented */
 
   /* ---------- densità (vedi data-ui-density="compact") ---------- */
   --ui-card-pad:  32px;
@@ -179,6 +180,7 @@
   --ui-control-h:    36px;
   --ui-control-h-lg: 44px;
   --ui-item-h:       34px;
+  --ui-seg-pad:      4px;
   --ui-card-pad:     20px;
   --ui-cell-py:      9px;
   --ui-cell-px:      12px;
