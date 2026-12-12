@@ -12,7 +12,20 @@ const props = defineProps({
     barWidth: { type: Number, default: 27 },
 });
 
-const top = computed(() => props.max ?? Math.max(...props.values, 1));
+const top = computed(() => {
+    if (props.max !== null) {
+        return props.max > 0 ? props.max : 1;
+    }
+    let m = 1;
+    for (const v of props.values) {
+        if (v > m) {
+            m = v;
+        }
+    }
+    return m;
+});
+
+const pct = (v) => `${Math.max(0, Math.min(100, (v / top.value) * 100))}%`;
 </script>
 
 <template>
@@ -22,7 +35,7 @@ const top = computed(() => props.max ?? Math.max(...props.values, 1));
             :key="i"
             class="ui-bar"
             :class="{ 'is-track': anomalies.includes(i) }"
-            :style="{ '--h': `${(v / top) * 100}%`, width: `${barWidth}px` }"
+            :style="{ '--h': pct(v), width: `${barWidth}px` }"
         />
     </div>
 </template>

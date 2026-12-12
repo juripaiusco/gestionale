@@ -11,7 +11,7 @@ const props = defineProps({
     ariaLabel: { type: String, default: 'Avanzamento' }, // nome letto dagli screen reader
 });
 
-const percent = computed(() => Math.max(0, Math.min(100, (props.value / props.max) * 100)));
+const percent = computed(() => (props.max > 0 ? Math.max(0, Math.min(100, (props.value / props.max) * 100)) : 0));
 const style = computed(() => ({
     '--v': percent.value,
     '--size': `${props.size}px`,

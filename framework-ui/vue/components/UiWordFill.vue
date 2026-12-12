@@ -10,12 +10,15 @@ const props = defineProps({
 
 const el = ref(null);
 const lit = ref(0);
-const words = computed(() => props.text.trim().split(/\s+/));
+const words = computed(() => {
+    const s = props.text.trim();
+    return s ? s.split(/\s+/) : [];
+});
 
-let queued = false;
+let raf = 0;
 
 function update() {
-    queued = false;
+    raf = 0;
     if (!el.value) {
         return;
     }
@@ -27,9 +30,8 @@ function update() {
 
 // un solo calcolo per frame mentre si scorre
 function queue() {
-    if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
+    if (!raf) {
+        raf = requestAnimationFrame(update);
     }
 }
 
@@ -37,11 +39,14 @@ onMounted(() => {
     update();
     window.addEventListener('scroll', queue, { passive: true });
 });
-onBeforeUnmount(() => window.removeEventListener('scroll', queue));
+onBeforeUnmount(() => {
+    window.removeEventListener('scroll', queue);
+    cancelAnimationFrame(raf);
+});
 </script>
 
 <template>
-    <component :is="as" ref="el" class="ui-big" data-ui-wordfill>
+    <component :is="as" ref="el" class="ui-big" data-ui-wordfill-vue>
         <template v-for="(w, i) in words" :key="i"><span class="ui-w" :class="{ 'is-dim': i < dim, 'is-on': i < lit }">{{ w }}</span>{{ ' ' }}</template>
     </component>
 </template>

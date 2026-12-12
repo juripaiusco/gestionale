@@ -38,10 +38,17 @@ function close() {
     emit('close');
 }
 
+let downOnBackdrop = false;
+
+function onPointerDown(event) {
+    downOnBackdrop = event.target === dialog.value;
+}
+
 function onBackdrop(event) {
-    if (props.closeOnBackdrop && event.target === dialog.value) {
+    if (props.closeOnBackdrop && downOnBackdrop && event.target === dialog.value) {
         close();
     }
+    downOnBackdrop = false;
 }
 
 onBeforeUnmount(() => dialog.value?.open && dialog.value.close());
@@ -57,10 +64,12 @@ onBeforeUnmount(() => dialog.value?.open && dialog.value.close());
             :aria-labelledby="title ? titleId : undefined"
             :aria-label="title ? undefined : ariaLabel"
             @cancel.prevent="close"
+            @pointerdown="onPointerDown"
             @click="onBackdrop"
         >
             <div class="ui-modal-head">
                 <h3 v-if="title" :id="titleId" class="ui-modal-title">{{ title }}</h3>
+                <slot name="head" />
                 <UiClose @click="close" />
             </div>
             <div class="ui-modal-body"><slot /></div>

@@ -11,14 +11,18 @@ const open = ref(false);
 const root = ref(null);
 const menu = ref(null);
 const menuId = `ui-dd-${useId()}`;
+const triggerId = `ui-dd-t-${useId()}`;
 
-const items = () => [...(menu.value?.querySelectorAll('.ui-dropdown-item:not(:disabled)') ?? [])];
+const items = () => [...(menu.value?.querySelectorAll('.ui-dropdown-item:not(:disabled):not([aria-disabled="true"])') ?? [])];
 const trigger = () => root.value?.querySelector('button, a[href], [tabindex]:not([tabindex="-1"])');
 
 function syncTrigger() {
     const t = trigger();
     if (!t || menu.value?.contains(t)) {
         return;
+    }
+    if (!t.id) {
+        t.id = triggerId;
     }
     t.setAttribute('aria-haspopup', 'menu');
     t.setAttribute('aria-expanded', String(open.value));
@@ -51,7 +55,16 @@ async function toggle() {
     items()[0]?.focus({ preventScroll: true });
 }
 
-function onKey(event) {
+async function onKey(event) {
+    if (!open.value && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        event.preventDefault();
+        await toggle();
+        if (event.key === 'ArrowUp') {
+            const list = items();
+            list[list.length - 1]?.focus({ preventScroll: true });
+        }
+        return;
+    }
     const list = items();
     const i = list.indexOf(document.activeElement);
     const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[event.key];
@@ -63,6 +76,13 @@ function onKey(event) {
         // non far chiudere anche il modal che contiene il menu
         event.preventDefault();
         event.stopPropagation();
+        close(true);
+    }
+}
+
+function onMenuClick(event) {
+    const item = event.target.closest('.ui-dropdown-item');
+    if (item && !item.disabled && item.getAttribute('aria-disabled') !== 'true') {
         close(true);
     }
 }
@@ -82,7 +102,7 @@ defineExpose({ close, toggle });
 <template>
     <div ref="root" class="ui-dropdown" :class="{ 'is-open': open }" @keydown="onKey" @focusout="onFocusOut">
         <slot name="trigger" :toggle="toggle" :open="open" />
-        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" @click="close(true)">
+        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" :aria-labelledby="trigger()?.id || triggerId" @click="onMenuClick">
             <slot :close="close" />
         </div>
     </div>

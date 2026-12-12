@@ -19,9 +19,9 @@
 .ui-mark-sm::before { inset: 5px; } .ui-mark-sm::after { left: 10px; top: 9px; width: 12px; height: 12px; border-width: 2px; }
 
 /* ---------- topbar ---------- */
-.ui-topbar { position: relative; z-index: var(--ui-z-sticky); display: flex; align-items: center; gap: 24px; min-height: var(--ui-topbar-h); }
+.ui-topbar { position: relative; z-index: var(--ui-z-sticky); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; min-height: var(--ui-topbar-h); }
 .ui-topbar.is-sticky { position: sticky; top: 0; background: var(--ui-bg); box-shadow: 0 1px 0 var(--ui-line); min-height: calc(var(--ui-topbar-h) - 16px); }
-.ui-topbar-end { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 14.5px; font-weight: 500; color: var(--ui-fg); }
+.ui-topbar-end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 14.5px; font-weight: 500; color: var(--ui-fg); }
 .ui-topbar .ui-vr { align-self: center; height: 35px; }
 
 /* stato: puntino + riga + etichetta (14:02 UTC · orders_raw) */
@@ -35,10 +35,10 @@
 
 /* menu: voci + etichetta di gruppo sotto */
 .ui-menu { display: flex; flex-direction: column; gap: 6px; }
-.ui-menu ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 17px; font-weight: 500; color: var(--ui-fg); }
-.ui-menu a { position: relative; transition: color var(--ui-dur); }
+.ui-menu ul { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 17px; font-weight: 500; color: var(--ui-fg); }
+.ui-menu a { position: relative; display: inline-flex; align-items: center; min-height: 28px; padding: 4px 0; transition: color var(--ui-dur); }
 .ui-menu a:hover { color: var(--ui-fg-muted); }
-.ui-menu a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 2px; background: var(--ui-fg); }
+.ui-menu a.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--ui-fg); }
 @media (max-width: 900px) { .ui-topbar .ui-hide-mobile { display: none; } }
 
 /* ---------- sidebar (app) ---------- */
@@ -57,13 +57,13 @@
   }
   .ui-app > .ui-sidebar.is-open { transform: none; visibility: visible; transition: transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 }
-.ui-sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 28px; padding: 26px 18px; border-right: 1px solid var(--ui-line); overflow: auto; }
+.ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 28px; padding: 26px 18px; border-right: 1px solid var(--ui-line); overflow: auto; }
 .ui-sidebar .ui-brand { padding: 0 8px; }
 .ui-nav-group { display: flex; flex-direction: column; gap: 4px; }
 .ui-nav-group > .ui-label { padding: 0 12px 8px; }
 .ui-nav-link {
-  display: flex; align-items: center; gap: 12px; height: var(--ui-item-h); padding: 0 12px; border-radius: var(--ui-radius-field);
-  font-size: 14.5px; font-weight: 500; color: var(--ui-fg-muted); transition: color var(--ui-dur), box-shadow var(--ui-dur), background var(--ui-dur);
+  display: flex; align-items: center; gap: 12px; min-height: var(--ui-item-h); padding: 6px 12px; border-radius: var(--ui-radius-field);
+  font-size: 14.5px; font-weight: 500; color: var(--ui-fg-muted); min-width: 0; transition: color var(--ui-dur), box-shadow var(--ui-dur), background var(--ui-dur);
 }
 .ui-nav-link svg { width: 18px; height: 18px; flex: none; }
 .ui-nav-link:hover { color: var(--ui-fg); }
@@ -87,11 +87,12 @@
 /* ---------- breadcrumb ---------- */
 .ui-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ui-fg-subtle); }
 .ui-breadcrumb li + li::before { content: "/"; margin-right: 10px; color: var(--ui-fg-faint); }
+.ui-breadcrumb a { display: inline-flex; align-items: center; min-height: 24px; }
 .ui-breadcrumb a:hover { color: var(--ui-fg); }
 .ui-breadcrumb [aria-current] { color: var(--ui-fg); font-weight: 500; }
 
 /* ---------- pagination ---------- */
-.ui-pagination { display: inline-flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ui-pagination { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .ui-page {
   min-width: var(--ui-item-h); height: var(--ui-item-h); padding: 0 12px; border-radius: var(--ui-radius-pill); display: inline-grid; place-items: center;
   font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); font-variant-numeric: tabular-nums; transition: box-shadow var(--ui-dur), color var(--ui-dur);
@@ -111,11 +112,16 @@
 .ui-step.is-done::after { background: var(--ui-fg); }
 .ui-step.is-current { color: var(--ui-fg); font-weight: 500; }
 .ui-step.is-current::before { box-shadow: var(--ui-raise-sm); color: var(--ui-fg); }
+@media (max-width: 575px) {
+  .ui-steps { flex-direction: column; gap: 16px; }
+  .ui-step { flex-direction: row; align-items: center; gap: 12px; }
+  .ui-step::after { display: none; }
+}
 
 /* ---------- dropdown ---------- */
 .ui-dropdown { position: relative; display: inline-block; }
 .ui-dropdown-menu {
-  position: absolute; z-index: var(--ui-z-popup); top: calc(100% + 10px); left: 0; min-width: 220px; padding: 8px; border-radius: var(--ui-radius-pop);
+  position: absolute; z-index: var(--ui-z-popup); top: calc(100% + 10px); left: 0; min-width: 220px; max-width: calc(100vw - 24px); padding: 8px; border-radius: var(--ui-radius-pop);
   background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
   opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top left;
   transition: opacity var(--ui-dur-fast), transform var(--ui-dur) var(--ui-ease), visibility var(--ui-dur-fast);
@@ -124,7 +130,7 @@
 /* visibility scatta subito all'apertura: la prima voce deve poter ricevere il focus */
 .ui-dropdown.is-open > .ui-dropdown-menu { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ui-dur-fast), transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 .ui-dropdown-item {
-  display: flex; align-items: center; gap: 12px; width: 100%; height: var(--ui-item-h); padding: 0 12px; border-radius: var(--ui-radius-sm);
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--ui-item-h); padding: 6px 12px; border-radius: var(--ui-radius-sm);
   font-size: 14px; color: var(--ui-fg-2); text-align: left; transition: background var(--ui-dur), box-shadow var(--ui-dur);
 }
 .ui-dropdown-item:disabled, .ui-dropdown-item[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }

@@ -1,11 +1,12 @@
 <script setup>
-import { provide, useId } from 'vue';
+import { computed, provide, useId } from 'vue';
 
 // Contenitore di UiAccordionItem, su <details> nativi: niente JavaScript per aprire e chiudere.
 // Senza multiple tutte le voci condividono lo stesso name, così il browser ne tiene aperta una sola.
 const props = defineProps({ multiple: { type: Boolean, default: false } });
+const groupId = `ui-acc-${useId()}`;
 
-provide('uiAccordionName', props.multiple ? null : `ui-acc-${useId()}`);
+provide('uiAccordionName', computed(() => (props.multiple ? null : groupId)));
 </script>
 
 <template>

@@ -19,12 +19,14 @@ function onLeave(e, id) {
 
 <template>
     <Teleport to="body">
-        <div class="ui-toasts" role="status" aria-live="polite">
+        <div class="ui-toasts">
             <div
                 v-for="t in toasts.items"
                 :key="t.id"
                 class="ui-toast"
                 :class="[t.variant && `ui-toast-${t.variant}`, { 'is-leaving': t.leaving }]"
+                :role="t.variant === 'danger' || t.variant === 'warning' ? 'alert' : 'status'"
+                :aria-live="t.variant === 'danger' || t.variant === 'warning' ? 'assertive' : 'polite'"
                 @pointerenter="pause(t.id)"
                 @pointerleave="onLeave($event, t.id)"
                 @focusin="pause(t.id)"

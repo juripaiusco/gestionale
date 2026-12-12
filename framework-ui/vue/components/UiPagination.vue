@@ -12,13 +12,24 @@ const props = defineProps({
 const emit = defineEmits(['update:page']);
 
 const list = computed(() => {
-    const out = [];
-    for (let p = 1; p <= props.pages; p++) {
-        if (p === 1 || p === props.pages || Math.abs(p - props.page) <= props.window) {
-            out.push(p);
-        } else if (out[out.length - 1] !== '…') {
-            out.push('…');
-        }
+    const total = Math.max(0, Math.floor(props.pages));
+    if (total <= 0) {
+        return [];
+    }
+    const start = Math.max(2, props.page - props.window);
+    const end = Math.min(total - 1, props.page + props.window);
+    const out = [1];
+    if (start > 2) {
+        out.push('…');
+    }
+    for (let p = start; p <= end; p++) {
+        out.push(p);
+    }
+    if (end < total - 1) {
+        out.push('…');
+    }
+    if (total > 1) {
+        out.push(total);
     }
     return out;
 });

@@ -21,6 +21,13 @@ const emit = defineEmits(['update:sort', 'row-click']);
 const instance = getCurrentInstance();
 const clickable = computed(() => Boolean(instance?.vnode.props?.onRowClick));
 
+function onRowClick(e, row) {
+    if (e.target.closest('a, button, input, select, textarea, label, [role="button"], [role="menuitem"]')) {
+        return;
+    }
+    emit('row-click', row);
+}
+
 function onRowKey(e, row) {
     if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -55,7 +62,7 @@ function sortClass(col) {
                     :key="row[rowKey]"
                     :class="{ 'is-selected': selected !== null && row[rowKey] === selected }"
                     :tabindex="clickable ? 0 : undefined"
-                    @click="emit('row-click', row)"
+                    @click="clickable && onRowClick($event, row)"
                     @keydown="clickable && onRowKey($event, row)"
                 >
                     <td v-for="col in columns" :key="col.key" :class="{ 'is-num': col.num, 'is-strong': col.strong }">

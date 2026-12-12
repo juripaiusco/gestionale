@@ -66,14 +66,14 @@
 .ui-datepicker { position: relative; width: 100%; }
 .ui-datepicker .ui-input-group { padding-right: 5px; }
 .ui-datepicker-toggle {
-  flex: none; width: 34px; height: 34px; border-radius: var(--ui-radius-field-sm); display: grid; place-items: center; color: var(--ui-fg-muted);
+  flex: none; width: max(26px, calc(var(--ui-control-h) - 10px)); height: max(26px, calc(var(--ui-control-h) - 10px)); border-radius: var(--ui-radius-field-sm); display: grid; place-items: center; color: var(--ui-fg-muted);
   background: var(--ui-bg); box-shadow: var(--ui-raise-xs); transition: box-shadow var(--ui-dur);
 }
 .ui-datepicker-toggle:hover { color: var(--ui-fg); }
 .ui-datepicker.is-open .ui-datepicker-toggle { box-shadow: var(--ui-inset-sm); }
 .ui-datepicker-toggle svg { width: 16px; height: 16px; }
 
-.ui-calendar { width: 308px; min-width: 0; padding: 14px 14px 12px; }
+.ui-calendar { width: min(308px, calc(100vw - 24px)); min-width: 0; padding: 14px 14px 12px; }
 .ui-calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 10px; }
 .ui-calendar-title { font-size: 15px; font-weight: 500; color: var(--ui-fg); text-transform: capitalize; }
 .ui-calendar-nav { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ui-fg-muted); background: var(--ui-bg); box-shadow: var(--ui-raise-xs); }

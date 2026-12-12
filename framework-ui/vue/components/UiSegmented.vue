@@ -17,7 +17,13 @@ const items = computed(() => props.options.map((o) => (typeof o === 'object' ? o
 const focusable = computed(() => (items.value.some((o) => o.value === props.modelValue) ? props.modelValue : items.value[0]?.value));
 
 function onKey(event) {
-    const list = items.value;
+    if (props.disabled) {
+        return;
+    }
+    const list = items.value.filter((o) => !o.disabled);
+    if (!list.length) {
+        return;
+    }
     const i = list.findIndex((o) => o.value === props.modelValue);
     const k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: list.length - 1 }[event.key];
     if (k === undefined) {
@@ -26,7 +32,7 @@ function onKey(event) {
     event.preventDefault();
     const next = list[(k + list.length) % list.length];
     emit('update:modelValue', next.value);
-    event.currentTarget.parentElement.children[list.indexOf(next)]?.focus();
+    event.currentTarget.parentElement.children[items.value.indexOf(next)]?.focus();
 }
 </script>
 

@@ -27,10 +27,10 @@
   border-radius: var(--ui-radius-lg); background: var(--ui-bg); box-shadow: var(--ui-raise-lg);
   padding: calc(var(--ui-card-pad) - 1px) var(--ui-card-pad) calc(var(--ui-card-pad) + 2px);
 }
-.ui-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ui-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .ui-card-body { flex: 1; padding-top: 20px; }
 .ui-card-art  { flex: 1; display: grid; place-items: center; min-height: 180px; padding: 20px 0; }
-.ui-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
+.ui-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
 .ui-card-title   { font-size: var(--ui-text-lg); line-height: 29px; letter-spacing: 0; font-weight: 400; color: var(--ui-fg-2); }
 .ui-card-caption { font-size: var(--ui-text-lg); line-height: 29px; color: var(--ui-fg-2); margin-top: auto; }
 .ui-card-text    { color: var(--ui-fg-muted); font-size: var(--ui-text-sm); line-height: 1.6; }

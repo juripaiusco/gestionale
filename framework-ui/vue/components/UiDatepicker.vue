@@ -24,7 +24,11 @@ const pad = (n) => String(n).padStart(2, '0');
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fromISO = (s) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    if (!m) {
+        return null;
+    }
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
 };
 const toIT = (d) => (d ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : '');
 function fromIT(s) {
@@ -38,8 +42,16 @@ function fromIT(s) {
 
 const { id, invalid, describedBy, required } = useField(props);
 const uid = `ui-dp-${useId()}`;
-const textError = ref(false); // data scritta a mano non valida
-const hasError = computed(() => invalid.value || textError.value);
+const textError = ref(''); // messaggio di errore per data scritta a mano non valida o fuori intervallo
+const hasError = computed(() => invalid.value || Boolean(textError.value));
+const inRange = (d) => {
+    if (!d) {
+        return true;
+    }
+    const iso = toISO(d);
+    return (!props.min || iso >= props.min) && (!props.max || iso <= props.max);
+};
+const todayAllowed = computed(() => inRange(new Date()));
 const describe = computed(() => [`${uid}-fmt`, textError.value && `${uid}-err`, describedBy.value].filter(Boolean).join(' '));
 const root = ref(null);
 const grid = ref(null);
@@ -49,7 +61,7 @@ const focus = ref(fromISO(props.modelValue) || new Date());
 
 watch(() => props.modelValue, (v) => {
     text.value = toIT(fromISO(v));
-    textError.value = false;
+    textError.value = '';
 });
 
 const view = computed(() => new Date(focus.value.getFullYear(), focus.value.getMonth(), 1));
@@ -100,6 +112,11 @@ function close(refocus = false) {
 }
 
 function choose(d) {
+    if (d && !inRange(d)) {
+        return;
+    }
+    textError.value = '';
+    text.value = toIT(d);
     emit('update:modelValue', d ? toISO(d) : null);
     close(true);
 }
@@ -122,6 +139,12 @@ function onGridKey(event) {
     const f = focus.value;
     if (step) {
         focus.value = clamp(new Date(f.getFullYear(), f.getMonth(), f.getDate() + step));
+    } else if (event.key === 'Home') {
+        const dow = (f.getDay() + 6) % 7;
+        focus.value = clamp(new Date(f.getFullYear(), f.getMonth(), f.getDate() - dow));
+    } else if (event.key === 'End') {
+        const dow = (f.getDay() + 6) % 7;
+        focus.value = clamp(new Date(f.getFullYear(), f.getMonth(), f.getDate() + (6 - dow)));
     } else if (event.key === 'PageUp' || event.key === 'PageDown') {
         focus.value = clamp(new Date(f.getFullYear(), f.getMonth() + (event.key === 'PageUp' ? -1 : 1), f.getDate()));
     } else {
@@ -134,12 +157,25 @@ function onGridKey(event) {
 function commitText() {
     const d = fromIT(text.value);
     if (d) {
+        if (!inRange(d)) {
+            textError.value = 'Data fuori dall’intervallo consentito.';
+            return;
+        }
+        textError.value = '';
+        text.value = toIT(d);
         emit('update:modelValue', toISO(d));
     } else if (!text.value.trim()) {
+        textError.value = '';
         emit('update:modelValue', null);
     } else {
         // resta nel campo con un messaggio: niente annullamento silenzioso
-        textError.value = true;
+        textError.value = 'Data non valida: scrivi gg/mm/aaaa.';
+    }
+}
+
+function onFocusOut(event) {
+    if (open.value && !root.value?.contains(event.relatedTarget)) {
+        close();
     }
 }
 
@@ -156,7 +192,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
 </script>
 
 <template>
-    <div ref="root" class="ui-datepicker" :class="{ 'is-open': open }">
+    <div ref="root" class="ui-datepicker" :class="{ 'is-open': open }" @focusout="onFocusOut">
         <span class="ui-input-group" :class="{ 'is-invalid': hasError, 'is-disabled': disabled }">
             <input
                 :id="id"
@@ -175,13 +211,13 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
                 @keydown.esc="onEsc"
                 @keydown.enter.prevent="commitText"
             />
-            <button type="button" class="ui-datepicker-toggle" :disabled="disabled || undefined" aria-label="Apri calendario" aria-haspopup="dialog" :aria-expanded="open" @click="!disabled && (open ? close() : show(true))">
+            <button type="button" class="ui-datepicker-toggle" :disabled="disabled || undefined" aria-label="Apri calendario" aria-haspopup="dialog" :aria-expanded="open" :aria-controls="`${uid}-cal`" @click="!disabled && (open ? close() : show(true))">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="3.5" width="11" height="10" rx="2.5" /><path d="M2.5 7h11M5.5 2v3M10.5 2v3" /></svg>
             </button>
         </span>
         <span :id="`${uid}-fmt`" class="ui-sr-only">Formato gg/mm/aaaa</span>
-        <span v-if="textError" :id="`${uid}-err`" class="ui-feedback">Data non valida: scrivi gg/mm/aaaa.</span>
-        <div class="ui-popup ui-calendar" role="dialog" :aria-labelledby="`${uid}-title`" @keydown.esc="onEsc">
+        <span v-if="textError" :id="`${uid}-err`" class="ui-feedback" role="alert">{{ textError }}</span>
+        <div :id="`${uid}-cal`" class="ui-popup ui-calendar" role="dialog" :aria-labelledby="`${uid}-title`" @keydown.esc="onEsc">
             <div class="ui-calendar-head">
                 <button type="button" class="ui-calendar-nav" aria-label="Mese precedente" @click="month(-1)">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
@@ -213,7 +249,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));
                 </div>
             </div>
             <div class="ui-calendar-foot">
-                <button type="button" @click="choose(new Date())">Oggi</button>
+                <button type="button" :disabled="!todayAllowed || undefined" @click="choose(new Date())">Oggi</button>
                 <button type="button" @click="choose(null)">Cancella</button>
             </div>
         </div>

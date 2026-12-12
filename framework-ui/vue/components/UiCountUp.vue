@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 // Numero che conta fino al valore quando entra in vista (formato italiano, cifre tabulari).
 const props = defineProps({
@@ -14,18 +14,17 @@ const el = ref(null);
 const shown = ref(props.value);
 let raf = 0;
 let observer = null;
+let seen = false;
 
-function format(n) {
-    return new Intl.NumberFormat(props.locale, {
-        minimumFractionDigits: props.decimals,
-        maximumFractionDigits: props.decimals,
-        useGrouping: 'always',
-    }).format(n);
-}
+const formatter = computed(() => new Intl.NumberFormat(props.locale, {
+    minimumFractionDigits: props.decimals,
+    maximumFractionDigits: props.decimals,
+    useGrouping: 'always',
+}));
 
 function run(from = props.from) {
     cancelAnimationFrame(raf);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         shown.value = props.value;
         return;
     }
@@ -43,6 +42,7 @@ function run(from = props.from) {
 onMounted(() => {
     observer = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) {
+            seen = true;
             run();
             observer.disconnect();
         }
@@ -50,7 +50,13 @@ onMounted(() => {
     observer.observe(el.value);
 });
 
-watch(() => props.value, (_, old) => run(old));
+watch(() => props.value, (val, old) => {
+    if (seen) {
+        run(old);
+    } else {
+        shown.value = val;
+    }
+});
 onBeforeUnmount(() => {
     cancelAnimationFrame(raf);
     observer?.disconnect();
@@ -59,5 +65,5 @@ defineExpose({ run });
 </script>
 
 <template>
-    <span ref="el" class="ui-num">{{ format(shown) }}</span>
+    <span ref="el" class="ui-num">{{ formatter.format(shown) }}</span>
 </template>

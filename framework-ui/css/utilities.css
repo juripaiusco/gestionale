@@ -34,15 +34,15 @@
 [data-ui-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--ui-dur-slow) ease, transform var(--ui-dur-slow) var(--ui-ease); }
 [data-ui-reveal].is-in { opacity: 1; transform: none; }
 /* parole che si colorano scorrendo (data-ui-wordfill): anche spente restano leggibili (≥ 4.5:1) */
-[data-ui-wordfill] { color: var(--ui-fg-subtle); }
-[data-ui-wordfill] .ui-w { transition: color .25s linear; }
-[data-ui-wordfill] .ui-w.is-on { color: var(--ui-fg); }
-[data-ui-wordfill] .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
+:is([data-ui-wordfill], [data-ui-wordfill-vue]) { color: var(--ui-fg-subtle); }
+:is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { transition: color .25s linear; }
+:is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-on { color: var(--ui-fg); }
+:is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
-  [data-ui-wordfill] .ui-w { color: var(--ui-fg); }
-  [data-ui-wordfill] .ui-w.is-dim { color: var(--ui-fg-muted); }
+  :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
+  :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }
   :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop), :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   /* il "sto caricando" deve arrivare comunque: gli indicatori girano, più lenti, senza spostamenti */
   .ui-spinner, .ui-btn.is-loading::after { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }

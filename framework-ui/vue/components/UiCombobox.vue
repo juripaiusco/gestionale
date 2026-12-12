@@ -23,15 +23,16 @@ const emit = defineEmits(['update:modelValue', 'create', 'search']);
 
 const { id, invalid, describedBy, required } = useField(props);
 const listId = `ui-cb-${useId()}`;
+const root = ref(null);
 const input = ref(null);
 const list = ref(null);
 const open = ref(false);
 const query = ref('');
 const active = ref(0);
 
-const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const items = computed(() => props.options.map((o) => (typeof o === 'object' ? o : { value: o, label: String(o) })));
-const selected = computed(() => (props.multiple ? props.modelValue ?? [] : props.modelValue === null || props.modelValue === '' ? [] : [props.modelValue]));
+const selected = computed(() => (props.multiple ? props.modelValue ?? [] : props.modelValue === null || props.modelValue === undefined || props.modelValue === '' ? [] : [props.modelValue]));
 const isSelected = (v) => selected.value.includes(v);
 const selectedItems = computed(() => selected.value.map((v) => items.value.find((o) => o.value === v) ?? { value: v, label: String(v) }));
 
@@ -46,13 +47,32 @@ const canCreate = computed(() => {
 const rows = computed(() => [...filtered.value, ...(canCreate.value ? [{ create: true, label: query.value.trim() }] : [])]);
 
 function highlight(label) {
-    const q = query.value.trim();
+    const q = norm(query.value.trim());
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     if (!q) {
         return esc(label);
     }
-    const i = norm(label).indexOf(norm(q));
-    return i < 0 ? esc(label) : `${esc(label.slice(0, i))}<mark>${esc(label.slice(i, i + q.length))}</mark>${esc(label.slice(i + q.length))}`;
+    const chars = [...String(label)];
+    const normChars = chars.map((ch) => norm(ch));
+    const joined = normChars.join('');
+    const idx = joined.indexOf(q);
+    if (idx < 0) {
+        return esc(label);
+    }
+    let pos = 0;
+    let start = 0;
+    let end = chars.length;
+    for (let k = 0; k < chars.length; k++) {
+        if (pos === idx) {
+            start = k;
+        }
+        pos += normChars[k].length;
+        if (pos >= idx + q.length) {
+            end = k + 1;
+            break;
+        }
+    }
+    return `${esc(chars.slice(0, start).join(''))}<mark>${esc(chars.slice(start, end).join(''))}</mark>${esc(chars.slice(end).join(''))}`;
 }
 
 function show() {
@@ -101,10 +121,23 @@ function remove(value) {
     emit('update:modelValue', selected.value.filter((v) => v !== value));
 }
 
+function firstEnabled(from = 0, dir = 1) {
+    const n = rows.value.length;
+    for (let step = 0; step < n; step++) {
+        const idx = (from + step * dir + n) % n;
+        if (!rows.value[idx]?.disabled) {
+            return idx;
+        }
+    }
+    return 0;
+}
+
 function move(dir) {
     show();
-    const n = rows.value.length || 1;
-    active.value = (active.value + dir + n) % n;
+    if (!rows.value.length) {
+        return;
+    }
+    active.value = firstEnabled(active.value + dir, dir);
     nextTick(() => list.value?.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' }));
 }
 
@@ -115,6 +148,14 @@ function onKey(event) {
     } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         move(-1);
+    } else if (event.key === 'Home' && open.value && rows.value.length) {
+        event.preventDefault();
+        active.value = firstEnabled(0, 1);
+        nextTick(() => list.value?.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' }));
+    } else if (event.key === 'End' && open.value && rows.value.length) {
+        event.preventDefault();
+        active.value = firstEnabled(rows.value.length - 1, -1);
+        nextTick(() => list.value?.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' }));
     } else if (event.key === 'Enter' && open.value) {
         event.preventDefault();
         pick(rows.value[active.value]);
@@ -129,7 +170,11 @@ function onKey(event) {
 }
 
 function onBlur() {
-    setTimeout(hide, 120);
+    setTimeout(() => {
+        if (!root.value?.contains(document.activeElement)) {
+            hide();
+        }
+    }, 120);
 }
 
 watch(query, (q) => {
@@ -146,7 +191,7 @@ const display = computed(() => {
 </script>
 
 <template>
-    <div class="ui-combobox" :class="{ 'is-open': open, 'is-multiple': multiple, 'is-invalid': invalid, 'is-disabled': disabled }">
+    <div ref="root" class="ui-combobox" :class="{ 'is-open': open, 'is-multiple': multiple, 'is-invalid': invalid, 'is-disabled': disabled }">
         <div class="ui-combobox-control" @mousedown.self.prevent="!disabled && (input.focus(), show())">
             <template v-if="multiple">
                 <span v-for="item in selectedItems" :key="item.value" class="ui-chip">
@@ -180,7 +225,7 @@ const display = computed(() => {
             <span class="ui-combobox-caret" />
         </div>
         <div class="ui-popup">
-            <ul :id="listId" ref="list" class="ui-listbox" role="listbox" :aria-multiselectable="multiple || undefined" @mousedown.prevent>
+            <ul :id="listId" ref="list" class="ui-listbox" role="listbox" :aria-label="placeholder" :aria-multiselectable="multiple || undefined" @mousedown.prevent>
                 <li
                     v-for="(row, i) in rows"
                     :id="`${listId}-${i}`"
@@ -190,7 +235,7 @@ const display = computed(() => {
                     role="option"
                     :aria-selected="!row.create && isSelected(row.value)"
                     :aria-disabled="row.disabled || undefined"
-                    @mousemove="active = i"
+                    @mousemove="!row.disabled && (active = i)"
                     @click="pick(row)"
                 >
                     <template v-if="row.create">Aggiungi «{{ row.label }}»</template>
@@ -202,5 +247,6 @@ const display = computed(() => {
                 <li v-if="!rows.length" class="ui-listbox-empty">{{ empty }}</li>
             </ul>
         </div>
+        <span class="ui-sr-only" aria-live="polite">{{ open ? (rows.length ? `${rows.length} risultati` : empty) : '' }}</span>
     </div>
 </template>
