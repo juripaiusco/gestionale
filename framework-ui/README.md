@@ -112,11 +112,11 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue
 | Superfici | `UiCard` (label, index, caption, art, `as`, slot `#foot`) · `UiSecHead` |
 | Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` (`ariaLabel`) · `UiRing` (`ariaLabel`) · `UiSpinner` (`ariaLabel`) · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
 | Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
-| Overlay | `UiModal` e `UiOffcanvas` (entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
-| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` obbligatorie per il nome di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` · `UiAvatar` |
-| Effetti (solo landing) | `UiWater` (WebGL) · `UiWordFill` · direttiva `v-reveal` |
+| Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
+| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
+| Effetti (solo landing) | `UiWater` (WebGL, pausa automatica fuori schermo e su `visibilitychange`) · `UiWordFill` (`as`) · direttiva `v-reveal` |
 
-Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono SSR-safe: tutto ciò che tocca il browser parte in `onMounted`.
+Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono pensati per browser/SPA (tutto ciò che tocca il DOM parte in `onMounted`; `useToast` usa uno stato reattivo di modulo lato client).
 
 ## Componenti (equivalenti Bootstrap)
 
@@ -183,10 +183,12 @@ Token da conoscere oltre a colori e ombre:
 | `--ui-inset-field` | incasso dei campi, leggero come il segmented (solo ombra, senza bordo) |
 | `--ui-ease-back` | curva con leggero rimbalzo per switch e spunte (lo switch acceso usa lo schema di colori opposto: nel tema chiaro è lo switch spento del tema scuro e viceversa) |
 | `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
-| `--ui-success-solid` · `--ui-danger-solid` · `--ui-on-solid` | fondi pieni dei bottoni `.is-solid` |
+| `--ui-success-solid(-h)` · `--ui-danger-solid(-h)` · `--ui-on-solid` | fondi pieni e hover dei bottoni `.is-solid` |
 | `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |
 | `--ui-radius-field` · `--ui-radius-pop` · `--ui-radius-panel` | raggi di campi, popup, tabelle e liste |
-| `--ui-control-h(-sm/-lg)` · `--ui-item-h` · `--ui-card-pad` · `--ui-cell-py/px` · `--ui-topbar-h` · `--ui-h1/2/3-size` | misure che cambiano con la densità |
+| `--ui-z-sticky` … `--ui-z-toast` | scala livelli z-index centralizzata (da 20 a 1080) |
+| `--ui-dur-fast` · `--ui-dur` · `--ui-dur-slow` | durate delle transizioni (0.18s / 0.35s / 0.9s) |
+| `--ui-control-h(-sm/-lg)` · `--ui-item-h` · `--ui-card-pad` · `--ui-cell-py/px` · `--ui-topbar-h` · `--ui-h1/2/3-size` | misure che cambiano con la densità (scala tipografica in `rem` per zoom 200%) |
 
 ### Densità
 
