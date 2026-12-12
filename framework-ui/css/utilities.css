@@ -26,22 +26,59 @@
 .ui-w-100 { width: 100%; } .ui-h-100 { height: 100%; }
 .ui-rounded { border-radius: var(--ui-radius); } .ui-rounded-pill { border-radius: var(--ui-radius-pill); }
 .ui-relative { position: relative; }
+/* hidden vince sul display dei componenti (layer utilities, quindi senza !important) */
+[hidden]:not([hidden="until-found"]) { display: none; }
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* animazione d'ingresso (attivata da framework-ui.js con data-ui-reveal) */
 [data-ui-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--ui-dur-slow) ease, transform var(--ui-dur-slow) var(--ui-ease); }
 [data-ui-reveal].is-in { opacity: 1; transform: none; }
-/* parole che si colorano scorrendo (data-ui-wordfill) */
-[data-ui-wordfill] { color: var(--ui-fg-ghost); }
+/* parole che si colorano scorrendo (data-ui-wordfill): anche spente restano leggibili (≥ 4.5:1) */
+[data-ui-wordfill] { color: var(--ui-fg-subtle); }
 [data-ui-wordfill] .ui-w { transition: color .25s linear; }
 [data-ui-wordfill] .ui-w.is-on { color: var(--ui-fg); }
 [data-ui-wordfill] .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
-  .ui-root *, .ui-root *::before, .ui-root *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  [data-ui-wordfill] .ui-w { color: var(--ui-fg); }
+  [data-ui-wordfill] .ui-w.is-dim { color: var(--ui-fg-muted); }
+  :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop), :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) :is(*, *::before, *::after) { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* il "sto caricando" deve arrivare comunque: gli indicatori girano, più lenti, senza spostamenti */
+  .ui-spinner, .ui-btn.is-loading::after { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
 }
 
 /* transizioni usate dai componenti Vue */
 .ui-fade-enter-active, .ui-fade-leave-active { transition: opacity var(--ui-dur) ease, transform var(--ui-dur) var(--ui-ease); }
 .ui-fade-enter-from, .ui-fade-leave-to { opacity: 0; transform: translateY(6px); }
+
+/* ==========================================================================
+   Colori forzati (contrasto elevato di Windows)
+   Il sistema toglie ombre e sfondi: il rilievo sparisce. Qui ogni controllo
+   ritrova un bordo e gli stati selezionati un colore di sistema.
+   ========================================================================== */
+@media (forced-colors: active) {
+  .ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-combobox-control, .ui-drop, .ui-segmented,
+  .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-ring, .ui-tile,
+  .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
+  .ui-list-inset, .ui-table-inset, .ui-chip { border: 1px solid CanvasText; }
+  .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
+  .ui-btn-link, .ui-input-group .ui-input { border: 0; }
+
+  /* stati selezionati e attivi */
+  .ui-nav-link.is-active, .ui-nav-link[aria-current="page"], .ui-page.is-active, .ui-page[aria-current="page"],
+  .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"],
+  .ui-option.is-active, .ui-dropdown-item:hover { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ui-check input:checked + .ui-check-box, .ui-day[aria-selected="true"], .ui-step.is-done::before, .ui-tile[aria-pressed="true"] {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  .ui-check input:checked + .ui-check-box::after { border-color: HighlightText; }
+  .ui-check-radio input:checked + .ui-check-box::after { background: HighlightText; }
+  .ui-switch-track::after, .ui-tile::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-switch input:checked + .ui-switch-track { forced-color-adjust: none; background: Highlight; }
+  .ui-switch input:checked + .ui-switch-track::after { background: HighlightText; }
+  .ui-progress-bar, .ui-bar:not(.is-track) { forced-color-adjust: none; background: Highlight; }
+  .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after, .ui-menu a.is-active::after, .ui-step.is-done::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-ring::before { forced-color-adjust: none; }
+  .ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

@@ -6,7 +6,7 @@
 
 /* ---------- pannello comune ---------- */
 .ui-popup {
-  position: absolute; z-index: 1050; top: calc(100% + 10px); left: 0; min-width: 100%; padding: 8px; border-radius: 20px;
+  position: absolute; z-index: 1050; top: calc(100% + 10px); left: 0; min-width: 100%; padding: 8px; border-radius: var(--ui-radius-pop);
   background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-hi);
   opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.985); transform-origin: top left;
   transition: opacity .2s, transform .25s var(--ui-ease), visibility .2s;
@@ -18,31 +18,32 @@
 .ui-combobox { position: relative; width: 100%; }
 .ui-combobox-control {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: var(--ui-control-h); padding: 5px 44px 5px 14px;
-  border-radius: 14px; background: var(--ui-bg); box-shadow: var(--ui-inset); cursor: text; position: relative;
+  border-radius: var(--ui-radius-field); background: var(--ui-bg); box-shadow: var(--ui-inset-field); cursor: text; position: relative;
   transition: box-shadow var(--ui-dur) var(--ui-ease);
 }
-.ui-combobox:focus-within .ui-combobox-control { box-shadow: var(--ui-inset), 0 0 0 3px var(--ui-accent-soft); }
-.ui-combobox.is-invalid .ui-combobox-control { box-shadow: var(--ui-inset), 0 0 0 2px rgba(176, 74, 74, .45); }
+.ui-combobox:focus-within .ui-combobox-control { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-combobox.is-invalid .ui-combobox-control { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset); }
 .ui-combobox-input {
   flex: 1 1 80px; min-width: 60px; height: 32px; border: 0; padding: 0 4px; background: transparent; outline: none;
   font: 400 var(--ui-text-base)/1.4 var(--ui-font); color: var(--ui-fg);
 }
-.ui-combobox-input::placeholder { color: var(--ui-fg-faint); }
+.ui-combobox-input::placeholder { color: var(--ui-fg-subtle); opacity: 1; }
 .ui-combobox-caret {
   position: absolute; right: 16px; top: 50%; width: 14px; height: 14px; margin-top: -7px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2377777d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 14px no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236e6e74' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 14px no-repeat;
   transition: transform var(--ui-dur) var(--ui-ease);
 }
 .ui-combobox.is-open .ui-combobox-caret { transform: rotate(180deg); }
 .ui-combobox .ui-chip { height: 28px; padding: 0 6px 0 11px; font-size: 12.5px; }
-.ui-combobox .ui-chip button { width: 18px; height: 18px; }
+.ui-combobox .ui-chip button { width: 24px; height: 24px; margin-right: -2px; }
 
 .ui-listbox { list-style: none; margin: 0; max-height: 280px; overflow: auto; overscroll-behavior: contain; }
 .ui-option {
-  display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; min-height: var(--ui-item-h); padding: 8px 12px; border-radius: 12px; cursor: pointer;
   font-size: 14px; color: var(--ui-fg-2); transition: background var(--ui-dur), box-shadow var(--ui-dur);
 }
-.ui-option.is-active { background: linear-gradient(180deg, var(--ui-bg-raised-2), var(--ui-bg-raised)); box-shadow: var(--ui-raise-xs); }
+/* opzione attiva (aria-activedescendant): rilievo + anello, visibile anche senza colore */
+.ui-option.is-active { background: linear-gradient(180deg, var(--ui-bg-raised-2), var(--ui-bg-raised)); box-shadow: inset 0 0 0 1.5px var(--ui-focus), var(--ui-raise-xs); }
 .ui-option[aria-selected="true"] { color: var(--ui-fg); font-weight: 500; }
 .ui-option[aria-selected="true"]::after {
   content: ""; margin-left: auto; width: 6px; height: 11px; border: solid var(--ui-fg); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px);
@@ -59,7 +60,7 @@
 .ui-datepicker { position: relative; width: 100%; }
 .ui-datepicker .ui-input-group { padding-right: 5px; }
 .ui-datepicker-toggle {
-  flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: var(--ui-fg-muted);
+  flex: none; width: 34px; height: 34px; border-radius: var(--ui-radius-field-sm); display: grid; place-items: center; color: var(--ui-fg-muted);
   background: var(--ui-bg); box-shadow: var(--ui-raise-xs); transition: box-shadow var(--ui-dur);
 }
 .ui-datepicker-toggle:hover { color: var(--ui-fg); }
@@ -73,20 +74,21 @@
 .ui-calendar-nav:active { box-shadow: var(--ui-inset-sm); }
 .ui-calendar-nav svg { width: 13px; height: 13px; }
 .ui-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.ui-calendar-dow { height: 28px; display: grid; place-items: center; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-fg-subtle); }
+.ui-calendar-row { display: contents; }
+.ui-calendar-dow { height: 28px; display: grid; place-items: center; font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-fg-subtle); }
 .ui-day {
   height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 13.5px; font-variant-numeric: tabular-nums; color: var(--ui-fg-2);
   transition: background var(--ui-dur), box-shadow var(--ui-dur), color var(--ui-dur);
 }
 .ui-day:hover { box-shadow: var(--ui-raise-xs); color: var(--ui-fg); }
-.ui-day.is-outside { color: var(--ui-fg-faint); }
+.ui-day.is-outside { color: var(--ui-fg-subtle); }
 .ui-day.is-weekend:not(.is-outside) { color: var(--ui-fg-muted); }
 .ui-day.is-today { position: relative; font-weight: 600; color: var(--ui-fg); }
 .ui-day.is-today::after { content: ""; position: absolute; bottom: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--ui-accent); }
 .ui-day[aria-selected="true"] { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); box-shadow: var(--ui-shadow-ink); font-weight: 500; }
 .ui-day[aria-selected="true"]::after { background: var(--ui-fg-on-ink); }
 .ui-day:disabled { opacity: .3; pointer-events: none; }
-.ui-day:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 1px; }
+.ui-day:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 1px; }
 .ui-calendar-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--ui-line); }
 .ui-calendar-foot button { height: 30px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--ui-fg-muted); }
 .ui-calendar-foot button:hover { color: var(--ui-fg); box-shadow: var(--ui-raise-xs); }

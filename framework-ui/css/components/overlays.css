@@ -2,23 +2,23 @@
    Overlay: modal, offcanvas (pannello laterale), backdrop
    ========================================================================== */
 .ui-backdrop {
-  position: fixed; inset: 0; z-index: 1040; background: rgba(205, 204, 212, .55);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  position: fixed; inset: 0; z-index: 1040; background: var(--ui-backdrop);
   opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
 }
-[data-ui-theme="dark"] .ui-backdrop { background: rgba(10, 10, 12, .6); }
 .ui-backdrop.is-open { opacity: 1; visibility: visible; }
 
 /* ---------- modal (usa <dialog> oppure un div) ---------- */
 .ui-modal {
   position: fixed; z-index: 1055; inset: 0; margin: auto; width: min(560px, calc(100vw - 32px)); height: fit-content; max-height: calc(100vh - 48px);
-  padding: 0; border: 0; border-radius: 30px; background: var(--ui-bg); color: var(--ui-fg-2);
-  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 rgba(255, 255, 255, .7);
+  padding: 0; border: 0; border-radius: var(--ui-radius-lg); background: var(--ui-bg); color: var(--ui-fg-2);
+  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
   display: flex; flex-direction: column; overflow: hidden;
   opacity: 0; visibility: hidden; transform: translateY(14px) scale(.98); transition: opacity .3s, transform .4s var(--ui-ease), visibility .3s;
 }
-.ui-modal::backdrop { background: rgba(205, 204, 212, .55); backdrop-filter: blur(6px); }
+.ui-modal::backdrop { background: var(--ui-backdrop); }
 .ui-modal[open], .ui-modal.is-open { opacity: 1; visibility: visible; transform: none; }
+/* <dialog>: entrata animata anche partendo da display:none */
+@starting-style { .ui-modal[open] { opacity: 0; transform: translateY(14px) scale(.98); } }
 .ui-modal-lg { width: min(860px, calc(100vw - 32px)); }
 .ui-modal-sm { width: min(400px, calc(100vw - 32px)); }
 .ui-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 28px 0; }
@@ -29,10 +29,15 @@
 /* ---------- offcanvas ---------- */
 .ui-offcanvas {
   position: fixed; z-index: 1055; top: 12px; bottom: 12px; right: 12px; width: min(440px, calc(100vw - 24px));
-  display: flex; flex-direction: column; border-radius: 30px; background: var(--ui-bg);
-  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 rgba(255, 255, 255, .7);
+  display: flex; flex-direction: column; border-radius: var(--ui-radius-lg); background: var(--ui-bg);
+  box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
   transform: translateX(calc(100% + 24px)); transition: transform .5s var(--ui-ease); visibility: hidden;
 }
 .ui-offcanvas.is-start { right: auto; left: 12px; transform: translateX(calc(-100% - 24px)); }
-.ui-offcanvas.is-open { transform: none; visibility: visible; }
+.ui-offcanvas.is-open, .ui-offcanvas[open] { transform: none; visibility: visible; }
+/* consigliato: <dialog class="ui-offcanvas"> (focus intrappolato e sfondo inerte nativi) */
+dialog.ui-offcanvas { margin: 0; padding: 0; border: 0; height: auto; max-height: none; max-width: none; inset: 12px 12px 12px auto; color: var(--ui-fg-2); }
+dialog.ui-offcanvas.is-start { inset: 12px auto 12px 12px; }
+dialog.ui-offcanvas::backdrop { background: var(--ui-backdrop); }
+@starting-style { dialog.ui-offcanvas[open] { transform: translateX(calc(100% + 24px)); } dialog.ui-offcanvas.is-start[open] { transform: translateX(calc(-100% - 24px)); } }
 .ui-offcanvas .ui-modal-body { flex: 1; }
