@@ -52,7 +52,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.2</span><span class="ui-label">stile acqua ferma</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.2</span><span class="ui-label">stile da plancia di comando</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici grigio perla, rilievi morbidi, testo leggero. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -194,7 +194,7 @@
     <section class="doc-sec doc-group" id="forms" data-group="Form" data-title="Campi" data-keys="input select textarea checkbox radio switch range file segmented form">
       <div class="ui-sec-head"><span class="ui-label">Form</span><span class="ui-label">03</span></div>
       <h2>Campi</h2>
-      <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone dell'acqua.</p>
+      <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone azzurro.</p>
       <div class="doc-example">
         <form class="ui-form-grid" onsubmit="Plancia.toast('Esempio inviato.'); return false">
           <label class="ui-field"><span class="ui-form-label">Ragione sociale<span class="ui-required" aria-hidden="true">*</span></span><input class="ui-input" placeholder="Studio Neri S.r.l." required></label>
@@ -414,12 +414,12 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-4 ui-cluster" style="--ui-gap:26px"><span class="ui-spinner" role="status" aria-label="Caricamento"></span><span class="ui-spinner ui-spinner-lg" role="status" aria-label="Caricamento"></span><span class="ui-drop-loader" role="status" aria-label="Caricamento"></span></div>
         <div class="ui-col-md-8 ui-stack" style="--ui-gap:10px"><span class="ui-skeleton ui-skeleton-title"></span><span class="ui-skeleton"></span><span class="ui-skeleton" style="width:70%"></span></div>
-        <div class="ui-col-12"><div class="ui-empty"><span class="ui-empty-mark"></span><h3 class="ui-h4">Acqua ferma</h3><p>Nessuna scadenza nei prossimi 7 giorni.</p><button class="ui-btn ui-btn-soft ui-btn-sm">Vedi il mese</button></div></div>
+        <div class="ui-col-12"><div class="ui-empty"><span class="ui-empty-mark"></span><h3 class="ui-h4">Nulla da segnalare</h3><p>Nessuna scadenza nei prossimi 7 giorni.</p><button class="ui-btn ui-btn-soft ui-btn-sm">Vedi il mese</button></div></div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiSpinner /&gt;
 &lt;UiSpinner variant="drop" aria-label="Invio allo SDI" /&gt;
 &lt;UiSkeleton :lines="3" /&gt;
-&lt;UiEmpty title="Acqua ferma" text="Nessuna scadenza nei prossimi 7 giorni."&gt;
+&lt;UiEmpty title="Nulla da segnalare" text="Nessuna scadenza nei prossimi 7 giorni."&gt;
     &lt;UiButton variant="soft" size="sm"&gt;Vedi il mese&lt;/UiButton&gt;
 &lt;/UiEmpty&gt;</script>
     </section>
@@ -650,7 +650,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <h2>Acqua e word-fill</h2>
       <p class="ui-lead">Pezzi da pagina di presentazione, non da gestionale. L'acqua WebGL richiede <span class="ui-mono">effects.js</span>, si ferma fuori dallo schermo e resta immobile con «riduci movimento».</p>
       <div class="doc-hero"><canvas class="ui-water" aria-hidden="true" data-ui-water="ripple" data-cx=".66" data-cy=".52" data-scale=".72"></canvas>
-        <div class="doc-hero-text"><p class="ui-display" style="font-size:54px">Acqua <span class="ui-dim">ferma.</span></p><p class="ui-lead ui-mt-4">data-ui-water="ripple"</p></div></div>
+        <div class="doc-hero-text"><p class="ui-display" style="font-size:54px">Superficie <span class="ui-dim">d'acqua.</span></p><p class="ui-lead ui-mt-4">data-ui-water="ripple"</p></div></div>
       <div class="ui-pill-panel has-canvas ui-mt-6" style="min-height:200px"><canvas class="ui-water" aria-hidden="true" data-ui-water="liquid" data-cx=".86" data-cy=".4"></canvas>
         <p class="ui-h2" style="font-size:38px">Ogni mattina.<br><span class="ui-dim">Il riepilogo.</span></p><a class="ui-btn ui-btn-primary ui-btn-lg ui-ms-auto" href="#">Apri il riepilogo</a></div>
       <h3 class="doc-sub ui-h4">Parole che si colorano scorrendo</h3>

@@ -30,7 +30,7 @@
   .ui-col-xl-3 { grid-column: span 3; } .ui-col-xl-4 { grid-column: span 4; } .ui-col-xl-6 { grid-column: span 6; } .ui-col-xl-8 { grid-column: span 8; } .ui-col-xl-12 { grid-column: span 12; }
 }
 
-/* bento: griglia di card con larghezze libere (come "Built for still water") */
+/* bento: griglia di card con larghezze libere */
 .ui-bento { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .ui-bento-7-5 { grid-template-columns: 7fr 5fr; }
 @media (max-width: 767px) { .ui-bento-7-5 { grid-template-columns: 1fr; } }

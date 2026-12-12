@@ -1,6 +1,6 @@
 # Plancia
 
-Libreria di componenti in stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Libreria di componenti in stile da plancia di comando (retrofuturismo anni 70-80): superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 

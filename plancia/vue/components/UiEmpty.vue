@@ -1,7 +1,7 @@
 <script setup>
-// Stato vuoto: "acqua ferma". Lo slot ospita l'azione.
+// Stato vuoto: "nulla da segnalare". Lo slot ospita l'azione.
 defineProps({
-    title: { type: String, default: 'Acqua ferma' },
+    title: { type: String, default: 'Nulla da segnalare' },
     text: { type: String, default: null },
 });
 </script>

@@ -1,6 +1,7 @@
 /* ==========================================================================
    Plancia · tokens
-   Stile "acqua ferma": superfici grigio perla, rilievi neumorfici morbidi,
+   Stile da plancia di comando (retrofuturismo anni 70-80):
+   superfici grigio perla, rilievi neumorfici morbidi,
    tipografia Figtree leggera con tracking stretto, accenti quasi neri.
    Tutti i componenti usano SOLO queste variabili: per un tema nuovo
    basta ridefinirle.
@@ -82,7 +83,7 @@
   --ui-primary-h:     light-dark(#2a2a30, #ffffff);
   --ui-secondary:     var(--ui-fg-muted);
   --ui-accent:        light-dark(#3c4b72, #9fb3df);   /* blu ardesia (numeri, link, focus) */
-  --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro dell'acqua */
+  --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro del focus */
   --ui-info:          light-dark(#436596, #7f9dc8);
   --ui-success:       light-dark(#396f52, #64ad86);
   --ui-warning:       light-dark(#855d22, #c58f3c);
