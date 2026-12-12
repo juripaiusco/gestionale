@@ -187,10 +187,11 @@
   document.addEventListener('click', (e) => { if (ownDialog(e.target) && downDialog === e.target) closeOverlay(e.target); downDialog = null; });
 
   /* ---------------- toast ---------------- */
-  // la regione live esiste prima del primo messaggio, così viene annunciato
+  // la regione live esiste prima del primo messaggio, così viene annunciato;
+  // danger/warning hanno in più role="alert" sul singolo toast (annuncio immediato)
   function toastHost() {
     let h = document.querySelector('.ui-toasts');
-    if (!h) { h = document.createElement('div'); h.className = 'ui-toasts'; document.body.appendChild(h); }
+    if (!h) { h = document.createElement('div'); h.className = 'ui-toasts'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); document.body.appendChild(h); }
     return h;
   }
   function dismissToast(t) { clearTimeout(t._timer); t.classList.add('is-leaving'); setTimeout(() => t.remove(), 350); }
@@ -199,9 +200,7 @@
   function toast(message, { variant = '', timeout = 5000, html = false, action = '', onAction = null } = {}) {
     const t = document.createElement('div');
     t.className = 'ui-toast' + (variant ? ' ui-toast-' + variant : '');
-    const urgent = variant === 'danger' || variant === 'warning';
-    t.setAttribute('role', urgent ? 'alert' : 'status');
-    t.setAttribute('aria-live', urgent ? 'assertive' : 'polite');
+    if (variant === 'danger' || variant === 'warning') t.setAttribute('role', 'alert');
     const span = document.createElement('span');
     if (html) span.innerHTML = message; else span.textContent = message;
     t.append(span);
