@@ -45,6 +45,7 @@
   --ui-lo-soft:       light-dark(rgba(150, 150, 170, .26), rgba(0, 0, 0, .38));
   --ui-lo-in:         light-dark(rgba(150, 150, 170, .38), rgba(0, 0, 0, .45));           /* ombra degli incassi */
   --ui-edge-hi:       light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .05));      /* filo di luce sul bordo dei fogli */
+  --ui-rim:           light-dark(rgba(255, 255, 255, .75), rgba(255, 255, 255, .14));     /* contorno bianco morbido su pomelli e pillole */
 
   --ui-raise-xs: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
   --ui-raise-sm: -4px -4px 9px var(--ui-hi), 5px 6px 11px var(--ui-lo);
