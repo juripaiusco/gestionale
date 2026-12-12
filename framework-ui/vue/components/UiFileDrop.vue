@@ -54,7 +54,6 @@ function onDrop(event) {
         :aria-disabled="disabled || undefined"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
-        :aria-required="required || undefined"
         @click="$event.target !== input && openPicker()"
         @keydown.enter.space.prevent="openPicker()"
         @dragenter.prevent="!disabled && (over = true)"
@@ -64,7 +63,8 @@ function onDrop(event) {
     >
         <input :id="id" ref="input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" :disabled="disabled || undefined" @change="pick($event.target.files)" />
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
-        <span :id="textId">{{ text }} <b>{{ action }}</b></span>
+        <!-- aria-required non vale su role=button: l'obbligo lo dice il testo, letto nel nome della zona -->
+        <span :id="textId">{{ text }} <b>{{ action }}</b><span v-if="required" class="ui-sr-only"> (obbligatorio)</span></span>
         <span v-if="modelValue.length" class="ui-help">{{ modelValue.map((f) => f.name).join(', ') }}</span>
     </div>
 </template>
