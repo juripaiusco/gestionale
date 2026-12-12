@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Crinale (lista da fare per urgenza) · DS creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Azeret+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f6f4}
+a{color:#1e5a40}a:hover{color:#0e3124}
+.r{display:grid;grid-template-columns:92px minmax(0,1fr) auto auto;align-items:center;gap:16px;min-height:56px;padding:6px 20px;border-top:1px solid #d0dbd6}
+.r:hover{background:#e4ebe8}
+.b{height:32px;padding:0 12px;border-radius:6px;border:1px solid #d0dbd6;background:#ffffff;color:#10231b;font:600 13px Figtree,sans-serif;cursor:pointer}
+.t{font-size:12px;font-weight:600;letter-spacing:.04em;color:#52655d}
+.f{background:transparent;border:1px solid #d0dbd6;border-radius:6px;height:32px;padding:0 12px;font:500 13px Figtree,sans-serif;color:#10231b;cursor:pointer}
+.f.on{background:#10231b;color:#f4f6f4;border-color:#10231b}
+</style>
+</head>
+<body>
+<div style="min-height: 1160px; background: #f4f6f4; color: #10231b; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 22px; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 240px; background: #0e3124; color: #eaf3ee; padding: 24px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+    <strong style="font-size: 17px; padding: 0 10px">Gestionale</strong>
+    <nav style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+      <a href="#" style="display: flex; justify-content: space-between; color: #0e3124; background: #eaf3ee; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-weight: 600">Oggi <span style="font-family: 'Azeret Mono', monospace">7</span></a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Progetti</a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Preventivi</a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Scadenze</a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Fatture</a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Spese</a>
+      <a href="#" style="color: #eaf3ee; padding: 9px 10px; text-decoration: none">Clienti</a>
+    </nav>
+    <div style="margin-top: auto; padding: 0 10px; font-size: 13px; color: #a8c4b6">Mer 9 dic · 08:45</div>
+  </aside>
+
+  <main style="flex: 999 1 640px; min-width: 0; padding: 32px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-content: flex-start">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.02em">7 cose da fare, in ordine di urgenza</h1>
+        <p style="margin: 4px 0 0; color: #52655d">Progetti, fatture, scadenze e spese in un'unica lista. Quando una è fatta, sparisce.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button class="f on">Tutto 7</button><button class="f">Progetti 2</button><button class="f">Fatture 2</button><button class="f">Scadenze 2</button><button class="f">Spese 1</button>
+      </div>
+      <section style="background: #ffffff; border: 1px solid #d0dbd6; border-radius: 10px; overflow: hidden">
+        <p style="margin: 0; padding: 12px 20px; background: #f8e2dc; color: #b23a25; font-size: 13px; font-weight: 600">Scaduto · 3</p>
+        <div class="r" style="border-top: 0"><span class="t">FATTURA</span><span><b style="font-weight: 600">Studio Rigoni</b> – 41/2026 · € 1.830<br><span style="font-size: 13px; color: #52655d">scaduta da 32 giorni, nessun sollecito</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #b23a25">−32 gg</span><button class="b" style="background: #1e5a40; border-color: #1e5a40; color: #ffffff">Sollecita</button></div>
+        <div class="r"><span class="t">PROGETTO</span><span><b style="font-weight: 600">Studio Rigoni</b> – Restyling sito<br><span style="font-size: 13px; color: #52655d">deadline 4 dic · 22 di 30 h</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #b23a25">−5 gg</span><button class="b">Sposta data</button></div>
+        <div class="r"><span class="t">SCADENZA</span><span><b style="font-weight: 600">Bar Alpino</b> – Hosting e dominio · € 180<br><span style="font-size: 13px; color: #52655d">rinnovo annuale scaduto il 2 dic</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #b23a25">−7 gg</span><button class="b">Rinnova</button></div>
+        <p style="margin: 0; padding: 12px 20px; background: #f8ecd7; color: #93570c; font-size: 13px; font-weight: 600; border-top: 1px solid #d0dbd6">Questa settimana · 4</p>
+        <div class="r" style="border-top: 0"><span class="t">PROGETTO</span><span><b style="font-weight: 600">Farmacia Centrale</b> – Sito vetrina<br><span style="font-size: 13px; color: #52655d">consegna domani · 6 h residue</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #93570c">1 g</span><button class="b">Apri</button></div>
+        <div class="r"><span class="t">SCADENZA</span><span><b style="font-weight: 600">Emporio SD</b> – Manutenzione mensile · € 120<br><span style="font-size: 13px; color: #52655d">autorinnovo: bozza AR-2026-031 pronta</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #93570c">3 gg</span><button class="b">Controlla</button></div>
+        <div class="r"><span class="t">FATTURA</span><span><b style="font-weight: 600">Modelplanet</b> – 47/2026 · € 1.220<br><span style="font-size: 13px; color: #52655d">scade il 15 dic</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #93570c">6 gg</span><button class="b">Promemoria</button></div>
+        <div class="r"><span class="t">SPESA</span><span><b style="font-weight: 600">F24</b> – Acconto IRPEF e INPS · € 2.380<br><span style="font-size: 13px; color: #52655d">16 dic · saldo previsto sul conto: ok</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; color: #93570c">7 gg</span><button class="b">Segna pagata</button></div>
+        <footer style="border-top: 1px solid #d0dbd6; padding: 12px 20px; font-size: 14px; color: #52655d">Più avanti: 6 voci nei prossimi 30 giorni · <a href="#" style="font-weight: 600; text-decoration: none">mostra</a></footer>
+      </section>
+    </div>
+
+    <aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <a href="#" style="display: block; background: #ffffff; border: 1px solid #a45f12; border-radius: 10px; padding: 16px 18px; color: #10231b; text-decoration: none">
+        <p style="margin: 0; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; color: #a45f12">PROSSIMA CONSEGNA</p>
+        <p style="margin: 6px 0 0; font-size: 19px; line-height: 24px; font-weight: 700">Farmacia Centrale</p>
+        <p style="margin: 2px 0 0; font-size: 13px; color: #52655d">domani, 10 dic</p>
+      </a>
+      <div style="background: #ffffff; border: 1px solid #d0dbd6; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+        <div><p style="margin: 0; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; color: #52655d">DA INCASSARE</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; line-height: 30px; font-weight: 600; color: #b23a25">€ 4.270</p></div>
+        <div style="border-top: 1px solid #d0dbd6; padding-top: 14px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; color: #52655d">DA FATTURARE</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; line-height: 30px; font-weight: 600">€ 14.830</p><p style="margin: 0; font-size: 13px; color: #52655d">€ 6.180 entro fine mese</p></div>
+        <div style="border-top: 1px solid #d0dbd6; padding-top: 14px"><p style="margin: 0; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; color: #52655d">SPESE A 30 GIORNI</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; line-height: 30px; font-weight: 600">€ 3.115</p></div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #d0dbd6; border-radius: 10px; padding: 16px 18px">
+        <p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.06em; font-weight: 600; color: #52655d">PROSSIME 4 SETTIMANE</p>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: end; height: 96px">
+          <div style="background: #3b6b86; height: 88%; border-radius: 4px 4px 0 0"></div>
+          <div style="background: #3b6b86; height: 54%; border-radius: 4px 4px 0 0"></div>
+          <div style="background: #3b6b86; height: 30%; border-radius: 4px 4px 0 0"></div>
+          <div style="background: #3b6b86; height: 42%; border-radius: 4px 4px 0 0"></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; font-size: 12px; color: #52655d; text-align: center"><span>9 dic</span><span>16 dic</span><span>23 dic</span><span>30 dic</span></div>
+        <p style="margin: 10px 0 0; font-size: 13px; color: #52655d">Ore pianificate per settimana: 35 · 21 · 12 · 16 h</p>
+      </div>
+    </aside>
+  </main>
+</div>
+</body>
+</html>

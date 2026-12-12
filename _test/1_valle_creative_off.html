@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Valle (cruscotto a schede) · DS base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Azeret+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f7f6}
+a{color:#1d5a3f}a:hover{color:#0f3326}
+</style>
+</head>
+<body>
+<div style="min-height: 1180px; background: #f5f7f6; color: #0f241c; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45">
+  <header style="background: #0f3326; color: #eef5f1">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <strong style="font-size: 17px; font-weight: 700">Gestionale</strong>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; flex-grow: 1">
+        <a href="#" style="color: #0f3326; background: #eef5f1; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: 600">Dashboard</a>
+        <a href="#" style="color: #eef5f1; padding: 8px 14px; text-decoration: none">Progetti</a>
+        <a href="#" style="color: #eef5f1; padding: 8px 14px; text-decoration: none">Preventivi</a>
+        <a href="#" style="color: #eef5f1; padding: 8px 14px; text-decoration: none">Scadenze</a>
+        <a href="#" style="color: #eef5f1; padding: 8px 14px; text-decoration: none">Fatture</a>
+        <a href="#" style="color: #eef5f1; padding: 8px 14px; text-decoration: none">Spese</a>
+      </nav>
+      <span style="font-size: 13px; color: #b9cdc4">Aggiornato 1 dic, 09:15</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em">Buongiorno Juri, 3 cose urgenti oggi</h1>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+      <div style="background: #ffffff; border: 1px solid #cdd8d3; border-top: 4px solid #a8681a; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #52645d">Prossima consegna</p>
+        <p style="margin: 4px 0 0; font-size: 20px; font-weight: 700">Farmacia Centrale</p>
+        <p style="margin: 2px 0 0; color: #a8681a; font-weight: 600">domani, 2 dic</p>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #52645d">Fatturato da sbloccare</p>
+        <p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; font-weight: 600">€ 14.830</p>
+        <p style="margin: 0; font-size: 13px; color: #52645d">€ 6.180 entro fine mese</p>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #52645d">Fatture da incassare</p>
+        <p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; font-weight: 600; color: #b03a26">€ 4.270</p>
+        <p style="margin: 0; font-size: 13px; color: #52645d">3 clienti da sollecitare</p>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 18px 20px">
+        <p style="margin: 0; font-size: 13px; color: #52645d">Ore residue vendute</p>
+        <p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 26px; font-weight: 600">48,5 h</p>
+        <p style="margin: 0; font-size: 13px; color: #52645d">su 10 contenitori aperti</p>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section style="flex: 999 1 560px; min-width: 0; background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #cdd8d3; gap: 12px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 18px">Progetti per priorità</h2>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px">
+            <button type="button" style="font: inherit; border: 1px solid #1d5a3f; background: #1d5a3f; color: #ffffff; border-radius: 6px; padding: 6px 10px">Tutti 10</button>
+            <button type="button" style="font: inherit; border: 1px solid #cdd8d3; background: #ffffff; color: #0f241c; border-radius: 6px; padding: 6px 10px">A rischio 3</button>
+            <button type="button" style="font: inherit; border: 1px solid #cdd8d3; background: #ffffff; color: #0f241c; border-radius: 6px; padding: 6px 10px">In scadenza 2</button>
+          </div>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="min-width: 620px">
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">1</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Osteria del Ponte</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Progetto · Nuovo sito con prenotazioni tavoli</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 90%; background: #b03a26"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">21,5 / 24 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">28 nov</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #b03a26; background: #fbe9e5">Scaduto</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">1</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Farmacia Centrale</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Intervento · Modulo contatti e cookie banner</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 25%; background: #1d5a3f"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">1 / 4 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">2 dic</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #9a5d0e; background: #fbf0de">In scadenza</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">2</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Cantina Valbruna</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pacchetto ore · Shop, schede vini, newsletter</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 73%; background: #a8681a"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">14,5 / 20 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">5 dic</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #9a5d0e; background: #fbf0de">A rischio</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">2</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Studio Legale Ferri</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Progetto · Area riservata clienti</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 30%; background: #1d5a3f"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">9 / 30 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">19 dic</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #2b7a50; background: #e3f2ea">In linea</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">3</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Palestra Kinetic</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Abbonamento · Assistenza mensile e social</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 50%; background: #1d5a3f"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">3 / 6 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">31 dic</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #2b7a50; background: #e3f2ea">In linea</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">3</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Agriturismo Le Querce</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Progetto · Sito multilingua</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 33%; background: #1d5a3f"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">6 / 18 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">15 gen</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #2b7a50; background: #e3f2ea">In linea</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">4</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Ferramenta Bassi</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pacchetto ore · Catalogo prodotti</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 85%; background: #b03a26"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">8,5 / 10 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">–</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #9a5d0e; background: #fbf0de">Da rinnovare</span>
+              </div>
+            
+              <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1.3fr) 90px 110px; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid #e2eae7">
+                <span style="font-family: 'Azeret Mono', monospace; font-size: 13px; color: #52645d">4</span>
+                <div style="min-width: 0">
+                  <div style="font-weight: 600">Cooperativa Il Faro</div>
+                  <div style="font-size: 13px; color: #52645d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Progetto · Bilancio sociale online</div>
+                </div>
+                <div>
+                  <div style="height: 8px; background: #e2eae7; border-radius: 4px; overflow: hidden"><div style="height: 100%; width: 13%; background: #1d5a3f"></div></div>
+                  <div style="font-family: 'Azeret Mono', monospace; font-size: 12px; color: #52645d; margin-top: 4px">2 / 16 h</div>
+                </div>
+                <span style="font-size: 13px; white-space: nowrap">–</span>
+                <span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; color: #52645d; background: #e2eae7">Senza deadline</span>
+              </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+          <h2 style="margin: 0 0 8px; font-size: 18px">Scadenze servizi</h2>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Osteria del Ponte</b><br><span style="font-size: 13px; color: #52645d">Dominio e hosting</span></span>
+              <span style="font-size: 13px; white-space: nowrap; color: #b03a26; font-weight: 600">scaduto 3 gg</span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Studio Legale Ferri</b><br><span style="font-size: 13px; color: #52645d">Certificato SSL</span></span>
+              <span style="font-size: 13px; white-space: nowrap; color: #9a5d0e; font-weight: 600">tra 6 gg</span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Palestra Kinetic</b><br><span style="font-size: 13px; color: #52645d">Licenza plugin booking</span></span>
+              <span style="font-size: 13px; white-space: nowrap; color: #52645d">14 dic</span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Emporio Sette</b><br><span style="font-size: 13px; color: #52645d">Hosting e backup</span></span>
+              <span style="font-size: 13px; white-space: nowrap; color: #52645d">2 gen</span>
+            </div>
+          
+        </section>
+        <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+          <h2 style="margin: 0 0 8px; font-size: 18px">Fatture da incassare</h2>
+          
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Agriturismo Le Querce</b><br><span style="font-size: 13px; color: #b03a26">42 giorni di ritardo</span></span>
+              <span style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 1.950</span><button type="button" style="font: inherit; font-size: 13px; border: 1px solid #1d5a3f; color: #1d5a3f; background: #ffffff; border-radius: 6px; padding: 6px 10px; min-height: 32px">Sollecita</button></span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Ferramenta Bassi</b><br><span style="font-size: 13px; color: #b03a26">21 giorni di ritardo</span></span>
+              <span style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 1.400</span><button type="button" style="font: inherit; font-size: 13px; border: 1px solid #1d5a3f; color: #1d5a3f; background: #ffffff; border-radius: 6px; padding: 6px 10px; min-height: 32px">Sollecita</button></span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span><b style="font-weight: 600">Palestra Kinetic</b><br><span style="font-size: 13px; color: #b03a26">8 giorni di ritardo</span></span>
+              <span style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 920</span><button type="button" style="font: inherit; font-size: 13px; border: 1px solid #1d5a3f; color: #1d5a3f; background: #ffffff; border-radius: 6px; padding: 6px 10px; min-height: 32px">Sollecita</button></span>
+            </div>
+          
+        </section>
+        <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+          <h2 style="margin: 0 0 8px; font-size: 18px">Spese in arrivo</h2>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span>Server VPS <span style="font-size: 13px; color: #52645d">· 5 dic</span></span>
+              <span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 38</span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span>F24 acconto <span style="font-size: 13px; color: #52645d">· 16 dic</span></span>
+              <span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 1.240</span>
+            </div>
+          
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <span>Licenze software <span style="font-size: 13px; color: #52645d">· 1 gen</span></span>
+              <span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 210</span>
+            </div>
+          
+        </section>
+      </aside>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #52645d">Dati di esempio, presi da «Progetti aperti».</p>
+  </main>
+</div>
+</body>
+</html>

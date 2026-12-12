@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Rifugio (tema Notte, denso) · DS creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Azeret+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c1512}
+a{color:#5fb88c}a:hover{color:#8fd4b0}
+td,th{padding:10px 14px;border-top:1px solid #2a3c35;text-align:left;vertical-align:middle}
+th{font-size:12px;font-weight:600;letter-spacing:.05em;color:#9db1a9;border-top:0}
+tr:hover td{background:#1b2a25}
+.n{font-family:'Azeret Mono',monospace;font-size:14px;text-align:right;white-space:nowrap}
+.p{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:#1b2a25;overflow:hidden;width:120px}
+.bar i{display:block;height:100%}
+</style>
+</head>
+<body>
+<div style="min-height: 1160px; background: #0c1512; color: #e8efec; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 22px">
+  <header style="border-bottom: 1px solid #2a3c35; background: #0b2a1f">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <strong style="font-size: 16px">Gestionale</strong>
+      <nav style="display: flex; flex-wrap: wrap; gap: 2px; font-size: 14px; flex-grow: 1">
+        <a href="#" style="color: #0c1512; background: #5fb88c; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 600">Cruscotto</a>
+        <a href="#" style="color: #eaf3ee; padding: 6px 12px; text-decoration: none">Progetti</a>
+        <a href="#" style="color: #eaf3ee; padding: 6px 12px; text-decoration: none">Preventivi</a>
+        <a href="#" style="color: #eaf3ee; padding: 6px 12px; text-decoration: none">Scadenze</a>
+        <a href="#" style="color: #eaf3ee; padding: 6px 12px; text-decoration: none">Fatture</a>
+        <a href="#" style="color: #eaf3ee; padding: 6px 12px; text-decoration: none">Spese</a>
+      </nav>
+      <span style="font-size: 13px; color: #a8c4b6">9 dic · 08:45</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #2a3c35; border: 1px solid #2a3c35; border-radius: 10px; overflow: hidden">
+      <div style="background: #131f1b; padding: 14px 18px"><p style="margin: 0; font-size: 13px; color: #e3a552; font-weight: 600">Prossima consegna</p><p style="margin: 4px 0 0; font-size: 19px; font-weight: 700">Farmacia Centrale <span style="font-weight: 500; font-size: 14px; color: #e3a552">· domani</span></p></div>
+      <div style="background: #131f1b; padding: 14px 18px"><p style="margin: 0; font-size: 13px; color: #9db1a9">Da incassare</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 24px; font-weight: 600; color: #f07d66">€ 4.270 <span style="font-size: 13px; color: #9db1a9; font-family: Figtree, sans-serif; font-weight: 500">di cui € 2.440 scadute</span></p></div>
+      <div style="background: #131f1b; padding: 14px 18px"><p style="margin: 0; font-size: 13px; color: #9db1a9">Da fatturare</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 24px; font-weight: 600">€ 14.830 <span style="font-size: 13px; color: #9db1a9; font-family: Figtree, sans-serif; font-weight: 500">€ 6.180 a dic</span></p></div>
+      <div style="background: #131f1b; padding: 14px 18px"><p style="margin: 0; font-size: 13px; color: #9db1a9">Ore residue vendute</p><p style="margin: 4px 0 0; font-family: 'Azeret Mono', monospace; font-size: 24px; font-weight: 600; color: #84b6cf">48,5 h</p></div>
+    </section>
+
+    <section style="background: #131f1b; border: 1px solid #2a3c35; border-radius: 10px; overflow: hidden">
+      <header style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px"><h2 style="margin: 0; font-size: 16px; font-weight: 650">Progetti aperti</h2><a href="#" style="font-size: 14px; font-weight: 600; text-decoration: none">Tutti →</a></header>
+      <div style="overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; min-width: 860px">
+        <thead><tr><th>CLIENTE – PROGETTO</th><th>STATO</th><th>DEADLINE</th><th>ORE</th><th style="text-align: right">MARGINE</th><th style="text-align: right">DA FATTURARE</th></tr></thead>
+        <tbody>
+          <tr><td><b style="font-weight: 600">Studio Rigoni</b> – Restyling sito</td><td><span class="p" style="background: #3a1a14; color: #f07d66">Scaduto</span></td><td class="n" style="text-align: left; color: #f07d66">4 dic</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 73%; background: #84b6cf"></i></div><span class="n">22/30</span></div></td><td class="n">18%</td><td class="n">€ 2.400</td></tr>
+          <tr><td><b style="font-weight: 600">Farmacia Centrale</b> – Sito vetrina</td><td><span class="p" style="background: #352812; color: #e6ab52">In scadenza</span></td><td class="n" style="text-align: left; color: #e6ab52">domani</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 75%; background: #84b6cf"></i></div><span class="n">18/24</span></div></td><td class="n">21%</td><td class="n">€ 1.920</td></tr>
+          <tr><td><b style="font-weight: 600">Pasticceria Dal Molin</b> – Pacchetto 20 h</td><td><span class="p" style="background: #352812; color: #e6ab52">Da rinnovare</span></td><td class="n" style="text-align: left; color: #9db1a9">—</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 78%; background: #e6ab52"></i></div><span class="n">15,5/20</span></div></td><td class="n" style="color: #e6ab52">8%</td><td class="n">€ 900</td></tr>
+          <tr><td><b style="font-weight: 600">Gustarti</b> – Accessibilità EAA</td><td><span class="p" style="background: #123323; color: #61c48e">In linea</span></td><td class="n" style="text-align: left">22 dic</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 38%; background: #84b6cf"></i></div><span class="n">6/16</span></div></td><td class="n">34%</td><td class="n">€ 1.280</td></tr>
+          <tr><td><b style="font-weight: 600">Emporio SD</b> – Gestionale empori</td><td><span class="p" style="background: #123323; color: #61c48e">Pacchetto aperto</span></td><td class="n" style="text-align: left; color: #9db1a9">—</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 28%; background: #84b6cf"></i></div><span class="n">11/40</span></div></td><td class="n">31%</td><td class="n">€ 2.200</td></tr>
+          <tr><td><b style="font-weight: 600">Verlata</b> – Nuovo sito</td><td><span class="p" style="background: #1b2a25; color: #9db1a9">Deadline da inserire</span></td><td class="n" style="text-align: left; color: #9db1a9">—</td><td><div style="display: flex; align-items: center; gap: 10px"><div class="bar"><i style="width: 12%; background: #84b6cf"></i></div><span class="n">4/32</span></div></td><td class="n">—</td><td class="n">€ 3.600</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; align-items: start">
+      <section style="background: #131f1b; border: 1px solid #2a3c35; border-radius: 10px; overflow: hidden">
+        <header style="padding: 14px 18px"><h2 style="margin: 0; font-size: 16px; font-weight: 650">Da sollecitare</h2></header>
+        <table style="width: 100%; border-collapse: collapse">
+          <tr><td><b style="font-weight: 600">Studio Rigoni</b><br><span style="font-size: 13px; color: #9db1a9">41/2026</span></td><td><span class="p" style="background: #3a1a14; color: #f07d66">32 gg</span></td><td class="n">€ 1.830</td><td style="text-align: right"><button style="height: 30px; padding: 0 10px; border-radius: 6px; border: 0; background: #5fb88c; color: #0c1512; font: 600 13px Figtree, sans-serif">Sollecita</button></td></tr>
+          <tr><td><b style="font-weight: 600">Bar Alpino</b><br><span style="font-size: 13px; color: #9db1a9">44/2026</span></td><td><span class="p" style="background: #3a1a14; color: #f07d66">11 gg</span></td><td class="n">€ 610</td><td style="text-align: right"><button style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #2a3c35; background: transparent; color: #e8efec; font: 600 13px Figtree, sans-serif">Sollecita</button></td></tr>
+          <tr><td><b style="font-weight: 600">Modelplanet</b><br><span style="font-size: 13px; color: #9db1a9">47/2026</span></td><td><span class="p" style="background: #352812; color: #e6ab52">tra 6 gg</span></td><td class="n">€ 1.220</td><td style="text-align: right"><button style="height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid #2a3c35; background: transparent; color: #e8efec; font: 600 13px Figtree, sans-serif">Promemoria</button></td></tr>
+        </table>
+      </section>
+
+      <section style="background: #131f1b; border: 1px solid #2a3c35; border-radius: 10px; overflow: hidden">
+        <header style="padding: 14px 18px"><h2 style="margin: 0; font-size: 16px; font-weight: 650">Scadenze e spese · 30 giorni</h2></header>
+        <table style="width: 100%; border-collapse: collapse">
+          <tr><td class="n" style="text-align: left; color: #f07d66; width: 64px">2 dic</td><td><b style="font-weight: 600">Bar Alpino</b> – Hosting e dominio</td><td class="n" style="color: #61c48e">+ € 180</td></tr>
+          <tr><td class="n" style="text-align: left; color: #e6ab52">12 dic</td><td><b style="font-weight: 600">Emporio SD</b> – Manutenzione</td><td class="n" style="color: #61c48e">+ € 120</td></tr>
+          <tr><td class="n" style="text-align: left; color: #e6ab52">16 dic</td><td><b style="font-weight: 600">F24</b> – Acconto IRPEF e INPS</td><td class="n">− € 2.380</td></tr>
+          <tr><td class="n" style="text-align: left">18 dic</td><td><b style="font-weight: 600">Aruba</b> – Server dedicato</td><td class="n">− € 540</td></tr>
+          <tr><td class="n" style="text-align: left">21 dic</td><td><b style="font-weight: 600">Gustarti</b> – Dominio</td><td class="n" style="color: #61c48e">+ € 35</td></tr>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

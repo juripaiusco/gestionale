@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="it" data-ui-density="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 · Progetti aperti con Plancia (dati fittizi)</title>
+<link rel="icon" type="image/png" href="progetti_aperti/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dev_code/plancia/css/plancia.css">
+<script src="progetti_aperti/data.js"></script>
+<style>
+  /* Solo impaginazione della pagina: i componenti sono tutti di Plancia.
+     Regola: tutto piatto; rilievo esterno solo per ciò che chiede attenzione (.is-alert),
+     rilievo interno per i contenitori di dati (timeline, riepilogo). */
+  :root {
+    --ui-container: 1320px;
+    --pa-gap: 15px;
+    --pa-tl-track: light-dark(#d5d7e0, #2e313b);
+    --pa-tl-wk: light-dark(rgba(30, 30, 50, .035), rgba(255, 255, 255, .025));
+  }
+  @media (max-width: 575px) {
+    :root { --ui-gutter: 14px; }
+    [data-ui-density="compact"] { --ui-card-pad: 16px; }
+  }
+  body { margin: 0; }
+  .pa-main { display: flex; flex-direction: column; gap: 24px; padding: 28px 0 64px; }
+
+  /* header piatto */
+  .ui-topbar.is-sticky.pa-top { box-shadow: none; padding-block: var(--pa-gap); min-height: 0; }
+  .pa-top-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pa-gap); }
+  .pa-brand { gap: var(--pa-gap); font-size: var(--ui-text-md); font-weight: 500; letter-spacing: -.015em; }
+  .pa-brand img { height: 22px; width: auto; display: block; }
+  .pa-brand .ui-vr { height: 22px; min-height: 22px; }
+  .pa-top-end { margin-left: auto; display: flex; align-items: center; gap: var(--pa-gap); }
+  .pa-top-end .pa-btns { display: flex; align-items: center; gap: var(--pa-gap); }
+  .pa-next-upd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pa-theme .icon-sun { display: none; }
+  [data-ui-theme="dark"] .pa-theme .icon-moon { display: none; }
+  [data-ui-theme="dark"] .pa-theme .icon-sun { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-ui-theme="light"]) .pa-theme .icon-moon { display: none; }
+    :root:not([data-ui-theme="light"]) .pa-theme .icon-sun { display: block; }
+  }
+  @media (max-width: 640px) {
+    .pa-brand { font-size: 15px; }
+    .pa-brand img { height: 19px; }
+    .pa-next-upd { display: none; }
+  }
+
+  /* card in alto */
+  .pa-hdr { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 20px; }
+  .pa-next-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 1000px) { .pa-hdr { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .pa-hdr { grid-template-columns: 1fr; } }
+  .pa-hdr .ui-kpi { gap: 8px; height: 100%; }
+  .pa-hdr .pa-sub { margin-top: auto; }
+  .pa-next-client { font-size: var(--ui-text-lg); line-height: 1.25; font-weight: 400; letter-spacing: -.02em; color: var(--ui-fg); }
+
+  /* timeline */
+  .pa-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--ui-text-xs); color: var(--ui-fg-muted); }
+  .pa-legend li { display: inline-flex; align-items: center; gap: 7px; }
+  .pa-legend i { width: 18px; height: 8px; border-radius: var(--ui-radius-pill); }
+  .pa-legend .lg-ok   { background: var(--ui-success); }
+  .pa-legend .lg-warn { background: var(--ui-warning); }
+  .pa-legend .lg-over { background: var(--ui-danger); }
+  .pa-legend .lg-rest { background: var(--pa-tl-track); }
+  /* pozzetto incassato con l'elenco della timeline */
+  .tl-wrap { position: relative; margin-top: 16px; padding: 14px 18px 10px; border-radius: var(--ui-radius-panel); background: var(--ui-bg); box-shadow: var(--ui-inset-field); }
+  @media (max-width: 575px) { .tl-wrap { padding: 12px 12px 8px; } }
+  .tl-wrap svg { width: 100%; display: block; overflow: visible; }
+  .tl text { font-family: var(--ui-font); }
+  .tl .tl-wk { fill: var(--pa-tl-wk); }
+  .tl .tl-grid, .tl .tl-sep { stroke: var(--ui-line); }
+  .tl .tl-date { fill: var(--ui-fg-subtle); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tl .tl-dl-txt { fill: var(--ui-fg-2); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .tl .tl-name { fill: var(--ui-fg); font-size: 14px; font-weight: 500; letter-spacing: -.01em; }
+  .tl .tl-sub { fill: var(--ui-fg-muted); font-size: 12px; }
+  .tl .tl-sub.gain { fill: var(--ui-success); }
+  .tl .tl-sub.thin { fill: var(--ui-warning); font-weight: 600; }
+  .tl .tl-sub.loss { fill: var(--ui-danger); font-weight: 600; }
+  .tl .tl-sec { fill: var(--ui-fg-subtle); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .tl .tl-rest { fill: var(--pa-tl-track); }
+  .tl .tl-used.ok { fill: var(--ui-success); } .tl .tl-used.warn { fill: var(--ui-warning); } .tl .tl-used.over { fill: var(--ui-danger); }
+  .tl .tl-dl { stroke: var(--ui-fg); stroke-width: 2; stroke-linecap: round; }
+  .tl .tl-renew { stroke: var(--ui-fg-subtle); stroke-width: 1.5; stroke-linecap: round; }
+  .tl .tl-today { stroke: var(--ui-accent); stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+  .tl .tl-today-txt { fill: var(--ui-accent); font-size: 12px; font-weight: 600; pointer-events: none; }
+  .tl .tl-hit { fill: transparent; transition: fill var(--ui-dur-fast); }
+  .tl .tl-row { outline: none; }
+  .tl .tl-row:hover .tl-hit { fill: var(--ui-row-hover); }
+  .tl .tl-row:focus-visible .tl-hit { fill: var(--ui-row-hover); stroke: var(--ui-focus); stroke-width: 2; }
+  .tl .tl-empty { fill: var(--ui-fg-muted); font-size: 15px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-anim .tl-used, .is-anim .tl-rest { transform-box: fill-box; transform-origin: left center; animation: pa-grow .8s var(--ui-ease) backwards; animation-delay: var(--d, 0ms); }
+  }
+  @keyframes pa-grow { from { transform: scaleX(0); } }
+  @media (forced-colors: active) { .tl .tl-used { fill: Highlight; } .tl .tl-rest { fill: Canvas; stroke: CanvasText; } }
+
+  .pa-tip { pointer-events: none; width: 300px; }
+  .pa-tip dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ui-line); font-variant-numeric: tabular-nums; }
+  .pa-tip dt { color: var(--ui-fg-subtle); }
+  .pa-tip dd { color: var(--ui-fg-2); }
+
+  /* riepilogo: riquadri incassati, in rilievo quelli in allarme */
+  .pa-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--pa-gap); }
+  @media (max-width: 767px) { .pa-sum { grid-template-columns: 1fr 1fr; } }
+  .pa-sum-item {
+    display: flex; flex-direction: column; gap: 5px; padding: 16px 20px;
+    border-radius: var(--ui-radius-panel); background: var(--ui-bg); box-shadow: var(--ui-inset-field);
+    transition: box-shadow var(--ui-dur) var(--ui-ease);
+  }
+  .pa-sum-item.is-alert { box-shadow: var(--ui-raise-sm); }
+  .pa-sum-item .ui-label { white-space: normal; }
+  @media (max-width: 767px) { .pa-sum-item { padding: 14px 16px; } }
+
+  /* elenco */
+  .pa-table td { vertical-align: top; }
+  .pa-table .pa-desc { margin-top: 2px; }
+  .pa-table .pa-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; }
+  .pa-table .ui-progress { width: 100%; min-width: 140px; margin: 7px 0 5px; }
+  .pa-table .pa-mg.thin, .pa-table .pa-mg.loss { font-weight: 600; }
+  .pa-table .ui-dish.is-empty { color: var(--ui-fg-faint); }
+  .pa-table .ui-empty { padding: 40px 16px; }
+  @media (max-width: 900px) {
+    .pa-table thead { display: none; }
+    .pa-table, .pa-table tbody, .pa-table tr, .pa-table td { display: block; }
+    .pa-table tr { display: grid; grid-template-columns: 2.5rem repeat(3, minmax(0, 1fr)); gap: 10px 12px; padding: 14px 4px; border-bottom: 1px solid var(--ui-line); }
+    .pa-table td { border: 0; padding: 0; }
+    .pa-table td.is-num { text-align: left; white-space: normal; }
+    .pa-table .c-prio { grid-area: 1 / 1; }
+    .pa-table .c-name { grid-area: 1 / 2 / auto / -1; }
+    .pa-table .c-st { grid-area: 2 / 2 / auto / -1; }
+    .pa-table .c-ore { grid-area: 3 / 1 / auto / -1; }
+    .pa-table .c-res { grid-area: 4 / 1 / auto / 3; }
+    .pa-table .c-imp { grid-area: 4 / 3; }
+    .pa-table .c-dl { grid-area: 4 / 4; }
+    .pa-table td[data-l]::before {
+      content: attr(data-l); display: block; margin-bottom: 4px;
+      font-size: var(--ui-text-2xs); line-height: 1.25; font-weight: 600; letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle);
+    }
+    .pa-table tr.pa-none td { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) { .pa-reload-l { display: none; } }
+  .pa-foot p { max-width: 72ch; }
+  .is-fade { animation: pa-fade var(--ui-dur) var(--ui-ease); }
+  @keyframes pa-fade { from { opacity: 0; transform: translateY(4px); } }
+</style>
+</head>
+<body class="ui-root">
+
+<header class="ui-topbar is-sticky pa-top">
+  <div class="ui-container pa-top-in">
+    <div class="ui-brand pa-brand">
+      <img src="progetti_aperti/img/logo.png" alt="paiusco studio" width="66" height="24">
+      <span class="ui-vr" aria-hidden="true"></span>
+      <span>Progetti aperti</span>
+    </div>
+    <div class="pa-top-end">
+      <span class="ui-small ui-muted pa-next-upd" id="next-upd" aria-live="off">–</span>
+      <div class="pa-btns">
+        <button type="button" class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm pa-theme" data-ui-theme-toggle aria-pressed="false" aria-label="Cambia tema chiaro o scuro">
+          <svg class="icon-moon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg>
+          <svg class="icon-sun" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+        </button>
+        <button id="reload" type="button" class="ui-btn ui-btn-ghost ui-btn-sm" aria-label="Aggiorna dati">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 8a5.8 5.8 0 1 1-1.7-4.1M13.8 2.2v3.8H10"/></svg>
+          <span class="pa-reload-l">Aggiorna</span>
+        </button>
+        <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" title="Esci (demo)">Esci</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="ui-container pa-main">
+  <h1 class="ui-sr-only">Progetti aperti</h1>
+  <div id="msg"></div>
+
+  <!-- Prossima consegna e fatturato da sbloccare: piatte, in rilievo solo se in allarme -->
+  <section class="pa-hdr" id="hdr" aria-label="Prossima consegna e fatturato" hidden>
+    <article class="ui-card ui-card-sm" id="c-next" data-ui-reveal>
+      <div class="ui-kpi">
+        <div class="pa-next-top"><span class="ui-label">Prossima consegna</span><span id="next-when"></span></div>
+        <b class="pa-next-client" id="next-client">–</b>
+        <span class="ui-small ui-muted pa-sub ui-num" id="next-detail"></span>
+      </div>
+    </article>
+    <article class="ui-card ui-card-sm" data-ui-reveal>
+      <div class="ui-kpi"><span class="ui-label">Fatturato da sbloccare</span><span class="ui-stat-value ui-stat-value-sm" id="m-total">–</span><span class="ui-small ui-muted pa-sub" id="m-total-s"></span></div>
+    </article>
+    <article class="ui-card ui-card-sm" data-ui-reveal>
+      <div class="ui-kpi"><span class="ui-label" id="m-month-l">Entro fine mese</span><span class="ui-stat-value ui-stat-value-sm" id="m-month">–</span><span class="ui-small ui-muted pa-sub" id="m-month-s"></span></div>
+    </article>
+    <article class="ui-card ui-card-sm" id="c-blocked" data-ui-reveal>
+      <div class="ui-kpi"><span class="ui-label">Bloccato</span><span class="ui-stat-value ui-stat-value-sm" id="m-blocked">–</span><span class="ui-kpi-delta pa-sub" id="m-blocked-s"></span></div>
+    </article>
+  </section>
+
+  <!-- Timeline: card piatta, elenco nel pozzetto incassato -->
+  <section class="ui-card" aria-labelledby="h-tl" data-ui-reveal>
+    <header class="ui-card-head">
+      <h2 class="ui-h4" id="h-tl">Timeline</h2>
+      <ul class="pa-legend">
+        <li><i class="lg-ok"></i>ore usate fino al 50%</li>
+        <li><i class="lg-warn"></i>fino al 75%</li>
+        <li><i class="lg-over"></i>oltre</li>
+        <li><i class="lg-rest"></i>ore residue</li>
+      </ul>
+    </header>
+    <div class="tl-wrap" id="figwrap">
+      <svg id="fig" class="tl" role="img" aria-label="Timeline dei progetti aperti"></svg>
+      <div id="tip" class="ui-popover pa-tip" hidden></div>
+    </div>
+  </section>
+
+  <!-- Riepilogo -->
+  <section id="sum" aria-label="Riepilogo ore e margini" hidden data-ui-reveal>
+    <div class="pa-sum">
+      <div class="pa-sum-item"><span class="ui-label">Progetti attivi</span><span class="ui-stat-value ui-stat-value-sm" id="s-count">–</span><span class="ui-small ui-muted" id="s-count-s"></span></div>
+      <div class="pa-sum-item" id="c-risk"><span class="ui-label">A rischio o scaduti</span><span class="ui-stat-value ui-stat-value-sm" id="s-risk">–</span><span class="ui-small ui-muted" id="s-risk-s"></span></div>
+      <div class="pa-sum-item"><span class="ui-label">Ore residue</span><span class="ui-stat-value ui-stat-value-sm" id="s-left">–</span><span class="ui-small ui-muted" id="s-left-s"></span></div>
+      <div class="pa-sum-item" id="c-margin"><span class="ui-label">Margine disponibile</span><span class="ui-stat-value ui-stat-value-sm" id="s-margin">–</span><span class="ui-small ui-muted" id="s-margin-s"></span></div>
+    </div>
+  </section>
+
+  <!-- Elenco -->
+  <section class="ui-card" aria-labelledby="h-list" data-ui-reveal>
+    <header class="ui-card-head">
+      <h2 class="ui-h4" id="h-list">Progetti per priorità</h2>
+      <div class="ui-segmented" id="filters" role="radiogroup" aria-label="Filtra per stato">
+        <input type="radio" name="pa-f" id="f-all" value="all" checked><label for="f-all">Tutti <span class="ui-badge" data-c="all"></span></label>
+        <input type="radio" name="pa-f" id="f-risk" value="risk"><label for="f-risk">A rischio <span class="ui-badge" data-c="risk"></span></label>
+        <input type="radio" name="pa-f" id="f-soon" value="soon"><label for="f-soon">In scadenza <span class="ui-badge" data-c="soon"></span></label>
+        <input type="radio" name="pa-f" id="f-ok" value="ok"><label for="f-ok">In linea <span class="ui-badge" data-c="ok"></span></label>
+        <input type="radio" name="pa-f" id="f-pkg" value="pkg"><label for="f-pkg">Pacchetti a consumo <span class="ui-badge" data-c="pkg"></span></label>
+        <input type="radio" name="pa-f" id="f-none" value="none"><label for="f-none">Senza deadline <span class="ui-badge" data-c="none"></span></label>
+      </div>
+    </header>
+    <div class="ui-card-body">
+      <div class="ui-table-wrap">
+        <table class="ui-table ui-table-hover pa-table">
+          <thead><tr><th scope="col">Prio</th><th scope="col">Cliente</th><th scope="col">Ore usate</th><th scope="col" class="is-num">Residue / disp.</th><th scope="col" class="is-num">Importo</th><th scope="col" class="is-num">Deadline</th><th scope="col">Stato</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="ui-card-foot pa-foot">
+      <p class="ui-small ui-muted">Priorità, deadline e importi si cambiano nella scheda Contenitori del registro. Margine: pareggio al 75% delle ore vendute. Pacchetti ore senza deadline: da rinnovare dal 75% delle ore usate.</p>
+      <span class="ui-small ui-text-fg ui-num ui-nowrap" id="tot"></span>
+    </footer>
+  </section>
+</main>
+
+<script src="../dev_code/plancia/js/plancia.js"></script>
+<script>
+'use strict';
+/* Dashboard progetti aperti (versione Plancia): stessi calcoli della pagina 7, dati fittizi da data.js. */
+(() => {
+  const REFRESH_MS = 5 * 60 * 1000;
+  const BREAKEVEN = 0.75; // pareggio: 50% delle ore vendute paga la persona, 25% l'azienda, il resto è utile
+  const RENEW = 0.75; // pacchetti ore senza deadline: da rinnovare da qui
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const iso = (s) => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = (d) => (d ? d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '–');
+  const h = (n) => (n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString('it-IT') + ' h');
+  const int = (n) => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const eur = (n) => (n == null ? '–' : (n < 0 ? '−' : '') + int(n) + ' €');
+  const daysTxt = (n) => (n == null ? '' : n < 0 ? `scaduta da ${-n} gg` : n === 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} gg`);
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const isRisk = (p) => p.st[1] === 'risk' || p.st[1] === 'late';
+  const isPkg = (p) => p.st[1] === 'pkg' || p.st[1] === 'renew' || p.st[1] === 'renew-x';
+  const isRenew = (p) => p.st[1] === 'renew' || p.st[1] === 'renew-x';
+  const pct = (p) => (p.sold ? (p.used / p.sold) * 100 : 0);
+  // Fascia di consumo ore sul preventivo: fino al 50% utile pieno, oltre il 75% in perdita
+  const band = (p) => { const r = pct(p) / 100; return r <= 0.5 ? 'ok' : r <= 0.75 ? 'warn' : 'over'; };
+  const BAND_UI = { ok: 'success', warn: 'warning', over: 'danger' };
+  const MG_UI = { gain: 'ui-text-success', thin: 'ui-text-warning', loss: 'ui-text-danger' };
+  const ST_UI = { ok: 'success', soon: 'warning', risk: 'danger', late: 'danger', pkg: 'info', renew: 'warning', 'renew-x': 'danger', none: '' };
+  const badge = (st) => `<span class="ui-badge ui-badge-dot${ST_UI[st[1]] ? ' ui-badge-' + ST_UI[st[1]] : ''}">${esc(st[0])}</span>`;
+  const margin = (p) => {
+    if (!p.sold) return null;
+    const hrs = BREAKEVEN * p.sold - (p.used || 0);
+    const eurv = p.amount == null ? null : hrs * (p.amount / p.sold);
+    return { hrs, eur: eurv, cls: hrs < 0 ? 'loss' : hrs < 0.1 * p.sold ? 'thin' : 'gain' };
+  };
+  const marginTxt = (p, short) => {
+    const m = margin(p);
+    if (!m) return { txt: '', cls: '' };
+    const ee = m.eur == null ? '' : eur(Math.abs(m.eur)), hh = h(Math.abs(m.hrs));
+    const txt = m.cls === 'loss' ? `In perdita${ee ? ' di ' + ee : ''}` + (short ? '' : ` · ${hh} oltre`)
+      : `Margine${ee ? ' ' + ee : ''}` + (short ? '' : ` · ${hh} prima della perdita`);
+    return { txt, cls: m.cls };
+  };
+  // Per i pacchetti da rinnovare il promemoria prende il posto del margine
+  const renewTxt = (p, short) => {
+    if (!isRenew(p)) return marginTxt(p, short);
+    const done = p.st[1] === 'renew-x';
+    return { txt: (done ? 'Esaurito' : 'Da rinnovare') + (short ? '' : ' · sentire il cliente'), cls: done ? 'loss' : 'thin' };
+  };
+
+  let D = null, projects = [], today = new Date(), filter = 'all', first = true;
+  let nextAt = 0, refreshTimer = 0;
+
+  /* Testo piccolo nell'header: tra quanto arriva il prossimo aggiornamento */
+  function tickNext() {
+    const min = Math.ceil((nextAt - Date.now()) / 60000);
+    $('next-upd').textContent = min > 1 ? `Prossimo aggiornamento tra ${min} min` : min === 1 ? 'Prossimo aggiornamento tra 1 min' : 'Aggiornamento in corso…';
+  }
+  function schedule() {
+    clearTimeout(refreshTimer);
+    nextAt = Date.now() + REFRESH_MS;
+    refreshTimer = setTimeout(() => { if (!document.hidden) load(); }, REFRESH_MS); // se la scheda è nascosta ricarica visibilitychange
+    tickNext();
+  }
+
+  /* Numero grande con unità piccola; al primo giro conta da zero (Plancia.count rispetta reduced-motion) */
+  function setNum(el, n, unit) {
+    const dec = Number.isInteger(Math.round(n * 10) / 10) ? 0 : 1;
+    const txt = unit === '€' ? (n < 0 ? '−' : '') + int(n) : (Math.round(n * 10) / 10).toLocaleString('it-IT');
+    el.innerHTML = `<span>${txt}</span>${unit ? `<small>${unit}</small>` : ''}`;
+    if (first && n > 0 && window.Plancia?.count) {
+      const s = el.firstChild;
+      s.dataset.uiCount = unit === '€' ? Math.round(n) : Math.round(n * 10) / 10;
+      s.dataset.uiDec = unit === '€' ? 0 : dec;
+      window.Plancia.count(s, 1200);
+    }
+  }
+
+  /* ---------- Dati ---------- */
+  function load() {
+    const btn = $('reload');
+    btn.disabled = true;
+    btn.classList.add('is-loading');
+    try {
+      const body = window.PA_DATA; // _test: dati fittizi da data.js, niente API/login
+      if (!body) throw new Error('data.js mancante');
+      D = body;
+      today = iso(D.oggi) || new Date();
+      projects = (D.progetti || []).map((p) => ({
+        code: p.codice, client: p.cliente, type: p.tipo || '', parent: p.padre || '', desc: p.descrizione, sold: p.ore, used: p.usate || 0,
+        left: p.residue, prio: p.priorita, start: iso(p.inizio), dl: iso(p.deadline), amount: p.importo ?? null,
+        avail: p.disponibili, days: p.giorni, st: p.stato || ['–', 'none'],
+      }));
+      $('msg').innerHTML = '';
+      render();
+    } catch (err) {
+      $('msg').innerHTML = `<div class="ui-alert ui-alert-danger" role="alert"><div><span class="ui-alert-title">Impossibile caricare i dati</span>${esc(err.message)}</div></div>`;
+    } finally {
+      schedule();
+      // breve attesa visibile: nella versione vera qui c'è la chiamata all'API
+      setTimeout(() => { btn.disabled = false; btn.classList.remove('is-loading'); }, 350);
+    }
+  }
+
+  /* ---------- Testata, card in alto e riepilogo ---------- */
+  function render() {
+    const byDl = projects.filter((p) => p.dl).sort((a, b) => a.dl - b.dl);
+    const next = byDl[0];
+    const a = new Date(D.aggiornato);
+    $('next-upd').title = 'Dati del ' + a.toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+    const risk = projects.filter(isRisk).length, late = projects.filter((p) => p.st[1] === 'late').length;
+
+    $('hdr').hidden = $('sum').hidden = !projects.length;
+    const when = $('next-when');
+    if (next) {
+      const n = next.days;
+      $('next-client').textContent = next.client;
+      when.className = 'ui-badge ui-badge-dot ' + (n < 0 ? 'ui-badge-danger' : n > 7 ? 'ui-badge-success' : 'ui-badge-warning');
+      when.textContent = n < 0 ? `scaduta da ${-n} ${n === -1 ? 'giorno' : 'giorni'}` : n === 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} giorni`;
+      $('next-detail').textContent = `${fmt(next.dl)} · ${h(next.left)} da fare`;
+      $('c-next').classList.toggle('is-alert', n < 0);
+    } else {
+      $('c-next').classList.remove('is-alert');
+      $('next-client').textContent = projects.length ? 'Nessuna deadline' : 'Nessun progetto';
+      when.className = ''; when.textContent = '';
+      $('next-detail').textContent = projects.length ? 'Inseriscile nella scheda Contenitori' : '';
+    }
+
+    // Fatturato da sbloccare: importo intero dei soli contenitori "Progetto" aperti
+    const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    const prj = projects.filter((p) => p.type === 'Progetto' && p.amount != null);
+    const sum = (l) => l.reduce((s, p) => s + p.amount, 0);
+    const inMonth = prj.filter((p) => p.dl && p.dl <= monthEnd), blocked = prj.filter(isRisk);
+    setNum($('m-total'), sum(prj), '€');
+    $('m-total-s').textContent = `chiudendo ${pl(prj.length, 'progetto aperto', 'progetti aperti')}`;
+    $('m-month-l').textContent = 'Entro fine ' + monthEnd.toLocaleDateString('it-IT', { month: 'long' });
+    setNum($('m-month'), sum(inMonth), '€');
+    $('m-month-s').textContent = `${pl(inMonth.length, 'progetto', 'progetti')} con deadline nel mese`;
+    setNum($('m-blocked'), sum(blocked), '€');
+    $('m-blocked').classList.toggle('ui-text-danger', sum(blocked) > 0);
+    $('m-blocked-s').textContent = `${pl(blocked.length, 'progetto', 'progetti')} a rischio o scaduti`;
+    $('m-blocked-s').classList.toggle('is-down', blocked.length > 0);
+    $('c-blocked').classList.toggle('is-alert', sum(blocked) > 0);
+
+    const renew = projects.filter(isRenew).length;
+    const cnt = { all: projects.length, risk, soon: 0, ok: 0, none: 0, pkg: projects.filter(isPkg).length };
+    projects.forEach((p) => { if (p.st[1] in cnt && p.st[1] !== 'risk' && p.st[1] !== 'pkg') cnt[p.st[1]]++; });
+    setNum($('s-count'), projects.length, '');
+    $('s-count-s').textContent = `${cnt.ok} in linea, ${cnt.soon} in scadenza` + (renew ? `, ${renew} da rinnovare` : '');
+    setNum($('s-risk'), risk, '');
+    $('s-risk').classList.toggle('ui-text-danger', risk > 0);
+    $('c-risk').classList.toggle('is-alert', risk > 0);
+    $('s-risk-s').textContent = late ? `di cui ${pl(late, 'scaduto', 'scaduti')}` : 'nessuno scaduto';
+    setNum($('s-left'), projects.reduce((s, p) => s + Math.max(p.left || 0, 0), 0), 'h');
+    $('s-left-s').textContent = `su ${h(projects.reduce((s, p) => s + (p.sold || 0), 0))} vendute`;
+    const ms = projects.map(margin).filter((m) => m && m.eur != null);
+    const mTot = ms.reduce((s, m) => s + m.eur, 0), losses = ms.filter((m) => m.cls === 'loss');
+    setNum($('s-margin'), mTot, '€');
+    $('s-margin').classList.toggle('ui-text-danger', mTot < 0);
+    $('s-margin').classList.toggle('ui-text-success', mTot >= 0);
+    $('c-margin').classList.toggle('is-alert', mTot < 0);
+    $('s-margin-s').textContent = losses.length ? `${losses.length} in perdita (${eur(losses.reduce((s, m) => s + m.eur, 0))})` : 'nessun progetto in perdita';
+    document.querySelectorAll('#filters [data-c]').forEach((el) => { el.textContent = cnt[el.dataset.c]; });
+
+    renderRows();
+    draw();
+    first = false;
+  }
+
+  /* ---------- Elenco ---------- */
+  function renderRows() {
+    const list = projects.filter((p) => filter === 'all' || (filter === 'risk' ? isRisk(p) : filter === 'pkg' ? isPkg(p) : p.st[1] === filter));
+    const rows = $('rows');
+    rows.innerHTML = list.length ? list.map((p) => {
+      const m = renewTxt(p), pc = pct(p), b = band(p);
+      const meta = [p.type, p.parent ? 'dentro ' + p.parent : ''].filter(Boolean).map(esc).join(' · ');
+      return `<tr>
+        <td class="c-prio"><span class="ui-dish ui-dish-lg${p.prio ? '' : ' is-empty'}" ${p.prio ? '' : 'aria-label="Senza priorità"'}>${p.prio ? 'P' + esc(p.prio) : '—'}</span></td>
+        <td class="c-name"><div class="is-strong">${esc(p.client)}</div><div class="pa-desc ui-small ui-muted">${esc(p.desc)}</div>
+          <div class="pa-meta"><span class="ui-badge ui-badge-code">${esc(p.code)}</span><span class="ui-small ui-subtle">${meta}</span></div></td>
+        <td class="c-ore" data-l="Ore usate"><span class="ui-num ui-text-fg">${h(p.used)}</span> <span class="ui-small ui-subtle ui-num">di ${h(p.sold)} · ${Math.round(pc)}%</span>
+          <div class="ui-progress ui-progress-sm is-${BAND_UI[b]}" role="progressbar" aria-label="Ore usate, ${esc(p.client)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(pc, 100))}"><div class="ui-progress-bar" data-pct="${Math.min(pc, 100)}"></div></div>
+          ${m.txt ? `<div class="pa-mg ui-small ${m.cls} ${MG_UI[m.cls]}">${esc(m.txt)}</div>` : ''}</td>
+        <td class="c-res is-num" data-l="Residue / disp."><span class="ui-text-fg">${h(p.left)}</span> <span class="ui-subtle">/ ${p.avail == null ? '–' : h(p.avail)}</span></td>
+        <td class="c-imp is-num" data-l="Importo"><span class="ui-text-fg">${eur(p.amount)}</span>${p.type === 'Progetto' || p.amount == null ? '' : '<div class="ui-small ui-subtle">non a consegna</div>'}</td>
+        <td class="c-dl is-num" data-l="Deadline"><span class="ui-text-fg">${fmt(p.dl)}</span><div class="ui-small ${p.days < 0 ? 'ui-text-danger ui-fw-600' : 'ui-subtle'}">${esc(daysTxt(p.days) || (isPkg(p) ? 'a consumo' : 'da inserire'))}</div></td>
+        <td class="c-st">${badge(p.st)}</td></tr>`;
+    }).join('') : `<tr class="pa-none"><td colspan="7"><div class="ui-empty"><div class="ui-empty-mark"></div><h3 class="ui-h4">Nulla da segnalare</h3><p class="ui-small">${projects.length ? 'Nessun progetto con questo stato.' : 'Nessun progetto aperto.'}</p></div></td></tr>`;
+    // larghezza delle barre al frame dopo: così la transizione di .ui-progress-bar parte da zero
+    requestAnimationFrame(() => rows.querySelectorAll('[data-pct]').forEach((el) => el.style.setProperty('--v', el.dataset.pct + '%')));
+    const shown = list.filter((p) => p.type === 'Progetto').reduce((s, p) => s + (p.amount || 0), 0);
+    $('tot').textContent = `Da sbloccare in questa vista: ${eur(shown)}`;
+    if (!first) { rows.classList.remove('is-fade'); void rows.offsetWidth; rows.classList.add('is-fade'); }
+  }
+
+  /* ---------- Timeline ---------- */
+  const svg = $('fig'), wrap = $('figwrap'), tip = $('tip');
+  let tl = [], drawnW = 0;
+
+  function draw() {
+    if (!D) return;
+    const dated = projects.filter((p) => p.dl).sort((a, b) => a.dl - b.dl);
+    const pk = projects.filter(isPkg); // pacchetti ore senza deadline: solo consumo ore
+    tl = dated.concat(pk);
+    drawnW = wrap.clientWidth;
+    const W = svg.clientWidth || wrap.clientWidth, rowH = 46, barH = 14, top = 34;
+    if (!tl.length) {
+      svg.setAttribute('height', 120);
+      svg.setAttribute('viewBox', `0 0 ${W} 120`);
+      svg.innerHTML = `<text x="${W / 2}" y="64" text-anchor="middle" class="tl-empty">Nessun progetto con deadline</text>`;
+      return;
+    }
+    const narrow = W < 560, L = narrow ? 150 : 250, R = narrow ? 12 : 64;
+    const Hd = dated.length ? top + dated.length * rowH + 12 : 0;
+    const pTop = Hd + (dated.length ? 30 : 22) + 40; // sezione pacchetti sotto le barre datate
+    const H = pk.length ? pTop + pk.length * rowH : Hd;
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let g = '';
+    // barra piatta: traccia delle ore residue e ore usate sopra, tinta unita
+    const bar = (x0, w, y, k, p) => {
+      let s = `<rect x="${x0}" y="${y}" width="${w}" height="${barH}" rx="${barH / 2}" class="tl-rest"/>`;
+      if (k > 0) s += `<rect x="${x0}" y="${y}" width="${Math.max(barH, w * k)}" height="${barH}" rx="${barH / 2}" class="tl-used ${band(p)}"/>`;
+      return s;
+    };
+    const row = (p, i, y0, body) => {
+      const y = y0 + (rowH - barH) / 2 - 4;
+      g += `<g class="tl-row" data-i="${i}" tabindex="0" role="listitem" aria-label="${esc(p.client)}: ${esc(p.st[0])}, ${esc(body.aria)}">`;
+      g += `<rect x="-8" y="${y0 - 6}" width="${W + 16}" height="${rowH - 2}" rx="12" class="tl-hit"/>`;
+      g += `<text x="0" y="${y + 5}" class="tl-name">${esc(p.client)}</text>`;
+      g += `<text x="0" y="${y + 22}" class="tl-sub ${body.cls}">${esc(body.txt)}</text>`;
+      g += body.bars(y);
+      g += '</g>';
+    };
+
+    if (dated.length) {
+      const t0 = new Date(Math.min(today, ...dated.map((p) => p.start || today))); t0.setDate(t0.getDate() - 1);
+      const t1 = new Date(Math.max(...dated.map((p) => p.dl))); t1.setDate(t1.getDate() + 2);
+      const x = (d) => L + ((d - t0) / (t1 - t0)) * (W - L - R);
+      const span = (t1 - t0) / 864e5, step = span > 60 ? 14 : span > 21 ? 7 : span > 10 ? 3 : 1;
+      const xt = x(today);
+      if (span <= 60) { // weekend ombreggiati solo se la scala li rende leggibili
+        const dw = x(new Date(t0.getTime() + 864e5)) - x(t0);
+        for (let d = new Date(t0); d <= t1; d.setDate(d.getDate() + 1)) if (d.getDay() % 6 === 0) g += `<rect x="${x(d)}" y="${top - 8}" width="${dw}" height="${Hd - top + 8}" class="tl-wk"/>`;
+      }
+      let last = -Infinity; // etichette date distanziate e lontane dalla scritta "oggi"
+      for (let d = new Date(t0); d <= t1; d.setDate(d.getDate() + step)) {
+        const X = x(d);
+        g += `<line x1="${X}" x2="${X}" y1="${top - 8}" y2="${Hd}" class="tl-grid"/>`;
+        if (X - last >= 64 && (X < xt - 80 || X > xt + 6) && X + 50 < W) { g += `<text x="${X + 4}" y="${top - 16}" class="tl-date">${esc(fmt(d))}</text>`; last = X; }
+      }
+      dated.forEach((p, i) => {
+        const m = marginTxt(p, narrow);
+        row(p, i, top + i * rowH, {
+          txt: m.txt, cls: m.cls, aria: `deadline ${fmt(p.dl)}${m.txt ? ', ' + marginTxt(p).txt : ''}`,
+          bars: (y) => {
+            const xs = x(p.start || today), xe = x(p.dl), w = Math.max(barH, xe - xs), k = p.sold ? Math.min(1, p.used / p.sold) : 0;
+            let s = bar(xs, w, y, k, p);
+            s += `<line x1="${xe}" x2="${xe}" y1="${y - 5}" y2="${y + barH + 5}" class="tl-dl"/>`;
+            if (!narrow) s += `<text x="${xe + 8}" y="${y + barH / 2 + 4}" class="tl-dl-txt">${esc(fmt(p.dl))}</text>`;
+            return s;
+          },
+        });
+      });
+      g += `<line x1="${xt}" x2="${xt}" y1="${top - 8}" y2="${Hd}" class="tl-today"/>`;
+      g += `<text x="${xt - 5}" y="${top - 16}" text-anchor="end" class="tl-today-txt">oggi</text>`;
+    }
+
+    if (pk.length) {
+      if (dated.length) g += `<line x1="0" x2="${W}" y1="${Hd + 6}" y2="${Hd + 6}" class="tl-sep"/>`;
+      g += `<text x="0" y="${pTop - 30}" class="tl-sec">Pacchetti ore a consumo · senza deadline</text>`;
+      g += `<text x="0" y="${pTop - 13}" class="tl-date">Ore usate sul pacchetto · da rinnovare dal ${Math.round(RENEW * 100)}%</text>`;
+      pk.forEach((p, j) => {
+        const m = renewTxt(p, narrow);
+        row(p, dated.length + j, pTop + j * rowH, {
+          txt: m.txt, cls: m.cls, aria: `${h(p.used)} usate di ${h(p.sold)}${m.txt ? ', ' + renewTxt(p).txt : ''}`,
+          bars: (y) => {
+            const w = W - L - R, k = p.sold ? Math.min(1, p.used / p.sold) : 0;
+            let s = bar(L, w, y, k, p);
+            const xr = L + w * RENEW; // tacca della soglia di rinnovo
+            s += `<line x1="${xr}" x2="${xr}" y1="${y - 4}" y2="${y + barH + 4}" class="tl-renew"/>`;
+            if (!narrow) s += `<text x="${L + w + 8}" y="${y + barH / 2 + 4}" class="tl-dl-txt">${Math.round(pct(p))}%</text>`;
+            return s;
+          },
+        });
+      });
+    }
+    svg.setAttribute('role', 'list');
+    svg.innerHTML = g;
+    if (first) {
+      svg.querySelectorAll('.tl-row').forEach((el, i) => el.querySelectorAll('.tl-used,.tl-rest').forEach((b) => b.style.setProperty('--d', 150 + i * 45 + 'ms')));
+      svg.classList.add('is-anim');
+      setTimeout(() => svg.classList.remove('is-anim'), 1800);
+    }
+  }
+
+  function showTip(el, cx, cy) {
+    const p = tl[+el.dataset.i];
+    if (!p) return;
+    const m = renewTxt(p);
+    tip.innerHTML = `<span class="ui-popover-title">${esc(p.client)}</span><p class="ui-muted">${esc(p.desc)}</p>
+      <p class="ui-mt-2">${badge(p.st)}</p>
+      <dl><dt>Ore usate</dt><dd>${h(p.used)} di ${h(p.sold)} (${Math.round(pct(p))}%)</dd>
+      <dt>Residue</dt><dd>${h(p.left)} · disp. ${p.avail == null ? '–' : h(p.avail)}</dd>
+      <dt>Importo</dt><dd>${eur(p.amount)}</dd>
+      ${m.txt ? `<dt>${isRenew(p) ? 'Rinnovo' : 'Margine'}</dt><dd class="${MG_UI[m.cls]}">${esc(m.txt)}</dd>` : ''}
+      <dt>Deadline</dt><dd>${p.dl ? `${fmt(p.dl)} · ${esc(daysTxt(p.days))}` : isPkg(p) ? 'nessuna, a consumo' : 'da inserire'}</dd></dl>`;
+    tip.hidden = false;
+    const r = wrap.getBoundingClientRect(), tw = tip.offsetWidth;
+    let left = cx - r.left + 16;
+    if (left + tw > r.width) left = Math.max(0, cx - r.left - tw - 16);
+    tip.style.left = left + 'px';
+    tip.style.top = cy - r.top + 16 + 'px';
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  svg.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('.tl-row');
+    el ? showTip(el, e.clientX, e.clientY) : hideTip();
+  });
+  svg.addEventListener('pointerleave', hideTip);
+  svg.addEventListener('focusin', (e) => {
+    const el = e.target.closest('.tl-row');
+    if (!el) return;
+    const b = el.getBoundingClientRect();
+    showTip(el, b.left + b.width / 2, b.top + b.height / 2);
+  });
+  svg.addEventListener('focusout', hideTip);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+  /* ---------- Eventi ---------- */
+  $('filters').addEventListener('change', (e) => {
+    if (!e.target.matches('input[name="pa-f"]')) return;
+    filter = e.target.value;
+    renderRows();
+  });
+  $('reload').addEventListener('click', load);
+  new ResizeObserver(() => { if (wrap.clientWidth !== drawnW) draw(); }).observe(wrap);
+  setInterval(tickNext, 30 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+  load();
+})();
+</script>
+</body>
+</html>

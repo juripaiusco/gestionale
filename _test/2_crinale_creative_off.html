@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Crinale (timeline al centro) · DS base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Azeret+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f7f6}
+a{color:#1d5a3f}a:hover{color:#0f3326}
+</style>
+</head>
+<body>
+<div style="min-height: 1180px; background: #f5f7f6; color: #0f241c; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45">
+  <section style="background: #0f3326; color: #eef5f1; position: relative; overflow: hidden">
+    <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px">
+      <polygon points="0,120 180,40 330,95 520,20 700,90 880,35 1060,100 1250,30 1440,80 1440,120" fill="#1d5a3f"></polygon>
+      <polygon points="0,120 240,80 420,110 640,70 860,112 1080,76 1300,108 1440,96 1440,120" fill="#f5f7f6"></polygon>
+    </svg>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 20px 24px 120px; display: flex; flex-direction: column; gap: 28px">
+      <nav style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 14px">
+        <strong style="font-size: 17px; margin-right: 12px">Gestionale</strong>
+        <a href="#" style="color: #eef5f1; font-weight: 600; text-decoration: underline; text-underline-offset: 6px">Dashboard</a>
+        <a href="#" style="color: #b9cdc4; text-decoration: none">Progetti</a>
+        <a href="#" style="color: #b9cdc4; text-decoration: none">Preventivi</a>
+        <a href="#" style="color: #b9cdc4; text-decoration: none">Scadenze</a>
+        <a href="#" style="color: #b9cdc4; text-decoration: none">Fatture</a>
+        <a href="#" style="color: #b9cdc4; text-decoration: none">Spese</a>
+      </nav>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+        <div style="flex: 1 1 420px; min-width: 0">
+          <p style="margin: 0; color: #e0a24a; font-weight: 600">Lunedì 1 dicembre</p>
+          <h1 style="margin: 6px 0 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700">Osteria del Ponte è oltre la deadline, Farmacia Centrale consegna domani</h1>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; flex: 0 1 520px">
+          <div><p style="margin: 0; font-family: 'Azeret Mono', monospace; font-size: 30px; font-weight: 600">€ 14.830</p><p style="margin: 0; font-size: 13px; color: #b9cdc4">da sbloccare</p></div>
+          <div><p style="margin: 0; font-family: 'Azeret Mono', monospace; font-size: 30px; font-weight: 600; color: #f07a63">€ 4.270</p><p style="margin: 0; font-size: 13px; color: #b9cdc4">da incassare</p></div>
+          <div><p style="margin: 0; font-family: 'Azeret Mono', monospace; font-size: 30px; font-weight: 600">48,5 h</p><p style="margin: 0; font-size: 13px; color: #b9cdc4">residue</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1240px; margin: -40px auto 0; padding: 0 24px 48px; position: relative; display: flex; flex-direction: column; gap: 24px">
+    <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 18px; padding: 20px 24px">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: baseline">
+        <h2 style="margin: 0; font-size: 18px">Timeline dei progetti aperti</h2>
+        <span style="font-size: 13px; color: #52645d">Barra = durata · riempimento = ore usate · linea oro = oggi</span>
+      </div>
+      <div style="overflow-x: auto; margin-top: 12px">
+        <div style="min-width: 760px">
+          <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; font-size: 12px; color: #52645d; padding-bottom: 6px; border-bottom: 1px solid #cdd8d3">
+            <span></span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><span>ottobre</span><span>novembre</span><span>dicembre</span><span>gennaio</span></div>
+          </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Osteria del Ponte</div><div style="font-size: 12px; color: #52645d">Progetto · 21,5 / 24 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 16.3%; width: 30.9%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 90%; background: #b03a26"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #b03a26; left: 48.2%">Scaduto</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Farmacia Centrale</div><div style="font-size: 12px; color: #52645d">Intervento · 1 / 4 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 46.3%; width: 4.1%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 25%; background: #a8681a"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #a8681a; left: 51.4%">In scadenza</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Cantina Valbruna</div><div style="font-size: 12px; color: #52645d">Pacchetto ore · 14,5 / 20 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 0.0%; width: 52.8%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 73%; background: #a8681a"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #a8681a; left: 53.8%">A rischio</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Studio Legale Ferri</div><div style="font-size: 12px; color: #52645d">Progetto · 9 / 30 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 32.5%; width: 31.7%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 30%; background: #1d5a3f"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #1d5a3f; left: 65.2%">In linea</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Palestra Kinetic</div><div style="font-size: 12px; color: #52645d">Abbonamento · 3 / 6 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 49.6%; width: 24.4%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 50%; background: #1d5a3f"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #1d5a3f; left: 75.0%">In linea</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Agriturismo Le Querce</div><div style="font-size: 12px; color: #52645d">Progetto · 6 / 18 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 36.6%; width: 49.6%; background: #e2eae7; border-radius: 8px; overflow: hidden"><div style="height: 100%; width: 33%; background: #1d5a3f"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #1d5a3f; right: 64.4%">In linea</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ferramenta Bassi</div><div style="font-size: 12px; color: #52645d">Pacchetto ore · 8,5 / 10 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 24.4%; width: 75.6%; background: #e2eae7; border-radius: 8px; overflow: hidden; border: 1px dashed #52645d"><div style="height: 100%; width: 85%; background: #a8681a"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #a8681a; right: 76.6%">Da rinnovare</span>
+              </div>
+            </div>
+          
+            <div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e2eae7">
+              <div style="min-width: 0"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Cooperativa Il Faro</div><div style="font-size: 12px; color: #52645d">Progetto · 2 / 16 h</div></div>
+              <div style="position: relative; height: 28px">
+                <div style="position: absolute; top: -8px; bottom: -8px; left: 49.6%; width: 2px; background: #a8681a"></div>
+                <div style="position: absolute; top: 6px; height: 16px; left: 40.7%; width: 59.3%; background: #e2eae7; border-radius: 8px; overflow: hidden; border: 1px dashed #52645d"><div style="height: 100%; width: 13%; background: #52645d"></div></div>
+                <span style="position: absolute; top: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; color: #52645d; right: 60.3%">Senza deadline</span>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+      <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+        <h2 style="margin: 0 0 8px; font-size: 18px">Scadenze servizi</h2>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Osteria del Ponte<br><span style="font-size: 13px; color: #52645d">Dominio e hosting</span></span><span style="font-size: 13px; white-space: nowrap; color: #b03a26; font-weight: 600">scaduto 3 gg</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Studio Legale Ferri<br><span style="font-size: 13px; color: #52645d">Certificato SSL</span></span><span style="font-size: 13px; white-space: nowrap; color: #9a5d0e; font-weight: 600">tra 6 gg</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Palestra Kinetic<br><span style="font-size: 13px; color: #52645d">Licenza plugin booking</span></span><span style="font-size: 13px; white-space: nowrap; color: #52645d">14 dic</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Emporio Sette<br><span style="font-size: 13px; color: #52645d">Hosting e backup</span></span><span style="font-size: 13px; white-space: nowrap; color: #52645d">2 gen</span></div>
+        
+      </section>
+      <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+        <h2 style="margin: 0 0 8px; font-size: 18px">Da sollecitare</h2>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Agriturismo Le Querce<br><span style="font-size: 13px; color: #b03a26">42 giorni di ritardo</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; white-space: nowrap">€ 1.950</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Ferramenta Bassi<br><span style="font-size: 13px; color: #b03a26">21 giorni di ritardo</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; white-space: nowrap">€ 1.400</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Palestra Kinetic<br><span style="font-size: 13px; color: #b03a26">8 giorni di ritardo</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px; white-space: nowrap">€ 920</span></div>
+        
+        <button type="button" style="margin-top: 12px; font: inherit; font-weight: 600; background: #1d5a3f; color: #ffffff; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px">Sollecita tutti</button>
+      </section>
+      <section style="background: #ffffff; border: 1px solid #cdd8d3; border-radius: 10px; padding: 16px 20px">
+        <h2 style="margin: 0 0 8px; font-size: 18px">Spese in arrivo</h2>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Server VPS<br><span style="font-size: 13px; color: #52645d">5 dic</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 38</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>F24 acconto<br><span style="font-size: 13px; color: #52645d">16 dic</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 1.240</span></div>
+        
+          <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e2eae7"><span>Licenze software<br><span style="font-size: 13px; color: #52645d">1 gen</span></span><span style="font-family: 'Azeret Mono', monospace; font-size: 14px">€ 210</span></div>
+        
+      </section>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #52645d">Dati di esempio, presi da «Progetti aperti».</p>
+  </main>
+</div>
+</body>
+</html>

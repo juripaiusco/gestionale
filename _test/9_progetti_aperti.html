@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="it" data-ui-density="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 · Progetti aperti (Plancia, dati fittizi)</title>
+<link rel="icon" type="image/png" href="progetti_aperti/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dev_code/plancia/css/plancia.css">
+<style>
+  /* Fallback offline per Figtree (quando Google Fonts non è raggiungibile) */
+  @font-face {
+    font-family: "Figtree Local";
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url("progetti_aperti/fonts/figtree-latin.woff2") format("woff2");
+  }
+
+  :root {
+    --ui-font: Figtree, "Figtree Local", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ui-container: 1320px;
+    --ui-dur: .22s;
+    --ui-dur-slow: .32s;
+    --pa-tl-track: light-dark(#d5d7e0, #2e313b);
+    --pa-tl-wk: light-dark(rgba(30, 30, 50, .035), rgba(255, 255, 255, .025));
+  }
+  @media (max-width: 575px) {
+    :root { --ui-gutter: 14px; }
+    [data-ui-density="compact"] { --ui-card-pad: 16px; }
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  /* ---------- Header piatto e sticky ---------- */
+  .pa-topbar {
+    padding-block: 12px;
+    background: var(--ui-bg);
+    box-shadow: 0 1px 0 var(--ui-line);
+  }
+  .pa-topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .pa-brand {
+    gap: 15px;
+    font-size: var(--ui-text-md);
+    font-weight: 500;
+    letter-spacing: -.015em;
+  }
+  .pa-brand img {
+    height: 22px;
+    width: auto;
+  }
+  .pa-brand .ui-vr {
+    height: 22px;
+    min-height: 22px;
+  }
+  .pa-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 400;
+  }
+  .pa-fresh {
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .pa-fresh { display: none; }
+  }
+  @media (max-width: 640px) {
+    .pa-brand { gap: 10px; font-size: 15px; }
+    .pa-brand img { height: 19px; }
+    .pa-actions { gap: 10px; }
+    .pa-lbl { display: none; }
+    #reload { padding: 0; width: var(--ui-control-h-sm); }
+  }
+
+  /* ---------- Main & Sezioni piatte ---------- */
+  .pa-main {
+    padding-block: 24px 64px;
+  }
+  .pa-section {
+    margin-top: 30px;
+  }
+  .pa-sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+
+  /* ---------- Griglia KPI superiore (piatte di default, rilievo esterno se critiche) ---------- */
+  .pa-hdr {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .pa-kpi-card {
+    padding: 18px 20px;
+    justify-content: center;
+  }
+  .pa-kpi-card.is-alert {
+    box-shadow: var(--ui-raise-sm);
+  }
+  .pa-kpi-card .ui-kpi {
+    gap: 6px;
+    align-items: center;
+    text-align: center;
+  }
+  .pa-next-card .ui-kpi {
+    align-items: stretch;
+    text-align: left;
+  }
+  .pa-kpi-card .ui-label,
+  .pa-sum-tile .ui-label {
+    white-space: normal;
+  }
+  .pa-next-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pa-next-client {
+    display: block;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -.025em;
+    color: var(--ui-fg);
+    margin-top: 2px;
+  }
+  .pa-stat-num {
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+  }
+  @media (max-width: 1023px) {
+    .pa-hdr { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 575px) {
+    .pa-hdr { gap: 12px; }
+    .pa-next-card,
+    .pa-total-card { grid-column: 1 / -1; }
+    .pa-kpi-card { padding: 14px 16px; }
+    .pa-stat-num { font-size: 1.625rem; }
+  }
+
+  /* ---------- Timeline (sezione piatta + lista progetti incassata) ---------- */
+  .pa-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+  }
+  .pa-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pa-legend i {
+    display: inline-block;
+    width: 14px;
+    height: 7px;
+    border-radius: var(--ui-radius-pill);
+  }
+  .pa-sw-ok   { background: var(--ui-success); }
+  .pa-sw-warn { background: var(--ui-warning); }
+  .pa-sw-over { background: var(--ui-danger); }
+  .pa-sw-rest { background: var(--pa-tl-track); }
+
+  .pa-tl-well {
+    position: relative;
+    margin-top: 14px;
+    padding: 16px 20px 12px;
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-bg);
+    box-shadow: var(--ui-inset-field);
+  }
+  @media (max-width: 575px) {
+    .pa-tl-well { padding: 12px 12px 8px; }
+  }
+  .pa-tl-well svg {
+    width: 100%;
+    display: block;
+    overflow: hidden;
+  }
+  .tl-wk { fill: var(--pa-tl-wk); }
+  .tl-grid { stroke: var(--ui-line); stroke-width: 1; }
+  .tl-sep { stroke: var(--ui-line); stroke-width: 1; }
+  .tl-date { fill: var(--ui-fg-subtle); font: 500 11.5px var(--ui-font); font-variant-numeric: tabular-nums; }
+  .tl-dl-txt { fill: var(--ui-fg-2); font: 500 12px var(--ui-font); font-variant-numeric: tabular-nums; }
+  .tl-today { stroke: var(--ui-danger); stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+  .tl-today-txt { fill: var(--ui-danger); font: 600 11.5px var(--ui-font); pointer-events: none; }
+  .tl-sec { fill: var(--ui-fg-subtle); font: 600 11px var(--ui-font); letter-spacing: .1em; text-transform: uppercase; }
+  .tl-name { fill: var(--ui-fg); font: 500 13.5px var(--ui-font); }
+  .tl-sub { fill: var(--ui-fg-muted); font: 400 11.5px var(--ui-font); font-variant-numeric: tabular-nums; }
+  .tl-sub.gain { fill: var(--ui-success); }
+  .tl-sub.thin { fill: var(--ui-warning); font-weight: 600; }
+  .tl-sub.loss { fill: var(--ui-danger); font-weight: 600; }
+  .tl-rest { fill: var(--pa-tl-track); }
+  .tl-used.ok   { fill: var(--ui-success); }
+  .tl-used.warn { fill: var(--ui-warning); }
+  .tl-used.over { fill: var(--ui-danger); }
+  .tl-dl { stroke: var(--ui-fg); stroke-width: 2; stroke-linecap: round; }
+  .tl-renew { fill: var(--ui-bg); }
+  .tl-hit { fill: transparent; transition: fill var(--ui-dur-fast); }
+  .tl-row { cursor: pointer; outline: none; }
+  .tl-row:hover .tl-hit,
+  .tl-row:focus-visible .tl-hit { fill: var(--ui-row-hover); }
+  .tl-row:focus-visible .tl-name {
+    text-decoration: underline;
+    text-decoration-color: var(--ui-focus);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+  .tl-empty { fill: var(--ui-fg-muted); font: 400 14px var(--ui-font); }
+
+  /* Popover tooltip sulla timeline */
+  .pa-tip {
+    pointer-events: none;
+    width: 288px;
+    padding: 14px 16px;
+  }
+  .pa-tip dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-line);
+    font-size: var(--ui-text-xs);
+  }
+  .pa-tip dt { color: var(--ui-fg-subtle); }
+  .pa-tip dd { color: var(--ui-fg-2); text-align: right; }
+
+  /* ---------- Riepilogo sotto timeline (4 riquadri: incassati lievi di default, rilievo lieve .is-alert se critici) ---------- */
+  .pa-sum-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .pa-sum-tile {
+    padding: 16px 20px;
+    justify-content: center;
+  }
+  .pa-sum-tile.ui-card-inset {
+    box-shadow: var(--ui-inset-field);
+  }
+  .pa-sum-tile.is-alert {
+    box-shadow: var(--ui-raise-sm);
+  }
+  .pa-sum-tile .ui-kpi {
+    gap: 5px;
+    align-items: center;
+    text-align: center;
+  }
+  @media (max-width: 767px) {
+    .pa-sum-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pa-sum-tile { padding: 14px 16px; }
+  }
+
+  /* ---------- Elenco progetti piatto & filtri ---------- */
+  .pa-filters {
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .pa-filters::-webkit-scrollbar { display: none; }
+  .pa-filters > button {
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .pa-filters .ui-badge {
+    min-width: 20px;
+    justify-content: center;
+  }
+
+  .pa-table-body {
+    margin-top: 16px;
+  }
+  .pa-tbl th:first-child,
+  .pa-tbl td:first-child { padding-left: 4px; }
+  .pa-tbl th:last-child,
+  .pa-tbl td:last-child { padding-right: 4px; }
+  .pa-tbl tbody tr:last-child td { border-bottom: 0; }
+  .pa-tbl .is-num .ui-sort { justify-content: flex-end; width: 100%; }
+  .pa-tbl td.c-ore { min-width: 224px; }
+
+  .pa-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ui-fg-subtle);
+  }
+  .pa-meta .ui-badge-code {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .pa-prog {
+    max-width: 176px;
+    margin-top: 6px;
+  }
+  .pa-prog.is-zero .ui-progress-bar { display: none; }
+  .pa-mg {
+    margin-top: 4px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pa-mg.is-warn,
+  .pa-mg.is-loss { font-weight: 600; }
+
+  /* Distinzione forma del puntino per stati scaduti/esauriti (quadrato invece di cerchio) */
+  .ui-badge-dot.is-square::before { border-radius: 1.5px; }
+
+  .pa-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    border-top: 1px solid var(--ui-line);
+    margin-top: 8px;
+    padding-top: 14px;
+  }
+
+  /* Responsive tabella → schede compatte sotto i 900px */
+  @media (max-width: 900px) {
+    .pa-tbl thead { display: none; }
+    .pa-tbl, .pa-tbl tbody, .pa-tbl tr, .pa-tbl td { display: block; }
+    .pa-tbl td.c-ore { min-width: 0; }
+    .pa-tbl tbody tr {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 1fr;
+      gap: 10px 10px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--ui-line);
+    }
+    .pa-tbl tbody tr:last-child { border-bottom: 0; }
+    .pa-tbl tbody tr.pa-empty-row { display: block; padding: 0; }
+    .pa-tbl td { border: 0; padding: 0 !important; }
+    .pa-tbl td.c-prio { grid-area: 1 / 1; align-self: start; padding-top: 2px !important; }
+    .pa-tbl td.c-name { grid-area: 1 / 2 / auto / -1; }
+    .pa-tbl td.c-st   { grid-area: 2 / 2 / auto / -1; }
+    .pa-tbl td.c-ore  { grid-column: 1 / -1; }
+    .pa-tbl td.c-res  { grid-column: 1 / 3; text-align: left !important; }
+    .pa-tbl td.c-imp  { grid-column: 3 / 4; text-align: left !important; }
+    .pa-tbl td.c-dl   { grid-column: 4 / 5; text-align: right !important; }
+    .pa-tbl td[data-l]::before {
+      content: attr(data-l);
+      display: block;
+      margin-bottom: 2px;
+      font-size: var(--ui-text-2xs);
+      font-weight: 600;
+      letter-spacing: var(--ui-track-label);
+      text-transform: uppercase;
+      color: var(--ui-fg-subtle);
+    }
+    .pa-prog { max-width: none; }
+  }
+
+  /* Animazione misurata solo al cambio filtro/caricamento */
+  @keyframes pa-fade-in { from { opacity: 0; transform: translateY(4px); } }
+  .pa-fade { animation: pa-fade-in var(--ui-dur-fast) var(--ui-ease); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pa-fade { animation: none; }
+  }
+
+  /* Contrasto elevato (Windows forced-colors) anche su SVG timeline e riquadri */
+  @media (forced-colors: active) {
+    .pa-tl-well,
+    .pa-sum-tile { border: 1px solid CanvasText; }
+    .tl-rest { fill: Canvas; stroke: CanvasText; stroke-width: 1; }
+    .tl-used.ok, .tl-used.warn, .tl-used.over { fill: Highlight; }
+    .tl-today, .tl-dl { stroke: CanvasText; }
+    .tl-grid, .tl-sep { stroke: GrayText; }
+    .tl-name, .tl-dl-txt, .tl-today-txt { fill: CanvasText; }
+    .tl-date, .tl-sec, .tl-sub { fill: CanvasText; }
+    .tl-row:focus-visible .tl-hit { stroke: Highlight; stroke-width: 2; }
+  }
+</style>
+<script src="progetti_aperti/data.js"></script>
+<script src="../dev_code/plancia/js/plancia.js" defer></script>
+</head>
+<body class="ui-root">
+
+<header class="ui-topbar is-sticky pa-topbar">
+  <div class="ui-container pa-topbar-inner">
+    <div class="ui-brand pa-brand">
+      <img src="progetti_aperti/img/logo.png" alt="paiusco studio" width="66" height="24">
+      <span class="ui-vr" aria-hidden="true"></span>
+      <span>Progetti aperti</span>
+    </div>
+
+    <div class="pa-actions">
+      <span class="pa-fresh" id="fresh" aria-live="polite">–</span>
+      <button id="reload" type="button" class="ui-btn ui-btn-ghost ui-btn-sm" aria-label="Aggiorna dati">
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 8a5.8 5.8 0 1 1-1.7-4.1M13.8 2.2v3.8H10"/></svg>
+        <span class="pa-lbl">Aggiorna</span>
+      </button>
+      <button id="exit-btn" type="button" class="ui-btn ui-btn-ghost ui-btn-sm" title="Esci (demo)">Esci</button>
+    </div>
+  </div>
+</header>
+
+<main class="ui-container pa-main">
+  <h1 class="ui-sr-only">Progetti aperti</h1>
+  <div id="msg"></div>
+
+  <!-- Prossima consegna e fatturato da sbloccare -->
+  <section class="pa-hdr" id="hdr" aria-label="Prossima consegna e fatturato" hidden>
+    <article id="card-next" class="ui-card ui-card-sm pa-kpi-card pa-next-card">
+      <div class="ui-kpi">
+        <div class="pa-next-top">
+          <span class="ui-label">Prossima consegna</span>
+          <span id="next-when" class="ui-badge ui-badge-dot" hidden></span>
+        </div>
+        <b id="next-client" class="pa-next-client">–</b>
+        <span id="next-detail" class="ui-small ui-muted ui-num"></span>
+      </div>
+    </article>
+
+    <article class="ui-card ui-card-sm pa-kpi-card pa-total-card">
+      <div class="ui-kpi">
+        <span class="ui-label">Fatturato da sbloccare</span>
+        <span id="m-total" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="m-total-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+
+    <article class="ui-card ui-card-sm pa-kpi-card">
+      <div class="ui-kpi">
+        <span id="m-month-l" class="ui-label">Entro fine mese</span>
+        <span id="m-month" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="m-month-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+
+    <article id="card-blocked" class="ui-card ui-card-sm pa-kpi-card">
+      <div class="ui-kpi">
+        <span class="ui-label">Bloccato</span>
+        <span id="m-blocked" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="m-blocked-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Timeline (contenitore piatto + lista progetti in rilievo interno) -->
+  <section class="pa-section" aria-labelledby="h-tl">
+    <header class="pa-sec-bar">
+      <h2 id="h-tl" class="ui-h3">Timeline</h2>
+      <ul class="pa-legend" aria-label="Legenda consumo ore">
+        <li><i class="pa-sw-ok" aria-hidden="true"></i>ore usate fino al 50%</li>
+        <li><i class="pa-sw-warn" aria-hidden="true"></i>fino al 75%</li>
+        <li><i class="pa-sw-over" aria-hidden="true"></i>oltre</li>
+        <li><i class="pa-sw-rest" aria-hidden="true"></i>ore residue</li>
+      </ul>
+    </header>
+    <div class="pa-tl-well" id="figwrap">
+      <svg id="fig" role="img" aria-label="Timeline dei progetti aperti"></svg>
+      <div id="tip" class="ui-popover pa-tip" hidden></div>
+    </div>
+  </section>
+
+  <!-- Riepilogo (4 riquadri: incassati di default, rilievo esterno .is-alert se critici) -->
+  <section class="pa-section pa-sum-grid" id="sum" aria-label="Riepilogo" hidden>
+    <article class="ui-card ui-card-sm ui-card-inset pa-sum-tile">
+      <div class="ui-kpi">
+        <span class="ui-label">Progetti attivi</span>
+        <span id="s-count" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="s-count-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+    <article id="sum-risk-tile" class="ui-card ui-card-sm ui-card-inset pa-sum-tile">
+      <div class="ui-kpi">
+        <span class="ui-label">A rischio o scaduti</span>
+        <span id="s-risk" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="s-risk-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+    <article class="ui-card ui-card-sm ui-card-inset pa-sum-tile">
+      <div class="ui-kpi">
+        <span class="ui-label">Ore residue</span>
+        <span id="s-left" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="s-left-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+    <article id="sum-margin-tile" class="ui-card ui-card-sm ui-card-inset pa-sum-tile">
+      <div class="ui-kpi">
+        <span class="ui-label">Margine disponibile</span>
+        <span id="s-margin" class="ui-stat-value ui-stat-value-sm pa-stat-num">–</span>
+        <span id="s-margin-s" class="ui-small ui-muted"></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Elenco per priorità (contenitore piatto) -->
+  <section class="pa-section" aria-labelledby="h-list">
+    <header class="pa-sec-bar">
+      <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
+      <div class="ui-segmented pa-filters" id="filters" role="group" aria-label="Filtra per stato">
+        <button type="button" data-f="all" class="is-active" aria-pressed="true">Tutti<span class="ui-badge" data-c="all">0</span></button>
+        <button type="button" data-f="risk" aria-pressed="false">A rischio<span class="ui-badge" data-c="risk">0</span></button>
+        <button type="button" data-f="soon" aria-pressed="false">In scadenza<span class="ui-badge" data-c="soon">0</span></button>
+        <button type="button" data-f="ok" aria-pressed="false">In linea<span class="ui-badge" data-c="ok">0</span></button>
+        <button type="button" data-f="pkg" aria-pressed="false">Pacchetti a consumo<span class="ui-badge" data-c="pkg">0</span></button>
+        <button type="button" data-f="none" aria-pressed="false">Senza deadline<span class="ui-badge" data-c="none">0</span></button>
+      </div>
+    </header>
+
+    <div class="pa-table-body">
+      <div class="ui-table-wrap">
+        <table class="ui-table ui-table-hover pa-tbl">
+          <thead>
+            <tr>
+              <th scope="col" data-sort-col="prio"><button type="button" class="ui-sort" data-sort="prio">Prio</button></th>
+              <th scope="col" data-sort-col="client"><button type="button" class="ui-sort" data-sort="client">Cliente</button></th>
+              <th scope="col" data-sort-col="pct"><button type="button" class="ui-sort" data-sort="pct">Ore usate</button></th>
+              <th scope="col" class="is-num" data-sort-col="left"><button type="button" class="ui-sort" data-sort="left">Residue / disp.</button></th>
+              <th scope="col" class="is-num" data-sort-col="amount"><button type="button" class="ui-sort" data-sort="amount">Importo</button></th>
+              <th scope="col" class="is-num" data-sort-col="dl"><button type="button" class="ui-sort" data-sort="dl">Deadline</button></th>
+              <th scope="col">Stato</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="pa-foot">
+      <span class="ui-small ui-muted">Priorità, deadline e importi si cambiano nella scheda Contenitori del registro. Margine: pareggio al 75% delle ore vendute. Pacchetti ore senza deadline: da rinnovare dal 75% delle ore usate.</span>
+      <span id="tot" class="ui-small ui-fw-600 ui-text-fg ui-num ui-nowrap"></span>
+    </footer>
+  </section>
+</main>
+
+<script>
+'use strict';
+(() => {
+  const REFRESH_MS = 5 * 60 * 1000;
+  const BREAKEVEN = 0.75; // pareggio: 50% ore vendute persona, 25% azienda, 25% utile
+  const RENEW = 0.75;     // pacchetti ore senza deadline: da rinnovare dal 75%
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const iso = (s) => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = (d) => (d ? d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '–');
+  const h = (n) => (n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString('it-IT') + ' h');
+  const intFmt = (n) => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const eur = (n) => (n == null ? '–' : (n < 0 ? '−' : '') + intFmt(n) + ' €');
+  const setNum = (el, n, unit = '') => {
+    const txt = unit === '€'
+      ? (n < 0 ? '−' : '') + intFmt(n)
+      : (Math.round(n * 10) / 10).toLocaleString('it-IT');
+    el.innerHTML = `<span>${esc(txt)}</span>${unit ? `<small>${esc(unit)}</small>` : ''}`;
+  };
+  const daysTxt = (n) => (n == null ? '' : n < 0 ? `scaduta da ${-n} gg` : n === 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} gg`);
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  const isRisk = (p) => p.st[1] === 'risk' || p.st[1] === 'late';
+  const isPkg = (p) => p.st[1] === 'pkg' || p.st[1] === 'renew' || p.st[1] === 'renew-x';
+  const isRenew = (p) => p.st[1] === 'renew' || p.st[1] === 'renew-x';
+  const pct = (p) => (p.sold ? (p.used / p.sold) * 100 : 0);
+  const band = (p) => { const r = pct(p) / 100; return r <= 0.5 ? 'ok' : r <= 0.75 ? 'warn' : 'over'; };
+
+  // Mappa stato -> variante badge Plancia
+  const badgeClass = (key) => ({
+    ok: 'ui-badge-success',
+    soon: 'ui-badge-warning',
+    risk: 'ui-badge-danger',
+    late: 'ui-badge-danger is-square',
+    pkg: 'ui-badge-info',
+    renew: 'ui-badge-warning',
+    'renew-x': 'ui-badge-danger is-square',
+    none: '',
+  }[key] || '');
+
+  // Mappa fascia ore -> variante progress Plancia
+  const progClass = (b) => (b === 'ok' ? 'is-success' : b === 'warn' ? 'is-warning' : 'is-danger');
+
+  const margin = (p) => {
+    if (!p.sold) return null;
+    const hrs = BREAKEVEN * p.sold - (p.used || 0);
+    const eurv = p.amount == null ? null : hrs * (p.amount / p.sold);
+    return { hrs, eur: eurv, cls: hrs < 0 ? 'loss' : hrs < 0.1 * p.sold ? 'thin' : 'gain' };
+  };
+
+  const marginTxt = (p, short) => {
+    const m = margin(p);
+    if (!m) return { txt: '', cls: '' };
+    const ee = m.eur == null ? '' : eur(Math.abs(m.eur));
+    const hh = h(Math.abs(m.hrs));
+    const txt = m.cls === 'loss'
+      ? `In perdita${ee ? ' di ' + ee : ''}${short ? '' : ` · ${hh} oltre`}`
+      : `Margine${ee ? ' ' + ee : ''}${short ? '' : ` · ${hh} prima della perdita`}`;
+    return { txt, cls: m.cls };
+  };
+
+  const renewTxt = (p, short) => {
+    if (!isRenew(p)) return marginTxt(p, short);
+    const done = p.st[1] === 'renew-x';
+    return { txt: (done ? 'Esaurito' : 'Da rinnovare') + (short ? '' : ' · sentire il cliente'), cls: done ? 'loss' : 'thin' };
+  };
+
+  const marginTextClass = (cls) => (cls === 'loss' ? 'ui-text-danger is-loss' : cls === 'thin' ? 'ui-text-warning is-warn' : 'ui-text-success');
+
+  let D = null;
+  let projects = [];
+  let today = new Date();
+  let filter = 'all';
+  let sortKey = null;
+  let sortDir = null; // 'asc' | 'desc' | null
+  let selectedCode = null;
+  let first = true;
+  let nextRefreshAt = Date.now() + REFRESH_MS;
+
+  function renderFresh() {
+    if (!D) return;
+    const a = new Date(D.aggiornato);
+    const stamp = a.toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const remMs = Math.max(0, nextRefreshAt - Date.now());
+    const remMin = Math.ceil(remMs / 60000);
+    const nextTxt = remMin <= 0 ? 'aggiornamento imminente' : `prossimo tra ${remMin} min`;
+    $('fresh').textContent = `${stamp} · ${nextTxt}`;
+  }
+
+  /* ---------- Caricamento dati ---------- */
+  function load(manual = false) {
+    const btn = $('reload');
+    btn.disabled = true;
+    btn.classList.add('is-loading');
+
+    const finish = () => {
+      try {
+        const body = window.PA_DATA;
+        if (!body) throw new Error('data.js mancante');
+        D = body;
+        today = iso(D.oggi) || new Date();
+        nextRefreshAt = Date.now() + REFRESH_MS;
+        projects = (D.progetti || []).map((p, idx) => ({
+          idx,
+          code: p.codice,
+          client: p.cliente,
+          type: p.tipo || '',
+          parent: p.padre || '',
+          desc: p.descrizione,
+          sold: p.ore,
+          used: p.usate || 0,
+          left: p.residue,
+          prio: p.priorita,
+          start: iso(p.inizio),
+          dl: iso(p.deadline),
+          amount: p.importo ?? null,
+          avail: p.disponibili,
+          days: p.giorni,
+          st: p.stato || ['–', 'none'],
+        }));
+        $('msg').innerHTML = '';
+        render();
+        if (manual && window.Plancia?.toast) {
+          Plancia.toast('Dati aggiornati.', { timeout: 2400 });
+        }
+      } catch (err) {
+        $('msg').innerHTML = `<div class="ui-alert ui-alert-danger ui-alert-solid ui-mb-4" role="alert"><div><span class="ui-alert-title">Impossibile caricare i dati</span>${esc(err.message)}</div></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('is-loading');
+      }
+    };
+
+    if (manual) setTimeout(finish, 260);
+    else finish();
+  }
+
+  /* ---------- KPI e Riepilogo ---------- */
+  function render() {
+    const byDl = projects.filter((p) => p.dl).sort((a, b) => a.dl - b.dl);
+    const next = byDl[0];
+    renderFresh();
+
+    $('hdr').hidden = $('sum').hidden = !projects.length;
+
+    const nextWhen = $('next-when');
+    const nextUrgent = Boolean(next && next.days <= 7);
+    $('card-next').classList.toggle('is-alert', nextUrgent);
+
+    if (next) {
+      const n = next.days;
+      $('next-client').textContent = next.client;
+      nextWhen.hidden = false;
+      nextWhen.textContent = n < 0
+        ? `scaduta da ${-n} ${n === -1 ? 'giorno' : 'giorni'}`
+        : n === 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} giorni`;
+      nextWhen.className = 'ui-badge ui-badge-dot ' + (n < 0 ? 'ui-badge-danger is-square' : n <= 7 ? 'ui-badge-warning' : 'ui-badge-success');
+      $('next-detail').textContent = `${fmt(next.dl)} · ${h(next.left)} da fare`;
+    } else {
+      $('next-client').textContent = projects.length ? 'Nessuna deadline' : 'Nessun progetto';
+      nextWhen.hidden = true;
+      $('next-detail').textContent = projects.length ? 'Inseriscile nella scheda Contenitori' : '';
+    }
+
+    // Fatturato da sbloccare: soli contenitori "Progetto" aperti
+    const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    const prj = projects.filter((p) => p.type === 'Progetto' && p.amount != null);
+    const sumAmount = (list) => list.reduce((s, p) => s + p.amount, 0);
+    const inMonth = prj.filter((p) => p.dl && p.dl <= monthEnd);
+    const blocked = prj.filter(isRisk);
+    const blockedTot = sumAmount(blocked);
+
+    setNum($('m-total'), sumAmount(prj), '€');
+    $('m-total-s').textContent = `chiudendo ${pl(prj.length, 'progetto aperto', 'progetti aperti')}`;
+    $('m-month-l').textContent = 'Entro fine ' + monthEnd.toLocaleDateString('it-IT', { month: 'long' });
+    setNum($('m-month'), sumAmount(inMonth), '€');
+    $('m-month-s').textContent = `${pl(inMonth.length, 'progetto', 'progetti')} con deadline nel mese`;
+    setNum($('m-blocked'), blockedTot, '€');
+    $('m-blocked').classList.toggle('ui-text-danger', blockedTot > 0);
+    $('m-blocked-s').textContent = `${pl(blocked.length, 'progetto', 'progetti')} a rischio o scaduti`;
+    $('card-blocked').classList.toggle('is-alert', blockedTot > 0);
+
+    // Riepilogo (4 riquadri: incassati di default, rilievo esterno solo se critici)
+    const risk = projects.filter(isRisk).length;
+    const late = projects.filter((p) => p.st[1] === 'late').length;
+    const renew = projects.filter(isRenew).length;
+    const cnt = { all: projects.length, risk, soon: 0, ok: 0, none: 0, pkg: projects.filter(isPkg).length };
+    projects.forEach((p) => {
+      if (p.st[1] in cnt && p.st[1] !== 'risk' && p.st[1] !== 'pkg') cnt[p.st[1]]++;
+    });
+
+    setNum($('s-count'), projects.length);
+    $('s-count-s').textContent = `${cnt.ok} in linea, ${cnt.soon} in scadenza` + (renew ? `, ${renew} da rinnovare` : '');
+    setNum($('s-risk'), risk);
+    $('s-risk').classList.toggle('ui-text-danger', risk > 0);
+    $('s-risk-s').textContent = late ? `di cui ${pl(late, 'scaduto', 'scaduti')}` : 'nessuno scaduto';
+    $('sum-risk-tile').classList.toggle('is-alert', risk > 0);
+    $('sum-risk-tile').classList.toggle('ui-card-inset', !(risk > 0));
+
+    setNum($('s-left'), projects.reduce((s, p) => s + Math.max(p.left || 0, 0), 0), 'h');
+    $('s-left-s').textContent = `su ${h(projects.reduce((s, p) => s + (p.sold || 0), 0))} vendute`;
+
+    const ms = projects.map(margin).filter((m) => m && m.eur != null);
+    const mTot = ms.reduce((s, m) => s + m.eur, 0);
+    const losses = ms.filter((m) => m.cls === 'loss');
+    setNum($('s-margin'), mTot, '€');
+    $('s-margin').classList.toggle('ui-text-danger', mTot < 0);
+    $('s-margin').classList.toggle('ui-text-success', mTot >= 0);
+    $('s-margin-s').textContent = losses.length
+      ? `${losses.length} in perdita (${eur(losses.reduce((s, m) => s + m.eur, 0))})`
+      : 'nessun progetto in perdita';
+    $('sum-margin-tile').classList.toggle('is-alert', mTot < 0);
+    $('sum-margin-tile').classList.toggle('ui-card-inset', !(mTot < 0));
+
+    document.querySelectorAll('#filters [data-c]').forEach((el) => {
+      el.textContent = cnt[el.dataset.c];
+    });
+
+    renderRows();
+    draw();
+    first = false;
+  }
+
+  /* ---------- Elenco progetti ---------- */
+  function sortList(list) {
+    if (!sortKey || !sortDir) return list;
+    const dir = sortDir === 'asc' ? 1 : -1;
+    return [...list].sort((a, b) => {
+      let va, vb;
+      switch (sortKey) {
+        case 'prio':
+          va = a.prio ?? 999; vb = b.prio ?? 999;
+          break;
+        case 'client':
+          return a.client.localeCompare(b.client, 'it') * dir;
+        case 'pct':
+          va = pct(a); vb = pct(b);
+          break;
+        case 'left':
+          va = a.left ?? -Infinity; vb = b.left ?? -Infinity;
+          break;
+        case 'amount':
+          va = a.amount ?? -Infinity; vb = b.amount ?? -Infinity;
+          break;
+        case 'dl':
+          va = a.dl ? a.dl.getTime() : Infinity; vb = b.dl ? b.dl.getTime() : Infinity;
+          break;
+        default:
+          return 0;
+      }
+      if (va === vb) return a.idx - b.idx;
+      return (va < vb ? -1 : 1) * dir;
+    });
+  }
+
+  function renderRows() {
+    const filtered = projects.filter((p) => (
+      filter === 'all'
+        || (filter === 'risk' ? isRisk(p) : filter === 'pkg' ? isPkg(p) : p.st[1] === filter)
+    ));
+    const list = sortList(filtered);
+    const rows = $('rows');
+
+    if (list.length) {
+      rows.innerHTML = list.map((p) => {
+        const m = renewTxt(p);
+        const pc = pct(p);
+        const clamped = Math.min(Math.max(pc, 0), 100);
+        const b = band(p);
+        const sel = selectedCode && p.code === selectedCode ? ' aria-selected="true"' : '';
+        const metaExtra = [p.type, p.parent ? 'dentro ' + p.parent : ''].filter(Boolean).map(esc).join(' · ');
+
+        return `<tr data-code="${esc(p.code)}"${sel}>
+          <td class="c-prio">
+            ${p.prio ? `<span class="ui-badge ui-num">P${esc(p.prio)}</span>` : '<span class="ui-subtle">—</span>'}
+          </td>
+          <td class="c-name">
+            <div class="is-strong">${esc(p.client)}</div>
+            <div class="ui-small ui-muted">${esc(p.desc)}</div>
+            <div class="pa-meta">
+              <span class="ui-badge ui-badge-code">${esc(p.code)}</span>
+              ${metaExtra ? `<span>${metaExtra}</span>` : ''}
+            </div>
+          </td>
+          <td class="c-ore" data-l="Ore usate">
+            <div class="ui-num">${h(p.used)} <span class="ui-small ui-muted">di ${h(p.sold)} · ${Math.round(pc)}%</span></div>
+            <div class="ui-progress ui-progress-sm ${progClass(b)}${clamped <= 0 ? ' is-zero' : ''} pa-prog" style="--v:${clamped.toFixed(1)}%" role="progressbar" aria-label="Ore usate, ${esc(p.client)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(clamped)}">
+              <div class="ui-progress-bar"></div>
+            </div>
+            ${m.txt ? `<div class="pa-mg ${marginTextClass(m.cls)}">${esc(m.txt)}</div>` : ''}
+          </td>
+          <td class="c-res is-num" data-l="Residue / disp.">
+            ${h(p.left)} <span class="ui-small ui-muted">/ ${p.avail == null ? '–' : h(p.avail)}</span>
+          </td>
+          <td class="c-imp is-num" data-l="Importo">
+            ${eur(p.amount)}
+            ${p.type === 'Progetto' || p.amount == null ? '' : '<div class="ui-small ui-muted">non a consegna</div>'}
+          </td>
+          <td class="c-dl is-num" data-l="Deadline">
+            ${fmt(p.dl)}
+            <div class="ui-small ${p.days < 0 ? 'ui-text-danger ui-fw-500' : 'ui-muted'}">${esc(daysTxt(p.days) || (isPkg(p) ? 'a consumo' : 'da inserire'))}</div>
+          </td>
+          <td class="c-st">
+            <span class="ui-badge ui-badge-dot ${badgeClass(p.st[1])}">${esc(p.st[0])}</span>
+          </td>
+        </tr>`;
+      }).join('');
+    } else {
+      rows.innerHTML = `<tr class="pa-empty-row"><td colspan="7">
+        <div class="ui-empty">
+          <span class="ui-empty-mark" aria-hidden="true"></span>
+          <h3 class="ui-h4">Nulla da segnalare</h3>
+          <p>${projects.length ? 'Nessun progetto con questo stato.' : 'Nessun progetto aperto.'}</p>
+          ${projects.length ? '<button type="button" class="ui-btn ui-btn-soft ui-btn-sm" data-reset-filter>Mostra tutti</button>' : ''}
+        </div>
+      </td></tr>`;
+    }
+
+    const shown = list.filter((p) => p.type === 'Progetto').reduce((s, p) => s + (p.amount || 0), 0);
+    $('tot').textContent = `Da sbloccare in questa vista: ${eur(shown)}`;
+
+    if (!first) {
+      rows.classList.remove('pa-fade');
+      void rows.offsetWidth;
+      rows.classList.add('pa-fade');
+    }
+  }
+
+  function setFilter(nextFilter) {
+    filter = nextFilter;
+    $('filters').querySelectorAll('[data-f]').forEach((btn) => {
+      const on = btn.dataset.f === filter;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('is-active', on);
+    });
+    renderRows();
+  }
+
+  /* ---------- Timeline SVG ---------- */
+  const svg = $('fig');
+  const wrap = $('figwrap');
+  const tip = $('tip');
+  let tl = [];
+
+  function draw() {
+    if (!D) return;
+    const dated = projects.filter((p) => p.dl).sort((a, b) => a.dl - b.dl);
+    const pk = projects.filter(isPkg);
+    tl = dated.concat(pk);
+
+    const W = svg.clientWidth || wrap.clientWidth - 40;
+    if (W <= 0) return;
+
+    const rowH = 44;
+    const barH = 11;
+    const top = 34;
+
+    if (!tl.length) {
+      svg.setAttribute('height', 120);
+      svg.setAttribute('viewBox', `0 0 ${W} 120`);
+      svg.innerHTML = `<text x="${W / 2}" y="64" text-anchor="middle" class="tl-empty">Nessun progetto con deadline</text>`;
+      return;
+    }
+
+    const narrow = W < 560;
+    const L = narrow ? Math.min(144, Math.round(W * 0.46)) : 254;
+    const R = narrow ? 10 : 64;
+    const Hd = dated.length ? top + dated.length * rowH + 12 : 0;
+    const pTop = Hd + (dated.length ? 30 : 22) + 42;
+    const H = pk.length ? pTop + pk.length * rowH + 4 : Hd;
+
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const trunc = (str, maxChars) => (str && str.length > maxChars ? str.slice(0, Math.max(1, maxChars - 1)).trimEnd() + '…' : str);
+    const maxName = narrow ? Math.max(12, Math.floor((L - 16) / 7.2)) : 34;
+    const maxSub = narrow ? Math.max(14, Math.floor((L - 16) / 6.1)) : 42;
+
+    let g = `<defs><clipPath id="pa-lbl-clip"><rect x="0" y="0" width="${Math.max(40, L - 10)}" height="${H}"/></clipPath></defs>`;
+
+    const row = (p, i, y0, body) => {
+      const y = y0 + (rowH - barH) / 2 - 4;
+      g += `<g class="tl-row" data-i="${i}" data-code="${esc(p.code)}" tabindex="0" role="listitem" aria-label="${esc(p.client)}: ${esc(p.st[0])}, ${body.aria}">`;
+      g += `<rect x="0" y="${y0 - 6}" width="${W}" height="${rowH - 2}" rx="10" class="tl-hit"/>`;
+      g += `<g clip-path="url(#pa-lbl-clip)">`;
+      g += `<text x="6" y="${y + 4}" class="tl-name">${esc(trunc(p.client, maxName))}</text>`;
+      g += `<text x="6" y="${y + 21}" class="tl-sub ${body.cls}">${esc(trunc(body.txt, maxSub))}</text>`;
+      g += `</g>`;
+      g += body.bars(y);
+      g += '</g>';
+    };
+
+    if (dated.length) {
+      const t0 = new Date(Math.min(today, ...dated.map((p) => p.start || today)));
+      t0.setDate(t0.getDate() - 1);
+      const t1 = new Date(Math.max(...dated.map((p) => p.dl)));
+      t1.setDate(t1.getDate() + 2);
+      const x = (d) => L + ((d - t0) / (t1 - t0)) * (W - L - R);
+      const span = (t1 - t0) / 864e5;
+      const step = span > 60 ? 14 : span > 21 ? 7 : span > 10 ? 3 : 1;
+      const xt = x(today);
+
+      if (span <= 60) {
+        const dw = x(new Date(t0.getTime() + 864e5)) - x(t0);
+        for (let d = new Date(t0); d <= t1; d.setDate(d.getDate() + 1)) {
+          if (d.getDay() % 6 === 0) {
+            g += `<rect x="${x(d)}" y="${top - 8}" width="${dw}" height="${Hd - top + 8}" class="tl-wk"/>`;
+          }
+        }
+      }
+
+      let last = -Infinity;
+      for (let d = new Date(t0); d <= t1; d.setDate(d.getDate() + step)) {
+        const X = x(d);
+        g += `<line x1="${X}" x2="${X}" y1="${top - 8}" y2="${Hd}" class="tl-grid"/>`;
+        if (X - last >= 64 && (X < xt - 80 || X > xt + 6) && X + 50 < W) {
+          g += `<text x="${X + 4}" y="${top - 16}" class="tl-date">${esc(fmt(d))}</text>`;
+          last = X;
+        }
+      }
+
+      dated.forEach((p, i) => {
+        const m = marginTxt(p, narrow);
+        row(p, i, top + i * rowH, {
+          txt: m.txt,
+          cls: m.cls,
+          aria: `deadline ${fmt(p.dl)}${m.txt ? ', ' + marginTxt(p).txt : ''}`,
+          bars: (y) => {
+            const xs = x(p.start || today);
+            const xe = x(p.dl);
+            const w = Math.max(4, xe - xs);
+            const k = p.sold ? Math.min(1, p.used / p.sold) : 0;
+            let s = `<rect x="${xs}" y="${y}" width="${w}" height="${barH}" rx="5.5" class="tl-rest"/>`;
+            if (k > 0) s += `<rect x="${xs}" y="${y}" width="${Math.max(4, w * k)}" height="${barH}" rx="5.5" class="tl-used ${band(p)}"/>`;
+            s += `<line x1="${xe}" x2="${xe}" y1="${y - 5}" y2="${y + barH + 5}" class="tl-dl"/>`;
+            if (!narrow) s += `<text x="${xe + 8}" y="${y + barH / 2 + 4}" class="tl-dl-txt">${esc(fmt(p.dl))}</text>`;
+            return s;
+          },
+        });
+      });
+
+      g += `<line x1="${xt}" x2="${xt}" y1="${top - 8}" y2="${Hd}" class="tl-today"/>`;
+      g += `<text x="${xt - 6}" y="${top - 16}" text-anchor="end" class="tl-today-txt">oggi</text>`;
+    }
+
+    if (pk.length) {
+      if (dated.length) g += `<line x1="0" x2="${W}" y1="${Hd + 8}" y2="${Hd + 8}" class="tl-sep"/>`;
+      g += `<text x="6" y="${pTop - 30}" class="tl-sec">${narrow ? 'Pacchetti ore · senza deadline' : 'Pacchetti ore a consumo · senza deadline'}</text>`;
+      g += `<text x="6" y="${pTop - 13}" class="tl-date">${narrow ? `Da rinnovare dal ${Math.round(RENEW * 100)}%` : `Ore usate sul pacchetto · da rinnovare dal ${Math.round(RENEW * 100)}%`}</text>`;
+
+      pk.forEach((p, j) => {
+        const m = renewTxt(p, narrow);
+        row(p, dated.length + j, pTop + j * rowH, {
+          txt: m.txt,
+          cls: m.cls,
+          aria: `${h(p.used)} usate di ${h(p.sold)}${m.txt ? ', ' + renewTxt(p).txt : ''}`,
+          bars: (y) => {
+            const w = W - L - R;
+            const k = p.sold ? Math.min(1, p.used / p.sold) : 0;
+            let s = `<rect x="${L}" y="${y}" width="${w}" height="${barH}" rx="5.5" class="tl-rest"/>`;
+            if (k > 0) s += `<rect x="${L}" y="${y}" width="${Math.max(4, w * k)}" height="${barH}" rx="5.5" class="tl-used ${band(p)}"/>`;
+            s += `<rect x="${L + w * RENEW - 1}" y="${y}" width="2" height="${barH}" class="tl-renew"/>`;
+            if (!narrow) s += `<text x="${L + w + 8}" y="${y + barH / 2 + 4}" class="tl-dl-txt">${Math.round(pct(p))}%</text>`;
+            return s;
+          },
+        });
+      });
+    }
+
+    svg.setAttribute('role', 'list');
+    svg.innerHTML = g;
+  }
+
+  function showTip(el, cx, cy) {
+    const p = tl[+el.dataset.i];
+    if (!p) return;
+    const m = renewTxt(p);
+    tip.innerHTML = `
+      <span class="ui-popover-title">${esc(p.client)}</span>
+      <p class="ui-small ui-muted">${esc(p.desc)}</p>
+      <div class="ui-mt-2"><span class="ui-badge ui-badge-dot ${badgeClass(p.st[1])}">${esc(p.st[0])}</span></div>
+      <dl class="ui-num">
+        <dt>Ore usate</dt><dd>${h(p.used)} di ${h(p.sold)} (${Math.round(pct(p))}%)</dd>
+        <dt>Residue</dt><dd>${h(p.left)} · disp. ${p.avail == null ? '–' : h(p.avail)}</dd>
+        <dt>Importo</dt><dd>${eur(p.amount)}</dd>
+        ${m.txt ? `<dt>${isRenew(p) ? 'Rinnovo' : 'Margine'}</dt><dd class="${marginTextClass(m.cls)}">${esc(m.txt)}</dd>` : ''}
+        <dt>Deadline</dt><dd>${p.dl ? `${fmt(p.dl)} · ${esc(daysTxt(p.days))}` : isPkg(p) ? 'nessuna, a consumo' : 'da inserire'}</dd>
+      </dl>`;
+    tip.hidden = false;
+    const r = wrap.getBoundingClientRect();
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let left = cx - r.left + 14;
+    if (left + tw > r.width - 8) left = Math.max(8, cx - r.left - tw - 14);
+    let topPos = cy - r.top + 14;
+    if (topPos + th > r.height + 60 && cy - r.top - th - 12 > 0) topPos = cy - r.top - th - 12;
+    tip.style.left = left + 'px';
+    tip.style.top = topPos + 'px';
+  }
+
+  const hideTip = () => { tip.hidden = true; };
+
+  function jumpToProject(code) {
+    if (!code) return;
+    selectedCode = code;
+    if (!document.querySelector(`#rows tr[data-code="${CSS.escape(code)}"]`)) {
+      setFilter('all');
+    } else {
+      renderRows();
+    }
+    const tr = document.querySelector(`#rows tr[data-code="${CSS.escape(code)}"]`);
+    if (tr) {
+      tr.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }
+  }
+
+  svg.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('.tl-row');
+    el ? showTip(el, e.clientX, e.clientY) : hideTip();
+  });
+  svg.addEventListener('pointerleave', hideTip);
+  svg.addEventListener('focusin', (e) => {
+    const el = e.target.closest('.tl-row');
+    if (!el) return;
+    const b = el.getBoundingClientRect();
+    showTip(el, b.left + b.width / 2, b.top + b.height / 2);
+  });
+  svg.addEventListener('focusout', hideTip);
+  svg.addEventListener('click', (e) => {
+    const el = e.target.closest('.tl-row');
+    if (el) jumpToProject(el.dataset.code);
+  });
+  svg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { hideTip(); return; }
+    if (e.key === 'Enter' || e.key === ' ') {
+      const el = e.target.closest('.tl-row');
+      if (el) { e.preventDefault(); jumpToProject(el.dataset.code); }
+    }
+  });
+
+  /* ---------- Eventi ---------- */
+  $('filters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-f]');
+    if (!b) return;
+    selectedCode = null;
+    setFilter(b.dataset.f);
+  });
+
+  $('rows').addEventListener('click', (e) => {
+    if (e.target.closest('[data-reset-filter]')) {
+      setFilter('all');
+      return;
+    }
+    const tr = e.target.closest('tr[data-code]');
+    if (!tr) return;
+    selectedCode = selectedCode === tr.dataset.code ? null : tr.dataset.code;
+    renderRows();
+  });
+
+  // Ordinamento tabella con .ui-sort
+  document.querySelectorAll('.pa-tbl [data-sort]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort;
+      if (sortKey !== key) { sortKey = key; sortDir = 'asc'; }
+      else if (sortDir === 'asc') { sortDir = 'desc'; }
+      else { sortKey = null; sortDir = null; }
+
+      document.querySelectorAll('.pa-tbl [data-sort-col]').forEach((th) => {
+        const b = th.querySelector('.ui-sort');
+        const active = th.dataset.sortCol === sortKey && sortDir;
+        b.classList.toggle('is-asc', active && sortDir === 'asc');
+        b.classList.toggle('is-desc', active && sortDir === 'desc');
+        if (active) th.setAttribute('aria-sort', sortDir === 'asc' ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+      });
+      renderRows();
+    });
+  });
+
+  $('reload').addEventListener('click', () => load(true));
+  $('exit-btn').addEventListener('click', () => {
+    if (window.Plancia?.toast) Plancia.toast('Modalità demo: uscita disattivata.', { timeout: 2600 });
+  });
+
+  new ResizeObserver(() => draw()).observe(wrap);
+  setInterval(() => {
+    if (document.hidden) return;
+    if (Date.now() >= nextRefreshAt) load(false);
+    else renderFresh();
+  }, 30 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      if (Date.now() >= nextRefreshAt) load(false);
+      else renderFresh();
+    }
+  });
+
+  load(false);
+})();
+</script>
+</body>
+</html>
