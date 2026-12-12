@@ -20,6 +20,7 @@ provide('uiField', {
     id: props.group ? null : fieldId,
     hasError: () => !!props.error,
     describedBy: () => (props.error || props.help ? `${fieldId}-desc` : undefined),
+    labelId: () => (props.label ? `${fieldId}-label` : undefined),
     required: () => props.required,
 });
 </script>
@@ -33,7 +34,7 @@ provide('uiField', {
         :aria-describedby="group && (error || help) ? `${fieldId}-desc` : undefined"
     >
         <span v-if="label && group" :id="`${fieldId}-label`" class="ui-form-label">{{ label }}<span v-if="required" class="ui-required" aria-hidden="true">*</span></span>
-        <label v-else-if="label" class="ui-form-label" :for="fieldId">{{ label }}<span v-if="required" class="ui-required" aria-hidden="true">*</span></label>
+        <label v-else-if="label" :id="`${fieldId}-label`" class="ui-form-label" :for="fieldId">{{ label }}<span v-if="required" class="ui-required" aria-hidden="true">*</span></label>
         <slot :id="fieldId" />
         <span v-if="error" :id="`${fieldId}-desc`" class="ui-feedback" role="alert">{{ error }}</span>
         <span v-else-if="help" :id="`${fieldId}-desc`" class="ui-help">{{ help }}</span>

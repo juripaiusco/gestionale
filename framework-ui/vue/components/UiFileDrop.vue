@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref, useId } from 'vue';
 import { useField } from './useField.js';
 
 // Zona di caricamento: clic o trascinamento. Emette la lista di File.
@@ -16,7 +16,10 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update:modelValue']);
-const { id, invalid, describedBy, required } = useField(props);
+const { id, labelId, invalid, describedBy, required } = useField(props);
+// l'id va sull'input file, così <label for> apre la scelta; la zona prende il nome da etichetta + testo
+const textId = `ui-drop-${useId()}`;
+const labelledBy = computed(() => (labelId.value ? `${labelId.value} ${textId}` : undefined));
 const over = ref(false);
 const input = ref(null);
 
@@ -43,11 +46,11 @@ function onDrop(event) {
 
 <template>
     <div
-        :id="id"
         class="ui-drop"
         :class="{ 'is-over': over && !disabled, 'is-disabled': disabled, 'is-invalid': invalid }"
         role="button"
         :tabindex="disabled ? -1 : 0"
+        :aria-labelledby="labelledBy"
         :aria-disabled="disabled || undefined"
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
@@ -59,9 +62,9 @@ function onDrop(event) {
         @dragleave.prevent="over = false"
         @drop.prevent="onDrop"
     >
-        <input ref="input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" :disabled="disabled || undefined" @change="pick($event.target.files)" />
+        <input :id="id" ref="input" type="file" tabindex="-1" aria-hidden="true" :accept="accept" :multiple="multiple" :disabled="disabled || undefined" @change="pick($event.target.files)" />
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
-        <span>{{ text }} <b>{{ action }}</b></span>
+        <span :id="textId">{{ text }} <b>{{ action }}</b></span>
         <span v-if="modelValue.length" class="ui-help">{{ modelValue.map((f) => f.name).join(', ') }}</span>
     </div>
 </template>
