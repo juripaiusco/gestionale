@@ -180,7 +180,7 @@ Token da conoscere oltre a colori e ombre:
 | Token | Uso |
 |---|---|
 | `--ui-focus` | contorno di focus (2px) di tutti i controlli |
-| `--ui-inset-field` · `--ui-field-edge` | incasso dei campi (solo ombra) · anello dei pomelli di switch e range |
+| `--ui-inset-field` | incasso dei campi (solo ombra, senza bordo) |
 | `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
 | `--ui-success-solid` · `--ui-danger-solid` · `--ui-on-solid` | fondi pieni dei bottoni `.is-solid` |
 | `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |

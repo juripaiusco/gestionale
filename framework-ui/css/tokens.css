@@ -35,8 +35,6 @@
   /* ---------- linee ---------- */
   --ui-line:          light-dark(rgba(30, 30, 50, .11), rgba(255, 255, 255, .08));
   --ui-line-strong:   light-dark(rgba(30, 30, 50, .18), rgba(255, 255, 255, .14));
-  /* anello sottile dei pomelli (switch, range): li stacca dalla pista anche nel tema scuro */
-  --ui-field-edge:    light-dark(rgba(30, 30, 50, .5), rgba(255, 255, 255, .34));
 
   /* ---------- focus ---------- */
   --ui-focus:         light-dark(#3c4b72, #9fb3df);   /* anello di focus: 3:1 su ogni superficie */
