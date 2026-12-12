@@ -52,8 +52,8 @@
   --ui-raise:    -6px -6px 14px var(--ui-hi), 8px 11px 20px var(--ui-lo), inset 1px 1px 1px light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .05));
   --ui-raise-lg: -10px -10px 24px light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), 12px 16px 30px var(--ui-lo-soft), 0 1px 2px light-dark(rgba(150, 150, 170, .12), transparent), inset 1px 1px 0 var(--ui-edge-hi);
   --ui-inset-sm: inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
-  --ui-inset:    inset 6px 7px 13px var(--ui-lo-in), inset -6px -6px 12px var(--ui-hi);
-  --ui-inset-lg: inset 9px 11px 20px light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset -9px -10px 20px var(--ui-hi), 0 1px 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
+  --ui-inset:    inset 3.5px 4px 8px var(--ui-lo-in), inset -3.5px -3.5px 7px var(--ui-hi);
+  --ui-inset-lg: inset 5px 6px 11px light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset -5px -5px 10px var(--ui-hi), 0 1px 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
   /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
   --ui-inset-field:    var(--ui-inset-sm);
