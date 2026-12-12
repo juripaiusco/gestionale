@@ -75,6 +75,8 @@
   .ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,
   .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"], .ui-textarea[aria-invalid="true"],
   .ui-input-group.is-invalid, .ui-combobox.is-invalid .ui-combobox-control { border: 2px dashed CanvasText; }
+  /* il bordo d'errore va sul gruppo, non anche sull'input che contiene (doppio bordo tagliato) */
+  .ui-input-group .ui-input:is(.is-invalid, [aria-invalid="true"]) { border: 0; }
 
   /* thumb range e caret combobox */
   .ui-range::-webkit-slider-thumb { forced-color-adjust: none; background: ButtonText; border: 2px solid Canvas; }
