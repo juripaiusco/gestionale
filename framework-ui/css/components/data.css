@@ -34,7 +34,7 @@
 @media (max-width: 575px) {
   .ui-stat-row { grid-template-columns: 36px 1fr; gap: 6px 12px; padding: 14px 0; }
   .ui-stat-row p { grid-column: 2; }
-  .ui-stat-value { font-size: clamp(32px, 8vw, 48px); }
+  .ui-stat-row .ui-stat-value { font-size: clamp(32px, 8vw, 48px); }
 }
 
 /* numero grande */
