@@ -27,7 +27,7 @@
 .ui-input-pill { border-radius: var(--ui-radius-pill); }
 .ui-textarea { height: auto; min-height: 120px; padding: 14px 18px; resize: vertical; line-height: 1.6; }
 .ui-input:disabled, .ui-select:disabled, .ui-textarea:disabled { opacity: .55; cursor: not-allowed; }
-.ui-input[readonly], .ui-textarea[readonly] { background: transparent; box-shadow: inset 0 0 0 1px var(--ui-field-edge); }
+.ui-input[readonly], .ui-textarea[readonly] { background: transparent; box-shadow: inset 0 0 0 1px var(--ui-line-strong); }
 
 .ui-select {
   padding-right: 44px; cursor: pointer;

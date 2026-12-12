@@ -35,7 +35,7 @@
   /* ---------- linee ---------- */
   --ui-line:          light-dark(rgba(30, 30, 50, .11), rgba(255, 255, 255, .08));
   --ui-line-strong:   light-dark(rgba(30, 30, 50, .18), rgba(255, 255, 255, .14));
-  /* bordo dei controlli (campi, checkbox, piste): contrasto 3:1 con lo sfondo */
+  /* anello sottile dei pomelli (switch, range): li stacca dalla pista anche nel tema scuro */
   --ui-field-edge:    light-dark(rgba(30, 30, 50, .5), rgba(255, 255, 255, .34));
 
   /* ---------- focus ---------- */
@@ -56,9 +56,10 @@
   --ui-inset-sm: inset 2.5px 2.5px 5px var(--ui-lo), inset -2.5px -2.5px 5px var(--ui-hi);
   --ui-inset:    inset 6px 7px 13px var(--ui-lo-in), inset -6px -6px 12px var(--ui-hi);
   --ui-inset-lg: inset 9px 11px 20px light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset -9px -10px 20px var(--ui-hi), 0 1px 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
-  /* incasso dei controlli: ombra + filo a 3:1 (identifica il campo anche senza ombra) */
-  --ui-inset-field:    inset 0 0 0 1px var(--ui-field-edge), var(--ui-inset);
-  --ui-inset-field-sm: inset 0 0 0 1px var(--ui-field-edge), var(--ui-inset-sm);
+  /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
+     focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
+  --ui-inset-field:    var(--ui-inset);
+  --ui-inset-field-sm: var(--ui-inset-sm);
   --ui-shadow-ink: inset 0 1px 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 12px 20px -8px light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 3px 6px light-dark(rgba(10, 10, 20, .18), transparent);
   --ui-shadow-ink-press: 0 4px 10px -4px light-dark(rgba(10, 10, 20, .45), rgba(0, 0, 0, .6));
   --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));

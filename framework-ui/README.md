@@ -180,7 +180,7 @@ Token da conoscere oltre a colori e ombre:
 | Token | Uso |
 |---|---|
 | `--ui-focus` | contorno di focus (2px) di tutti i controlli |
-| `--ui-field-edge` · `--ui-inset-field` | filo sottile (circa 3:1) e incasso dei campi |
+| `--ui-inset-field` · `--ui-field-edge` | incasso dei campi (solo ombra) · anello dei pomelli di switch e range |
 | `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
 | `--ui-success-solid` · `--ui-danger-solid` · `--ui-on-solid` | fondi pieni dei bottoni `.is-solid` |
 | `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |
@@ -193,7 +193,8 @@ Token da conoscere oltre a colori e ombre:
 
 ## Accessibilità
 
-- Contrasto WCAG 2.2 AA in chiaro e scuro: testo ≥ 4.5:1, bordi dei campi e indicatori ≥ 3:1.
+- Contrasto WCAG 2.2 AA in chiaro e scuro: testo ≥ 4.5:1, focus ed errori ≥ 3:1.
+- Campi e caselle sono definiti dall'incasso, senza bordo: per scelta di stile il loro contorno resta sotto 3:1 (WCAG 1.4.11). Etichette sempre visibili; con il contrasto elevato di Windows i bordi compaiono.
 - Focus sempre visibile (`--ui-focus`), anche su toast e pannelli appesi al `<body>`.
 - Con il contrasto elevato di Windows (`forced-colors`) campi, card, stati selezionati e tracce restano disegnati con i colori di sistema.
 - Tastiera: frecce, Home/Fine ed Esc su dropdown, tab, segmented, combobox e calendario; Esc dentro un menu non chiude il modal che lo contiene.
