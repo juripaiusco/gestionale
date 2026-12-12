@@ -82,23 +82,28 @@
 .ui-timeline > li.is-active::before { background: var(--ui-surface-ink); box-shadow: 0 0 0 4px var(--ui-accent-soft); }
 .ui-timeline time { display: block; font-size: 12px; color: var(--ui-fg-subtle); margin-bottom: 2px; }
 
-/* ---------- accordion ---------- */
-.ui-accordion { border-top: 1px solid var(--ui-line); }
+/* ---------- accordion: <details>/<summary> nativi ----------
+   Nessun JavaScript. Stesso attributo name su più <details> = una sola voce
+   aperta alla volta (comportamento nativo del browser). */
+.ui-accordion { border-top: 1px solid var(--ui-line); interpolate-size: allow-keywords; }
 .ui-accordion-item { border-bottom: 1px solid var(--ui-line); }
 .ui-accordion-head {
-  display: flex; width: 100%; align-items: center; gap: 16px; padding: 22px 0; text-align: left;
+  display: flex; width: 100%; align-items: center; gap: 16px; padding: 22px 0; text-align: left; cursor: pointer; list-style: none;
   font-size: var(--ui-text-lg); font-weight: 300; letter-spacing: -.02em; color: var(--ui-fg);
 }
+.ui-accordion-head::-webkit-details-marker { display: none; }
+.ui-accordion-head::marker { content: ""; }
+.ui-accordion-head:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 4px; }
 .ui-accordion-head::after {
   content: ""; margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: var(--ui-raise-xs);
   background: var(--ui-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2365656b' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 3.5v9M3.5 8h9'/%3E%3C/svg%3E") center / 13px no-repeat;
   transition: transform var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur);
 }
-.ui-accordion-item.is-open .ui-accordion-head::after { transform: rotate(45deg); box-shadow: var(--ui-inset-sm); }
-.ui-accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ui-ease); }
-.ui-accordion-body > div { overflow: hidden; color: var(--ui-fg-muted); }
-.ui-accordion-item.is-open .ui-accordion-body { grid-template-rows: 1fr; }
-.ui-accordion-item.is-open .ui-accordion-body > div { padding-bottom: 22px; }
+.ui-accordion-item[open] > .ui-accordion-head::after { transform: rotate(45deg); box-shadow: var(--ui-inset-sm); }
+.ui-accordion-body { color: var(--ui-fg-muted); padding-bottom: 22px; }
+/* apertura animata dove il browser lo consente (Chrome 131+, Safari 26+) */
+.ui-accordion-item::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ui-ease), content-visibility .45s allow-discrete; }
+.ui-accordion-item[open]::details-content { block-size: auto; }
 
 /* ---------- barre (card Baseline): mini grafico in rilievo ---------- */
 .ui-bars { position: relative; display: flex; align-items: flex-end; gap: 15px; height: 150px; padding-top: 2px; }

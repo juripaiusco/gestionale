@@ -44,8 +44,6 @@
 .ui-lead { font-size: var(--ui-text-md); line-height: 1.6; color: var(--ui-fg-muted); }
 .ui-big  { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.21; font-weight: 300; letter-spacing: -.034em; color: var(--ui-fg); }
 .ui-small, .ui-root small { font-size: var(--ui-text-xs); }
-.ui-muted   { color: var(--ui-fg-muted) !important; }
-.ui-subtle  { color: var(--ui-fg-subtle) !important; }
 
 /* etichetta maiuscola spaziata: "PROOF", "KEPT STILL FOR" */
 .ui-label {

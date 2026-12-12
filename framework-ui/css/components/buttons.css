@@ -66,7 +66,7 @@
 .ui-btn-sm .ui-dish { width: 22px; height: 22px; margin-left: -8px; }
 
 /* stato di caricamento */
-.ui-btn.is-loading { color: transparent !important; position: relative; pointer-events: none; }
+.ui-btn.is-loading { color: transparent; position: relative; pointer-events: none; }
 .ui-btn.is-loading::after {
   content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%;
   border: 2px solid currentColor; border-color: var(--ui-fg-subtle) transparent var(--ui-fg-subtle) transparent;

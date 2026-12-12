@@ -1,16 +1,24 @@
 /* ==========================================================================
    framework-ui — punto d'ingresso unico
-   Ordine: token → base → layout → componenti → utility
-   Uso: @import "…/framework-ui/css/framework-ui.css";  oppure <link>.
+   Tutto vive nel layer "ui" (sottolayer: tokens → base → layout →
+   components → utilities), quindi:
+   · le utility battono i componenti senza !important;
+   · qualsiasi CSS fuori dai layer (il tuo) batte il framework;
+   · con Tailwind 4 dichiara l'ordine PRIMA degli import:
+       @layer theme, base, ui, components, utilities;
+     così il preflight di Tailwind sta sotto e le sue utility sopra.
    ========================================================================== */
-@import url("./tokens.css");
-@import url("./base.css");
-@import url("./layout.css");
-@import url("./components/buttons.css");
-@import url("./components/surfaces.css");
-@import url("./components/forms.css");
-@import url("./components/feedback.css");
-@import url("./components/navigation.css");
-@import url("./components/data.css");
-@import url("./components/overlays.css");
-@import url("./utilities.css");
+@layer ui.tokens, ui.base, ui.layout, ui.components, ui.utilities;
+
+@import url("./tokens.css") layer(ui.tokens);
+@import url("./base.css") layer(ui.base);
+@import url("./layout.css") layer(ui.layout);
+@import url("./components/buttons.css") layer(ui.components);
+@import url("./components/surfaces.css") layer(ui.components);
+@import url("./components/forms.css") layer(ui.components);
+@import url("./components/pickers.css") layer(ui.components);
+@import url("./components/feedback.css") layer(ui.components);
+@import url("./components/navigation.css") layer(ui.components);
+@import url("./components/data.css") layer(ui.components);
+@import url("./components/overlays.css") layer(ui.components);
+@import url("./utilities.css") layer(ui.utilities);

@@ -42,8 +42,9 @@
 
 /* gruppo: prefisso/suffisso dentro la stessa conca */
 .ui-input-group { display: flex; align-items: center; height: var(--ui-control-h); border-radius: 14px; box-shadow: var(--ui-inset); background: var(--ui-bg); transition: box-shadow var(--ui-dur); }
+.ui-input-group.is-invalid { box-shadow: var(--ui-inset), 0 0 0 2px rgba(176, 74, 74, .45); }
 .ui-input-group:focus-within { box-shadow: var(--ui-inset), 0 0 0 3px var(--ui-accent-soft); }
-.ui-input-group .ui-input { box-shadow: none !important; background: transparent; height: 100%; }
+.ui-input-group .ui-input { box-shadow: none; background: transparent; height: 100%; }
 .ui-input-group-text { padding: 0 0 0 18px; color: var(--ui-fg-subtle); font-size: var(--ui-text-sm); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .ui-input-group-text:last-child { padding: 0 18px 0 0; }
 .ui-input-group svg { width: 16px; height: 16px; }

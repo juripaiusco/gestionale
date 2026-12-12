@@ -190,6 +190,23 @@
       <div class="doc-example"><label class="ui-switch ui-switch-lg"><input type="checkbox"><span class="ui-switch-track"></span></label></div>
     </section>
 
+    <section class="doc-sec" id="pickers" data-group="Componenti" data-title="Combobox e date">
+      <h2>Combobox e date</h2>
+      <p class="ui-lead">Ricerca con selezione singola o multipla e valori nuovi; calendario italiano con settimana da lunedì. Partono da un normale <span class="ui-mono">&lt;select&gt;</span> o <span class="ui-mono">&lt;input&gt;</span>, quindi il form invia i valori come sempre.</p>
+      <div class="doc-example"><div class="ui-form-grid">
+        <label class="ui-field"><span class="ui-form-label">Cliente</span>
+          <select data-ui-combobox data-ui-placeholder="Cerca un cliente" name="cliente">
+            <option value=""></option><option value="1" data-meta="MODELPLANET">Modelplanet</option><option value="2" data-meta="GUSTARTI">Gustarti</option><option value="3" data-meta="VERLATA">Verlata</option><option value="4" data-meta="EMPORIOSD">Emporio SD</option><option value="5" data-meta="FAPER3">FaPer3</option>
+          </select></label>
+        <label class="ui-field"><span class="ui-form-label">Etichette</span>
+          <select data-ui-combobox multiple data-ui-creatable data-ui-placeholder="Aggiungi etichette" name="tag[]">
+            <option selected>Urgente</option><option>Laravel</option><option>PrestaShop</option><option>Hosting</option><option>Newsletter</option>
+          </select><span class="ui-help">Invio per aggiungere, Backspace per togliere l'ultima.</span></label>
+        <label class="ui-field"><span class="ui-form-label">Scadenza</span><input data-ui-datepicker name="scadenza" value="2026-12-24"></label>
+        <label class="ui-field"><span class="ui-form-label">Inizio pacchetto</span><input data-ui-datepicker name="inizio" min="2026-12-01" max="2027-03-31"><span class="ui-help">Solo da dicembre a marzo.</span></label>
+      </div></div>
+    </section>
+
     <section class="doc-sec" id="cards" data-group="Componenti" data-title="Card e bento">
       <h2>Card e bento</h2>
       <p class="ui-lead">Card in rilievo con etichetta e numero in alto, illustrazione al centro, didascalia in basso. Si compongono in griglie bento.</p>
@@ -353,8 +370,11 @@
         <div class="ui-col-12"><div class="ui-empty"><span class="ui-empty-mark"></span><h4>Acqua ferma</h4><p>Nessuna scadenza nei prossimi 7 giorni.</p><button class="ui-btn ui-btn-soft ui-btn-sm">Vedi il mese</button></div></div>
       </div>
       <h4 class="doc-sub">Accordion</h4>
-      <div class="doc-example"><div class="ui-accordion" data-ui-accordion>
-        <div class="ui-accordion-item is-open"><button class="ui-accordion-head" aria-expanded="true">Come si calcolano le ore residue?</button><div class="ui-accordion-body"><div>Ore del pacchetto meno le registrazioni collegate al codice contenitore.</div></div></div>
+      <p class="ui-muted ui-mb-4">Su <span class="ui-mono">&lt;details&gt;</span> nativi, senza JavaScript: lo stesso <span class="ui-mono">name</span> tiene aperta una voce alla volta.</p>
+      <div class="doc-example"><div class="ui-accordion">
+        <details class="ui-accordion-item" name="faq" open><summary class="ui-accordion-head">Come si calcolano le ore residue?</summary><div class="ui-accordion-body">Ore del pacchetto meno le registrazioni collegate al codice contenitore.</div></details>
+        <details class="ui-accordion-item" name="faq"><summary class="ui-accordion-head">Quando parte il sollecito?</summary><div class="ui-accordion-body">Tre giorni dopo la scadenza della fattura, come bozza da confermare.</div></details>
+      </div></div>
         <div class="ui-accordion-item"><button class="ui-accordion-head" aria-expanded="false">Quando parte il sollecito?</button><div class="ui-accordion-body"><div>Tre giorni dopo la scadenza della fattura, come bozza da confermare.</div></div></div>
       </div></div>
     </section>

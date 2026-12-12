@@ -1,23 +1,11 @@
 <script setup>
-import { provide, ref } from 'vue';
+import { provide, useId } from 'vue';
 
-// Contenitore di UiAccordionItem. multiple = più voci aperte insieme.
+// Contenitore di UiAccordionItem, su <details> nativi: niente JavaScript per aprire e chiudere.
+// Senza multiple tutte le voci condividono lo stesso name, così il browser ne tiene aperta una sola.
 const props = defineProps({ multiple: { type: Boolean, default: false } });
 
-const open = ref(new Set());
-provide('uiAccordion', {
-    isOpen: (id) => open.value.has(id),
-    toggle(id) {
-        const next = props.multiple ? new Set(open.value) : new Set(open.value.has(id) ? [id] : []);
-        next.has(id) ? next.delete(id) : next.add(id);
-        open.value = next;
-    },
-    register(id, initiallyOpen) {
-        if (initiallyOpen) {
-            open.value = new Set([...(props.multiple ? open.value : []), id]);
-        }
-    },
-});
+provide('uiAccordionName', props.multiple ? null : `ui-acc-${useId()}`);
 </script>
 
 <template>

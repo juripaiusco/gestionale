@@ -16,7 +16,9 @@ import UiCard from './components/UiCard.vue';
 import UiCheckbox from './components/UiCheckbox.vue';
 import UiChip from './components/UiChip.vue';
 import UiClose from './components/UiClose.vue';
+import UiCombobox from './components/UiCombobox.vue';
 import UiCountUp from './components/UiCountUp.vue';
+import UiDatepicker from './components/UiDatepicker.vue';
 import UiDial from './components/UiDial.vue';
 import UiDropdown from './components/UiDropdown.vue';
 import UiDropdownDivider from './components/UiDropdownDivider.vue';
@@ -74,7 +76,9 @@ export {
     UiCheckbox,
     UiChip,
     UiClose,
+    UiCombobox,
     UiCountUp,
+    UiDatepicker,
     UiDial,
     UiDropdown,
     UiDropdownDivider,
@@ -134,7 +138,9 @@ export default {
         app.component('UiCheckbox', UiCheckbox);
         app.component('UiChip', UiChip);
         app.component('UiClose', UiClose);
+        app.component('UiCombobox', UiCombobox);
         app.component('UiCountUp', UiCountUp);
+        app.component('UiDatepicker', UiDatepicker);
         app.component('UiDial', UiDial);
         app.component('UiDropdown', UiDropdown);
         app.component('UiDropdownDivider', UiDropdownDivider);

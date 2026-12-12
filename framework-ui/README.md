@@ -9,7 +9,7 @@ CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Larave
 ```
 framework-ui/
 ├─ css/
-│  ├─ framework-ui.css        punto d'ingresso (importa tutto nell'ordine giusto)
+│  ├─ framework-ui.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
 │  ├─ tokens.css              variabili: colori, luce/ombra, tipografia, raggi, spazi, tema scuro
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
@@ -18,16 +18,17 @@ framework-ui/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
 │     ├─ surfaces.css         rilievo, incasso, dish, orb, card, pannello pillola, list group, acqua
 │     ├─ forms.css            campi, select, gruppi, checkbox, radio, switch, range, file, segmented
+│     ├─ pickers.css          combobox e datepicker (pannello, lista opzioni, calendario)
 │     ├─ feedback.css         badge, chip, alert, toast, progress, anello, spinner, skeleton, tooltip, popover, empty
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     └─ overlays.css         backdrop, modal, offcanvas
 ├─ js/
-│  ├─ framework-ui.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, conteggi…)
+│  ├─ framework-ui.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
 ├─ vue/
 │  ├─ index.js                export di tutti i componenti + plugin app.use(FrameworkUI)
-│  └─ components/             53 componenti Vue 3 (<script setup>), più useToast, useField, vReveal
+│  └─ components/             55 componenti Vue 3 (<script setup>), più useToast, useField, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -48,13 +49,21 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 
 `.ui-root` attiva il reboot e la tipografia solo dove serve: si può mettere su `<body>` o su un singolo contenitore, così il resto dell'app non cambia.
 
+### Layer
+
+Tutto il framework vive nel layer CSS `ui` (sottolayer `ui.tokens`, `ui.base`, `ui.layout`, `ui.components`, `ui.utilities`). Le utility battono i componenti senza `!important` e qualsiasi CSS scritto fuori dai layer batte il framework: per personalizzare basta scrivere le regole normalmente.
+
 ### Nel gestionale (Vite + Tailwind 4)
 
-La cartella è alla radice del repo, fuori da `laravel/`. In `resources/css/app.css`:
+La cartella è alla radice del repo, fuori da `laravel/`. In `resources/css/app.css`, **prima di ogni altro import**:
 
 ```css
+@layer theme, base, ui, components, utilities;
 @import '../../../framework-ui/css/framework-ui.css';
+@import 'tailwindcss';
 ```
+
+La prima riga fissa l'ordine dei layer: il preflight di Tailwind (`base`) sta sotto il framework, le utility di Tailwind sopra. Così `class="ui-btn ui-btn-primary mt-4"` funziona come ci si aspetta, senza `!important`.
 
 e in `resources/js/app.js`:
 
@@ -97,7 +106,7 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue
 | Gruppo | Componenti |
 |---|---|
 | Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href) · `UiClose` |
-| Form | `UiField` (label, help, error: collega id e aria) · `UiInput` (slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCheckbox` (anche `radio` e array) · `UiSwitch` · `UiRange` · `UiFileDrop` · `UiSegmented` |
+| Form | `UiField` (label, help, error: collega id e aria) · `UiInput` (slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max) · `UiCheckbox` (anche `radio` e array) · `UiSwitch` · `UiRange` · `UiFileDrop` · `UiSegmented` |
 | Superfici | `UiCard` (label, index, caption, art, slot `#foot`) · `UiSecHead` |
 | Feedback | `UiBadge` · `UiChip` · `UiAlert` · `UiToasts` + `useToast()` · `UiProgress` · `UiRing` · `UiSpinner` · `UiSkeleton` · `UiEmpty` · `UiTooltip` |
 | Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` + `UiDropdownDivider` |
@@ -129,7 +138,9 @@ Link con Inertia: `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdown
 | `.breadcrumb` · `.pagination` | `.ui-breadcrumb` · `.ui-pagination .ui-page` |
 | `.dropdown` | `.ui-dropdown .ui-dropdown-menu .ui-dropdown-item` + `data-ui-toggle="dropdown"` |
 | `.modal` · `.offcanvas` | `.ui-modal` (meglio su `<dialog>`) · `.ui-offcanvas` + `data-ui-toggle` / `data-ui-dismiss` |
-| `.accordion` | `.ui-accordion` + `data-ui-accordion` (`="multi"` per più voci aperte) |
+| `.accordion` | `.ui-accordion` con `<details class="ui-accordion-item">` + `<summary class="ui-accordion-head">`; stesso `name` = una voce aperta alla volta (nativo, senza JS) |
+| combobox (v6) | `<select data-ui-combobox [multiple] [data-ui-creatable]>` · Vue `UiCombobox` |
+| datepicker (v6) | `<input data-ui-datepicker value="2026-12-24" [min] [max]>` · Vue `UiDatepicker` (v-model ISO) |
 | `.table .table-hover` | `.ui-table .ui-table-hover` (+`-sm`, `-inset`, `.ui-sort`, `.is-num`) |
 | `.container .row .col-md-6` | `.ui-container .ui-row .ui-col-md-6` (+`.ui-bento`, `.ui-stack`, `.ui-cluster`, `.ui-split`) |
 
@@ -143,7 +154,8 @@ Componenti nuovi, presi dalla landing: `.ui-sec-head` (linea + etichette), `.ui-
 | `data-ui-toggle="modal\|offcanvas"` + `data-ui-target="#id"` | apre il pannello |
 | `data-ui-dismiss="modal\|offcanvas\|alert\|toast"` | chiude il contenitore |
 | `data-ui-tabs` su `.ui-tabs` / `.ui-segmented` | tab con `data-ui-target` sui pannelli |
-| `data-ui-accordion` | accordion |
+| `select[data-ui-combobox]` (`multiple`, `data-ui-creatable`, `data-ui-placeholder`, `data-meta` sulle option) | ricerca con selezione singola/multipla e valori nuovi; il `<select>` resta nel form ed è sempre aggiornato (evento `ui:create` per i valori nuovi) |
+| `input[data-ui-datepicker]` (`min`, `max` in ISO) | calendario italiano; l'input originale resta nel form con la data ISO, l'utente vede e digita gg/mm/aaaa |
 | `data-ui-pressable` su `.ui-tile` | interruttore (aria-pressed) |
 | `data-ui-count="1380"` (`data-ui-from`, `data-ui-dec`) | conta quando entra in vista, formattato in italiano |
 | `data-ui-reveal` | entra in dissolvenza |
