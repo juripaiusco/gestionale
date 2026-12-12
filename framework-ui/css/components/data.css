@@ -112,10 +112,11 @@
 .ui-accordion-item[open]::details-content { block-size: auto; }
 
 /* ---------- barre (card Baseline): mini grafico in rilievo ---------- */
-.ui-bars { position: relative; display: flex; align-items: flex-end; gap: 15px; height: 150px; padding-top: 2px; max-width: 100%; overflow-x: auto; }
+.ui-bars { position: relative; display: flex; align-items: flex-end; gap: 15px; height: 150px; padding-top: 2px; max-width: 100%; }
 .ui-bars.has-baseline::before { content: ""; position: absolute; left: -16px; right: -16px; top: 0; border-top: 1.5px dashed var(--ui-line-strong); }
 .ui-bar {
-  width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-pill); flex: none;
+  /* su spazi stretti le barre si assottigliano invece di far scorrere (lo scroll tagliava ombre e linea di base) */
+  width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-pill); flex: 0 1 auto; min-width: 6px;
   background: linear-gradient(90deg, var(--ui-bg-raised), var(--ui-bg)); box-shadow: -3px -2px 6px var(--ui-hi), 4px 6px 9px var(--ui-lo), inset 1px 1px 0 var(--ui-hi);
   transition: height 1.2s var(--ui-ease);
 }
