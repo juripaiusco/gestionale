@@ -21,7 +21,7 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'create', 'search']);
 
-const { id, invalid, describedBy, required } = useField(props);
+const { id, labelId, invalid, describedBy, required } = useField(props);
 const listId = `ui-cb-${useId()}`;
 const root = ref(null);
 const input = ref(null);
@@ -225,7 +225,7 @@ const display = computed(() => {
             <span class="ui-combobox-caret" />
         </div>
         <div class="ui-popup">
-            <ul :id="listId" ref="list" class="ui-listbox" role="listbox" :aria-label="placeholder" :aria-multiselectable="multiple || undefined" @mousedown.prevent>
+            <ul :id="listId" ref="list" class="ui-listbox" role="listbox" :aria-labelledby="labelId" :aria-label="labelId ? undefined : placeholder" :aria-multiselectable="multiple || undefined" @mousedown.prevent>
                 <li
                     v-for="(row, i) in rows"
                     :id="`${listId}-${i}`"
