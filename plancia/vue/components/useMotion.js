@@ -140,12 +140,17 @@ export async function leaveEl(el, axis = 'y') {
 }
 
 /**
- * Risveglio all'apertura (animazione CSS ui-wake su :root, vedi tokens.css):
- * mentre gira spegne le transizioni (.ui-waking), che altrimenti ripartirebbero a ogni
- * frame inseguendo la profondità. Gemello di watchWake in js/plancia.js.
- * Il plugin Vue lo chiama da solo; wake() riproduce il risveglio.
+ * Risveglio e addormentamento (animazioni CSS ui-wake / ui-sleep, vedi tokens.css):
+ * mentre girano spengono le transizioni (.ui-waking / .ui-asleep), che altrimenti
+ * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/plancia.js.
+ * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
+ * risveglio è sotto lo schermo resta piatto e si risveglia la prima volta che entra a
+ * schermo. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
+ * addormenta e la nuova pagina si risveglia.
  */
+const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
 let wakeRun = null;
+let scrollObserver = null;
 
 export function watchWake() {
     if (typeof document === 'undefined') {
@@ -167,10 +172,98 @@ export function watchWake() {
     run.finished.then(done, done);
 }
 
+function wakeIn(el) {
+    el.removeAttribute('data-ui-asleep');
+    el.classList.add('ui-wake-in');
+    const done = (e) => {
+        if (e.target === el && e.animationName === 'ui-wake-alert') {
+            el.classList.remove('ui-wake-in');
+            el.removeEventListener('animationend', done);
+        }
+    };
+    el.addEventListener('animationend', done);
+}
+
+/** Sotto lo schermo al risveglio → piatto finché non ci entra (una volta sola). */
+export function holdBelow() {
+    scrollObserver?.disconnect();
+    if (typeof document === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
+        return;
+    }
+    scrollObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+            return;
+        }
+        scrollObserver.unobserve(entry.target);
+        wakeIn(entry.target);
+    }));
+    const h = window.innerHeight;
+    document.querySelectorAll(WAKE_SCROLL).forEach((el) => {
+        if (el.parentElement?.closest('[data-ui-asleep]') || el.getBoundingClientRect().top < h) {
+            return;
+        }
+        el.setAttribute('data-ui-asleep', '');
+        scrollObserver.observe(el);
+    });
+}
+
+export function fallAsleep() {
+    if (typeof document === 'undefined' || reduced()) {
+        return;
+    }
+    const root = document.documentElement;
+    root.classList.remove('ui-waking');
+    root.classList.add('ui-asleep');
+}
+
 export function wake() {
     const root = document.documentElement;
+    root.classList.remove('ui-asleep');
     root.style.animation = 'none';
     void root.offsetWidth; // riparte da capo
     root.style.animation = '';
     watchWake();
+    holdBelow();
+}
+
+/**
+ * Navigazione Inertia (eventi inertia:start / navigate / finish su document): si addormenta
+ * alla partenza, la nuova pagina si risveglia. Ricaricamenti parziali (only/except),
+ * richieste asincrone e prefetch non toccano niente. Una sola volta anche con js/plancia.js.
+ */
+export function listenInertia() {
+    if (typeof document === 'undefined' || globalThis.__uiPassaggi) {
+        return;
+    }
+    globalThis.__uiPassaggi = true;
+    let sleptFor = null;
+    let firstPage = true; // il primo navigate è l'apertura: lì il risveglio è già partito
+    const wakeLater = () => {
+        sleptFor = null;
+        requestAnimationFrame(wake);
+    };
+    document.addEventListener('inertia:start', (e) => {
+        const visit = e.detail?.visit || {};
+        if (visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
+            return;
+        }
+        sleptFor = visit;
+        fallAsleep();
+    });
+    // anche avanti/indietro del browser, che non passa da inertia:start
+    document.addEventListener('inertia:navigate', () => {
+        if (firstPage && !sleptFor) {
+            firstPage = false;
+
+            return;
+        }
+        firstPage = false;
+        wakeLater();
+    });
+    // visita finita senza cambio pagina (errori di validazione, annullata): si risveglia la stessa
+    document.addEventListener('inertia:finish', (e) => {
+        if (sleptFor && e.detail?.visit === sleptFor) {
+            wakeLater();
+        }
+    });
 }

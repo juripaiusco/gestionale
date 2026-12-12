@@ -41,7 +41,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   /* niente risveglio: rilievi e incassi pieni dal primo frame */
-  :root { animation: none; }
+  :root, :root.ui-asleep, .ui-wake-in { animation: none; }
+  [data-ui-asleep] { --ui-depth: 1; --ui-depth-alert: 1; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }
@@ -110,4 +111,6 @@
 /* durante il risveglio (tokens.css) le transizioni restano ferme: la profondità cambia
    a ogni frame e altrimenti le ripartirebbe di continuo (plancia.js / useMotion.js)
    (gli elementi data-ui-reveal tengono la loro entrata: muovono opacità e posizione, non ombre) */
-.ui-waking *:not([data-ui-reveal]), .ui-waking *::before, .ui-waking *::after { transition: none !important; }
+.ui-waking *:not([data-ui-reveal]), .ui-waking *::before, .ui-waking *::after,
+.ui-asleep *:not([data-ui-reveal]), .ui-asleep *::before, .ui-asleep *::after,
+.ui-wake-in:not([data-ui-reveal]), .ui-wake-in *:not([data-ui-reveal]), .ui-wake-in *::before, .ui-wake-in *::after { transition: none !important; }

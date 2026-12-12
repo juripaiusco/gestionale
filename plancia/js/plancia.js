@@ -16,6 +16,8 @@
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
    Plancia.wake()                                   riproduce il risveglio (piatto → rilievo, alert per ultimi)
+   Plancia.sleep()                                  addormenta (tutto a filo); ai cambi di pagina Inertia è automatico
+   data-ui-wake-scroll                              si risveglia quando entra a schermo (card, kpi, tabelle… già incluse)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -705,12 +707,17 @@
     });
   }
 
-  /* ---------------- risveglio all'apertura ----------------
+  /* ---------------- risveglio e addormentamento ----------------
      L'animazione è solo CSS (tokens.css, ui-wake su :root). Qui si spengono le transizioni
      mentre gira: la profondità cambia a ogni frame e farebbe ripartire le transizioni di
      box-shadow dei componenti, che inseguirebbero il valore in ritardo.
-     Gemello di watchWake in vue/components/useMotion.js. wake() lo riproduce. */
-  let wakeRun = null;
+     fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
+     Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
+     si addormenta e si risveglia da solo. Ciò che al risveglio è sotto lo schermo resta
+     piatto e si risveglia la prima volta che entra a schermo.
+     Gemello di vue/components/useMotion.js. */
+  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
+  let wakeRun = null, scrollIO = null;
   function watchWake() {
     const root = document.documentElement;
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
@@ -721,17 +728,71 @@
     const done = () => { if (wakeRun === run) root.classList.remove('ui-waking'); };
     run.finished.then(done, done);
   }
+  function wakeIn(el) {
+    el.removeAttribute('data-ui-asleep');
+    el.classList.add('ui-wake-in');
+    const done = (e) => { if (e.target === el && e.animationName === 'ui-wake-alert') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
+    el.addEventListener('animationend', done);
+  }
+  // sotto lo schermo al risveglio → piatto finché non ci entra (una volta sola)
+  function holdBelow() {
+    scrollIO?.disconnect();
+    if (reduce() || !('IntersectionObserver' in global)) return;
+    scrollIO = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      scrollIO.unobserve(en.target);
+      wakeIn(en.target);
+    }));
+    const h = innerHeight;
+    $$(WAKE_SCROLL).forEach((el) => {
+      if (el.parentElement?.closest('[data-ui-asleep]')) return; // basta il contenitore più esterno
+      if (el.getBoundingClientRect().top < h) return;
+      el.setAttribute('data-ui-asleep', '');
+      scrollIO.observe(el);
+    });
+  }
+  function fallAsleep() {
+    if (reduce()) return;
+    const root = document.documentElement;
+    root.classList.remove('ui-waking');
+    root.classList.add('ui-asleep');
+  }
   function wake() {
     const root = document.documentElement;
+    root.classList.remove('ui-asleep');
     root.style.animation = 'none';
     void root.offsetWidth; // riparte da capo
     root.style.animation = '';
     watchWake();
+    holdBelow();
   }
   watchWake();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', holdBelow); else holdBelow();
+
+  // navigazione Inertia: si addormenta alla partenza, la nuova pagina si risveglia.
+  // Ricaricamenti parziali (only/except), richieste asincrone e prefetch non toccano niente.
+  // una sola volta anche se c'è pure il plugin Vue (useMotion.js)
+  if (!global.__uiPassaggi) { global.__uiPassaggi = true; listenInertia(); }
+  function listenInertia() {
+  let sleptFor = null, firstPage = true; // il primo navigate è l'apertura: risveglio già partito
+  document.addEventListener('inertia:start', (e) => {
+    const v = e.detail?.visit || {};
+    if (v.prefetch || v.async || v.only?.length || v.except?.length) return;
+    sleptFor = v; fallAsleep();
+  });
+  // anche avanti/indietro del browser, che non passa da inertia:start
+  document.addEventListener('inertia:navigate', () => {
+    const skip = firstPage && !sleptFor;
+    firstPage = false;
+    if (skip) return;
+    sleptFor = null; requestAnimationFrame(wake);
+  });
+  // visita finita senza cambio pagina (errori di validazione, annullata): si risveglia la stessa
+  document.addEventListener('inertia:finish', (e) => { if (sleptFor && e.detail?.visit === sleptFor) { sleptFor = null; requestAnimationFrame(wake); } });
+  }
 
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake });
+  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

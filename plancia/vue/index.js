@@ -61,7 +61,7 @@ import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vReveal } from './components/vReveal.js';
-import { wake } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, listenInertia, wake } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -122,6 +122,7 @@ export {
     useToast,
     useField,
     vReveal,
+    sleep,
     wake,
 };
 
@@ -133,7 +134,10 @@ export default {
         // sul contenuto: ripartire lo farebbe ricadere piatto, quindi si lascia correre.
         if (typeof document !== 'undefined' && !document.body?.querySelector('[class*="ui-"]')) {
             requestAnimationFrame(wake);
+        } else if (typeof document !== 'undefined') {
+            requestAnimationFrame(holdBelow);
         }
+        listenInertia();
         app.component('UiAccordion', UiAccordion);
         app.component('UiAccordionItem', UiAccordionItem);
         app.component('UiAlert', UiAlert);
