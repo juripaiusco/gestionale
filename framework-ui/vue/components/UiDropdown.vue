@@ -24,6 +24,8 @@ function syncTrigger() {
     if (!t.id) {
         t.id = triggerId;
     }
+    // qui e non nel template: al primo render il trigger non è ancora nel DOM e il suo id va letto dopo
+    menu.value?.setAttribute('aria-labelledby', t.id);
     t.setAttribute('aria-haspopup', 'menu');
     t.setAttribute('aria-expanded', String(open.value));
     t.setAttribute('aria-controls', menuId);
@@ -102,7 +104,7 @@ defineExpose({ close, toggle });
 <template>
     <div ref="root" class="ui-dropdown" :class="{ 'is-open': open }" @keydown="onKey" @focusout="onFocusOut">
         <slot name="trigger" :toggle="toggle" :open="open" />
-        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" :aria-labelledby="trigger()?.id || triggerId" @click="onMenuClick">
+        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" @click="onMenuClick">
             <slot :close="close" />
         </div>
     </div>
