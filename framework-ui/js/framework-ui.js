@@ -113,8 +113,14 @@
     const title = el.querySelector('.ui-modal-title');
     if (title) { title.id ||= 'ui-ov-' + (++uid); el.setAttribute('aria-labelledby', title.id); }
   }
+  function pruneStack() {
+    stack = stack.filter((x) => x.isConnected);
+    if (!stack.some((x) => x.tagName !== 'DIALOG')) backdrop?.classList.remove('is-open');
+    if (!stack.length) document.documentElement.style.overflow = '';
+  }
   function openOverlay(el, opener) {
     if (!el) return;
+    pruneStack();
     el._opener = opener || document.activeElement;
     labelOverlay(el);
     if (el.tagName === 'DIALOG') { if (!el.open) el.showModal(); }
@@ -138,7 +144,7 @@
       if (el._opener?.dataset?.uiToggle === 'sidebar') el._opener.setAttribute('aria-expanded', 'false');
     }
     else { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); }
-    stack = stack.filter((x) => x !== el);
+    stack = stack.filter((x) => x !== el && x.isConnected);
     if (!stack.some((x) => x.tagName !== 'DIALOG')) backdrop?.classList.remove('is-open');
     if (!stack.length) document.documentElement.style.overflow = '';
     el._opener?.focus?.();
@@ -294,7 +300,13 @@
       io.unobserve(e.target);
     }), { threshold: 0.2 }));
   }
-  function initObserve(root) { $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => observer().observe(el)); }
+  function initObserve(root) {
+    $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => {
+      if (el._uiObs) return;
+      el._uiObs = true;
+      observer().observe(el);
+    });
+  }
 
   let fills = [];
   function initWordfill(root) {
@@ -572,10 +584,14 @@
         else if (!inRange(d)) invalid(true, 'Data fuori dall’intervallo consentito.');
         else set(d);
       });
+      box._uiCloseDate = close;
       box.addEventListener('focusout', (e) => { if (box.classList.contains('is-open') && !box.contains(e.relatedTarget)) close(); });
-      document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) close(); });
     });
   }
+  // un solo listener delegato per tutti i datepicker (evita leak in navigazione SPA/Inertia)
+  document.addEventListener('pointerdown', (e) => {
+    $$('.ui-datepicker.is-open').forEach((box) => { if (!box.contains(e.target)) box._uiCloseDate?.(); });
+  });
 
   /* ---------------- tooltip: testo come descrizione accessibile ---------------- */
   function hideTip(t) {

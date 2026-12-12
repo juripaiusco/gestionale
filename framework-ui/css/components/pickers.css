@@ -41,7 +41,7 @@
 }
 .ui-combobox.is-open .ui-combobox-caret { transform: rotate(180deg); }
 .ui-combobox .ui-chip { height: 28px; padding: 0 6px 0 11px; font-size: 12.5px; }
-.ui-combobox .ui-chip button { width: 24px; height: 24px; margin-right: -2px; }
+.ui-combobox .ui-chip button { margin-right: -2px; }
 
 .ui-listbox { list-style: none; margin: 0; max-height: 280px; overflow: auto; overscroll-behavior: contain; }
 .ui-option {

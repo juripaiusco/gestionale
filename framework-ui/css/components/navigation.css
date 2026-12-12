@@ -81,7 +81,6 @@
 .ui-tab:disabled, .ui-tab[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
 .ui-tab.is-active, .ui-tab[aria-selected="true"] { color: var(--ui-fg); }
 .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ui-fg); }
-.ui-tab-panel[hidden] { display: none; }
 .ui-tab-panel { padding-top: 24px; animation: ui-fade var(--ui-dur) var(--ui-ease); }
 @keyframes ui-fade { from { opacity: 0; transform: translateY(6px); } }
 
