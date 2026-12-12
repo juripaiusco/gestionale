@@ -116,6 +116,8 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/framework-ui/vue
 | Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
 | Effetti (solo landing) | `UiWater` (WebGL, pausa automatica fuori schermo e su `visibilitychange`) · `UiWordFill` (`as`) · direttiva `v-reveal` |
 
+Prop rinominate (dicembre 2026): `label` → `ariaLabel` in `UiClose`, `UiSegmented`, `UiProgress`, `UiRing`, `UiSpinner`, `UiPagination`; `tag` → `as` in `UiCard`; l'evento `toggle` di `UiAccordionItem` diventa `update:open` (`v-model:open`).
+
 Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e `UiDropdownItem` accettano `:as="Link"`. I componenti sono pensati per browser/SPA (tutto ciò che tocca il DOM parte in `onMounted`; `useToast` usa uno stato reattivo di modulo lato client).
 
 ## Componenti (equivalenti Bootstrap)
@@ -144,7 +146,7 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 | combobox (v6) | `<select data-ui-combobox [multiple] [data-ui-creatable]>` · Vue `UiCombobox` |
 | datepicker (v6) | `<input data-ui-datepicker value="2026-12-24" [min] [max]>` · Vue `UiDatepicker` (v-model ISO) |
 | `.table .table-hover` | `.ui-table .ui-table-hover` (+`-sm`, `-inset`, `.ui-sort`, `.is-num`) |
-| `.container .row .col-md-6` | `.ui-container .ui-row .ui-col-md-6` (+`.ui-bento`, `.ui-stack`, `.ui-cluster`, `.ui-split`) |
+| `.container .row .col-md-6` | `.ui-container .ui-row .ui-col-md-6` (breakpoint `-sm -md -lg -xl`; come in Bootstrap `.ui-col-N` senza breakpoint vale a ogni larghezza, i figli senza classe occupano tutta la riga) (+`.ui-bento`, `.ui-stack`, `.ui-cluster`, `.ui-split`) |
 
 Componenti senza equivalente in Bootstrap: `.ui-sec-head` (linea + etichette), `.ui-label`, `.ui-display` + `.ui-dim`, `.ui-stats .ui-stat-row .ui-stat-value`, `.ui-kpi`, `.ui-dial` (quadrante ad anelli), `.ui-tiles .ui-tile` (tessere on/off), `.ui-bars .ui-bar` (barre baseline), `.ui-timeline`, `.ui-steps`, `.ui-avatar`, `.ui-empty`, `.ui-dish`, `.ui-orb`, `.ui-mark`, `.ui-app` + `.ui-app-menu` (sidebar che diventa pannello sotto i 1024px).
 
