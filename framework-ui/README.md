@@ -181,7 +181,7 @@ Token da conoscere oltre a colori e ombre:
 |---|---|
 | `--ui-focus` | contorno di focus (2px) di tutti i controlli |
 | `--ui-inset-field` | incasso dei campi (solo ombra, senza bordo) |
-| `--ui-switch-on` · `--ui-ease-back` | pista dello switch acceso · curva con leggero rimbalzo per switch e spunte |
+| `--ui-switch-on` · `--ui-switch-on-inset` · `--ui-ease-back` | pista dello switch acceso (inchiostro, come la spunta) e suo rientro · curva con leggero rimbalzo per switch e spunte |
 | `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
 | `--ui-success-solid` · `--ui-danger-solid` · `--ui-on-solid` | fondi pieni dei bottoni `.is-solid` |
 | `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |

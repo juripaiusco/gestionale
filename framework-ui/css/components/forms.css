@@ -63,7 +63,7 @@
 .ui-check-box::after {
   content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px;
   border: solid var(--ui-fg); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.4); opacity: 0;
-  transition: transform .3s var(--ui-ease-back), opacity .2s;
+  transition: transform .2s var(--ui-ease-back), opacity .15s;
 }
 /* spuntata: resta incassata, il segno è la spunta scura (un solo elemento pieno per area: il bottone primario) */
 .ui-check input:checked + .ui-check-box::after { opacity: 1; transform: rotate(45deg) scale(1); }
@@ -78,23 +78,20 @@
 .ui-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ui-switch-track {
   position: relative; flex: none; width: var(--s-w); height: var(--s-h); border-radius: var(--ui-radius-pill);
-  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color .3s;
-}
-/* acceso: la pista si schiarisce e l'acqua si illumina sotto il pomello */
-.ui-switch-track::before {
-  content: ""; position: absolute; inset: 3px; border-radius: inherit; opacity: 0;
-  background: radial-gradient(ellipse 70% 90% at 72% 50%, var(--ui-accent-soft), transparent 75%); transition: opacity .3s;
+  background: var(--ui-bg); box-shadow: var(--ui-inset-field-sm); transition: background-color .2s, box-shadow .2s;
 }
 .ui-switch-track::after {
   content: ""; position: absolute; top: calc((var(--s-h) - var(--s-k)) / 2); left: calc((var(--s-h) - var(--s-k)) / 2);
   width: var(--s-k); height: var(--s-k); border-radius: 50%;
   background: var(--ui-orb);
   box-shadow: -2px -2px 5px var(--ui-hi), 3px 4px 7px var(--ui-lo);
-  transition: left .35s var(--ui-ease-back);
+  transition: left .22s var(--ui-ease-back);
 }
 .ui-switch input:checked + .ui-switch-track::after { left: calc(var(--s-w) - var(--s-k) - (var(--s-h) - var(--s-k)) / 2); }
-.ui-switch input:checked + .ui-switch-track { background-color: var(--ui-switch-on); }
-.ui-switch input:checked + .ui-switch-track::before { opacity: 1; }
+/* acceso: pista piena color inchiostro, come la spunta, con il rientro nello stesso tono */
+.ui-switch input:checked + .ui-switch-track { background-color: var(--ui-switch-on); box-shadow: var(--ui-switch-on-inset); }
+/* sul fondo scuro il pomello perde la luce neumorfica (sembrerebbe un alone): solo un'ombra corta */
+.ui-switch input:checked + .ui-switch-track::after { box-shadow: 0 1px 3px color-mix(in srgb, black 45%, transparent); }
 .ui-switch input:focus-visible + .ui-switch-track { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-switch input:disabled ~ * { opacity: .45; }
 .ui-switch-lg { --s-w: 231px; --s-h: 86px; --s-k: 70px; }
