@@ -88,10 +88,14 @@
   transition: left .22s var(--ui-ease-back);
 }
 .ui-switch input:checked + .ui-switch-track::after { left: calc(var(--s-w) - var(--s-k) - (var(--s-h) - var(--s-k)) / 2); }
-/* acceso: pista piena color inchiostro, come la spunta, con il rientro nello stesso tono */
-.ui-switch input:checked + .ui-switch-track { background-color: var(--ui-switch-on); box-shadow: var(--ui-switch-on-inset); }
-/* sul fondo scuro il pomello perde la luce neumorfica (sembrerebbe un alone): solo un'ombra corta */
-.ui-switch input:checked + .ui-switch-track::after { box-shadow: 0 1px 3px color-mix(in srgb, black 45%, transparent); }
+/* acceso: la pista usa lo schema opposto, quindi diventa lo switch spento dell'altro tema
+   (pista, rientro e pomello: tutti i token sono light-dark() e seguono il color-scheme) */
+.ui-switch input:checked + .ui-switch-track { color-scheme: dark; }
+[data-ui-theme="dark"] .ui-switch input:checked + .ui-switch-track { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-ui-theme="light"]) .ui-switch input:checked + .ui-switch-track { color-scheme: light; }
+}
+[data-ui-theme="light"] .ui-switch input:checked + .ui-switch-track { color-scheme: dark; }
 .ui-switch input:focus-visible + .ui-switch-track { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-switch input:disabled ~ * { opacity: .45; }
 .ui-switch-lg { --s-w: 231px; --s-h: 86px; --s-k: 70px; }

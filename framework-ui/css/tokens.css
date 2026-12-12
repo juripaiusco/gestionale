@@ -82,9 +82,6 @@
   --ui-secondary:     light-dark(#57575d, #a3a3aa);
   --ui-accent:        light-dark(#3c4b72, #9fb3df);   /* blu ardesia (numeri, link, focus) */
   --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro dell'acqua */
-  --ui-switch-on:     var(--ui-surface-ink);   /* pista dello switch acceso: stesso inchiostro della spunta */
-  /* rientro della pista accesa: stessa luce dell'incasso (ombra in alto a sinistra, riflesso in basso a destra) ma nel tono dell'inchiostro */
-  --ui-switch-on-inset: inset 3px 4px 7px color-mix(in srgb, var(--ui-surface-ink) 55%, black), inset -3px -3px 6px color-mix(in srgb, var(--ui-surface-ink) 62%, white);
   --ui-info:          light-dark(#436596, #7f9dc8);
   --ui-success:       light-dark(#396f52, #64ad86);
   --ui-warning:       light-dark(#855d22, #c58f3c);
