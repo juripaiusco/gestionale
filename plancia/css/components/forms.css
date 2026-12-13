@@ -222,7 +222,8 @@
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-success) calc(var(--ui-ink) * 100%), transparent), var(--ui-inset-field);
 }
 /* dentro un .ui-input-group l'incasso e il bordo d'errore stanno sul gruppo, mai sull'input interno */
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-input-group .ui-input { box-shadow: none; }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-input-group .ui-input,
+:where([data-ui-asleep], .ui-wake-in).ui-input-group .ui-input { box-shadow: none; }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-input-group-text,
 :where([data-ui-asleep], .ui-wake-in).ui-input-group .ui-input-group-text,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-drop > *,
