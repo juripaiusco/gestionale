@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.3.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.4.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (retrofuturismo anni 70-80): superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -298,6 +298,18 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.4.0 · 13 dicembre 2026
+
+**Movimento**
+- Prima la forma in `--ui-bg`, poi colore e testo: bottoni primari e pieni, badge, chip, switch accesi, segmented, tab, paginazione e campi salgono perla e prendono colore, filo e testo col dato (`--ui-ink`). Vale anche dentro le card: sfuma solo ciò che non ha forma propria, e i contenitori puri in mezzo li segna `markHosts()` (`data-ui-host`).
+- Durante l'accensione anche le luci dei rilievi chiari e dei pomelli (`--ui-bg-raised*`, `--ui-orb*`) salgono con la profondità; a riposo restano i colori pieni.
+- Linea di accensione allo scroll: su desktop (da 768px) sale dall'80% al 65% dall'alto, su mobile resta all'80%. A fondo pagina (entro 48px) si accende ciò che resta. Gli observer si ricostruiscono quando il viewport attraversa 768px.
+- Contatori e reveal: dentro un contenitore spento partono col suo dato; già a schermo partono col dato della pagina (all'apertura e dopo ogni cambio di pagina) e fino ad allora mostrano il valore di partenza.
+
+**Correzioni**
+- Plugin Vue con pagina già disegnata dal server: ora segue l'accensione fino a `.ui-woke`; prima le regole dell'accensione restavano attive.
+- Il primo frame di un conteggio non mostra più un numero negativo.
 
 ### 0.3.0 · 13 dicembre 2026
 

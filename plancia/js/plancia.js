@@ -1,5 +1,5 @@
 /* ==========================================================================
-   plancia.js 0.3.0 — comportamenti dei componenti, senza dipendenze.
+   plancia.js 0.4.0 — comportamenti dei componenti, senza dipendenze.
    Tutto si attiva con attributi data-ui-*; chiamare Plancia.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
@@ -1017,5 +1017,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.3.0', init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.4.0', init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);
