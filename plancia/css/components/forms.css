@@ -194,7 +194,7 @@
 .ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; z-index: 3; }
 .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"] {
   z-index: 2; transition-delay: 0s;
-  --_seg-fg: var(--ui-fg); font-weight: 600; --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
+  --_seg-fg: var(--ui-fg); --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
 }
 .ui-segmented .ui-badge { height: 18px; padding: 0 6px; font-size: var(--ui-text-2xs); }
 
