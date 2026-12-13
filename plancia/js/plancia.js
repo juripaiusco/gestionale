@@ -368,37 +368,87 @@
     });
   }
 
-  /* Linea di risveglio: un elemento si risveglia (e un numero conta) quando il suo bordo
-     superiore sale sopra l'80% dello schermo, cioè quando è entrato di circa un quinto:
-     così l'utente lo vede accadere, invece di una striscia in fondo che si sveglia da sola. */
-  const WAKE_LINE = 0.2;
-  const WAKE_MARGIN = `0px 0px -${WAKE_LINE * 100}% 0px`;
+  /* Linea di accensione allo scroll: su desktop (≥ 768px) il bordo superiore deve salire
+     sopra il 65% della finestra (35% dal fondo), così il rilievo entra dove cade lo sguardo;
+     su mobile (< 768px) resta all'80% (20% dal fondo). A fondo pagina (entro 48px) si accende ciò che resta. */
+  const WAKE_LINE_DESKTOP = 0.35;
+  const WAKE_LINE_MOBILE = 0.2;
+  const WAKE_DESKTOP_MQ = '(min-width: 768px)';
+  const WAKE_BOTTOM_BUFFER = 48;
+  const wakeMQ = typeof matchMedia !== 'undefined' ? matchMedia(WAKE_DESKTOP_MQ) : null;
+  const wakeLine = () => (wakeMQ?.matches ? WAKE_LINE_DESKTOP : WAKE_LINE_MOBILE);
+  const wakeMargin = () => `0px 0px -${Math.round(wakeLine() * 100)}% 0px`;
+  const isNearBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - WAKE_BOTTOM_BUFFER;
 
   /* ---------------- conteggi, reveal, parole ---------------- */
   const ease = (t) => 1 - Math.pow(1 - t, 4);
+  function countFormat(el) {
+    const dec = +(el.dataset.uiDec || 0);
+    return new Intl.NumberFormat(el.dataset.uiLocale || document.documentElement.lang || 'it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' });
+  }
   function count(el, dur = 1500) {
-    const to = parseFloat(el.dataset.uiCount), from = parseFloat(el.dataset.uiFrom || 0), dec = +(el.dataset.uiDec || 0);
-    const fmt = new Intl.NumberFormat(el.dataset.uiLocale || document.documentElement.lang || 'it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: 'always' });
+    const to = parseFloat(el.dataset.uiCount), from = parseFloat(el.dataset.uiFrom || 0);
+    const fmt = countFormat(el);
+    el._uiCounted = true;
     if (reduce()) { el.textContent = fmt.format(to); return; }
     const t0 = performance.now(); cancelAnimationFrame(el._raf);
     const f = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = fmt.format(from + (to - from) * ease(p)); if (p < 1) el._raf = requestAnimationFrame(f); };
     el._raf = requestAnimationFrame(f);
   }
   let io;
-  function observer() {
-    return io || (io = new IntersectionObserver((es) => es.forEach((e) => {
+  const pendingObs = new Set();
+  function triggerObserved(el) {
+    pendingObs.delete(el);
+    io?.unobserve(el);
+    if (el.hasAttribute('data-ui-reveal')) el.classList.add('is-in');
+    if (el.hasAttribute('data-ui-count') && !el._uiCounted) count(el);
+    if (!pendingObs.size) global.removeEventListener('scroll', flushObservedAtBottom);
+  }
+  function flushObservedAtBottom() {
+    if (!isNearBottom()) return;
+    [...pendingObs].forEach((el) => {
+      if (!el.isConnected) { pendingObs.delete(el); return; }
+      const r = el.getBoundingClientRect();
+      if (r.bottom > r.top && r.top < innerHeight && r.bottom > 0) triggerObserved(el);
+    });
+  }
+  function makeRevealIO() {
+    io?.disconnect();
+    io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
-      if (e.target.hasAttribute('data-ui-reveal')) e.target.classList.add('is-in');
-      if (e.target.hasAttribute('data-ui-count')) count(e.target);
-      io.unobserve(e.target);
-    }), { threshold: 0.2, rootMargin: WAKE_MARGIN }));
+      triggerObserved(e.target);
+    }), { threshold: 0.2, rootMargin: wakeMargin() });
+  }
+  function observer() {
+    if (!io) makeRevealIO();
+    return io;
+  }
+  function rebuildRevealIO() {
+    if (!pendingObs.size) { io?.disconnect(); io = null; return; }
+    makeRevealIO();
+    [...pendingObs].forEach((el) => {
+      if (!el.isConnected) pendingObs.delete(el);
+      else io.observe(el);
+    });
+    flushObservedAtBottom();
   }
   function initObserve(root) {
+    const obs = observer();
     $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => {
       if (el._uiObs) return;
       el._uiObs = true;
-      observer().observe(el);
+      if (reduce()) { triggerObserved(el); return; }
+      // un contatore dentro una superficie spenta parte sincronizzato con l'ui-ink del contenitore (wakeIn)
+      if (el.hasAttribute('data-ui-count') && el.closest('[data-ui-asleep]')) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= innerHeight) || (isNearBottom() && r.top < innerHeight && r.bottom > 0))) {
+        triggerObserved(el);
+        return;
+      }
+      pendingObs.add(el);
+      obs.observe(el);
     });
+    if (pendingObs.size) global.addEventListener('scroll', flushObservedAtBottom, { passive: true });
   }
 
   let fills = [];
@@ -720,8 +770,8 @@
      box-shadow dei componenti, che inseguirebbero il valore in ritardo.
      fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
-     si addormenta e si risveglia da solo. Ciò che al risveglio è sotto lo schermo resta
-     a filo e si risveglia (sale, poi compare il dato) quando è entrato di un quinto di schermo.
+     si addormenta e si risveglia da solo. Ciò che al risveglio è sotto la linea resta
+     a filo e si accende (sale, poi compare il dato) al 65% su desktop e all'80% su mobile.
      WAKE_SCROLL: superfici (ripetute in tokens.css, regola del dato: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
      Gemello di vue/components/useMotion.js. */
   const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
@@ -740,46 +790,92 @@
   function wakeIn(el) {
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
-    const done = (e) => { if (e.target === el && e.animationName === 'ui-ink') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
-    el.addEventListener('animationend', done);
+    // contatori annidati: staccati dall'observer autonomo, portati a from mentre ink=0 e avviati quando parte ui-ink
+    const nestedCounts = $$('[data-ui-count]', el).filter((c) => !c._uiCounted);
+    nestedCounts.forEach((c) => {
+      pendingObs.delete(c);
+      io?.unobserve(c);
+      c._uiObs = true;
+      if (!reduce()) c.textContent = countFormat(c).format(parseFloat(c.dataset.uiFrom || 0));
+    });
+    if (!pendingObs.size) global.removeEventListener('scroll', flushObservedAtBottom);
+    let inkFired = false;
+    const startInk = () => {
+      if (inkFired) return;
+      inkFired = true;
+      nestedCounts.forEach((c) => { if (!c._uiCounted) count(c); });
+    };
+    const runs = el.getAnimations?.() || [];
+    if (!runs.some((a) => a.animationName === 'ui-wake-alert')) {
+      el.classList.remove('ui-wake-in');
+      startInk();
+      return;
+    }
+    const onStart = (e) => {
+      if (e.target === el && e.animationName === 'ui-ink') {
+        el.removeEventListener('animationstart', onStart);
+        startInk();
+      }
+    };
+    // ui-wake-alert finisce a 650ms (dopo ui-ink a 620ms): tenere .ui-wake-in fino alla fine evita troncamenti
+    const onEnd = (e) => {
+      if (e.target === el && e.animationName === 'ui-wake-alert') {
+        el.removeEventListener('animationstart', onStart);
+        el.removeEventListener('animationend', onEnd);
+        el.classList.remove('ui-wake-in');
+        startInk();
+      }
+    };
+    el.addEventListener('animationstart', onStart);
+    el.addEventListener('animationend', onEnd);
   }
-  // sotto la linea di risveglio all'apertura → invisibile e piatto finché non la supera (una volta sola).
-  // A fondo pagina si risveglia ciò che resta: un elemento in coda può non arrivare mai alla linea.
-  function wakeRest() {
-    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
-    $$('[data-ui-asleep]').forEach((el) => { scrollIO?.unobserve(el); fullIO?.unobserve(el); wakeIn(el); });
-    global.removeEventListener('scroll', wakeRest);
-  }
-  let fullIO = null;
-  function holdBelow() {
+  function makeScrollIO() {
     scrollIO?.disconnect();
-    fullIO?.disconnect();
-    global.removeEventListener('scroll', wakeRest);
-    if (reduce() || !('IntersectionObserver' in global)) return;
-    const h = innerHeight;
-    if (document.documentElement.scrollHeight <= h) return; // la pagina non scorre: niente da aspettare
-    // si risveglia quando supera la linea, oppure quando è interamente a schermo
-    // (un elemento basso in fondo allo schermo può non arrivare mai alla linea)
-    const onSeen = (full) => (entries) => entries.forEach((en) => {
-      if (!en.isIntersecting || (full && en.intersectionRatio < 0.99)) return;
-      if (!en.target.hasAttribute('data-ui-asleep')) return;
-      scrollIO.unobserve(en.target); fullIO.unobserve(en.target);
+    scrollIO = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting || !en.target.hasAttribute('data-ui-asleep')) return;
+      scrollIO.unobserve(en.target);
       wakeIn(en.target);
       if (!document.querySelector('[data-ui-asleep]')) global.removeEventListener('scroll', wakeRest);
-    });
-    scrollIO = new IntersectionObserver(onSeen(false), { rootMargin: WAKE_MARGIN });
-    fullIO = new IntersectionObserver(onSeen(true), { threshold: 0.99 });
+    }), { rootMargin: wakeMargin() });
+  }
+  // sotto la linea di accensione all'apertura → piatto e dato spento finché non la supera (una volta sola).
+  // A fondo pagina (entro 48px) si accende ciò che resta: gli elementi in coda possono non arrivare mai alla linea.
+  function wakeRest() {
+    if (!isNearBottom()) return;
+    $$('[data-ui-asleep]').forEach((el) => { scrollIO?.unobserve(el); wakeIn(el); });
+    global.removeEventListener('scroll', wakeRest);
+  }
+  function holdBelow() {
+    scrollIO?.disconnect();
+    global.removeEventListener('scroll', wakeRest);
+    $$('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
+    if (reduce() || !('IntersectionObserver' in global)) return;
+    const h = innerHeight;
+    if (isNearBottom()) return; // pagina che non scorre o già a fondo pagina: niente da aspettare
+    const lineY = h * (1 - wakeLine());
+    makeScrollIO();
     let held = 0;
     $$(WAKE_SCROLL).forEach((el) => {
-      if (el.parentElement?.closest('[data-ui-asleep]')) return; // basta il contenitore più esterno
+      if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]')) return; // sidebar esclusa; basta il contenitore più esterno
       const r = el.getBoundingClientRect();
-      if (r.top < h * (1 - WAKE_LINE) || r.bottom <= h) return; // già sopra la linea o tutto a schermo
+      if (r.top < lineY || r.bottom <= h) return; // già sopra la linea o interamente a schermo
       el.setAttribute('data-ui-asleep', '');
-      scrollIO.observe(el); fullIO.observe(el);
+      // eventuali contatori già osservati dentro questo contenitore passano sotto il suo wakeIn
+      $$('[data-ui-count]', el).forEach((c) => { if (!c._uiCounted) { pendingObs.delete(c); io?.unobserve(c); } });
+      scrollIO.observe(el);
       held++;
     });
     if (held) global.addEventListener('scroll', wakeRest, { passive: true });
   }
+  wakeMQ?.addEventListener('change', () => {
+    const asleep = $$('[data-ui-asleep]');
+    if (asleep.length && !reduce() && 'IntersectionObserver' in global) {
+      makeScrollIO();
+      asleep.forEach((el) => scrollIO.observe(el));
+      wakeRest();
+    }
+    rebuildRevealIO();
+  });
   function fallAsleep() {
     if (reduce()) return;
     const root = document.documentElement;

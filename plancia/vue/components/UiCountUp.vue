@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { WAKE_MARGIN } from './useMotion.js';
+import { observeWakeLine } from './useMotion.js';
 
 // Numero che conta fino al valore quando entra in vista (formato italiano, cifre tabulari).
 const props = defineProps({
@@ -14,7 +14,7 @@ const props = defineProps({
 const el = ref(null);
 const shown = ref(props.value);
 let raf = 0;
-let observer = null;
+let stopObserve = null;
 let seen = false;
 
 const formatter = computed(() => new Intl.NumberFormat(props.locale, {
@@ -41,14 +41,15 @@ function run(from = props.from) {
 }
 
 onMounted(() => {
-    observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-            seen = true;
-            run();
-            observer.disconnect();
-        }
-    }, { threshold: 0.3, rootMargin: WAKE_MARGIN });
-    observer.observe(el.value);
+    stopObserve = observeWakeLine(el.value, () => {
+        seen = true;
+        run();
+    }, 0.2, {
+        syncWake: true,
+        onDefer: () => {
+            shown.value = props.from;
+        },
+    });
 });
 
 watch(() => props.value, (val, old) => {
@@ -60,7 +61,7 @@ watch(() => props.value, (val, old) => {
 });
 onBeforeUnmount(() => {
     cancelAnimationFrame(raf);
-    observer?.disconnect();
+    stopObserve?.();
 });
 defineExpose({ run });
 </script>

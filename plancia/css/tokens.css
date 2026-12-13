@@ -31,9 +31,9 @@
    "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
    Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
    :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
-   Allo scroll: ciò che al risveglio è sotto lo schermo resta a filo
-   (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando è entrato di un quinto
-   di schermo. */
+   Allo scroll: ciò che al risveglio è sotto la linea resta a filo
+   (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando il bordo superiore
+   supera il 65% della finestra su desktop (≥ 768px) o l'80% su mobile. */
 @property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }

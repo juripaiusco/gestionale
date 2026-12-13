@@ -144,20 +144,139 @@ export async function leaveEl(el, axis = 'y') {
  * mentre girano spengono le transizioni (.ui-waking / .ui-asleep), che altrimenti
  * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/plancia.js.
  * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
- * risveglio è sotto la linea di risveglio resta a filo col dato spento e si risveglia (sale,
- * poi compare il dato) quando è entrato di un quinto di schermo. WAKE_SCROLL: superfici (ripetute in tokens.css: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
- * addormenta e la nuova pagina si risveglia.
+ * risveglio è sotto la linea di accensione resta a filo col dato spento e si accende (sale,
+ * poi compare il dato) al 65% su desktop (≥ 768px) e all'80% su mobile (< 768px).
+ * WAKE_SCROLL: superfici (ripetute in tokens.css: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
+ * Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si addormenta e la nuova pagina si risveglia.
  */
 /**
- * Linea di risveglio: un elemento si risveglia (e un numero conta) quando il suo bordo
- * superiore sale sopra l'80% dello schermo, cioè quando è entrato di circa un quinto,
- * così l'utente lo vede accadere. Usata anche da UiCountUp e vReveal.
+ * Linea di accensione allo scroll: su desktop (≥ 768px) il bordo superiore deve salire
+ * sopra il 65% della finestra (35% dal fondo), così il rilievo entra dove cade lo sguardo;
+ * su mobile (< 768px) resta all'80% (20% dal fondo). Usata anche da UiCountUp e vReveal.
  */
-export const WAKE_LINE = 0.2;
-export const WAKE_MARGIN = `0px 0px -${WAKE_LINE * 100}% 0px`;
+export const WAKE_LINE_DESKTOP = 0.35;
+export const WAKE_LINE_MOBILE = 0.2;
+export const WAKE_DESKTOP_MQ = '(min-width: 768px)';
+export const WAKE_BOTTOM_BUFFER = 48;
+const wakeMQ = typeof matchMedia !== 'undefined' ? matchMedia(WAKE_DESKTOP_MQ) : null;
+
+export function wakeLine() {
+    return wakeMQ?.matches ? WAKE_LINE_DESKTOP : WAKE_LINE_MOBILE;
+}
+
+export function wakeMargin() {
+    return `0px 0px -${Math.round(wakeLine() * 100)}% 0px`;
+}
+
+// Retrocompatibilità: costanti calcolate al caricamento del modulo
+export const WAKE_LINE = wakeLine();
+export const WAKE_MARGIN = wakeMargin();
+
 const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
 let wakeRun = null;
 let scrollObserver = null;
+let wakeMQBound = false;
+const syncTargets = new Set();
+
+function isNearBottom() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+        return true;
+    }
+    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - WAKE_BOTTOM_BUFFER;
+}
+
+/**
+ * Osserva un elemento alla linea di accensione (65% desktop, 80% mobile),
+ * si aggiorna al cambio di breakpoint e attiva gli elementi visibili a fondo pagina (entro 48px).
+ * Con prefers-reduced-motion attiva subito senza osservare.
+ * Con syncWake: true (UiCountUp), se l'elemento sta dentro una superficie [data-ui-asleep]
+ * si sincronizza con l'animationstart di ui-ink del contenitore invece di osservare in autonomia.
+ * Ritorna la funzione di pulizia. Usata da UiCountUp e vReveal.
+ */
+export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false, onDefer = null } = {}) {
+    if (typeof window === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
+        onEnter();
+        return () => {};
+    }
+    let done = false;
+    let observer = null;
+    let host = null;
+    const detachIO = () => {
+        observer?.disconnect();
+        observer = null;
+        window.removeEventListener('scroll', checkBottom);
+        wakeMQ?.removeEventListener('change', onMqChange);
+    };
+    const cleanup = () => {
+        detachIO();
+        syncTargets.delete(entry);
+        host = null;
+    };
+    const fire = () => {
+        if (done) {
+            return;
+        }
+        done = true;
+        cleanup();
+        onEnter();
+    };
+    const checkBottom = () => {
+        if (!isNearBottom()) {
+            return;
+        }
+        const r = el.getBoundingClientRect();
+        if (r.bottom > r.top && r.top < window.innerHeight && r.bottom > 0) {
+            fire();
+        }
+    };
+    const mountObserver = () => {
+        observer?.disconnect();
+        observer = new IntersectionObserver(([ioEntry]) => {
+            if (ioEntry.isIntersecting) {
+                fire();
+            }
+        }, { threshold, rootMargin: wakeMargin() });
+        observer.observe(el);
+    };
+    const onMqChange = () => {
+        if (!done && !host) {
+            mountObserver();
+            checkBottom();
+        }
+    };
+    const entry = {
+        el,
+        get host() {
+            return host;
+        },
+        link(container) {
+            if (done) {
+                return;
+            }
+            host = container;
+            detachIO();
+            onDefer?.();
+        },
+        fire,
+    };
+    if (syncWake) {
+        syncTargets.add(entry);
+        const asleep = el.closest?.('[data-ui-asleep]');
+        if (asleep) {
+            entry.link(asleep);
+            return cleanup;
+        }
+    }
+    const r = el.getBoundingClientRect();
+    if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= window.innerHeight) || (isNearBottom() && r.top < window.innerHeight && r.bottom > 0))) {
+        fire();
+        return cleanup;
+    }
+    mountObserver();
+    window.addEventListener('scroll', checkBottom, { passive: true });
+    wakeMQ?.addEventListener('change', onMqChange);
+    return cleanup;
+}
 
 export function watchWake() {
     if (typeof document === 'undefined') {
@@ -185,67 +304,118 @@ export function watchWake() {
 function wakeIn(el) {
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
-    const done = (e) => {
+    const linked = [...syncTargets].filter((t) => t.host === el || el.contains(t.el));
+    linked.forEach((t) => t.link(el));
+    let inkFired = false;
+    const startInk = () => {
+        if (inkFired) {
+            return;
+        }
+        inkFired = true;
+        linked.forEach((t) => t.fire());
+    };
+    const runs = el.getAnimations?.() || [];
+    if (!runs.some((a) => a.animationName === 'ui-wake-alert')) {
+        el.classList.remove('ui-wake-in');
+        startInk();
+        return;
+    }
+    const onStart = (e) => {
         if (e.target === el && e.animationName === 'ui-ink') {
-            el.classList.remove('ui-wake-in');
-            el.removeEventListener('animationend', done);
+            el.removeEventListener('animationstart', onStart);
+            startInk();
         }
     };
-    el.addEventListener('animationend', done);
+    // ui-wake-alert finisce a 650ms (dopo ui-ink a 620ms): tenere .ui-wake-in fino alla fine evita troncamenti
+    const onEnd = (e) => {
+        if (e.target === el && e.animationName === 'ui-wake-alert') {
+            el.removeEventListener('animationstart', onStart);
+            el.removeEventListener('animationend', onEnd);
+            el.classList.remove('ui-wake-in');
+            startInk();
+        }
+    };
+    el.addEventListener('animationstart', onStart);
+    el.addEventListener('animationend', onEnd);
 }
 
-/** A fondo pagina si risveglia ciò che resta: un elemento in coda può non arrivare mai alla linea. */
+function makeScrollObserver() {
+    scrollObserver?.disconnect();
+    scrollObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting || !entry.target.hasAttribute('data-ui-asleep')) {
+            return;
+        }
+        scrollObserver.unobserve(entry.target);
+        wakeIn(entry.target);
+        if (!document.querySelector('[data-ui-asleep]')) {
+            window.removeEventListener('scroll', wakeRest);
+        }
+    }), { rootMargin: wakeMargin() });
+}
+
+/** A fondo pagina (entro 48px) si accende ciò che resta: gli elementi in coda possono non arrivare mai alla linea. */
 function wakeRest() {
-    if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) {
+    if (!isNearBottom()) {
         return;
     }
     document.querySelectorAll('[data-ui-asleep]').forEach((el) => {
         scrollObserver?.unobserve(el);
-        fullObserver?.unobserve(el);
         wakeIn(el);
     });
     window.removeEventListener('scroll', wakeRest);
 }
 
-/** Sotto la linea di risveglio all'apertura → invisibile e piatto finché non la supera (una volta sola). */
-let fullObserver = null;
+function bindWakeMQ() {
+    if (wakeMQBound || !wakeMQ) {
+        return;
+    }
+    wakeMQBound = true;
+    wakeMQ.addEventListener('change', () => {
+        if (typeof document === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
+            return;
+        }
+        const asleep = document.querySelectorAll('[data-ui-asleep]');
+        if (!asleep.length) {
+            return;
+        }
+        makeScrollObserver();
+        asleep.forEach((el) => scrollObserver.observe(el));
+        wakeRest();
+    });
+}
 
+/** Sotto la linea di accensione all'apertura → piatto e dato spento finché non la supera (una volta sola). */
 export function holdBelow() {
     scrollObserver?.disconnect();
-    fullObserver?.disconnect();
-    if (typeof document === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
+    if (typeof document === 'undefined') {
         return;
     }
     window.removeEventListener('scroll', wakeRest);
-    const h = window.innerHeight;
-    if (document.documentElement.scrollHeight <= h) {
-        return; // la pagina non scorre: niente da aspettare
+    document.querySelectorAll('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
+    if (reduced() || typeof IntersectionObserver === 'undefined') {
+        return;
     }
-    // si risveglia quando supera la linea, oppure quando è interamente a schermo
-    // (un elemento basso in fondo allo schermo può non arrivare mai alla linea)
-    const onSeen = (full) => (entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting || (full && entry.intersectionRatio < 0.99) || !entry.target.hasAttribute('data-ui-asleep')) {
-            return;
-        }
-        scrollObserver.unobserve(entry.target);
-        fullObserver.unobserve(entry.target);
-        wakeIn(entry.target);
-        if (!document.querySelector('[data-ui-asleep]')) {
-            window.removeEventListener('scroll', wakeRest);
-        }
-    });
-    scrollObserver = new IntersectionObserver(onSeen(false), { rootMargin: WAKE_MARGIN });
-    fullObserver = new IntersectionObserver(onSeen(true), { threshold: 0.99 });
+    const h = window.innerHeight;
+    if (isNearBottom()) {
+        return; // pagina che non scorre o già a fondo pagina: niente da aspettare
+    }
+    const lineY = h * (1 - wakeLine());
+    makeScrollObserver();
+    bindWakeMQ();
     let held = 0;
     document.querySelectorAll(WAKE_SCROLL).forEach((el) => {
         const r = el.getBoundingClientRect();
-        // basta il contenitore più esterno; già sopra la linea o tutto a schermo: niente attesa
-        if (el.parentElement?.closest('[data-ui-asleep]') || r.top < h * (1 - WAKE_LINE) || r.bottom <= h) {
+        // sidebar esclusa; basta il contenitore più esterno; già sopra la linea o interamente a schermo: niente attesa
+        if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]') || r.top < lineY || r.bottom <= h) {
             return;
         }
         el.setAttribute('data-ui-asleep', '');
+        syncTargets.forEach((t) => {
+            if (el.contains(t.el)) {
+                t.link(el);
+            }
+        });
         scrollObserver.observe(el);
-        fullObserver.observe(el);
         held++;
     });
     if (held) {
