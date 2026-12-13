@@ -6,7 +6,7 @@
 <title>Plancia · documentazione</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/plancia.css">
 <style>
   /* stili della sola documentazione */
@@ -52,9 +52,9 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.4.0</span><span class="ui-label">stile da plancia di comando</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.4.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
-    <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici grigio perla, rilievi morbidi, testo leggero. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
+    <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
 
     <!-- ===================================================== FONDAMENTA -->
@@ -62,7 +62,7 @@
       <div class="ui-sec-head"><span class="ui-label">Fondamenta</span><span class="ui-label">01</span></div>
       <h2>Installazione</h2>
       <p class="ui-lead">Un CSS, un JS per i comportamenti e, solo per le landing, un JS per l'acqua WebGL. Nessuna dipendenza, nessuna build.</p>
-      <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&amp;display=swap" rel="stylesheet"&gt;
+      <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;
 &lt;link rel="stylesheet" href="plancia/css/plancia.css"&gt;
 
 &lt;body class="ui-root"&gt;  &lt;!-- oppure .ui-root su un singolo contenitore --&gt;
@@ -79,21 +79,23 @@
       <div class="doc-tokens">
         <div class="doc-swatch"><i style="background:var(--ui-bg);box-shadow:var(--ui-raise)"></i><span class="ui-label">--ui-bg</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-bg);box-shadow:var(--ui-inset-field)"></i><span class="ui-label">--ui-inset-field</span></div>
-        <div class="doc-swatch"><i style="background:var(--ui-surface-ink)"></i><span class="ui-label">--ui-primary</span></div>
-        <div class="doc-swatch"><i style="background:var(--ui-accent)"></i><span class="ui-label">--ui-accent</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-primary)"></i><span class="ui-label">--ui-primary</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-signal)"></i><span class="ui-label">--ui-signal</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-surface-ink)"></i><span class="ui-label">--ui-dark</span></div>
+        <div class="doc-swatch"><i style="background:var(--ui-bg);background-image:var(--ui-hatch-signal);box-shadow:var(--ui-inset-sm)"></i><span class="ui-label">--ui-hatch</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-bg);box-shadow:0 0 0 2px var(--ui-bg),0 0 0 4px var(--ui-focus)"></i><span class="ui-label">--ui-focus</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-info-bg);box-shadow:inset 0 0 0 1px var(--ui-info)"></i><span class="ui-label">info</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-success-bg);box-shadow:inset 0 0 0 1px var(--ui-success)"></i><span class="ui-label">success</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-warning-bg);box-shadow:inset 0 0 0 1px var(--ui-warning)"></i><span class="ui-label">warning</span></div>
         <div class="doc-swatch"><i style="background:var(--ui-danger-bg);box-shadow:inset 0 0 0 1px var(--ui-danger)"></i><span class="ui-label">danger</span></div>
       </div>
-      <h3 class="doc-sub ui-h4">Rilievo e incasso</h3>
-      <div class="doc-example"><div class="ui-cluster" style="--ui-gap:32px">
+      <h3 class="doc-sub ui-h4">Rilievo, incasso e spie</h3>
+      <div class="doc-example"><div class="ui-cluster" style="--ui-gap:28px">
         <div class="ui-raised-sm" style="width:84px;height:84px;border-radius:var(--ui-radius-panel)"></div>
         <div class="ui-raised" style="width:84px;height:84px;border-radius:var(--ui-radius-panel)"></div>
         <div class="ui-sunken" style="width:84px;height:84px;border-radius:var(--ui-radius-panel)"></div>
-        <div class="ui-sunken-lg" style="width:140px;height:84px;border-radius:999px"></div>
-        <span class="ui-dish"></span><span class="ui-dish ui-dish-md">1</span><span class="ui-dish ui-dish-lg"></span><span class="ui-orb"></span>
+        <div class="ui-sunken-lg" style="width:140px;height:84px;border-radius:var(--ui-radius-panel)"></div>
+        <span class="ui-dish"></span><span class="ui-dish ui-dish-md is-signal" title="Spia segnale"></span><span class="ui-dish ui-dish-md is-success" title="Spia attiva"></span><span class="ui-dish ui-dish-md is-warning" title="Spia attenzione"></span><span class="ui-dish ui-dish-md is-danger" title="Spia allarme"></span><span class="ui-dish ui-dish-lg">01</span><span class="ui-orb"></span>
       </div></div>
     </section>
 
@@ -107,7 +109,7 @@
         <p class="ui-big">Paragrafo grande: 18,5 ore usate su 20 del pacchetto.</p>
         <p class="ui-lead">Lead: il riepilogo del mese, prima dei dettagli.</p>
         <p>Testo corrente, 15px. <a class="ui-link" href="#">Link con freccia <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
-        <div class="ui-cluster"><span class="ui-label">Etichetta</span><span class="ui-num ui-text-lg">1.380,50</span><span class="ui-mono">PKG-2026-ACME-01</span><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></div>
+        <div class="ui-cluster"><span class="ui-label">Etichetta</span><span class="ui-num ui-text-lg">1.380<span class="ui-num-dec">,50</span></span><span class="ui-mono">PKG-2026-ACME-01</span><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></div>
       </div>
     </section>
 
@@ -181,7 +183,7 @@
     <section class="doc-sec doc-group" id="buttons" data-group="Azioni" data-title="Bottoni" data-keys="button btn primary soft ghost outline link loading icona close">
       <div class="ui-sec-head"><span class="ui-label">Azioni</span><span class="ui-label">02</span></div>
       <h2>Bottoni</h2>
-      <p class="ui-lead">Il primario è a pillola nera ed è l'unico elemento scuro dell'area. Il soft sta in rilievo; le varianti semantiche restano calme: colore nel testo, non nel fondo.</p>
+      <p class="ui-lead">Il primario è il tasto arancio segnale, unica azione principale per area (<span class="ui-mono">.ui-btn-dark</span> per la variante grafite). Il soft sta in rilievo; le varianti semantiche restano calme: colore nel testo, non nel fondo.</p>
       <div class="doc-example ui-stack" style="--ui-gap:24px">
         <div class="ui-btn-group">
           <button class="ui-btn ui-btn-primary">Nuova offerta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
@@ -229,7 +231,7 @@
     <section class="doc-sec doc-group" id="forms" data-group="Form" data-title="Campi" data-keys="input select textarea checkbox radio switch range file segmented form">
       <div class="ui-sec-head"><span class="ui-label">Form</span><span class="ui-label">03</span></div>
       <h2>Campi</h2>
-      <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone azzurro.</p>
+      <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone caldo.</p>
       <div class="doc-example">
         <form class="ui-form-grid" onsubmit="Plancia.toast('Esempio inviato.'); return false">
           <label class="ui-field"><span class="ui-form-label">Ragione sociale<span class="ui-required" aria-hidden="true">*</span></span><input class="ui-input" placeholder="Studio Neri S.r.l." required></label>
@@ -350,9 +352,9 @@
       <p class="ui-mb-5"><a class="ui-btn ui-btn-link ui-btn-sm" href="#motion">Prova accensione e spegnimento</a></p>
       <div class="doc-example">
         <div class="ui-bento">
-          <article class="ui-card ui-card-sm is-alert"><div class="ui-kpi"><span class="ui-label">Da incassare</span><span class="ui-stat-value ui-stat-value-sm">€ <span data-ui-count="4820">4.820</span></span><span class="ui-kpi-delta is-down">↓ 3 fatture scadute</span></div></article>
-          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore del mese</span><span class="ui-stat-value ui-stat-value-sm"><span data-ui-count="96.5" data-ui-dec="1">96,5</span><small>h</small></span><span class="ui-kpi-delta is-up">↑ 12% su novembre</span></div></article>
-          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore per settimana</span><div class="ui-bars has-baseline" style="height:70px;gap:9px" role="img" aria-label="Ultime cinque settimane: 22, 24, 21, 25 ore; questa settimana 15 finora"><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar is-track" style="width:16px;--h:60%"></i></div></div></article>
+          <article class="ui-card ui-card-sm is-alert"><div class="ui-kpi"><div class="ui-split"><span class="ui-label">Da incassare</span><span class="ui-dish is-danger" aria-hidden="true"></span></div><span class="ui-stat-value ui-stat-value-sm">€ <span data-ui-count="4820">4.820</span><span class="ui-num-dec">,00</span></span><span class="ui-kpi-delta is-down">↓ 3 fatture scadute</span><div class="ui-kpi-scale" aria-hidden="true"></div></div></article>
+          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore del mese</span><span class="ui-stat-value ui-stat-value-sm"><span data-ui-count="96.5" data-ui-dec="1">96,5</span><small>h</small></span><span class="ui-kpi-delta is-up">↑ 12% su novembre</span><div class="ui-kpi-scale" aria-hidden="true"></div></div></article>
+          <article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore per settimana</span><div class="ui-bars has-baseline" style="height:70px;gap:9px" role="img" aria-label="Ultime cinque settimane: 22, 24, 21, 25 ore; questa settimana 15 finora"><i class="ui-bar" style="width:16px"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar is-signal" style="width:16px;--h:88%"></i><i class="ui-bar" style="width:16px"></i><i class="ui-bar is-hatch" style="width:16px;--h:60%"></i></div></div></article>
         </div>
         <div class="ui-bento ui-bento-7-5 ui-mt-5">
           <article class="ui-card">
@@ -411,8 +413,10 @@
         <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
         <div class="ui-btn-group">
           <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
-          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ Plancia.toast('Registrazione ripristinata.') }})">Toast con azione</button>
-          <button class="ui-btn ui-btn-primary" onclick="Plancia.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
+          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ Plancia.toast('Registrazione ripristinata.', {variant:'success'}) }})">Toast con azione</button>
+          <button class="ui-btn ui-btn-warning" onclick="Plancia.toast('Pacchetto al 90% delle ore.', {variant:'warning'})">Toast warning</button>
+          <button class="ui-btn ui-btn-danger" onclick="Plancia.toast('Impossibile eliminare: contenitori aperti.', {variant:'danger'})">Toast danger</button>
+          <button class="ui-btn ui-btn-dark" onclick="Plancia.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
         </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiAlert variant="info" title="Pacchetto quasi esaurito" dismissible&gt;
@@ -433,8 +437,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <p class="ui-lead">Barre incassate e anelli: ogni indicatore ha un nome e un valore leggibili dagli screen reader.</p>
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-8 ui-stack">
-          <div class="ui-progress" style="--v:72%" role="progressbar" aria-label="Ore usate, Bianchi Srl" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
-          <div class="ui-progress is-warning" style="--v:91%" role="progressbar" aria-label="Ore usate, Forno Verdi" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress ui-progress-hatch" style="--v:72%" role="progressbar" aria-label="Ore usate, Bianchi Srl" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
+          <div class="ui-progress ui-progress-hatch ui-progress-ticks is-warning" style="--v:91%" role="progressbar" aria-label="Ore usate, Forno Verdi" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
           <div class="ui-progress ui-progress-sm is-ink" style="--v:35%" role="progressbar" aria-label="Budget marketing" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="ui-progress-bar"></div></div>
         </div>
         <div class="ui-col-md-4 ui-cluster" style="--ui-gap:24px"><div class="ui-ring" style="--v:64" role="progressbar" aria-label="Ore del mese" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><b>64%</b></div><div class="ui-ring" style="--v:91;--r-c:var(--ui-warning);--size:90px;--t:9px" role="progressbar" aria-label="Pacchetto Forno Verdi" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><b style="font-size:18px">91</b></div></div>

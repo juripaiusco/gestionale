@@ -1,8 +1,9 @@
 /* ==========================================================================
    Plancia · tokens
-   Stile da plancia di comando (retrofuturismo anni 70-80):
-   superfici grigio perla, rilievi neumorfici morbidi,
-   tipografia Figtree leggera con tracking stretto, accenti quasi neri.
+   Stile da plancia di comando (strumentazione analogica EVA / retrofuturismo
+   anni 70-80): superfici pietra/avorio caldo opaco, rilievi neumorfici netti,
+   geometria meccanica, Figtree + JetBrains Mono, arancio segnale per azioni
+   primarie e telemetria.
    Tutti i componenti usano SOLO queste variabili: per un tema nuovo
    basta ridefinirle.
 
@@ -77,36 +78,36 @@
 [data-ui-theme="dark"]  { color-scheme: dark; }
 
 :root {
-  /* ---------- superfici ---------- */
-  --ui-bg:              light-dark(#e7e6eb, #1d1e22);   /* sfondo pagina e superfici "a filo" */
-  --ui-bg-opp:          light-dark(#1d1e22, #e7e6eb);   /* sfondo pagina con schema opposto (usato nello switch acceso) */
-  --ui-bg-raised-full:   light-dark(#efeef2, #24252a);  /* elementi in rilievo (valore a profondità piena) */
-  --ui-bg-raised-2-full: light-dark(#f5f5f8, #2a2b31);
-  --ui-bg-sunken:       light-dark(#e2e1e6, #18191c);   /* fondo di campi e tracce incassate */
-  --ui-surface-ink:     light-dark(#101013, #f1f1f4);   /* bottone primario, tooltip */
+  /* ---------- superfici (pietra/avorio EVA caldo in chiaro · basalto di cabina in scuro) ---------- */
+  --ui-bg:              light-dark(#eae6df, #1b1a18);   /* sfondo pagina e superfici "a filo" */
+  --ui-bg-opp:          light-dark(#1b1a18, #eae6df);   /* sfondo pagina con schema opposto (usato nello switch acceso) */
+  --ui-bg-raised-full:   light-dark(#f1eee8, #23211e);  /* elementi in rilievo (valore a profondità piena) */
+  --ui-bg-raised-2-full: light-dark(#f7f4ef, #2b2824);
+  --ui-bg-sunken:       light-dark(#e2ddd5, #151412);   /* fondo di campi e tracce incassate */
+  --ui-surface-ink:     light-dark(#1e1d1b, #f1ece3);   /* variante scura/grafite, tooltip, toast dark */
 
-  /* ---------- testo (contrasto AA su tutte le superfici) ---------- */
-  --ui-fg:            light-dark(#0f0f12, #f3f3f6);   /* titoli, numeri */
-  --ui-fg-2:          light-dark(#2d2d32, #d9d9de);   /* testo corrente */
-  --ui-fg-muted:      light-dark(#57575d, #a3a3aa);   /* paragrafi secondari */
-  --ui-fg-subtle:     light-dark(#626268, #919197);   /* etichette maiuscole, placeholder */
-  --ui-fg-faint:      light-dark(#a09fa5, #66666d);   /* disabilitato, decorazioni (non per testo da leggere) */
-  --ui-fg-on-ink:     light-dark(#ffffff, #111114);
+  /* ---------- testo (contrasto AA ≥ 4.5:1 su tutte le superfici) ---------- */
+  --ui-fg:            light-dark(#171513, #f3efe8);   /* titoli, numeri */
+  --ui-fg-2:          light-dark(#322e2a, #dad4ca);   /* testo corrente */
+  --ui-fg-muted:      light-dark(#59534b, #a69f95);   /* paragrafi secondari */
+  --ui-fg-subtle:     light-dark(#645d54, #948d83);   /* etichette maiuscole, placeholder */
+  --ui-fg-faint:      light-dark(#9e978d, #686259);   /* disabilitato, decorazioni, decimali attenuati */
+  --ui-fg-on-ink:     light-dark(#f8f5f0, #161412);
 
   /* ---------- linee ---------- */
-  --ui-line:          light-dark(rgba(30, 30, 50, .11), rgba(255, 255, 255, .08));
-  --ui-line-strong:   light-dark(rgba(30, 30, 50, .18), rgba(255, 255, 255, .14));
+  --ui-line:          light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .09));
+  --ui-line-strong:   light-dark(rgba(45, 38, 28, .20), rgba(255, 246, 232, .16));
 
   /* ---------- focus ---------- */
-  --ui-focus:         light-dark(#3c4b72, #9fb3df);   /* anello di focus: 3:1 su ogni superficie */
-  --ui-focus-halo:    0 0 0 4px var(--ui-accent-soft);   /* alone morbido, solo in aggiunta all'anello */
+  --ui-focus:         light-dark(#c24112, #ff8552);   /* anello di focus: ≥ 3:1 su ogni superficie */
+  --ui-focus-halo:    0 0 0 4px var(--ui-accent-soft);   /* alone caldo, solo in aggiunta all'anello */
 
-  /* ---------- luce e ombra (cuore del neumorfismo) ---------- */
-  --ui-hi:            light-dark(rgba(255, 255, 255, .92), rgba(255, 255, 255, .045));   /* luce da alto-sinistra */
-  --ui-lo:            light-dark(rgba(150, 150, 170, .42), rgba(0, 0, 0, .5));            /* ombra in basso-destra */
-  --ui-lo-soft:       light-dark(rgba(150, 150, 170, .26), rgba(0, 0, 0, .38));
-  --ui-lo-in:         light-dark(rgba(150, 150, 170, .38), rgba(0, 0, 0, .45));           /* ombra degli incassi */
-  --ui-edge-hi:       light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .05));      /* filo di luce sul bordo dei fogli */
+  /* ---------- luce e ombra (cuore del neumorfismo su scocca calda) ---------- */
+  --ui-hi:            light-dark(rgba(255, 253, 248, .92), rgba(255, 248, 236, .05));   /* luce da alto-sinistra */
+  --ui-lo:            light-dark(rgba(128, 118, 102, .42), rgba(0, 0, 0, .56));          /* ombra in basso-destra */
+  --ui-lo-soft:       light-dark(rgba(128, 118, 102, .26), rgba(0, 0, 0, .42));
+  --ui-lo-in:         light-dark(rgba(122, 112, 96, .38), rgba(0, 0, 0, .50));           /* ombra degli incassi */
+  --ui-edge-hi:       light-dark(rgba(255, 253, 248, .75), rgba(255, 248, 236, .06));    /* filo di luce sul bordo dei fogli */
 
   /* ombre in rilievo e in incasso, liste sale/affonda con profondità: blocco più sotto */
   /* ---------- liste "in movimento": sale / affonda ----------
@@ -117,55 +118,65 @@
      (esterna ↔ inset non si interpola). Da usare su tutto ciò che cambia stato. */
   --ui-m-flat:       0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
   /* rilievo delle card in allarme: stessa struttura di --ui-raise-lg, a zero e a mezza altezza (hover) */
-  --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(rgba(150, 150, 170, .12), transparent), inset 0 0 0 var(--ui-edge-hi);
+  --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(rgba(128, 118, 102, .12), transparent), inset 0 0 0 var(--ui-edge-hi);
 
   /* inchiostro: quattro posti [filo di luce, ombra lunga, ombra corta, incasso]; premuto affonda come gli altri */
-  --ui-ink-in: light-dark(rgba(0, 0, 0, .55), rgba(0, 0, 0, .35));
-  --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));
+  --ui-ink-in: light-dark(rgba(0, 0, 0, .52), rgba(0, 0, 0, .38));
+  --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(48, 40, 30, .34), rgba(0, 0, 0, .74)), 0 6px 18px light-dark(rgba(48, 40, 30, .12), rgba(0, 0, 0, .44));
 
   /* ---------- sfere e pomelli (switch, range, tessere, orb; sfumatura piena, scalata da --ui-depth più sotto) ---------- */
-  --ui-orb-1-full: light-dark(#fbfbfd, #4a4b52);
-  --ui-orb-2-full: light-dark(#e9e9ee, #2c2d33);
-  --ui-orb-3-full: light-dark(#dfe5ee, #252a33);
+  --ui-orb-1-full: light-dark(#fcfaf5, #4d4841);
+  --ui-orb-2-full: light-dark(#ece7df, #2e2b27);
+  --ui-orb-3-full: light-dark(#dfd8cc, #23201c);
 
   /* ---------- stati di righe e overlay ---------- */
-  --ui-row-hover:     light-dark(rgba(255, 255, 255, .42), rgba(255, 255, 255, .04));
-  --ui-row-selected:  light-dark(rgba(60, 75, 114, .1), rgba(159, 179, 223, .12));
-  --ui-backdrop:      light-dark(rgba(205, 204, 212, .5), rgba(10, 10, 12, .5));   /* più leggero: la sfocatura fa il resto */
+  --ui-row-hover:     light-dark(rgba(255, 252, 246, .48), rgba(255, 246, 232, .045));
+  --ui-row-selected:  light-dark(rgba(212, 74, 24, .09), rgba(242, 106, 46, .14));
+  --ui-backdrop:      light-dark(rgba(198, 191, 180, .52), rgba(10, 9, 8, .58));   /* più leggero: la sfocatura fa il resto */
   --ui-backdrop-blur: 6px;
-  --ui-shimmer:       light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .06));
-  --ui-mark-arc:      light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .24));
-  --ui-mark-arc-soft: light-dark(rgba(255, 255, 255, .3), rgba(255, 255, 255, .08));
+  --ui-shimmer:       light-dark(rgba(255, 252, 246, .58), rgba(255, 248, 236, .06));
+  --ui-mark-arc:      light-dark(rgba(255, 253, 248, .88), rgba(255, 246, 232, .26));
+  --ui-mark-arc-soft: light-dark(rgba(255, 253, 248, .34), rgba(255, 246, 232, .09));
 
-  /* ---------- colori semantici (stessi nomi di Bootstrap 5) ----------
-     Usati come TESTO su superfici perla: tutti ≥ 4.5:1. */
-  --ui-primary:       var(--ui-surface-ink);          /* azione principale: inchiostro */
-  --ui-primary-h:     light-dark(#2a2a30, #ffffff);
+  /* ---------- serigrafia tecnica (tratteggio diagonale per residui e zone di guardia) ---------- */
+  --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11)) 4px 5.5px);
+  --ui-hatch-signal: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) 34%, transparent) 4px 5.5px);
+
+  /* ---------- colori segnale e semantici (stessi nomi di Bootstrap 5) ----------
+     Usati come TESTO su superfici calde: tutti ≥ 4.5:1.
+     --ui-signal è il pigmento grafico EVA (barre, spie, hatch, focus);
+     --ui-primary è calibrato per testo AA sul pulsante primario;
+     --ui-accent è il tono segnale calibrato per testo su --ui-bg. */
+  --ui-signal:        light-dark(#e8541e, #ff6d33);
+  --ui-primary:       light-dark(#cc420e, #f2642a);   /* azione principale: arancio segnale (AA con --ui-on-primary) */
+  --ui-primary-h:     light-dark(#b5380a, #ff7840);
+  --ui-on-primary:    light-dark(#ffffff, #16120e);
+  --ui-dark-h:        light-dark(#33302c, #ffffff);
   --ui-secondary:     var(--ui-fg-muted);
-  --ui-accent:        light-dark(#3c4b72, #9fb3df);   /* blu ardesia (numeri, link, focus) */
-  --ui-accent-soft:   light-dark(rgba(170, 200, 238, .5), rgba(120, 150, 210, .35));   /* alone azzurro del focus */
-  --ui-info:          light-dark(#436596, #7f9dc8);
-  --ui-success:       light-dark(#396f52, #64ad86);
-  --ui-warning:       light-dark(#855d22, #c58f3c);
-  --ui-danger:        light-dark(#a64646, #d18787);
+  --ui-accent:        light-dark(#b83d0f, #ff814a);   /* arancio segnale leggibile come testo (numeri, link) */
+  --ui-accent-soft:   light-dark(rgba(232, 84, 30, .28), rgba(255, 109, 51, .32));   /* alone caldo del focus */
+  --ui-info:          light-dark(#2c5268, #7cb0cc);   /* ardesia / petrolio tecnico */
+  --ui-success:       light-dark(#336348, #6eb58c);   /* salvia ossido industriale */
+  --ui-warning:       light-dark(#8a5710, #e3a83b);   /* ambra da quadrante analogico */
+  --ui-danger:        light-dark(#a63324, #e57a6b);   /* rosso ossido emergenza */
   --ui-light:         var(--ui-bg-raised-2);
   --ui-dark:          var(--ui-surface-ink);
   /* varianti piene (bottoni di conferma): testo bianco ≥ 4.5:1 in entrambi i temi */
-  --ui-success-solid:   #396f52;
-  --ui-success-solid-h: #2f5c44;
-  --ui-danger-solid:    #a64646;
-  --ui-danger-solid-h:  #8f3a3a;
+  --ui-success-solid:   #336348;
+  --ui-success-solid-h: #28503a;
+  --ui-danger-solid:    #a63324;
+  --ui-danger-solid-h:  #8c291c;
   --ui-on-solid:        #ffffff;
   /* tinte per badge/alert (fondo, testo) */
-  --ui-info-bg:    light-dark(#dde6f2, #22304a);  --ui-info-fg:    light-dark(#33507e, #a9c1ec);
-  --ui-success-bg: light-dark(#dce9e1, #1f3529);  --ui-success-fg: light-dark(#2f6447, #9ed3b3);
-  --ui-warning-bg: light-dark(#f1e6d2, #3a2f1c);  --ui-warning-fg: light-dark(#84591a, #e2bf86);
-  --ui-danger-bg:  light-dark(#f1dcdc, #3c2324);  --ui-danger-fg:  light-dark(#8e3434, #eba5a5);
-  --ui-neutral-bg: light-dark(#dedde3, #2b2c31);  --ui-neutral-fg: light-dark(#45454b, #c4c4ca);
+  --ui-info-bg:    light-dark(#dce5ea, #1d2b35);  --ui-info-fg:    light-dark(#244457, #9cc8e0);
+  --ui-success-bg: light-dark(#dce6df, #1c2e24);  --ui-success-fg: light-dark(#29543c, #9ad1b0);
+  --ui-warning-bg: light-dark(#efe3cb, #362916);  --ui-warning-fg: light-dark(#784a0b, #eec06e);
+  --ui-danger-bg:  light-dark(#f0dad6, #3a201d);  --ui-danger-fg:  light-dark(#8f291c, #f0a195);
+  --ui-neutral-bg: light-dark(#dfd9d0, #292622);  --ui-neutral-fg: light-dark(#47413a, #c9c2b8);
 
   /* ---------- tipografia (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) ---------- */
   --ui-font:       Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ui-font-mono:  ui-monospace, "SF Mono", Menlo, monospace;
+  --ui-font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ui-text-2xs:   0.6875rem;   /* 11px — etichette maiuscole */
   --ui-text-xs:    0.78125rem;  /* 12.5px */
   --ui-text-sm:    0.875rem;    /* 14px */
@@ -179,16 +190,17 @@
   --ui-track-heading: -.035em;
   --ui-track-label:    .12em;  /* etichette maiuscole */
 
-  /* ---------- forme ---------- */
-  --ui-radius-xs:  8px;
-  --ui-radius-sm:  12px;
-  --ui-radius:     18px;
-  --ui-radius-lg:  30px;   /* card */
+  /* ---------- forme (geometria tesa da strumento meccanico) ---------- */
+  --ui-radius-xs:  4px;
+  --ui-radius-sm:  7px;
+  --ui-radius:     11px;
+  --ui-radius-lg:  20px;   /* card, modal, offcanvas */
   --ui-radius-pill: 999px;
-  --ui-radius-field:    14px;  /* campi, input group, combobox, voci di nav */
-  --ui-radius-field-sm: 11px;
-  --ui-radius-pop:      20px;  /* popup, alert, toast, popover */
-  --ui-radius-panel:    24px;  /* tabelle, liste e zone incassate */
+  --ui-radius-btn:      10px;  /* tasti meccanici, bottoni, segmented, paginazione */
+  --ui-radius-field:    10px;  /* campi, input group, combobox, voci di nav */
+  --ui-radius-field-sm: 8px;
+  --ui-radius-pop:      14px;  /* popup, alert, toast, popover */
+  --ui-radius-panel:    16px;  /* tabelle, liste e zone incassate */
 
   /* ---------- spaziatura (base 4px) ---------- */
   --ui-space-1: 4px;  --ui-space-2: 8px;   --ui-space-3: 12px; --ui-space-4: 16px;
@@ -267,14 +279,14 @@
   --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
   /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */
   --ui-raise-sm-alert: calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(9px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-hi), calc(5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(6px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(11px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo);
-  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .05));
-  --ui-raise-lg: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(24px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * var(--ui-depth)) calc(16px * var(--ui-depth)) calc(30px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .9), rgba(255, 248, 236, .05));
+  --ui-raise-lg: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(24px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(12px * var(--ui-depth)) calc(16px * var(--ui-depth)) calc(30px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
   /* card in allarme: stesso rilievo; metà sale con le altre superfici (--ui-depth), metà per ultima
      (--ui-depth-alert), così il contenuto non affiora mai prima della sua superficie */
-  --ui-raise-lg-alert: calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(24px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(16px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(30px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo-soft), 0 calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(2px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) 0 var(--ui-edge-hi);
+  --ui-raise-lg-alert: calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(24px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(12px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(16px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(30px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo-soft), 0 calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(2px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) 0 var(--ui-edge-hi);
   --ui-inset-sm: inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi);
   --ui-inset:    inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-hi);
-  --ui-inset-lg: inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(10px * var(--ui-depth)) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
+  --ui-inset-lg: inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) light-dark(rgba(122, 112, 96, .38), rgba(0, 0, 0, .50)), inset calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(10px * var(--ui-depth)) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .75), rgba(255, 248, 236, .03));
   /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
   --ui-inset-field:    var(--ui-inset-sm);
@@ -289,10 +301,14 @@
   --ui-m-raise-sem-hi:  calc(-7px * var(--ui-depth)) calc(-7px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-hi), calc(9px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(21px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
   --ui-m-inset-sm:   0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi);
   --ui-m-inset:      0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-hi);
-  --ui-m-lg-lift: calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
-  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(16px * var(--ui-depth)) calc(26px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(5px * var(--ui-depth)) calc(9px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 0 0 calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(10, 10, 20, .18), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-ink-in);
+  --ui-m-lg-lift: calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .48), rgba(0, 0, 0, .72)), 0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 calc(16px * var(--ui-depth)) calc(26px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .48), rgba(0, 0, 0, .72)), 0 calc(5px * var(--ui-depth)) calc(9px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 0 0 calc(-8px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .48), rgba(0, 0, 0, .72)), 0 0 0 light-dark(rgba(24, 20, 16, .18), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-ink-in);
+  /* primario arancio segnale: stessi quattro posti di --ui-shadow-ink */
+  --ui-shadow-primary: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 58%, transparent), 0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) light-dark(rgba(120, 36, 8, .20), rgba(0, 0, 0, .45)), inset 0 0 0 rgba(0, 0, 0, .35);
+  --ui-shadow-primary-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 calc(16px * var(--ui-depth)) calc(26px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 68%, transparent), 0 calc(5px * var(--ui-depth)) calc(9px * var(--ui-depth)) light-dark(rgba(120, 36, 8, .22), rgba(0, 0, 0, .50)), inset 0 0 0 rgba(0, 0, 0, .35);
+  --ui-shadow-primary-press: inset 0 0 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 0 0 calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 58%, transparent), 0 0 0 light-dark(rgba(120, 36, 8, .20), rgba(0, 0, 0, .45)), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) rgba(0, 0, 0, .35);
 }
 
 /* Densità compatta per le schermate di lavoro (liste, tabelle, form lunghi):

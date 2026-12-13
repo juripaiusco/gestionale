@@ -9,6 +9,7 @@
   font-family: var(--ui-font);
   font-size: var(--ui-text-base);
   line-height: 1.6;
+  caret-color: var(--ui-signal);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,10 +58,12 @@
   letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle); white-space: nowrap;
 }
 .ui-num { font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-.ui-mono { font-family: var(--ui-font-mono); font-size: .92em; letter-spacing: 0; }
+/* decimali / frazioni attenuate nei numeri grandi (es. 1.894<span class="ui-num-dec">,00</span>) */
+.ui-num-dec { color: color-mix(in srgb, currentColor 42%, transparent); font-weight: 300; }
+.ui-mono { font-family: var(--ui-font-mono); font-size: .88em; letter-spacing: -.01em; }
 .ui-kbd {
   display: inline-flex; align-items: center; min-width: 22px; height: 22px; padding: 0 6px; justify-content: center;
-  font: 600 11px/1 var(--ui-font-mono); color: var(--ui-fg-muted); border-radius: 7px;
+  font: 600 11px/1 var(--ui-font-mono); color: var(--ui-fg-muted); border-radius: var(--ui-radius-xs);
   background: var(--ui-bg); box-shadow: var(--ui-raise-xs);
 }
 .ui-link { color: var(--ui-fg); font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }

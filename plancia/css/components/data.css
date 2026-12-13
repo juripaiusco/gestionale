@@ -49,6 +49,11 @@
 .ui-kpi { display: flex; flex-direction: column; gap: 10px; }
 .ui-kpi-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--ui-fg-muted); }
 .ui-kpi-delta.is-up { color: var(--ui-success); } .ui-kpi-delta.is-down { color: var(--ui-danger); }
+/* scala graduata discreta sotto un KPI (righello analogico) */
+.ui-kpi-scale {
+  height: 14px; width: 100%; border-top: 1px solid var(--ui-line);
+  background: repeating-linear-gradient(90deg, var(--ui-line-strong) 0 1px, transparent 1px 8px);
+}
 
 /* ---------- quadrante (6 min): anelli concentrici in CSS ---------- */
 .ui-dial { --size: 320px; position: relative; width: min(var(--size), 100%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
@@ -56,7 +61,13 @@
   content: ""; position: absolute; border-radius: 50%; inset: 0;
 }
 .ui-dial::before { box-shadow: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(22px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(26px * var(--ui-depth)) var(--ui-lo); }
-.ui-dial::after  { inset: 9%; box-shadow: var(--ui-inset); }
+/* anello interno con corona graduata analogica (60 tacche, visibile con --ui-ink) */
+.ui-dial::after {
+  inset: 9%; box-shadow: var(--ui-inset);
+  background:
+    radial-gradient(circle, var(--ui-bg) 0 65%, transparent 66%),
+    repeating-conic-gradient(from -1deg, color-mix(in srgb, var(--ui-line-strong) calc(var(--ui-ink) * 100%), transparent) 0 1.4deg, transparent 1.4deg 6deg);
+}
 .ui-dial > i:nth-of-type(1) { inset: 18%; box-shadow: calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo); }
 .ui-dial > i:nth-of-type(2) { inset: 27%; box-shadow: var(--ui-inset); }
 .ui-dial.is-alive > i { animation: ui-dial-breathe 6s ease-in-out infinite; }
@@ -82,7 +93,7 @@
 .ui-timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--ui-line-strong); }
 .ui-timeline > li { position: relative; padding: 0 0 22px 34px; }
 .ui-timeline > li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ui-bg); box-shadow: var(--ui-raise-xs); }
-.ui-timeline > li.is-active::before { background: var(--ui-surface-ink); box-shadow: 0 0 0 4px var(--ui-accent-soft); }
+.ui-timeline > li.is-active::before { background: var(--ui-signal); box-shadow: 0 0 0 4px var(--ui-accent-soft); }
 .ui-timeline time { display: block; font-size: 12px; color: var(--ui-fg-subtle); margin-bottom: 2px; }
 
 /* ---------- accordion: <details>/<summary> nativi ----------
@@ -116,11 +127,13 @@
 .ui-bars.has-baseline::before { content: ""; position: absolute; left: -16px; right: -16px; top: 0; border-top: 1.5px dashed var(--ui-line-strong); }
 .ui-bar {
   /* su spazi stretti le barre si assottigliano invece di far scorrere (lo scroll tagliava ombre e linea di base) */
-  width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-pill); flex: 0 1 auto; min-width: 6px;
+  width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-xs); flex: 0 1 auto; min-width: 6px;
   background: linear-gradient(90deg, var(--ui-bg-raised), var(--ui-bg)); box-shadow: calc(-3px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-hi), calc(4px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-hi);
   transition: height 1.2s var(--ui-ease);
 }
 .ui-bar.is-track { background: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
+.ui-bar.is-signal { background: var(--ui-signal); box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) color-mix(in srgb, var(--ui-signal) 36%, transparent); }
+.ui-bar.is-hatch { background-image: var(--ui-hatch-signal); background-color: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
 .ui-bars-top { align-items: flex-start; }
 
 /* ---------- tessere (card Monitors) ---------- */
@@ -150,6 +163,21 @@
 :where([data-ui-asleep], .ui-wake-in).ui-avatar {
   color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
 }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bar.is-signal,
+:where([data-ui-asleep], .ui-wake-in).ui-bars .ui-bar.is-signal {
+  background: color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bar.is-hatch,
+:where([data-ui-asleep], .ui-wake-in).ui-bars .ui-bar.is-hatch {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 34%), transparent) 4px 5.5px);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline > li.is-active::before,
+:where([data-ui-asleep], .ui-wake-in).ui-timeline > li.is-active::before {
+  background: color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 100%), var(--ui-bg));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent-soft) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-kpi-scale,
+:where([data-ui-asleep], .ui-wake-in).ui-kpi .ui-kpi-scale { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar img,
 :where([data-ui-asleep], .ui-wake-in).ui-avatar img,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bars.has-baseline::before,

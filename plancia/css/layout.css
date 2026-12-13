@@ -42,7 +42,9 @@
 .ui-center  { display: grid; place-items: center; }
 
 /* ---------- testata di sezione: linea + etichette ai lati ---------- */
-.ui-sec-head { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ui-line); padding-top: 17.5px; }
+.ui-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--ui-line); padding-top: 17.5px; }
+/* indice tecnico in monospazio (es. "01", "SYS-02") nella testata di sezione */
+.ui-sec-index { font-family: var(--ui-font-mono); font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: .06em; color: var(--ui-fg-subtle); }
 .ui-section { padding-block: var(--ui-space-9); }
 .ui-section-sm { padding-block: var(--ui-space-7); }
 

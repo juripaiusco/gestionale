@@ -6,14 +6,24 @@
 .ui-sunken { background: var(--ui-bg); box-shadow: var(--ui-inset); }
 .ui-sunken-lg { background: var(--ui-bg); box-shadow: var(--ui-inset-lg); }
 
-/* pallino incassato (status, indice statistiche, bottone soft) */
+/* pallino incassato / spia di plancia (status, indice statistiche, bottone soft) */
 .ui-dish {
-  display: inline-grid; place-items: center; flex: none; width: 14px; height: 14px; border-radius: 50%;
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 14px; height: 14px; border-radius: 50%;
   background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
   font-size: 10px; font-weight: 600; color: var(--ui-fg-subtle);
 }
 .ui-dish-md { width: 23px; height: 23px; }
 .ui-dish-lg { width: 32px; height: 32px; font-size: 11px; }
+/* spia fisica accesa dentro l'incasso: is-signal | is-success | is-warning | is-danger | is-info */
+.ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info)::before {
+  content: ""; width: 46%; height: 46%; border-radius: 50%; background: var(--_lamp, var(--ui-signal));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--_lamp, var(--ui-signal)) 22%, transparent);
+}
+.ui-dish.is-signal  { --_lamp: var(--ui-signal); }
+.ui-dish.is-success { --_lamp: var(--ui-success); }
+.ui-dish.is-warning { --_lamp: var(--ui-warning); }
+.ui-dish.is-danger  { --_lamp: var(--ui-danger); }
+.ui-dish.is-info    { --_lamp: var(--ui-info); }
 /* sfera in rilievo, lucida (pomello, pallina anomalia) */
 .ui-orb {
   display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%;
@@ -33,7 +43,10 @@
    Quando diventa allarme la card si solleva dal piano (stessa lista a distanza zero).
    Chi ha un rilievo esterno sta sopra le vicine: la sua ombra si posa sulle card piatte
    come sul piano, invece di essere tagliata da quelle che seguono nel DOM. */
-.ui-card.is-alert { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-raise-lg-alert); }
+.ui-card.is-alert {
+  z-index: 1; transition-delay: 0s;
+  box-shadow: var(--ui-raise-lg-alert), inset 0 0 0 1px color-mix(in srgb, var(--ui-signal) 28%, transparent);
+}
 .ui-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .ui-card-body { flex: 1; padding-top: 20px; }
 .ui-card-art  { flex: 1; display: grid; place-items: center; min-height: 180px; padding: 20px 0; }
@@ -47,7 +60,9 @@
 /* cliccabili: all'hover salgono di mezzo rilievo, senza spostarsi; quelle in allarme restano al massimo */
 a.ui-card, .ui-card.is-hoverable { transition-duration: var(--ui-dur), 0s; transition-delay: 0s, var(--ui-dur); }
 a.ui-card:hover, .ui-card.is-hoverable:hover { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-m-lg-lift); }
-a.ui-card.is-alert:hover, .ui-card.is-hoverable.is-alert:hover { box-shadow: var(--ui-raise-lg-alert); }
+a.ui-card.is-alert:hover, .ui-card.is-hoverable.is-alert:hover {
+  box-shadow: var(--ui-raise-lg-alert), inset 0 0 0 1px color-mix(in srgb, var(--ui-signal) 38%, transparent);
+}
 
 /* ---------- pannello pillola incassato (barra loghi, call-to-action) ---------- */
 .ui-pill-panel {
@@ -83,8 +98,14 @@ a.ui-list-item:hover, .ui-list-item.is-action:hover { color: var(--ui-fg); backg
 .ui-water.is-on { opacity: 1; }
 .ui-pill-panel > canvas.ui-water { filter: blur(2.2px); }
 
-/* Accensione e spegnimento: fili piatti (.ui-card-outline, bordo superiore .ui-list, righe che
-   ospitano un controllo) compaiono con --ui-ink */
+/* Accensione e spegnimento: fili piatti (.ui-card-outline, bordo segnale .is-alert, spie .ui-dish,
+   bordo superiore .ui-list, righe che ospitano un controllo) compaiono con --ui-ink */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dish::before,
+:where([data-ui-asleep], .ui-wake-in).ui-dish::before { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-card.is-alert,
+:where([data-ui-asleep], .ui-wake-in).ui-card.is-alert {
+  box-shadow: var(--ui-raise-lg-alert), inset 0 0 0 1px color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 28%), transparent);
+}
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-card-outline,
 :where([data-ui-asleep], .ui-wake-in).ui-card-outline {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);

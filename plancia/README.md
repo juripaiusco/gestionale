@@ -2,7 +2,7 @@
 
 Versione **0.4.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
-Libreria di componenti in stile da plancia di comando (retrofuturismo anni 70-80): superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 
@@ -41,7 +41,7 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 ## Uso
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plancia/css/plancia.css">
 
 <body class="ui-root">
@@ -288,10 +288,10 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 ## Regole di stile
 
 - Profondità con luce e ombra, non con bordi. Le superfici sono **piatte**: card e contenitori di sezione senza ombra né bordo, separati dallo spazio. Il **rilievo esterno** segnala ciò che chiede attenzione (`.ui-card.is-alert`, `<UiCard alert>`) e le azioni; l'**incasso** va a campi, tracce e contenitori di dati.
-- Niente sfumature su barre e tracce: tinta unita.
-- Un solo elemento scuro per area: il bottone primario. Checkbox spuntate e passi completati restano incassati, con il segno scuro.
-- Colori semantici nel testo o in tinte chiare, mai pieni salvo conferme distruttive (`.is-solid`).
-- Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
+- Niente sfumature su barre e tracce: tinta unita, con tratteggio diagonale tecnico (`.ui-progress-hatch`) e tacche analogiche (`.ui-progress-ticks`, `.ui-range-ticks`, `.ui-kpi-scale`) per residui e misure.
+- Un'azione principale per area: il bottone primario in arancio segnale (`.ui-btn-primary`, variante grafite `.ui-btn-dark`). Checkbox spuntate e passi completati restano incassati, con il segno scuro.
+- Colori semantici nel testo, in spie incassate (`.ui-dish.is-signal/-success/-warning/-danger/-info`) o in tinte chiare, mai pieni salvo il primario e le conferme distruttive (`.is-solid`).
+- Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
 - Accensione, spegnimento e accensione allo scroll seguono le regole di [Movimento: accensione e spegnimento](#movimento-accensione-e-spegnimento).

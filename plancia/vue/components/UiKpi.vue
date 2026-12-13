@@ -10,6 +10,7 @@ defineProps({
     suffix: { type: String, default: '' },
     delta: { type: String, default: null },
     trend: { type: String, default: null },
+    scale: { type: Boolean, default: false },
 });
 </script>
 
@@ -18,5 +19,6 @@ defineProps({
         <span class="ui-label">{{ label }}</span>
         <span class="ui-stat-value ui-stat-value-sm">{{ prefix }}<UiCountUp :value="value" :decimals="decimals" /><small v-if="suffix">{{ suffix }}</small></span>
         <span v-if="delta" class="ui-kpi-delta" :class="trend && `is-${trend}`">{{ trend === 'up' ? '↑' : trend === 'down' ? '↓' : '' }} {{ delta }}</span>
+        <div v-if="scale" class="ui-kpi-scale" aria-hidden="true" />
     </div>
 </template>

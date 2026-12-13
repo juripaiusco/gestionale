@@ -1,14 +1,15 @@
 /* ==========================================================================
    Bottoni
-   .ui-btn + variante: -primary (inchiostro) · -soft (rilievo chiaro) ·
-   -ghost · -outline · -link · -success · -danger · -warning · -info
+   .ui-btn + variante: -primary (arancio segnale) · -dark (grafite) ·
+   -soft (rilievo chiaro) · -ghost · -outline · -link ·
+   -success · -danger · -warning · -info
    Taglie: -sm · -lg · -block · -icon (circolare)
    ========================================================================== */
 .ui-btn {
   --b-h: var(--ui-control-h);
   --_btn-fg: var(--ui-fg-2);
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  height: var(--b-h); padding: 0 22px; border-radius: var(--ui-radius-pill);
+  height: var(--b-h); padding: 0 20px; border-radius: var(--ui-radius-btn);
   font: 500 var(--ui-text-sm)/1 var(--ui-font); white-space: nowrap; user-select: none; color: var(--_btn-fg);
   border: 0; cursor: pointer; text-decoration: none;
   transition: box-shadow var(--ui-dur) var(--ui-ease), --ui-g-top var(--ui-dur) var(--ui-ease), --ui-g-bot var(--ui-dur) var(--ui-ease), background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur);
@@ -25,10 +26,15 @@
 .ui-btn-lg { --b-h: var(--ui-control-h-lg); padding: 0 26px; font-size: 14.5px; }
 .ui-btn-block { display: flex; width: 100%; }
 
-/* primario: pillola nera (Book a demo) */
-.ui-btn-primary, .ui-btn-dark { --_btn-fg: var(--ui-fg-on-ink); background: var(--ui-surface-ink); box-shadow: var(--ui-shadow-ink); }
-.ui-btn-primary:hover, .ui-btn-dark:hover { background: var(--ui-primary-h); box-shadow: var(--ui-shadow-ink-hi); }
-.ui-btn-primary:active, .ui-btn-dark:active { box-shadow: var(--ui-shadow-ink-press); }
+/* primario: arancio segnale EVA (una sola azione principale per area) */
+.ui-btn-primary { --_btn-fg: var(--ui-on-primary); background: var(--ui-primary); box-shadow: var(--ui-shadow-primary); font-weight: 600; }
+.ui-btn-primary:hover { background: var(--ui-primary-h); box-shadow: var(--ui-shadow-primary-hi); }
+.ui-btn-primary:active { box-shadow: var(--ui-shadow-primary-press); }
+
+/* dark: grafite opaco (azioni secondarie ad alto contrasto) */
+.ui-btn-dark { --_btn-fg: var(--ui-fg-on-ink); background: var(--ui-surface-ink); box-shadow: var(--ui-shadow-ink); }
+.ui-btn-dark:hover { background: var(--ui-dark-h); box-shadow: var(--ui-shadow-ink-hi); }
+.ui-btn-dark:active { box-shadow: var(--ui-shadow-ink-press); }
 
 /* soft: rilievo chiaro (Drop a test null) */
 .ui-btn-soft, .ui-btn-secondary, .ui-btn-light {
@@ -89,7 +95,8 @@
   border: 2px solid currentColor; border-color: var(--ui-fg-subtle) transparent var(--ui-fg-subtle) transparent;
   animation: ui-spin .8s linear infinite;
 }
-.ui-btn-primary.is-loading::after, .ui-btn-dark.is-loading::after { border-color: var(--ui-fg-on-ink) transparent var(--ui-fg-on-ink) transparent; }
+.ui-btn-primary.is-loading::after { border-color: var(--ui-on-primary) transparent var(--ui-on-primary) transparent; }
+.ui-btn-dark.is-loading::after { border-color: var(--ui-fg-on-ink) transparent var(--ui-fg-on-ink) transparent; }
 .ui-btn.is-solid.is-loading::after { border-color: var(--ui-on-solid) transparent var(--ui-on-solid) transparent; }
 
 /* gruppo di bottoni */
@@ -116,16 +123,25 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn.is-loading::after,
 :where([data-ui-asleep], .ui-wake-in).ui-btn.is-loading::after { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-primary,
-:where([data-ui-asleep], .ui-wake-in).ui-btn-primary,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-primary {
+  background: color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 100%), var(--ui-bg));
+  /* stessi quattro posti di --ui-shadow-primary, poi luce e ombra calda in coda: verso hover e
+     active la lista più corta si completa da sola e l'ombra interpola invece di scattare */
+  box-shadow:
+    inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)) calc(var(--ui-ink) * 100%), transparent),
+    0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 58%), transparent),
+    0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(120, 36, 8, .20), rgba(0, 0, 0, .45)) calc(var(--ui-ink) * 100%), transparent),
+    inset 0 0 0 rgba(0, 0, 0, .35),
+    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
+    calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
+}
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-dark,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-dark {
   background: color-mix(in srgb, var(--ui-surface-ink) calc(var(--ui-ink) * 100%), var(--ui-bg));
-  /* stessi quattro posti di --ui-shadow-ink, poi luce e ombra perla in coda: verso hover e
-     active la lista più corta si completa da sola e l'ombra interpola invece di scattare */
   box-shadow:
-    inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 255, 255, .16), transparent) calc(var(--ui-ink) * 100%), transparent),
-    0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)) calc(var(--ui-ink) * 100%), transparent),
-    0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(10, 10, 20, .18), transparent) calc(var(--ui-ink) * 100%), transparent),
+    inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 253, 248, .18), transparent) calc(var(--ui-ink) * 100%), transparent),
+    0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(24, 20, 16, .48), rgba(0, 0, 0, .72)) calc(var(--ui-ink) * 100%), transparent),
+    0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(24, 20, 16, .18), transparent) calc(var(--ui-ink) * 100%), transparent),
     inset 0 0 0 var(--ui-ink-in),
     calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
     calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
