@@ -17,10 +17,13 @@
 @property --ui-g-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
 @property --ui-g-bot { syntax: "<color>"; inherits: false; initial-value: transparent; }
 
-/* Risveglio: all'apertura le superfici (card, incassi, rilievi, kpi, tabelle…) sono
-   invisibili, del colore della pagina (--ui-ink 0 → opacità 0); prima compaiono a filo,
-   poi gli incassi affondano e i rilievi salgono, e per ultime le card in allarme si
-   staccano dal piano, così l'occhio finisce sul dato che chiede attenzione.
+/* Risveglio: la superficie si rivela passando da piatta a rilievo o incasso. All'apertura
+   le superfici (card, incassi, rilievi, kpi, tabelle…) sono a filo: il loro fondo è
+   --ui-bg, quindi del colore della pagina, e il contenuto è spento (--ui-ink 0). Poi
+   affiorano: gli incassi affondano e i rilievi salgono (la forma guida), e il contenuto,
+   impresso sulla superficie, affiora subito dietro con la stessa curva. Per ultime le
+   card in allarme si staccano dal piano, così l'occhio finisce sul dato che chiede
+   attenzione. Fondo e ombre non sfumano mai: cresce solo la geometria.
    Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
    colore) per --ui-depth: a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
    usano --ui-depth-alert. Animazione CSS su :root all'apertura del documento;
@@ -28,26 +31,35 @@
    Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
    :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
    Allo scroll: ciò che al risveglio è sotto lo schermo resta invisibile e piatto
-   (data-ui-asleep) e si risveglia da solo (.ui-wake-in: compare, poi sale) la prima
-   volta che entra a schermo. */
+   (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando è entrato di un quinto
+   di schermo. */
 @property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }
 @keyframes ui-ink        { from { --ui-ink: 0; } }
 @keyframes ui-wake       { from { --ui-depth: 0; } }
 @keyframes ui-wake-alert { from { --ui-depth-alert: 0; } }
-:root { animation: ui-ink .3s cubic-bezier(.2, .7, .2, 1) .15s backwards, ui-wake .45s cubic-bezier(.2, .7, .2, 1) .4s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .85s backwards; }
+:root {
+  --ui-reveal-ease: cubic-bezier(.3, .1, .2, 1);   /* partenza morbida, lunga posa: la forma si vede affiorare */
+  animation: ui-wake .6s var(--ui-reveal-ease) .15s backwards, ui-ink .45s var(--ui-reveal-ease) .3s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .7s backwards;
+}
 :root[data-ui-wake="off"] { animation: none; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 :root.ui-asleep { animation: ui-sleep .18s cubic-bezier(.4, 0, 1, 1) forwards; }
 [data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; }
-.ui-wake-in { animation: ui-ink .3s cubic-bezier(.2, .7, .2, 1) backwards, ui-wake .45s cubic-bezier(.2, .7, .2, 1) .25s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .55s backwards; }
-/* chi compare: stessa lista di WAKE_SCROLL in js/plancia.js e vue/components/useMotion.js
-   (se cambi una, cambia le altre). A opacità 0 si vede la pagina dietro: colore dello
-   sfondo. A 1 nessun contesto di sovrapposizione. Gli annidati restano a 1, altrimenti
-   l'opacità si moltiplicherebbe e comparirebbero dopo il contenitore. */
-:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel):not([data-ui-reveal]) { opacity: var(--ui-ink); }
-:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel):not([data-ui-reveal]) { opacity: 1; }
+/* allo scroll la forma guida: affiora in 0,7 s, il contenuto la segue a 0,15 s, l'alert si stacca per ultimo */
+.ui-wake-in { animation: ui-wake .7s var(--ui-reveal-ease) backwards, ui-ink .5s var(--ui-reveal-ease) .15s backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
+/* contenuto delle superfici: stessa lista di WAKE_SCROLL in js/plancia.js e
+   vue/components/useMotion.js (se cambi una, cambia le altre). L'opacità tocca solo i
+   figli, mai la superficie: fondo e ombre restano a colore pieno. Vale solo mentre il
+   risveglio gira (:root senza .ui-woke, messa da plancia.js / useMotion.js a risveglio
+   finito; data-ui-asleep; .ui-wake-in), così a riposo i figli tengono le loro opacità.
+   Le superfici annidate tengono il contenuto a 1: affiora col contenitore esterno,
+   altrimenti l'opacità si moltiplicherebbe. */
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented):not([data-ui-reveal]) > *,
+[data-ui-asleep] > *, .ui-wake-in > * { opacity: var(--ui-ink); }
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *,
+[data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
 
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }
@@ -84,19 +96,7 @@
   --ui-lo-in:         light-dark(rgba(150, 150, 170, .38), rgba(0, 0, 0, .45));           /* ombra degli incassi */
   --ui-edge-hi:       light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .05));      /* filo di luce sul bordo dei fogli */
 
-  --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo);
-  --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
-  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .05));
-  --ui-raise-lg: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(24px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * var(--ui-depth)) calc(16px * var(--ui-depth)) calc(30px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
-  /* card in allarme: stesso rilievo, ma con la sua profondità (sale per ultima al risveglio) */
-  --ui-raise-lg-alert: calc(-10px * var(--ui-depth-alert)) calc(-10px * var(--ui-depth-alert)) calc(24px * var(--ui-depth-alert)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * var(--ui-depth-alert)) calc(16px * var(--ui-depth-alert)) calc(30px * var(--ui-depth-alert)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth-alert)) calc(2px * var(--ui-depth-alert)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth-alert)) calc(1px * var(--ui-depth-alert)) 0 var(--ui-edge-hi);
-  --ui-inset-sm: inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi);
-  --ui-inset:    inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-hi);
-  --ui-inset-lg: inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(10px * var(--ui-depth)) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
-  /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
-     focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
-  --ui-inset-field:    var(--ui-inset-sm);
-  --ui-inset-field-sm: inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-lo), inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-hi);
+  /* ombre in rilievo e in incasso, liste sale/affonda con profondità: blocco più sotto */
   /* ---------- liste "in movimento": sale / affonda ----------
      Quattro posti fissi [esterna luce, esterna ombra, interna ombra, interna luce].
      I posti inutili stanno a distanza zero col colore pieno: tra due liste cambia
@@ -104,24 +104,11 @@
      passando dal piano, invece di comparire in dissolvenza o scattare
      (esterna ↔ inset non si interpola). Da usare su tutto ciò che cambia stato. */
   --ui-m-flat:       0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-raise-xxs:  calc(-1px * var(--ui-depth)) calc(-1px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-hi), calc(1.5px * var(--ui-depth)) calc(2px * var(--ui-depth)) calc(4px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-raise-xs:   calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-raise-sm:   calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-raise-soft:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--ui-depth)) 0 var(--ui-hi);
-  --ui-m-raise-soft-hi: calc(-8px * var(--ui-depth)) calc(-8px * var(--ui-depth)) calc(18px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(13px * var(--ui-depth)) calc(24px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--ui-depth)) 0 var(--ui-hi);
-  --ui-m-raise-sem:     calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * var(--ui-depth)) var(--ui-hi), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-raise-sem-hi:  calc(-7px * var(--ui-depth)) calc(-7px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-hi), calc(9px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(21px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
-  --ui-m-inset-sm:   0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi);
-  --ui-m-inset:      0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-hi);
   /* rilievo delle card in allarme: stessa struttura di --ui-raise-lg, a zero e a mezza altezza (hover) */
   --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(rgba(150, 150, 170, .12), transparent), inset 0 0 0 var(--ui-edge-hi);
-  --ui-m-lg-lift: calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
 
   /* inchiostro: quattro posti [filo di luce, ombra lunga, ombra corta, incasso]; premuto affonda come gli altri */
   --ui-ink-in: light-dark(rgba(0, 0, 0, .55), rgba(0, 0, 0, .35));
-  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(16px * var(--ui-depth)) calc(26px * var(--ui-depth)) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(5px * var(--ui-depth)) calc(9px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 0 0 calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(10, 10, 20, .18), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-ink-in);
   --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));
 
   /* ---------- sfere e pomelli (switch, range, tessere, orb) ---------- */
@@ -233,6 +220,47 @@
   --ui-dur-fast:  .18s;
   --ui-dur:       .35s;
   --ui-dur-slow:  .9s;
+
+}
+
+/* Ombre che dipendono dalla profondità: ricalcolate anche sugli elementi che si
+   risvegliano allo scroll ([data-ui-asleep], .ui-wake-in), che hanno la loro
+   --ui-depth. Su :root soltanto, var(--ui-depth) si risolverebbe una volta sola
+   lassù e gli elementi erediterebbero l'ombra già piena.
+   Spostamento × profondità, sfocatura × sqrt(profondità): all'inizio del risveglio
+   l'ombra è già morbida e la superficie affiora, invece di disegnare un filo come
+   un bordo (tutto il colore dell'ombra in un pixel). A profondità 1 nulla cambia. */
+:root, [data-ui-asleep], .ui-wake-in {
+  --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * sqrt(var(--ui-depth))) var(--ui-lo);
+  --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * sqrt(var(--ui-depth))) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * sqrt(var(--ui-depth))) var(--ui-lo);
+  /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */
+  --ui-raise-sm-alert: calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(9px * sqrt(((var(--ui-depth) + var(--ui-depth-alert)) / 2))) var(--ui-hi), calc(5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(6px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(11px * sqrt(((var(--ui-depth) + var(--ui-depth-alert)) / 2))) var(--ui-lo);
+  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * sqrt(var(--ui-depth))) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * sqrt(var(--ui-depth))) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * sqrt(var(--ui-depth))) light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .05));
+  --ui-raise-lg: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(24px * sqrt(var(--ui-depth))) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * var(--ui-depth)) calc(16px * var(--ui-depth)) calc(30px * sqrt(var(--ui-depth))) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * sqrt(var(--ui-depth))) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  /* card in allarme: stesso rilievo; metà sale con le altre superfici (--ui-depth), metà per ultima
+     (--ui-depth-alert), così il contenuto non affiora mai prima della sua superficie */
+  --ui-raise-lg-alert: calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-10px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(24px * sqrt(((var(--ui-depth) + var(--ui-depth-alert)) / 2))) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(12px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(16px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(30px * sqrt(((var(--ui-depth) + var(--ui-depth-alert)) / 2))) var(--ui-lo-soft), 0 calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(2px * sqrt(((var(--ui-depth) + var(--ui-depth-alert)) / 2))) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) 0 var(--ui-edge-hi);
+  --ui-inset-sm: inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-hi);
+  --ui-inset:    inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * sqrt(var(--ui-depth))) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * sqrt(var(--ui-depth))) var(--ui-hi);
+  --ui-inset-lg: inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * sqrt(var(--ui-depth))) light-dark(rgba(150, 150, 170, .36), rgba(0, 0, 0, .45)), inset calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(10px * sqrt(var(--ui-depth))) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .03));
+  /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
+     focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
+  --ui-inset-field:    var(--ui-inset-sm);
+  --ui-inset-field-sm: inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * sqrt(var(--ui-depth))) var(--ui-lo), inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * sqrt(var(--ui-depth))) var(--ui-hi);
+  /* liste "in movimento" con profondità (quattro posti, vedi --ui-m-flat) */
+  --ui-m-raise-xxs:  calc(-1px * var(--ui-depth)) calc(-1px * var(--ui-depth)) calc(3px * sqrt(var(--ui-depth))) var(--ui-hi), calc(1.5px * var(--ui-depth)) calc(2px * var(--ui-depth)) calc(4px * sqrt(var(--ui-depth))) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-xs:   calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * sqrt(var(--ui-depth))) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-sm:   calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * sqrt(var(--ui-depth))) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * sqrt(var(--ui-depth))) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-soft:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * sqrt(var(--ui-depth))) var(--ui-hi), calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * sqrt(var(--ui-depth))) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--ui-depth)) 0 var(--ui-hi);
+  --ui-m-raise-soft-hi: calc(-8px * var(--ui-depth)) calc(-8px * var(--ui-depth)) calc(18px * sqrt(var(--ui-depth))) var(--ui-hi), calc(10px * var(--ui-depth)) calc(13px * var(--ui-depth)) calc(24px * sqrt(var(--ui-depth))) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--ui-depth)) 0 var(--ui-hi);
+  --ui-m-raise-sem:     calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * sqrt(var(--ui-depth))) var(--ui-hi), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * sqrt(var(--ui-depth))) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-raise-sem-hi:  calc(-7px * var(--ui-depth)) calc(-7px * var(--ui-depth)) calc(16px * sqrt(var(--ui-depth))) var(--ui-hi), calc(9px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(21px * sqrt(var(--ui-depth))) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
+  --ui-m-inset-sm:   0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-lo), inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * sqrt(var(--ui-depth))) var(--ui-hi);
+  --ui-m-inset:      0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(3.5px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(8px * sqrt(var(--ui-depth))) var(--ui-lo-in), inset calc(-3.5px * var(--ui-depth)) calc(-3.5px * var(--ui-depth)) calc(7px * sqrt(var(--ui-depth))) var(--ui-hi);
+  --ui-m-lg-lift: calc(-5px * var(--ui-depth)) calc(-5px * var(--ui-depth)) calc(12px * sqrt(var(--ui-depth))) light-dark(rgba(255, 255, 255, .6), rgba(255, 255, 255, .03)), calc(6px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(16px * sqrt(var(--ui-depth))) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * sqrt(var(--ui-depth))) light-dark(rgba(150, 150, 170, .12), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(12px * var(--ui-depth)) calc(20px * sqrt(var(--ui-depth))) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(3px * var(--ui-depth)) calc(6px * sqrt(var(--ui-depth))) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 calc(16px * var(--ui-depth)) calc(26px * sqrt(var(--ui-depth))) calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 calc(5px * var(--ui-depth)) calc(9px * sqrt(var(--ui-depth))) light-dark(rgba(10, 10, 20, .18), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .16), transparent), 0 0 0 calc(-8px * var(--ui-depth)) light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(10, 10, 20, .18), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * sqrt(var(--ui-depth))) var(--ui-ink-in);
 }
 
 /* Densità compatta per le schermate di lavoro (liste, tabelle, form lunghi):

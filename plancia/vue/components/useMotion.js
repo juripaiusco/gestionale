@@ -155,7 +155,7 @@ export async function leaveEl(el, axis = 'y') {
  */
 export const WAKE_LINE = 0.2;
 export const WAKE_MARGIN = `0px 0px -${WAKE_LINE * 100}% 0px`;
-const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
+const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented';
 let wakeRun = null;
 let scrollObserver = null;
 
@@ -166,14 +166,17 @@ export function watchWake() {
     const root = document.documentElement;
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
     if (!run) {
+        root.classList.add('ui-woke'); // niente risveglio: contenuto libero
         return;
     }
+    root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
     wakeRun = run;
     // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
     const done = () => {
         if (wakeRun === run) {
             root.classList.remove('ui-waking');
+            root.classList.add('ui-woke');
         }
     };
     run.finished.then(done, done);
@@ -198,14 +201,18 @@ function wakeRest() {
     }
     document.querySelectorAll('[data-ui-asleep]').forEach((el) => {
         scrollObserver?.unobserve(el);
+        fullObserver?.unobserve(el);
         wakeIn(el);
     });
     window.removeEventListener('scroll', wakeRest);
 }
 
 /** Sotto la linea di risveglio all'apertura → invisibile e piatto finché non la supera (una volta sola). */
+let fullObserver = null;
+
 export function holdBelow() {
     scrollObserver?.disconnect();
+    fullObserver?.disconnect();
     if (typeof document === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
         return;
     }
@@ -214,23 +221,31 @@ export function holdBelow() {
     if (document.documentElement.scrollHeight <= h) {
         return; // la pagina non scorre: niente da aspettare
     }
-    scrollObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
+    // si risveglia quando supera la linea, oppure quando è interamente a schermo
+    // (un elemento basso in fondo allo schermo può non arrivare mai alla linea)
+    const onSeen = (full) => (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting || (full && entry.intersectionRatio < 0.99) || !entry.target.hasAttribute('data-ui-asleep')) {
             return;
         }
         scrollObserver.unobserve(entry.target);
+        fullObserver.unobserve(entry.target);
         wakeIn(entry.target);
         if (!document.querySelector('[data-ui-asleep]')) {
             window.removeEventListener('scroll', wakeRest);
         }
-    }), { rootMargin: WAKE_MARGIN });
+    });
+    scrollObserver = new IntersectionObserver(onSeen(false), { rootMargin: WAKE_MARGIN });
+    fullObserver = new IntersectionObserver(onSeen(true), { threshold: 0.99 });
     let held = 0;
     document.querySelectorAll(WAKE_SCROLL).forEach((el) => {
-        if (el.parentElement?.closest('[data-ui-asleep]') || el.getBoundingClientRect().top < h * (1 - WAKE_LINE)) {
+        const r = el.getBoundingClientRect();
+        // basta il contenitore più esterno; già sopra la linea o tutto a schermo: niente attesa
+        if (el.parentElement?.closest('[data-ui-asleep]') || r.top < h * (1 - WAKE_LINE) || r.bottom <= h) {
             return;
         }
         el.setAttribute('data-ui-asleep', '');
         scrollObserver.observe(el);
+        fullObserver.observe(el);
         held++;
     });
     if (held) {

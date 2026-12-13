@@ -723,16 +723,17 @@
      invisibile e piatto e si risveglia (compare, poi sale) quando è entrato di un quinto di schermo.
      WAKE_SCROLL è ripetuta in tokens.css (regola dell'opacità): se cambi una, cambia le altre.
      Gemello di vue/components/useMotion.js. */
-  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
+  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented';
   let wakeRun = null, scrollIO = null;
   function watchWake() {
     const root = document.documentElement;
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
-    if (!run) return;
+    if (!run) { root.classList.add('ui-woke'); return; } // niente risveglio: contenuto libero
+    root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
     wakeRun = run;
     // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
-    const done = () => { if (wakeRun === run) root.classList.remove('ui-waking'); };
+    const done = () => { if (wakeRun === run) { root.classList.remove('ui-waking'); root.classList.add('ui-woke'); } };
     run.finished.then(done, done);
   }
   function wakeIn(el) {
@@ -745,27 +746,35 @@
   // A fondo pagina si risveglia ciò che resta: un elemento in coda può non arrivare mai alla linea.
   function wakeRest() {
     if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
-    $$('[data-ui-asleep]').forEach((el) => { scrollIO?.unobserve(el); wakeIn(el); });
+    $$('[data-ui-asleep]').forEach((el) => { scrollIO?.unobserve(el); fullIO?.unobserve(el); wakeIn(el); });
     global.removeEventListener('scroll', wakeRest);
   }
+  let fullIO = null;
   function holdBelow() {
     scrollIO?.disconnect();
+    fullIO?.disconnect();
     global.removeEventListener('scroll', wakeRest);
     if (reduce() || !('IntersectionObserver' in global)) return;
     const h = innerHeight;
     if (document.documentElement.scrollHeight <= h) return; // la pagina non scorre: niente da aspettare
-    scrollIO = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      scrollIO.unobserve(en.target);
+    // si risveglia quando supera la linea, oppure quando è interamente a schermo
+    // (un elemento basso in fondo allo schermo può non arrivare mai alla linea)
+    const onSeen = (full) => (entries) => entries.forEach((en) => {
+      if (!en.isIntersecting || (full && en.intersectionRatio < 0.99)) return;
+      if (!en.target.hasAttribute('data-ui-asleep')) return;
+      scrollIO.unobserve(en.target); fullIO.unobserve(en.target);
       wakeIn(en.target);
       if (!document.querySelector('[data-ui-asleep]')) global.removeEventListener('scroll', wakeRest);
-    }), { rootMargin: WAKE_MARGIN });
+    });
+    scrollIO = new IntersectionObserver(onSeen(false), { rootMargin: WAKE_MARGIN });
+    fullIO = new IntersectionObserver(onSeen(true), { threshold: 0.99 });
     let held = 0;
     $$(WAKE_SCROLL).forEach((el) => {
       if (el.parentElement?.closest('[data-ui-asleep]')) return; // basta il contenitore più esterno
-      if (el.getBoundingClientRect().top < h * (1 - WAKE_LINE)) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < h * (1 - WAKE_LINE) || r.bottom <= h) return; // già sopra la linea o tutto a schermo
       el.setAttribute('data-ui-asleep', '');
-      scrollIO.observe(el);
+      scrollIO.observe(el); fullIO.observe(el);
       held++;
     });
     if (held) global.addEventListener('scroll', wakeRest, { passive: true });
