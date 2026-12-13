@@ -19,9 +19,10 @@
 
 /* Risveglio: la superficie si rivela passando da piatta a rilievo o incasso. All'apertura
    le superfici (card, incassi, rilievi, kpi, tabelle…) sono a filo: il loro fondo è
-   --ui-bg, quindi del colore della pagina, e il contenuto è spento (--ui-ink 0). Poi
-   affiorano: gli incassi affondano e i rilievi salgono (la forma guida), e il contenuto,
-   impresso sulla superficie, affiora subito dietro con la stessa curva. Per ultime le
+   --ui-bg, quindi del colore della pagina, e il contenuto è già lì, impresso sul piano.
+   Poi gli incassi affondano e i rilievi salgono portandosi dietro il contenuto: niente
+   dissolvenza, che coprirebbe il cambio di rilievo (l'occhio seguirebbe il testo che
+   compare invece della forma). Per ultime le
    card in allarme si staccano dal piano, così l'occhio finisce sul dato che chiede
    attenzione. Fondo e ombre non sfumano mai: cresce solo la geometria.
    Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
@@ -30,36 +31,23 @@
    "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
    Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
    :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
-   Allo scroll: ciò che al risveglio è sotto lo schermo resta invisibile e piatto
+   Allo scroll: ciò che al risveglio è sotto lo schermo resta a filo
    (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando è entrato di un quinto
    di schermo. */
 @property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }
-@keyframes ui-ink        { from { --ui-ink: 0; } }
 @keyframes ui-wake       { from { --ui-depth: 0; } }
 @keyframes ui-wake-alert { from { --ui-depth-alert: 0; } }
 :root {
   --ui-reveal-ease: cubic-bezier(.45, 0, .25, 1);   /* parte lenta da piatto: i primi pixel di rilievo restano a schermo abbastanza da vederli */
-  animation: ui-wake 1.1s var(--ui-reveal-ease) .2s backwards, ui-ink .6s var(--ui-reveal-ease) .55s backwards, ui-wake-alert .8s cubic-bezier(.16, 1, .3, 1) 1.15s backwards;
+  animation: ui-wake 1.1s var(--ui-reveal-ease) .2s backwards, ui-wake-alert .8s cubic-bezier(.16, 1, .3, 1) 1.15s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 :root.ui-asleep { animation: ui-sleep .18s cubic-bezier(.4, 0, 1, 1) forwards; }
-[data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; }
-/* allo scroll la forma guida: affiora in 0,7 s, il contenuto la segue a 0,15 s, l'alert si stacca per ultimo */
-.ui-wake-in { animation: ui-wake .9s var(--ui-reveal-ease) backwards, ui-ink .5s var(--ui-reveal-ease) .3s backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
-/* contenuto delle superfici: stessa lista di WAKE_SCROLL in js/plancia.js e
-   vue/components/useMotion.js (se cambi una, cambia le altre). L'opacità tocca solo i
-   figli, mai la superficie: fondo e ombre restano a colore pieno. Vale solo mentre il
-   risveglio gira (:root senza .ui-woke, messa da plancia.js / useMotion.js a risveglio
-   finito; data-ui-asleep; .ui-wake-in), così a riposo i figli tengono le loro opacità.
-   Le superfici annidate tengono il contenuto a 1: affiora col contenitore esterno,
-   altrimenti l'opacità si moltiplicherebbe. */
-:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented):not([data-ui-reveal]) > *,
-[data-ui-asleep] > *, .ui-wake-in > * { opacity: var(--ui-ink); }
-:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *,
-[data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
+[data-ui-asleep] { --ui-depth: 0; --ui-depth-alert: 0; }
+/* allo scroll: la superficie affiora in 0,9 s, l'alert si stacca per ultimo */
+.ui-wake-in { animation: ui-wake .9s var(--ui-reveal-ease) backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
 
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }
