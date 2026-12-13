@@ -157,7 +157,13 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline::before,
 :where([data-ui-asleep], .ui-wake-in).ui-timeline::before,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dial-value { opacity: var(--ui-ink); }
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-stats,
-:where([data-ui-asleep], .ui-wake-in).ui-stats {
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stats, .ui-accordion),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-stats, .ui-accordion) {
   border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}
+/* Righe che ospitano un controllo (data-ui-host): non sfumano, quindi il loro filetto segue
+   il dato a parte. I bordi di una tabella li disegna la tabella: valgono per tutte le celle */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stat-row, .ui-accordion-item)[data-ui-host],
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-table[data-ui-host] :is(th, td) {
+  border-bottom-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
 }
