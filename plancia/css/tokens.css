@@ -127,7 +127,8 @@
   /* ---------- stati di righe e overlay ---------- */
   --ui-row-hover:     light-dark(rgba(255, 255, 255, .42), rgba(255, 255, 255, .04));
   --ui-row-selected:  light-dark(rgba(60, 75, 114, .1), rgba(159, 179, 223, .12));
-  --ui-backdrop:      light-dark(rgba(205, 204, 212, .72), rgba(10, 10, 12, .66));
+  --ui-backdrop:      light-dark(rgba(205, 204, 212, .5), rgba(10, 10, 12, .5));   /* più leggero: la sfocatura fa il resto */
+  --ui-backdrop-blur: 6px;
   --ui-shimmer:       light-dark(rgba(255, 255, 255, .55), rgba(255, 255, 255, .06));
   --ui-mark-arc:      light-dark(rgba(255, 255, 255, .85), rgba(255, 255, 255, .24));
   --ui-mark-arc-soft: light-dark(rgba(255, 255, 255, .3), rgba(255, 255, 255, .08));

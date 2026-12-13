@@ -187,7 +187,8 @@ Token da conoscere oltre a colori e ombre:
 | `--ui-ease-back` | curva con leggero rimbalzo per switch e spunte (lo switch acceso usa lo schema di colori opposto: nel tema chiaro è lo switch spento del tema scuro e viceversa) |
 | `--ui-fg-subtle` | etichette, intestazioni, placeholder: ≥ 4.5:1 in entrambi i temi; `--ui-fg-faint` solo per testo disabilitato o decorativo |
 | `--ui-success-solid(-h)` · `--ui-danger-solid(-h)` · `--ui-on-solid` | fondi pieni e hover dei bottoni `.is-solid` |
-| `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, fondo dei pannelli, pomelli |
+| `--ui-row-hover` · `--ui-row-selected` · `--ui-backdrop` · `--ui-orb` | righe, velo dietro modal e pannelli, pomelli |
+| `--ui-backdrop-blur` | sfocatura della pagina dietro un modal (6px). Il velo del pannello laterale non sfoca: la pagina accanto resta leggibile. Apertura in `--ui-dur` con `--ui-ease`, chiusura al contrario in `--ui-dur-fast`; il pannello esce dal lato da cui è entrato |
 | `--ui-radius-field` · `--ui-radius-pop` · `--ui-radius-panel` | raggi di campi, popup, tabelle e liste |
 | `--ui-z-sticky` … `--ui-z-toast` | scala livelli z-index centralizzata (da 20 a 1080) |
 | `--ui-depth` · `--ui-depth-alert` | profondità (0 piatto, 1 pieno) che moltiplica la geometria di tutte le ombre; animate dall'accensione. `--ui-raise-lg-alert` è il rilievo delle card in allarme |

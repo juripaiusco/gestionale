@@ -213,7 +213,7 @@
     else {
       // pannello <div>: semantica di dialog modale, focus intrappolato (vedi keydown Tab)
       el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-      getBackdrop().classList.add('is-open'); el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
+      getBackdrop().classList.toggle('is-panel', !el.classList.contains('ui-modal')); getBackdrop().classList.add('is-open'); el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false');
     }
     if (opener?.dataset?.uiToggle === 'sidebar') opener.setAttribute('aria-expanded', 'true');
     if (!stack.includes(el)) stack.push(el);
