@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.4.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.5.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -298,6 +298,23 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.5.0 · 13 dicembre 2026
+
+**Stile: strumentazione analogica EVA** (cambia l'aspetto di tutte le pagine)
+- Palette calda: superfici pietra/avorio opaco in chiaro, basalto caldo in scuro; testi, linee, luci e ombre ritarate sulla scocca calda, contrasto AA confermato.
+- Arancio segnale per l'azione primaria (`.ui-btn-primary`), il focus, le righe selezionate e la telemetria; la variante grafite resta `.ui-btn-dark`. `.ui-btn-danger.is-solid` diventa cremisi con tratteggio di sicurezza.
+- Geometria più meccanica (raggi ridotti) e JetBrains Mono accanto a Figtree: va aggiunto al link dei font (vedi [Uso](#uso)).
+- Rilievi più bassi, tesi e asciutti su bottoni e card; incassi più sottili su campi e superfici incassate; hover di `.ui-btn-ghost` più contenuto.
+
+**Nuovo**
+- Barre: `.ui-progress-hatch` (tratteggio tecnico per i residui, `.is-live` lo fa scorrere), `.ui-progress-ticks`, variante `.is-info`; in Vue `<UiProgress hatch ticks live>` e `variant="info"`.
+- Barre e anelli (`.ui-ring`, arco netto senza sfumatura) si riempiono all'accensione e si svuotano allo spegnimento (`--ui-fill`).
+- Tacche analogiche `.ui-range-ticks` e `.ui-kpi-scale` (`<UiKpi scale>`); spie incassate `.ui-dish.is-signal/-success/-warning/-danger/-info`.
+- `.ui-badge-code`, `.ui-sec-index`, `.ui-num-dec` (decimali attenuati); toast semantici `.ui-toast-info/-success/-warning/-danger`.
+
+**Correzioni**
+- `.ui-segmented`: l'ombra non si taglia più tra voci adiacenti e al clic le voci non si spostano in orizzontale.
 
 ### 0.4.0 · 13 dicembre 2026
 
