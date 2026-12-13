@@ -250,14 +250,14 @@
   background: color-mix(in srgb, var(--ui-bg) calc(var(--ui-ink) * 100%), var(--ui-bg-opp));
   /* nella fase 1 usa luce e ombra della pagina esterna (identico allo switch spento), poi vira allo schema invertito */
   box-shadow:
-    inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .56), rgba(128, 118, 102, .42))),
-    inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 248, 236, .05), rgba(255, 253, 248, .92)));
+    inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .56), rgba(128, 118, 102, .42))),
+    inset calc(-1px * var(--ui-depth)) calc(-1px * var(--ui-depth)) calc(2px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 248, 236, .05), rgba(255, 253, 248, .92)));
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-switch-lg input:checked + .ui-switch-track,
 :where([data-ui-asleep], .ui-wake-in).ui-switch-lg input:checked + .ui-switch-track {
   box-shadow:
-    inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .56), rgba(128, 118, 102, .42))),
-    inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 248, 236, .05), rgba(255, 253, 248, .92)));
+    inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .56), rgba(128, 118, 102, .42))),
+    inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 248, 236, .05), rgba(255, 253, 248, .92)));
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segmented > :is(button, a, label),
 :where([data-ui-asleep], .ui-wake-in).ui-segmented > :is(button, a, label) {
