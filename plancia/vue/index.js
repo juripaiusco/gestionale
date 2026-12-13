@@ -61,7 +61,7 @@ import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, wake } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, wake, watchWake } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -139,7 +139,12 @@ export default {
             holdInk(); // contatori e reveal montati adesso aspettano il dato di questo risveglio
             requestAnimationFrame(wake);
         } else if (typeof document !== 'undefined') {
-            requestAnimationFrame(holdBelow);
+            // il risveglio in corso va comunque seguito: senza watchWake() :root non arriverebbe mai a .ui-woke
+            holdInk();
+            requestAnimationFrame(() => {
+                watchWake();
+                holdBelow();
+            });
         }
         listenInertia();
         app.component('UiAccordion', UiAccordion);
