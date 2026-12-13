@@ -231,8 +231,6 @@
 :where([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) {
   color: color-mix(in srgb, var(--ui-fg-2) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-fieldset > legend,
-:where([data-ui-asleep], .ui-wake-in).ui-fieldset > legend { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-check input:checked + .ui-check-box::after,
 :where([data-ui-asleep], .ui-wake-in).ui-check input:checked + .ui-check-box::after { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-switch input:checked + .ui-switch-track,

@@ -146,7 +146,9 @@ export async function leaveEl(el, axis = 'y') {
  * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
  * risveglio è sotto la linea di accensione resta a filo col dato spento e si accende (sale,
  * poi compare il dato) al 65% su desktop (≥ 768px) e all'80% su mobile (< 768px).
- * WAKE_SCROLL: superfici (ripetute in tokens.css: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
+ * WAKE_SCROLL: tutto ciò che ha forma propria (superfici, controlli, badge…): sale in --ui-bg,
+ * poi colore e testo arrivano col dato. CONTAINERS e FORMS sono ripetuti in tokens.css
+ * (regola del dato): se cambi un elenco, cambia gli altri.
  * Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si addormenta e la nuova pagina si risveglia.
  */
 /**
@@ -173,6 +175,10 @@ export const WAKE_LINE = wakeLine();
 export const WAKE_MARGIN = wakeMargin();
 
 const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
+// contenitori del dato: i loro figli senza forma propria sfumano col dato
+const CONTAINERS = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
+// forme: salgono e non sfumano
+const FORMS = `${WAKE_SCROLL}, .ui-tile, .ui-empty-mark`;
 let wakeRun = null;
 let scrollObserver = null;
 let wakeMQBound = false;
@@ -278,6 +284,32 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
     return cleanup;
 }
 
+function hasLooseText(el) {
+    return [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+}
+
+/**
+ * Segna con data-ui-host i contenitori puri dentro i contenitori del dato: contengono una
+ * forma e niente testo sciolto. La regola del dato (tokens.css) li attraversa, così sfuma
+ * solo ciò che non ha forma e un bottone in una riga sale invece di comparire in dissolvenza.
+ */
+function markHosts(scope = document) {
+    scope.querySelectorAll('[data-ui-host]').forEach((el) => el.removeAttribute('data-ui-host'));
+    const visit = (el) => {
+        for (const c of el.children) {
+            if (c.matches(FORMS) || c.hasAttribute('data-ui-reveal') || !c.querySelector(FORMS) || hasLooseText(c)) {
+                continue;
+            }
+            c.setAttribute('data-ui-host', '');
+            visit(c);
+        }
+    };
+    if (scope.matches?.(CONTAINERS)) {
+        visit(scope);
+    }
+    scope.querySelectorAll(CONTAINERS).forEach(visit);
+}
+
 /** Toglie le classi di accensione tenendo transition: none sul commit dei valori nativi (evita una transizione spuria di 350ms). */
 function settleClass(el, removeCls, addCls) {
     el.classList.add('ui-wake-settle');
@@ -314,6 +346,7 @@ export function watchWake() {
 }
 
 function wakeIn(el) {
+    markHosts(el); // il contenuto può essere cambiato mentre aspettava
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
     const linked = [...syncTargets].filter((t) => t.host === el || el.contains(t.el));
@@ -404,7 +437,11 @@ export function holdBelow() {
     }
     window.removeEventListener('scroll', wakeRest);
     document.querySelectorAll('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
-    if (reduced() || typeof IntersectionObserver === 'undefined') {
+    if (reduced()) {
+        return;
+    }
+    markHosts();
+    if (typeof IntersectionObserver === 'undefined') {
         return;
     }
     const h = window.innerHeight;

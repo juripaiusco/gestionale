@@ -772,9 +772,31 @@
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
      si addormenta e si risveglia da solo. Ciò che al risveglio è sotto la linea resta
      a filo e si accende (sale, poi compare il dato) al 65% su desktop e all'80% su mobile.
-     WAKE_SCROLL: superfici (ripetute in tokens.css, regola del dato: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
+     WAKE_SCROLL: tutto ciò che ha forma propria (superfici, controlli, badge…): sale in --ui-bg,
+     poi colore e testo arrivano col dato. CONTAINERS e FORMS sono ripetuti in tokens.css
+     (regola del dato): se cambi un elenco, cambia gli altri.
      Gemello di vue/components/useMotion.js. */
   const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
+  // contenitori del dato: i loro figli senza forma propria sfumano col dato
+  const CONTAINERS = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
+  // forme: salgono e non sfumano
+  const FORMS = `${WAKE_SCROLL}, .ui-tile, .ui-empty-mark`;
+  const hasLooseText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  /* Segna con data-ui-host i contenitori puri dentro i contenitori del dato: contengono una
+     forma e niente testo sciolto. La regola del dato (tokens.css) li attraversa, così sfuma
+     solo ciò che non ha forma e un bottone in una riga sale invece di comparire in dissolvenza. */
+  function markHosts(scope = document) {
+    $$('[data-ui-host]', scope).forEach((el) => el.removeAttribute('data-ui-host'));
+    const visit = (el) => {
+      for (const c of el.children) {
+        if (c.matches(FORMS) || c.hasAttribute('data-ui-reveal') || !c.querySelector(FORMS) || hasLooseText(c)) continue;
+        c.setAttribute('data-ui-host', '');
+        visit(c);
+      }
+    };
+    if (scope.matches?.(CONTAINERS)) visit(scope);
+    $$(CONTAINERS, scope).forEach(visit);
+  }
   let wakeRun = null, scrollIO = null;
   // toglie le classi di accensione mantenendo transition: none sul commit dei valori nativi (evita una transizione spuria di 350ms)
   function settleClass(el, removeCls, addCls) {
@@ -796,6 +818,7 @@
     run.finished.then(done, done);
   }
   function wakeIn(el) {
+    markHosts(el); // il contenuto può essere cambiato mentre aspettava
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
     // contatori annidati: staccati dall'observer autonomo, portati a from mentre ink=0 e avviati quando parte ui-ink
@@ -857,7 +880,9 @@
     scrollIO?.disconnect();
     global.removeEventListener('scroll', wakeRest);
     $$('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
-    if (reduce() || !('IntersectionObserver' in global)) return;
+    if (reduce()) return;
+    markHosts();
+    if (!('IntersectionObserver' in global)) return;
     const h = innerHeight;
     if (isNearBottom()) return; // pagina che non scorre o già a fondo pagina: niente da aspettare
     const lineY = h * (1 - wakeLine());

@@ -145,7 +145,7 @@
 .ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }
 
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
-   legato a --ui-depth), poi iniziali/foto, linee di base e filetti (--ui-ink) */
+   legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar,
 :where([data-ui-asleep], .ui-wake-in).ui-avatar {
   color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
@@ -155,7 +155,8 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bars.has-baseline::before,
 :where([data-ui-asleep], .ui-wake-in).ui-bars.has-baseline::before,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline::before,
-:where([data-ui-asleep], .ui-wake-in).ui-timeline::before { opacity: var(--ui-ink); }
+:where([data-ui-asleep], .ui-wake-in).ui-timeline::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dial-value { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-stats,
 :where([data-ui-asleep], .ui-wake-in).ui-stats {
   border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
