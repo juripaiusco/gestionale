@@ -42,14 +42,14 @@
 /* in stampa anche ciò che non è mai entrato a schermo; con forced-colors le ombre non
    esistono, quindi l'accensione non avrebbe niente da mostrare e lascerebbe solo il dato spento */
 @media print, (forced-colors: active) {
-  :root, :root.ui-asleep, .ui-wake-in { animation: none; }
-  [data-ui-asleep] { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; }
+  :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before { animation: none; }
+  [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* niente accensione: superfici visibili, rilievi e incassi pieni dal primo frame */
-  :root, :root.ui-asleep, .ui-wake-in { animation: none; }
-  [data-ui-asleep] { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; }
+  :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before { animation: none; }
+  [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }

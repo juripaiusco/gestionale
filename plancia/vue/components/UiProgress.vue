@@ -9,6 +9,7 @@ const props = defineProps({
     size: { type: String, default: null }, // sm
     hatch: { type: Boolean, default: false },
     ticks: { type: Boolean, default: false },
+    live: { type: Boolean, default: false },
     ariaLabel: { type: String, default: null },
 });
 
@@ -23,6 +24,7 @@ const percent = computed(() => (props.max > 0 ? Math.max(0, Math.min(100, (props
             size && `ui-progress-${size}`,
             hatch && 'ui-progress-hatch',
             ticks && 'ui-progress-ticks',
+            live && 'is-live',
         ]"
         :style="{ '--v': `${percent}%` }"
         role="progressbar"
