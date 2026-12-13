@@ -5,17 +5,18 @@
 
 /* ---------- badge / pill / chip ---------- */
 .ui-badge {
+  --_badge-bg: var(--ui-neutral-bg); --_badge-fg: var(--ui-neutral-fg);
   display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--ui-radius-pill);
   font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap;
-  background: var(--ui-neutral-bg); color: var(--ui-neutral-fg);
+  background: var(--_badge-bg); color: var(--_badge-fg);
 }
-.ui-badge-primary { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); }
-.ui-badge-info    { background: var(--ui-info-bg);    color: var(--ui-info-fg); }
-.ui-badge-success { background: var(--ui-success-bg); color: var(--ui-success-fg); }
-.ui-badge-warning { background: var(--ui-warning-bg); color: var(--ui-warning-fg); }
-.ui-badge-danger  { background: var(--ui-danger-bg);  color: var(--ui-danger-fg); }
-.ui-badge-soft    { background: var(--ui-bg); color: var(--ui-fg-muted); box-shadow: var(--ui-raise-xs); }
-.ui-badge-inset   { background: var(--ui-bg); color: var(--ui-fg-muted); box-shadow: var(--ui-inset-sm); }
+.ui-badge-primary { --_badge-bg: var(--ui-surface-ink); --_badge-fg: var(--ui-fg-on-ink); }
+.ui-badge-info    { --_badge-bg: var(--ui-info-bg);     --_badge-fg: var(--ui-info-fg); }
+.ui-badge-success { --_badge-bg: var(--ui-success-bg);  --_badge-fg: var(--ui-success-fg); }
+.ui-badge-warning { --_badge-bg: var(--ui-warning-bg);  --_badge-fg: var(--ui-warning-fg); }
+.ui-badge-danger  { --_badge-bg: var(--ui-danger-bg);   --_badge-fg: var(--ui-danger-fg); }
+.ui-badge-soft    { --_badge-bg: var(--ui-bg); --_badge-fg: var(--ui-fg-muted); box-shadow: var(--ui-raise-xs); }
+.ui-badge-inset   { --_badge-bg: var(--ui-bg); --_badge-fg: var(--ui-fg-muted); box-shadow: var(--ui-inset-sm); }
 .ui-badge-lg { height: 30px; padding: 0 14px; font-size: 13px; }
 /* puntino di stato */
 .ui-badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -146,3 +147,45 @@
 .ui-empty-mark { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--ui-inset); margin-bottom: 8px; }
 .ui-empty-mark::before { content: ""; width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--ui-raise-sm); }
 .ui-empty h4, .ui-empty .ui-h4 { color: var(--ui-fg); }
+
+/* Accensione e spegnimento: prima la forma in --ui-bg (rilievi e incassi), poi tinte, pallini, barre e testo (--ui-ink) */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-badge,
+:where([data-ui-asleep], .ui-wake-in).ui-badge {
+  background: color-mix(in srgb, var(--_badge-bg) calc(var(--ui-ink) * 100%), transparent);
+  color: color-mix(in srgb, var(--_badge-fg) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-badge-soft, .ui-badge-inset),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-badge-soft, .ui-badge-inset) { background: var(--ui-bg); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-chip,
+:where([data-ui-asleep], .ui-wake-in).ui-chip {
+  color: color-mix(in srgb, var(--ui-fg-2) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-chip button,
+:where([data-ui-asleep], .ui-wake-in).ui-chip button {
+  color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert::before,
+:where([data-ui-asleep], .ui-wake-in).ui-alert::before { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-solid,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-solid {
+  background: color-mix(in srgb, var(--a-bg, var(--ui-neutral-bg)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-bar,
+:where([data-ui-asleep], .ui-wake-in).ui-progress .ui-progress-bar { opacity: var(--ui-ink); }
+.ui-spinner.ui-wake-in {
+  animation: ui-spin .8s linear infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
+}
+.ui-skeleton.ui-wake-in {
+  animation: ui-shimmer 1.6s ease-in-out infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-ring::before,
+:where([data-ui-asleep], .ui-wake-in).ui-ring::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-ring > *,
+:where([data-ui-asleep], .ui-wake-in).ui-ring > *,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-spinner,
+:where([data-ui-asleep], .ui-wake-in).ui-spinner { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-skeleton,
+:where([data-ui-asleep], .ui-wake-in).ui-skeleton {
+  background-color: color-mix(in srgb, var(--ui-bg-sunken) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-shimmer) calc(var(--ui-ink) * 100%), transparent), transparent);
+}

@@ -6,9 +6,10 @@
    ========================================================================== */
 .ui-btn {
   --b-h: var(--ui-control-h);
+  --_btn-fg: var(--ui-fg-2);
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   height: var(--b-h); padding: 0 22px; border-radius: var(--ui-radius-pill);
-  font: 500 var(--ui-text-sm)/1 var(--ui-font); white-space: nowrap; user-select: none;
+  font: 500 var(--ui-text-sm)/1 var(--ui-font); white-space: nowrap; user-select: none; color: var(--_btn-fg);
   border: 0; cursor: pointer; text-decoration: none;
   transition: box-shadow var(--ui-dur) var(--ui-ease), --ui-g-top var(--ui-dur) var(--ui-ease), --ui-g-bot var(--ui-dur) var(--ui-ease), background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur);
 }
@@ -25,27 +26,27 @@
 .ui-btn-block { display: flex; width: 100%; }
 
 /* primario: pillola nera (Book a demo) */
-.ui-btn-primary, .ui-btn-dark { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); box-shadow: var(--ui-shadow-ink); }
+.ui-btn-primary, .ui-btn-dark { --_btn-fg: var(--ui-fg-on-ink); background: var(--ui-surface-ink); box-shadow: var(--ui-shadow-ink); }
 .ui-btn-primary:hover, .ui-btn-dark:hover { background: var(--ui-primary-h); box-shadow: var(--ui-shadow-ink-hi); }
 .ui-btn-primary:active, .ui-btn-dark:active { box-shadow: var(--ui-shadow-ink-press); }
 
 /* soft: rilievo chiaro (Drop a test null) */
 .ui-btn-soft, .ui-btn-secondary, .ui-btn-light {
   --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised);
-  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot)); color: var(--ui-fg-2);
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
   box-shadow: var(--ui-m-raise-soft);
 }
 .ui-btn-soft:hover, .ui-btn-secondary:hover, .ui-btn-light:hover { box-shadow: var(--ui-m-raise-soft-hi); }
 .ui-btn-soft:active, .ui-btn-secondary:active, .ui-btn-light:active, .ui-btn-soft.is-active { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 
 /* ghost: a filo della pagina; all'hover si solleva, al clic affonda. Uscita dall'hover più rapida. */
-.ui-btn-ghost { background-color: transparent; color: var(--ui-fg-2); box-shadow: var(--ui-m-flat); transition-duration: var(--ui-dur-fast); }
+.ui-btn-ghost { background-color: transparent; box-shadow: var(--ui-m-flat); transition-duration: var(--ui-dur-fast); }
 .ui-btn-ghost:hover { background-color: var(--ui-bg); box-shadow: var(--ui-m-raise-sm); transition-duration: var(--ui-dur); }
 .ui-btn-ghost:active { background-color: var(--ui-bg); box-shadow: var(--ui-m-inset-sm); transition-duration: var(--ui-dur-press); }
-.ui-btn-outline { background: transparent; color: var(--ui-fg-2); box-shadow: inset 0 0 0 1px var(--ui-line-strong); }
+.ui-btn-outline { background: transparent; box-shadow: inset 0 0 0 1px var(--ui-line-strong); }
 .ui-btn-outline:hover { box-shadow: inset 0 0 0 1px var(--ui-fg-subtle); color: var(--ui-fg); }
 .ui-btn-outline:active { box-shadow: inset 0 0 0 1px var(--ui-fg-subtle), var(--ui-inset-sm); }
-.ui-btn-link { background: none; min-height: 28px; height: auto; padding: 4px 0; color: var(--ui-fg); font-weight: 600; }
+.ui-btn-link { --_btn-fg: var(--ui-fg); background: none; min-height: 28px; height: auto; padding: 4px 0; font-weight: 600; }
 .ui-btn-link svg { transition: transform var(--ui-dur) var(--ui-ease); }
 .ui-btn-link:hover svg { transform: translateX(3px); }
 
@@ -56,17 +57,17 @@
   box-shadow: var(--ui-m-raise-sem);
   font-weight: 600;
 }
-.ui-btn-success { color: var(--ui-success); }
-.ui-btn-danger  { color: var(--ui-danger); }
-.ui-btn-warning { color: var(--ui-warning); }
-.ui-btn-info    { color: var(--ui-info); }
+.ui-btn-success { --_btn-fg: var(--ui-success); }
+.ui-btn-danger  { --_btn-fg: var(--ui-danger); }
+.ui-btn-warning { --_btn-fg: var(--ui-warning); }
+.ui-btn-info    { --_btn-fg: var(--ui-info); }
 .ui-btn-success:hover, .ui-btn-danger:hover, .ui-btn-warning:hover, .ui-btn-info:hover { box-shadow: var(--ui-m-raise-sem-hi); }
 .ui-btn-success:active, .ui-btn-danger:active, .ui-btn-warning:active, .ui-btn-info:active { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 /* varianti piene, per conferme distruttive */
-.ui-btn-danger.is-solid  { background: var(--ui-danger-solid); color: var(--ui-on-solid); box-shadow: 0 calc(10px * var(--ui-depth)) calc(18px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-danger-solid) 60%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
+.ui-btn-danger.is-solid  { --_btn-fg: var(--ui-on-solid); --_btn-solid: var(--ui-danger-solid); background: var(--ui-danger-solid); box-shadow: 0 calc(10px * var(--ui-depth)) calc(18px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-danger-solid) 60%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
 .ui-btn-danger.is-solid:hover  { background: var(--ui-danger-solid-h); box-shadow: 0 calc(14px * var(--ui-depth)) calc(22px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-danger-solid) 70%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
 .ui-btn-danger.is-solid:active { box-shadow: 0 0 0 -8px color-mix(in srgb, var(--ui-danger-solid) 60%, transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) rgba(0, 0, 0, .3); }
-.ui-btn-success.is-solid { background: var(--ui-success-solid); color: var(--ui-on-solid); box-shadow: 0 calc(10px * var(--ui-depth)) calc(18px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-success-solid) 60%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
+.ui-btn-success.is-solid { --_btn-fg: var(--ui-on-solid); --_btn-solid: var(--ui-success-solid); background: var(--ui-success-solid); box-shadow: 0 calc(10px * var(--ui-depth)) calc(18px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-success-solid) 60%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
 .ui-btn-success.is-solid:hover  { background: var(--ui-success-solid-h); box-shadow: 0 calc(14px * var(--ui-depth)) calc(22px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--ui-success-solid) 70%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
 .ui-btn-success.is-solid:active { box-shadow: 0 0 0 -8px color-mix(in srgb, var(--ui-success-solid) 60%, transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(7px * var(--ui-depth)) rgba(0, 0, 0, .3); }
 
@@ -104,3 +105,44 @@
 .ui-close svg { width: 14px; height: 14px; }
 
 @keyframes ui-spin { to { transform: rotate(360deg); } }
+
+/* Accensione e spegnimento: prima sale il volume in --ui-bg (come il ghost), poi si accendono
+   colore pieno, filo outline, testo e icone (--ui-ink). :where() mantiene intatta la specificità
+   così :hover, :active e .is-loading prevalgono sempre, anche senza JS. */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn:where(:not(.is-loading)),
+:where([data-ui-asleep], .ui-wake-in).ui-btn:where(:not(.is-loading)) {
+  color: color-mix(in srgb, var(--_btn-fg, var(--ui-fg-2)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn.is-loading::after,
+:where([data-ui-asleep], .ui-wake-in).ui-btn.is-loading::after { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-primary,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-primary,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-dark,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-dark {
+  background: color-mix(in srgb, var(--ui-surface-ink) calc(var(--ui-ink) * 100%), var(--ui-bg));
+  box-shadow:
+    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
+    calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent),
+    inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 255, 255, .16), transparent) calc(var(--ui-ink) * 100%), transparent),
+    0 calc(12px * var(--ui-depth)) calc(20px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(10, 10, 20, .5), rgba(0, 0, 0, .7)) calc(var(--ui-ink) * 100%), transparent),
+    0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(10, 10, 20, .18), transparent) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-danger.is-solid,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-danger.is-solid,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-success.is-solid,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-success.is-solid {
+  background: color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 100%), var(--ui-bg));
+  box-shadow:
+    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
+    calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(18px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent),
+    0 calc(10px * var(--ui-depth)) calc(18px * var(--ui-depth)) calc(-8px * var(--ui-depth)) color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 60%), transparent),
+    inset 0 0 0 rgba(0, 0, 0, .3);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-outline,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-outline {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-line-strong) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-close,
+:where([data-ui-asleep], .ui-wake-in).ui-close {
+  color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
+}

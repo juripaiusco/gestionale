@@ -55,16 +55,16 @@
    controllo: fondo e ombre restano pieni, così il rilievo si legge. Vale solo mentre il
    risveglio gira (:root senza .ui-woke), sotto data-ui-asleep e in .ui-wake-in.
    Le superfici annidate tengono il dato a 1, altrimenti l'opacità si moltiplicherebbe. */
-:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar):not([data-ui-reveal]) > *,
-[data-ui-asleep]:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *, .ui-wake-in:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *,
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar):not([data-ui-reveal]) > *,
+[data-ui-asleep]:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *, .ui-wake-in:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *,
 :root:not(.ui-woke) .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
 :is([data-ui-asleep], .ui-wake-in) .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
 :is([data-ui-asleep], .ui-wake-in).ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
-:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track),
-:is([data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track),
-:is([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) > :not(input, .ui-switch-track) { opacity: var(--ui-ink); }
-:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > * { opacity: 1; }
-:root.ui-woke [data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *, :root.ui-woke .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > * { opacity: 1; }
+:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
+:is([data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
+:is([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track) { opacity: var(--ui-ink); }
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > * { opacity: 1; }
+:root.ui-woke [data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > *, :root.ui-woke .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar) > * { opacity: 1; }
 /* allo scroll: la superficie sale in 0,7 s, l'alert si stacca, poi compare il dato */
 .ui-wake-in { animation: ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards; }
 
@@ -74,11 +74,12 @@
 
 :root {
   /* ---------- superfici ---------- */
-  --ui-bg:            light-dark(#e7e6eb, #1d1e22);   /* sfondo pagina e superfici "a filo" */
-  --ui-bg-raised:     light-dark(#efeef2, #24252a);   /* elementi in rilievo (gradiente chiaro) */
-  --ui-bg-raised-2:   light-dark(#f5f5f8, #2a2b31);
-  --ui-bg-sunken:     light-dark(#e2e1e6, #18191c);   /* fondo di campi e tracce incassate */
-  --ui-surface-ink:   light-dark(#101013, #f1f1f4);   /* bottone primario, tooltip */
+  --ui-bg:              light-dark(#e7e6eb, #1d1e22);   /* sfondo pagina e superfici "a filo" */
+  --ui-bg-opp:          light-dark(#1d1e22, #e7e6eb);   /* sfondo pagina con schema opposto (usato nello switch acceso) */
+  --ui-bg-raised-full:   light-dark(#efeef2, #24252a);  /* elementi in rilievo (valore a profondità piena) */
+  --ui-bg-raised-2-full: light-dark(#f5f5f8, #2a2b31);
+  --ui-bg-sunken:       light-dark(#e2e1e6, #18191c);   /* fondo di campi e tracce incassate */
+  --ui-surface-ink:     light-dark(#101013, #f1f1f4);   /* bottone primario, tooltip */
 
   /* ---------- testo (contrasto AA su tutte le superfici) ---------- */
   --ui-fg:            light-dark(#0f0f12, #f3f3f6);   /* titoli, numeri */
@@ -118,11 +119,10 @@
   --ui-ink-in: light-dark(rgba(0, 0, 0, .55), rgba(0, 0, 0, .35));
   --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 6px 18px light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4));
 
-  /* ---------- sfere e pomelli (switch, range, tessere, orb) ---------- */
-  --ui-orb-1: light-dark(#fbfbfd, #4a4b52);
-  --ui-orb-2: light-dark(#e9e9ee, #2c2d33);
-  --ui-orb-3: light-dark(#dfe5ee, #252a33);
-  --ui-orb:   radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
+  /* ---------- sfere e pomelli (switch, range, tessere, orb; sfumatura piena, scalata da --ui-depth più sotto) ---------- */
+  --ui-orb-1-full: light-dark(#fbfbfd, #4a4b52);
+  --ui-orb-2-full: light-dark(#e9e9ee, #2c2d33);
+  --ui-orb-3-full: light-dark(#dfe5ee, #252a33);
 
   /* ---------- stati di righe e overlay ---------- */
   --ui-row-hover:     light-dark(rgba(255, 255, 255, .42), rgba(255, 255, 255, .04));
@@ -239,6 +239,13 @@
    bottone ghost: la superficie si alza nitida dal piano invece di comparire come un
    alone. A profondità 1 nulla cambia. */
 :root, [data-ui-asleep], .ui-wake-in {
+  /* luci superficiali dei rilievi chiari e dei pomelli: partono da --ui-bg e si accendono con --ui-depth */
+  --ui-bg-raised:   color-mix(in srgb, var(--ui-bg-raised-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-bg-raised-2: color-mix(in srgb, var(--ui-bg-raised-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-1:       color-mix(in srgb, var(--ui-orb-1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-2:       color-mix(in srgb, var(--ui-orb-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-3:       color-mix(in srgb, var(--ui-orb-3-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb:         radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
   --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo);
   --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
   /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */

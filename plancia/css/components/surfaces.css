@@ -82,3 +82,13 @@ a.ui-list-item:hover, .ui-list-item.is-action:hover { color: var(--ui-fg); backg
 .ui-water { display: block; width: 100%; height: 100%; filter: blur(2.7px); opacity: 0; transition: opacity 1.2s ease; }
 .ui-water.is-on { opacity: 1; }
 .ui-pill-panel > canvas.ui-water { filter: blur(2.2px); }
+
+/* Accensione e spegnimento: fili piatti (.ui-card-outline, bordo superiore .ui-list) compaiono con --ui-ink */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-card-outline,
+:where([data-ui-asleep], .ui-wake-in).ui-card-outline {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-list,
+:where([data-ui-asleep], .ui-wake-in).ui-list {
+  border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}

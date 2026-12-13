@@ -98,3 +98,24 @@
 .ui-calendar-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; margin-top: 8px; border-top: 1px solid var(--ui-line); }
 .ui-calendar-foot button { height: 30px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--ui-fg-muted); }
 .ui-calendar-foot button:hover { color: var(--ui-fg); box-shadow: var(--ui-raise-xs); }
+
+/* Accensione e spegnimento dei picker: prima l'incasso del controllo e il bottoncino calendario
+   in --ui-bg, poi testo, caret, icona e bordo d'errore (--ui-ink) */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-combobox-input,
+:where([data-ui-asleep], .ui-wake-in).ui-combobox .ui-combobox-input {
+  color: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-combobox-input::placeholder,
+:where([data-ui-asleep], .ui-wake-in).ui-combobox .ui-combobox-input::placeholder {
+  color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-combobox-caret,
+:where([data-ui-asleep], .ui-wake-in).ui-combobox .ui-combobox-caret { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-combobox.is-invalid .ui-combobox-control,
+:where([data-ui-asleep], .ui-wake-in).ui-combobox.is-invalid .ui-combobox-control {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-danger) calc(var(--ui-ink) * 100%), transparent), var(--ui-inset-field);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-datepicker-toggle,
+:where([data-ui-asleep], .ui-wake-in).ui-datepicker .ui-datepicker-toggle {
+  color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
+}

@@ -152,7 +152,7 @@
       </div>
       <div class="doc-example ui-stack">
         <ol class="ui-stack ui-gap-2">
-          <li><strong>Prima la forma, poi il dato.</strong> Rilievi e incassi crescono, il contenuto compare solo a forma fatta. Allo spegnimento al contrario.</li>
+          <li><strong>Prima la forma, poi colore e dato.</strong> Rilievi e incassi crescono nel colore dello sfondo <code>--ui-bg</code> (come il bottone ghost); colori pieni, tinte, fili piatti, etichette e dati compaiono solo a forma fatta. Allo spegnimento al contrario.</li>
           <li><strong>La superficie non sfuma mai.</strong> Fondo e ombre restano pieni: sfuma solo il contenuto (nei campi il colore del valore).</li>
           <li><strong>Un solo valore muove tutto.</strong> Ogni ombra moltiplica spostamento e sfocatura per <code>--ui-depth</code>.</li>
           <li><strong>Si accende ciò che si vede.</strong> All'apertura si accende subito tutto ciò che è intero a schermo; sotto la linea i componenti aspettano a filo e si accendono una volta sola quando salgono in vista (al <strong>65%</strong> dall'alto su desktop da 768 px, all'<strong>80%</strong> su mobile; a fondo pagina si accende ciò che resta in coda).</li>
@@ -171,7 +171,7 @@
         <ul class="ui-stack ui-gap-2">
           <li><code>&lt;html data-ui-wake="off"&gt;</code> disattiva l'accensione; <code>data-ui-wake-scroll</code> aggiunge all'accensione allo scroll un elemento disegnato a mano.</li>
           <li>Ombre nuove: geometria per <code>var(--ui-depth)</code> (o <code>--ui-depth-alert</code>), spostamento e sfocatura in proporzione. Componenti nuovi: classe in <code>WAKE_SCROLL</code> di <code>plancia.js</code> e <code>useMotion.js</code>, e nell'elenco delle superfici di <code>tokens.css</code> se il contenuto deve sfumare.</li>
-          <li>Il testo semplice (etichetta di un bottone o di un badge) non sfuma: sale solo il rilievo.</li>
+          <li>Bottoni, badge, controlli dei form e componenti piatti senza rilievo partono tutti a filo in <code>--ui-bg</code>: prima sale l'eventuale rilievo o incasso (<code>--ui-depth</code>), poi si accendono insieme colori pieni, tinte, fili, testi e icone (<code>--ui-ink</code>).</li>
           <li>Con movimento ridotto, contrasto elevato di Windows e in stampa tutto è acceso dal primo fotogramma.</li>
         </ul>
       </div>

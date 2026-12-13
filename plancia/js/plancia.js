@@ -774,17 +774,25 @@
      a filo e si accende (sale, poi compare il dato) al 65% su desktop e all'80% su mobile.
      WAKE_SCROLL: superfici (ripetute in tokens.css, regola del dato: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
      Gemello di vue/components/useMotion.js. */
-  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
+  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-mark';
   let wakeRun = null, scrollIO = null;
+  // toglie le classi di accensione mantenendo transition: none sul commit dei valori nativi (evita una transizione spuria di 350ms)
+  function settleClass(el, removeCls, addCls) {
+    el.classList.add('ui-wake-settle');
+    if (removeCls) el.classList.remove(removeCls);
+    if (addCls) el.classList.add(addCls);
+    void el.offsetWidth;
+    el.classList.remove('ui-wake-settle');
+  }
   function watchWake() {
     const root = document.documentElement;
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
-    if (!run) { root.classList.add('ui-woke'); return; } // niente risveglio: contenuto libero
+    if (!run) { settleClass(root, 'ui-waking', 'ui-woke'); return; } // niente risveglio: contenuto libero
     root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
     wakeRun = run;
     // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
-    const done = () => { if (wakeRun === run) { root.classList.remove('ui-waking'); root.classList.add('ui-woke'); } };
+    const done = () => { if (wakeRun === run) settleClass(root, 'ui-waking', 'ui-woke'); };
     run.finished.then(done, done);
   }
   function wakeIn(el) {
@@ -807,7 +815,7 @@
     };
     const runs = el.getAnimations?.() || [];
     if (!runs.some((a) => a.animationName === 'ui-wake-alert')) {
-      el.classList.remove('ui-wake-in');
+      settleClass(el, 'ui-wake-in');
       startInk();
       return;
     }
@@ -822,7 +830,7 @@
       if (e.target === el && e.animationName === 'ui-wake-alert') {
         el.removeEventListener('animationstart', onStart);
         el.removeEventListener('animationend', onEnd);
-        el.classList.remove('ui-wake-in');
+        settleClass(el, 'ui-wake-in');
         startInk();
       }
     };

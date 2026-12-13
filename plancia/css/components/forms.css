@@ -168,9 +168,10 @@
 }
 @media (max-width: 575px) { .ui-segmented { overflow-x: auto; scrollbar-width: none; } }
 .ui-segmented > button, .ui-segmented > a, .ui-segmented label {
+  --_seg-fg: var(--ui-fg-muted);
   height: calc(var(--ui-control-h) - var(--ui-seg-pad) * 2); padding: 0 14px; border-radius: var(--ui-radius-pill);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
-  font-size: 13.5px; font-weight: 500; color: var(--ui-fg-muted); cursor: pointer;
+  font-size: 13.5px; font-weight: 500; color: var(--_seg-fg); cursor: pointer;
   /* piatta nella pista; la voce scelta sale dal piano, quella lasciata ci rientra */
   --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg);
   background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot)); box-shadow: var(--ui-m-flat);
@@ -182,7 +183,7 @@
 .ui-segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"] {
-  color: var(--ui-fg); font-weight: 600; --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
+  --_seg-fg: var(--ui-fg); font-weight: 600; --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
 }
 .ui-segmented .ui-badge { height: 18px; padding: 0 6px; font-size: var(--ui-text-2xs); }
 
@@ -194,8 +195,61 @@
 .ui-fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }
 .ui-fieldset > legend { padding: 0; margin-bottom: 6px; }
 
-/* il valore dentro i campi: come il dato del risveglio (tokens.css), ma sul colore del testo (l'opacità spegnerebbe
-   anche l'incasso del campo) */
-:root:not(.ui-woke) :is(.ui-input, .ui-select, .ui-textarea), [data-ui-asleep] :is(.ui-input, .ui-select, .ui-textarea), [data-ui-asleep]:is(.ui-input, .ui-select, .ui-textarea),
-.ui-wake-in :is(.ui-input, .ui-select, .ui-textarea), .ui-wake-in:is(.ui-input, .ui-select, .ui-textarea) { color: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 100%), transparent); }
-:root:not(.ui-woke) :is(.ui-input, .ui-textarea)::placeholder, [data-ui-asleep] :is(.ui-input, .ui-textarea)::placeholder, .ui-wake-in :is(.ui-input, .ui-textarea)::placeholder { color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent); }
+/* Accensione e spegnimento dei controlli: prima incassi e rilievi in --ui-bg, poi valori,
+   frecce, spunte, piste accese, bordi di stato ed etichette (--ui-ink). :where() preserva :focus/:hover. */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-input, .ui-select, .ui-textarea),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-select, .ui-textarea) {
+  color: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-input, .ui-textarea)::placeholder,
+:where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-textarea)::placeholder {
+  color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-select,
+:where([data-ui-asleep], .ui-wake-in).ui-select {
+  --sel-c: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-input, .ui-textarea)[readonly],
+:where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-textarea)[readonly] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-line-strong) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-drop):is(.is-invalid, [aria-invalid="true"]),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-drop):is(.is-invalid, [aria-invalid="true"]) {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-danger) calc(var(--ui-ink) * 100%), transparent), var(--ui-inset-field);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group).is-valid,
+:where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-select, .ui-textarea, .ui-input-group).is-valid {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ui-success) calc(var(--ui-ink) * 100%), transparent), var(--ui-inset-field);
+}
+/* dentro un .ui-input-group l'incasso e il bordo d'errore stanno sul gruppo, mai sull'input interno */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-input-group .ui-input { box-shadow: none; }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-input-group-text,
+:where([data-ui-asleep], .ui-wake-in).ui-input-group .ui-input-group-text,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-drop > *,
+:where([data-ui-asleep], .ui-wake-in).ui-drop > * { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) {
+  color: color-mix(in srgb, var(--ui-fg-2) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-fieldset > legend,
+:where([data-ui-asleep], .ui-wake-in).ui-fieldset > legend { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-check input:checked + .ui-check-box::after,
+:where([data-ui-asleep], .ui-wake-in).ui-check input:checked + .ui-check-box::after { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-switch input:checked + .ui-switch-track,
+:where([data-ui-asleep], .ui-wake-in).ui-switch input:checked + .ui-switch-track {
+  background: color-mix(in srgb, var(--ui-bg) calc(var(--ui-ink) * 100%), var(--ui-bg-opp));
+  /* nella fase 1 usa luce e ombra della pagina esterna (identico allo switch spento), poi vira allo schema invertito */
+  box-shadow:
+    inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .5), rgba(150, 150, 170, .42))),
+    inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 255, 255, .045), rgba(255, 255, 255, .92)));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-switch-lg input:checked + .ui-switch-track,
+:where([data-ui-asleep], .ui-wake-in).ui-switch-lg input:checked + .ui-switch-track {
+  box-shadow:
+    inset calc(2.5px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo) calc(var(--ui-ink) * 100%), light-dark(rgba(0, 0, 0, .5), rgba(150, 150, 170, .42))),
+    inset calc(-2.5px * var(--ui-depth)) calc(-2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc(var(--ui-ink) * 100%), light-dark(rgba(255, 255, 255, .045), rgba(255, 255, 255, .92)));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segmented > :is(button, a, label),
+:where([data-ui-asleep], .ui-wake-in).ui-segmented > :is(button, a, label) {
+  color: color-mix(in srgb, var(--_seg-fg, var(--ui-fg-muted)) calc(var(--ui-ink) * 100%), transparent);
+}

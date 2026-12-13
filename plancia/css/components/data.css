@@ -143,3 +143,20 @@
 .ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo); opacity: 0; scale: .6; transition: opacity .45s var(--ui-ease), scale .45s var(--ui-ease); }
 .ui-tile.is-off, .ui-tile[aria-pressed="false"] { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 .ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }
+
+/* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
+   legato a --ui-depth), poi iniziali/foto, linee di base e filetti (--ui-ink) */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar,
+:where([data-ui-asleep], .ui-wake-in).ui-avatar {
+  color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar img,
+:where([data-ui-asleep], .ui-wake-in).ui-avatar img,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bars.has-baseline::before,
+:where([data-ui-asleep], .ui-wake-in).ui-bars.has-baseline::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline::before,
+:where([data-ui-asleep], .ui-wake-in).ui-timeline::before { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-stats,
+:where([data-ui-asleep], .ui-wake-in).ui-stats {
+  border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}

@@ -120,4 +120,5 @@
    (gli elementi data-ui-reveal tengono la loro entrata: muovono opacità e posizione, non ombre) */
 .ui-waking *:not([data-ui-reveal]), .ui-waking *::before, .ui-waking *::after,
 .ui-asleep *:not([data-ui-reveal]), .ui-asleep *::before, .ui-asleep *::after,
-.ui-wake-in:not([data-ui-reveal]), .ui-wake-in *:not([data-ui-reveal]), .ui-wake-in *::before, .ui-wake-in *::after { transition: none !important; }
+.ui-wake-in:not([data-ui-reveal]), .ui-wake-in *:not([data-ui-reveal]), .ui-wake-in *::before, .ui-wake-in *::after,
+.ui-wake-settle, .ui-wake-settle *, .ui-wake-settle *::before, .ui-wake-settle *::after { transition: none !important; }
