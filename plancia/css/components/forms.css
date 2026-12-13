@@ -193,3 +193,9 @@
 @media (max-width: 767px) { .ui-form-grid { grid-template-columns: 1fr; } }
 .ui-fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }
 .ui-fieldset > legend { padding: 0; margin-bottom: 6px; }
+
+/* il valore dentro i campi: come il dato del risveglio (tokens.css), ma sul colore del testo (l'opacità spegnerebbe
+   anche l'incasso del campo) */
+:root:not(.ui-woke) :is(.ui-input, .ui-select, .ui-textarea), [data-ui-asleep] :is(.ui-input, .ui-select, .ui-textarea), [data-ui-asleep]:is(.ui-input, .ui-select, .ui-textarea),
+.ui-wake-in :is(.ui-input, .ui-select, .ui-textarea), .ui-wake-in:is(.ui-input, .ui-select, .ui-textarea) { color: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 100%), transparent); }
+:root:not(.ui-woke) :is(.ui-input, .ui-textarea)::placeholder, [data-ui-asleep] :is(.ui-input, .ui-textarea)::placeholder, .ui-wake-in :is(.ui-input, .ui-textarea)::placeholder { color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent); }

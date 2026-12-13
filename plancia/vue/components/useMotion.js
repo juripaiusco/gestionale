@@ -144,8 +144,8 @@ export async function leaveEl(el, axis = 'y') {
  * mentre girano spengono le transizioni (.ui-waking / .ui-asleep), che altrimenti
  * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/plancia.js.
  * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
- * risveglio è sotto la linea di risveglio resta invisibile e piatto e si risveglia (compare,
- * poi sale) quando è entrato di un quinto di schermo. WAKE_SCROLL è ripetuta in tokens.css: se cambi una, cambia le altre. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
+ * risveglio è sotto la linea di risveglio resta a filo col dato spento e si risveglia (sale,
+ * poi compare il dato) quando è entrato di un quinto di schermo. WAKE_SCROLL: superfici (ripetute in tokens.css: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
  * addormenta e la nuova pagina si risveglia.
  */
 /**
@@ -155,7 +155,7 @@ export async function leaveEl(el, axis = 'y') {
  */
 export const WAKE_LINE = 0.2;
 export const WAKE_MARGIN = `0px 0px -${WAKE_LINE * 100}% 0px`;
-const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented';
+const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close';
 let wakeRun = null;
 let scrollObserver = null;
 
@@ -164,7 +164,7 @@ export function watchWake() {
         return;
     }
     const root = document.documentElement;
-    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
+    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
     if (!run) {
         root.classList.add('ui-woke'); // niente risveglio: contenuto libero
         return;
@@ -186,7 +186,7 @@ function wakeIn(el) {
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
     const done = (e) => {
-        if (e.target === el && e.animationName === 'ui-wake-alert') {
+        if (e.target === el && e.animationName === 'ui-ink') {
             el.classList.remove('ui-wake-in');
             el.removeEventListener('animationend', done);
         }
@@ -259,7 +259,7 @@ export function fallAsleep() {
     }
     const root = document.documentElement;
     root.classList.remove('ui-waking');
-    root.classList.add('ui-asleep');
+    root.classList.remove('ui-woke'); root.classList.add('ui-asleep');
 }
 
 export function wake() {

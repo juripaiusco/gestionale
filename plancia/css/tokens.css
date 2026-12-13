@@ -19,10 +19,10 @@
 
 /* Risveglio: la superficie si rivela passando da piatta a rilievo o incasso. All'apertura
    le superfici (card, incassi, rilievi, kpi, tabelle…) sono a filo: il loro fondo è
-   --ui-bg, quindi del colore della pagina, e il contenuto è già lì, impresso sul piano.
-   Poi gli incassi affondano e i rilievi salgono portandosi dietro il contenuto: niente
-   dissolvenza, che coprirebbe il cambio di rilievo (l'occhio seguirebbe il testo che
-   compare invece della forma). Per ultime le
+   --ui-bg, quindi del colore della pagina, e il dato è spento. Poi
+   gli incassi affondano e i rilievi salgono, senza
+   dissolvenza mentre la forma cresce: il dato (--ui-ink) compare solo a rilievo fatto,
+   così l'occhio legge prima la forma e poi il contenuto. Prima del dato le
    card in allarme si staccano dal piano, così l'occhio finisce sul dato che chiede
    attenzione. Fondo e ombre non sfumano mai: cresce solo la geometria.
    Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
@@ -36,18 +36,34 @@
    di schermo. */
 @property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes ui-ink        { from { --ui-ink: 0; } }
+@keyframes ui-sleep-ink  { to { --ui-ink: 0; } }
 @keyframes ui-wake       { from { --ui-depth: 0; } }
 @keyframes ui-wake-alert { from { --ui-depth-alert: 0; } }
 :root {
   --ui-reveal-ease: cubic-bezier(.45, 0, .25, 1);   /* parte lenta da piatto: i primi pixel di rilievo restano a schermo abbastanza da vederli */
-  animation: ui-wake 1.1s var(--ui-reveal-ease) .2s backwards, ui-wake-alert .8s cubic-bezier(.16, 1, .3, 1) 1.15s backwards;
+  animation: ui-wake .9s var(--ui-reveal-ease) .15s backwards, ui-wake-alert .6s cubic-bezier(.16, 1, .3, 1) .65s backwards, ui-ink .4s ease-out 1.1s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
-:root.ui-asleep { animation: ui-sleep .18s cubic-bezier(.4, 0, 1, 1) forwards; }
-[data-ui-asleep] { --ui-depth: 0; --ui-depth-alert: 0; }
-/* allo scroll: la superficie affiora in 0,9 s, l'alert si stacca per ultimo */
-.ui-wake-in { animation: ui-wake .9s var(--ui-reveal-ease) backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
+/* addormentamento al contrario: prima si spegne il dato, poi la superficie torna a filo */
+:root.ui-asleep { animation: ui-sleep-ink .12s ease-in forwards, ui-sleep .2s cubic-bezier(.4, 0, 1, 1) .1s forwards; }
+[data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; }
+/* Il dato: affiora quando la superficie è già in rilievo (--ui-ink parte dopo --ui-depth).
+   Tocca solo i figli delle superfici e le etichette dei campi, mai la superficie né il
+   controllo: fondo e ombre restano pieni, così il rilievo si legge. Vale solo mentre il
+   risveglio gira (:root senza .ui-woke), sotto data-ui-asleep e in .ui-wake-in.
+   Le superfici annidate tengono il dato a 1, altrimenti l'opacità si moltiplicherebbe. */
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented):not([data-ui-reveal]) > *,
+[data-ui-asleep]:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, .ui-wake-in:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *,
+:root:not(.ui-woke) .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
+[data-ui-asleep] .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback), .ui-wake-in.ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
+:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track) { opacity: var(--ui-ink); }
+:root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
+:root.ui-woke [data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, :root.ui-woke .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
+/* allo scroll: la superficie sale in 0,7 s, l'alert si stacca, poi compare il dato */
+.ui-wake-in { animation: ui-wake .7s var(--ui-reveal-ease) backwards, ui-wake-alert .5s cubic-bezier(.16, 1, .3, 1) .35s backwards, ui-ink .35s ease-out .7s backwards; }
 
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }

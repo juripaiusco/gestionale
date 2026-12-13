@@ -720,14 +720,14 @@
      fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
      si addormenta e si risveglia da solo. Ciò che al risveglio è sotto lo schermo resta
-     invisibile e piatto e si risveglia (compare, poi sale) quando è entrato di un quinto di schermo.
-     WAKE_SCROLL è ripetuta in tokens.css (regola dell'opacità): se cambi una, cambia le altre.
+     a filo e si risveglia (sale, poi compare il dato) quando è entrato di un quinto di schermo.
+     WAKE_SCROLL: superfici (ripetute in tokens.css, regola del dato: se cambi una, cambia le altre) più i controlli dei form, che salgono ma non sfumano.
      Gemello di vue/components/useMotion.js. */
-  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented';
+  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close';
   let wakeRun = null, scrollIO = null;
   function watchWake() {
     const root = document.documentElement;
-    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-wake-alert' && a.playState !== 'finished');
+    const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
     if (!run) { root.classList.add('ui-woke'); return; } // niente risveglio: contenuto libero
     root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
@@ -739,7 +739,7 @@
   function wakeIn(el) {
     el.removeAttribute('data-ui-asleep');
     el.classList.add('ui-wake-in');
-    const done = (e) => { if (e.target === el && e.animationName === 'ui-wake-alert') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
+    const done = (e) => { if (e.target === el && e.animationName === 'ui-ink') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
     el.addEventListener('animationend', done);
   }
   // sotto la linea di risveglio all'apertura → invisibile e piatto finché non la supera (una volta sola).
@@ -783,7 +783,7 @@
     if (reduce()) return;
     const root = document.documentElement;
     root.classList.remove('ui-waking');
-    root.classList.add('ui-asleep');
+    root.classList.remove('ui-woke'); root.classList.add('ui-asleep');
   }
   function wake() {
     const root = document.documentElement;
