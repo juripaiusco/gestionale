@@ -175,20 +175,25 @@
 @media (max-width: 575px) { .ui-segmented { overflow-x: auto; scrollbar-width: none; } }
 .ui-segmented > button, .ui-segmented > a, .ui-segmented label {
   --_seg-fg: var(--ui-fg-muted);
+  position: relative; z-index: 0;
   height: calc(var(--ui-control-h) - var(--ui-seg-pad) * 2); padding: 0 14px; border-radius: calc(var(--ui-radius-btn) - 3px);
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
   font-size: 13.5px; font-weight: 500; color: var(--_seg-fg); cursor: pointer;
-  /* piatta nella pista; la voce scelta sale dal piano, quella lasciata ci rientra */
-  --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg);
+  /* trasparente nella pista incassata; la voce scelta sale dal piano, quella lasciata ci rientra.
+     z-index torna a 0 solo a ombra rientrata, così la voce affianco non taglia mai l'ombra */
+  --ui-g-top: transparent; --ui-g-bot: transparent;
   background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot)); box-shadow: var(--ui-m-flat);
-  transition: box-shadow var(--ui-dur) var(--ui-ease), --ui-g-top var(--ui-dur) var(--ui-ease), --ui-g-bot var(--ui-dur) var(--ui-ease), color var(--ui-dur);
+  transition: box-shadow var(--ui-dur) var(--ui-ease), --ui-g-top var(--ui-dur) var(--ui-ease), --ui-g-bot var(--ui-dur) var(--ui-ease), color var(--ui-dur), z-index 0s linear var(--ui-dur);
 }
-.ui-segmented > :is(button, a):not(.is-active, [aria-selected="true"], [aria-checked="true"]):hover, .ui-segmented input:not(:checked) + label:hover { color: var(--ui-fg-2); box-shadow: var(--ui-m-raise-xxs); }
+.ui-segmented > :is(button, a):not(.is-active, [aria-selected="true"], [aria-checked="true"]):hover, .ui-segmented input:not(:checked) + label:hover {
+  z-index: 1; transition-delay: 0s; color: var(--ui-fg-2); box-shadow: var(--ui-m-raise-xxs);
+}
 .ui-segmented > button:active, .ui-segmented > a:active, .ui-segmented label:active { box-shadow: var(--ui-m-inset-sm); transition-duration: var(--ui-dur-press); }
 .ui-segmented > button:disabled, .ui-segmented input:disabled + label, .ui-segmented.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
 .ui-segmented input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-segmented input:focus-visible + label, .ui-segmented > button:focus-visible, .ui-segmented > a:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; z-index: 3; }
 .ui-segmented > .is-active, .ui-segmented input:checked + label, .ui-segmented > [aria-selected="true"], .ui-segmented > [aria-checked="true"] {
+  z-index: 2; transition-delay: 0s;
   --_seg-fg: var(--ui-fg); font-weight: 600; --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs);
 }
 .ui-segmented .ui-badge { height: 18px; padding: 0 6px; font-size: var(--ui-text-2xs); }
