@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { WAKE_MARGIN } from './useMotion.js';
 
 // Numero che conta fino al valore quando entra in vista (formato italiano, cifre tabulari).
 const props = defineProps({
@@ -46,7 +47,7 @@ onMounted(() => {
             run();
             observer.disconnect();
         }
-    }, { threshold: 0.3 });
+    }, { threshold: 0.3, rootMargin: WAKE_MARGIN });
     observer.observe(el.value);
 });
 

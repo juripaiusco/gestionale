@@ -367,6 +367,12 @@
     });
   }
 
+  /* Linea di risveglio: un elemento si risveglia (e un numero conta) quando il suo bordo
+     superiore sale sopra l'80% dello schermo, cioè quando è entrato di circa un quinto:
+     così l'utente lo vede accadere, invece di una striscia in fondo che si sveglia da sola. */
+  const WAKE_LINE = 0.2;
+  const WAKE_MARGIN = `0px 0px -${WAKE_LINE * 100}% 0px`;
+
   /* ---------------- conteggi, reveal, parole ---------------- */
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   function count(el, dur = 1500) {
@@ -384,7 +390,7 @@
       if (e.target.hasAttribute('data-ui-reveal')) e.target.classList.add('is-in');
       if (e.target.hasAttribute('data-ui-count')) count(e.target);
       io.unobserve(e.target);
-    }), { threshold: 0.2 }));
+    }), { threshold: 0.2, rootMargin: WAKE_MARGIN }));
   }
   function initObserve(root) {
     $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => {
@@ -714,7 +720,7 @@
      fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
      si addormenta e si risveglia da solo. Ciò che al risveglio è sotto lo schermo resta
-     invisibile e piatto e si risveglia (compare, poi sale) la prima volta che entra a schermo.
+     invisibile e piatto e si risveglia (compare, poi sale) quando è entrato di un quinto di schermo.
      WAKE_SCROLL è ripetuta in tokens.css (regola dell'opacità): se cambi una, cambia le altre.
      Gemello di vue/components/useMotion.js. */
   const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
@@ -735,22 +741,34 @@
     const done = (e) => { if (e.target === el && e.animationName === 'ui-wake-alert') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
     el.addEventListener('animationend', done);
   }
-  // sotto lo schermo al risveglio → invisibile e piatto finché non ci entra (una volta sola)
+  // sotto la linea di risveglio all'apertura → invisibile e piatto finché non la supera (una volta sola).
+  // A fondo pagina si risveglia ciò che resta: un elemento in coda può non arrivare mai alla linea.
+  function wakeRest() {
+    if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+    $$('[data-ui-asleep]').forEach((el) => { scrollIO?.unobserve(el); wakeIn(el); });
+    global.removeEventListener('scroll', wakeRest);
+  }
   function holdBelow() {
     scrollIO?.disconnect();
+    global.removeEventListener('scroll', wakeRest);
     if (reduce() || !('IntersectionObserver' in global)) return;
+    const h = innerHeight;
+    if (document.documentElement.scrollHeight <= h) return; // la pagina non scorre: niente da aspettare
     scrollIO = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
       scrollIO.unobserve(en.target);
       wakeIn(en.target);
-    }));
-    const h = innerHeight;
+      if (!document.querySelector('[data-ui-asleep]')) global.removeEventListener('scroll', wakeRest);
+    }), { rootMargin: WAKE_MARGIN });
+    let held = 0;
     $$(WAKE_SCROLL).forEach((el) => {
       if (el.parentElement?.closest('[data-ui-asleep]')) return; // basta il contenitore più esterno
-      if (el.getBoundingClientRect().top < h) return;
+      if (el.getBoundingClientRect().top < h * (1 - WAKE_LINE)) return;
       el.setAttribute('data-ui-asleep', '');
       scrollIO.observe(el);
+      held++;
     });
+    if (held) global.addEventListener('scroll', wakeRest, { passive: true });
   }
   function fallAsleep() {
     if (reduce()) return;
