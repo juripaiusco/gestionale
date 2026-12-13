@@ -40,15 +40,15 @@
 @keyframes ui-wake       { from { --ui-depth: 0; } }
 @keyframes ui-wake-alert { from { --ui-depth-alert: 0; } }
 :root {
-  --ui-reveal-ease: cubic-bezier(.3, .1, .2, 1);   /* partenza morbida, lunga posa: la forma si vede affiorare */
-  animation: ui-wake .6s var(--ui-reveal-ease) .15s backwards, ui-ink .45s var(--ui-reveal-ease) .3s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .7s backwards;
+  --ui-reveal-ease: cubic-bezier(.45, 0, .25, 1);   /* parte lenta da piatto: i primi pixel di rilievo restano a schermo abbastanza da vederli */
+  animation: ui-wake 1.1s var(--ui-reveal-ease) .2s backwards, ui-ink .6s var(--ui-reveal-ease) .55s backwards, ui-wake-alert .8s cubic-bezier(.16, 1, .3, 1) 1.15s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 :root.ui-asleep { animation: ui-sleep .18s cubic-bezier(.4, 0, 1, 1) forwards; }
 [data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; }
 /* allo scroll la forma guida: affiora in 0,7 s, il contenuto la segue a 0,15 s, l'alert si stacca per ultimo */
-.ui-wake-in { animation: ui-wake .7s var(--ui-reveal-ease) backwards, ui-ink .5s var(--ui-reveal-ease) .15s backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
+.ui-wake-in { animation: ui-wake .9s var(--ui-reveal-ease) backwards, ui-ink .5s var(--ui-reveal-ease) .3s backwards, ui-wake-alert .7s cubic-bezier(.16, 1, .3, 1) .45s backwards; }
 /* contenuto delle superfici: stessa lista di WAKE_SCROLL in js/plancia.js e
    vue/components/useMotion.js (se cambi una, cambia le altre). L'opacità tocca solo i
    figli, mai la superficie: fondo e ombre restano a colore pieno. Vale solo mentre il

@@ -794,6 +794,21 @@
     watchWake();
     holdBelow();
   }
+  /* Il risveglio CSS parte quando il foglio è analizzato, ma font, dati e contenuti resi
+     da JS arrivano dopo: a primo disegno utile il rilievo sarebbe già a metà. Si tiene
+     la pagina a filo (animazioni in pausa a tempo 0, il "backwards" la lascia piatta)
+     finché DOM e font sono pronti, poi parte. Tetto di 1,2 s: mai pagina ferma a lungo. */
+  (function holdUntilReady() {
+    const root = document.documentElement;
+    const runs = (root.getAnimations?.() || []).filter((a) => /^ui-(wake|ink|wake-alert)$/.test(a.animationName));
+    if (!runs.length) return;
+    runs.forEach((a) => { a.pause(); a.currentTime = 0; });
+    let go = false;
+    const start = () => { if (go) return; go = true; requestAnimationFrame(() => requestAnimationFrame(() => runs.forEach((a) => { a.currentTime = 0; a.play(); }))); };
+    const dom = document.readyState === 'loading' ? new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true })) : Promise.resolve();
+    dom.then(() => document.fonts?.ready).then(start, start);
+    setTimeout(start, 1200);
+  })();
   watchWake();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', holdBelow); else holdBelow();
 

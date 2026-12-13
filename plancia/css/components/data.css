@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* ---------- tabella ---------- */
-.ui-table-wrap { overflow-x: auto; border-radius: var(--ui-radius-panel); }
+.ui-table-wrap { position: relative; overflow-x: auto; border-radius: var(--ui-radius-panel); }
 .ui-table { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); color: var(--ui-fg-2); }
 .ui-table th {
   text-align: left; padding: 0 var(--ui-cell-px) calc(var(--ui-cell-py) - 2px); white-space: nowrap; vertical-align: bottom;
