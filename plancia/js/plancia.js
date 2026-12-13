@@ -1,5 +1,5 @@
 /* ==========================================================================
-   plancia.js — comportamenti dei componenti, senza dipendenze.
+   plancia.js 0.3.0 — comportamenti dei componenti, senza dipendenze.
    Tutto si attiva con attributi data-ui-*; chiamare Plancia.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
@@ -15,8 +15,9 @@
    data-ui-reveal                                   entra in dissolvenza
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
-   Plancia.wake()                                   riproduce il risveglio (invisibile → a filo → rilievo, alert per ultimi)
-   Plancia.sleep()                                  addormenta (tutto a filo); ai cambi di pagina Inertia è automatico
+   Plancia.wake()                                   accensione (a filo → rilievo, alert, poi il dato)
+   Plancia.sleep()                                  spegnimento (dato spento, poi tutto a filo); ai cambi di pagina Inertia è automatico
+   Plancia.version                                  versione del framework
    data-ui-wake-scroll                              compare e si risveglia quando entra a schermo (card, kpi, tabelle… già incluse)
    ========================================================================== */
 (function (global) {
@@ -837,5 +838,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.3.0', init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

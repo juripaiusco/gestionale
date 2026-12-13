@@ -1,5 +1,7 @@
 # Plancia
 
+Versione **0.3.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+
 Libreria di componenti in stile da plancia di comando (retrofuturismo anni 70-80): superfici grigio perla, rilievi neumorfici morbidi, Figtree leggero con tracking stretto, accenti quasi neri. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
@@ -292,3 +294,32 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
 - Accensione, spegnimento e accensione allo scroll seguono le regole di [Movimento: accensione e spegnimento](#movimento-accensione-e-spegnimento).
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
+
+## Versioni
+
+### 0.3.0 · 13 dicembre 2026
+
+**Movimento: accensione e spegnimento** (prima «risveglio» e «addormentamento»; nel codice restano `wake` e `sleep`)
+- Prima la forma, poi il dato: rilievi e incassi salgono, l'alert si stacca, poi compare il contenuto (`--ui-ink`). Spegnimento al contrario.
+- Gesto del bottone ghost: curva `--ui-ease`, rilievo 0,4 s, circa 0,8 s in tutto (prima circa 1,5 s).
+- Ombre: la sfocatura cresce in proporzione allo spostamento (niente più `sqrt(--ui-depth)`). A profondità piena nulla cambia.
+- `plancia.js` tiene la pagina a filo finché DOM e font sono pronti (al massimo 1,2 s).
+- Accensione allo scroll per tutti i componenti con rilievo: controlli dei form, alert, accordion, timeline, step, stati vuoti, calendario, tab, paginazione, avanzamento, anelli, quadranti, barre, badge, chip, avatar, marchi.
+- Contrasto elevato di Windows: niente accensione, tutto acceso dal primo fotogramma.
+
+**Overlay**
+- Modal con velo sfocato (`--ui-backdrop-blur`, 6px; `--ui-backdrop` più leggero) e chiusura animata anche per `<dialog>`.
+- Pannello laterale: esce dal lato da cui è entrato, più rapido dell'entrata; velo senza sfocatura.
+
+**Correzioni**
+- Su mobile le tabelle allargavano la pagina (`.ui-sr-only` nelle intestazioni): `.ui-table-wrap` ora contiene i suoi elementi.
+- Etichette dei campi sotto lo schermo: non compaiono più a fine accensione per poi sparire allo scroll.
+
+**Documentazione**
+- README: sezione «Movimento: accensione e spegnimento» con principi, tempi, regole CSS/JS/HTML e checklist.
+- Docs: sezione Movimento con pulsanti «Simula l'accensione» e «Simula lo spegnimento».
+
+### 0.2
+
+Versione precedente: superfici piatte con rilievo solo su `.is-alert`, hover che sale e clic che affonda, chip, alert e toast a filo, primo risveglio all'apertura e allo scroll.
+

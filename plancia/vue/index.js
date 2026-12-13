@@ -1,5 +1,5 @@
 /**
- * Plancia · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Plancia 0.3.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
  * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -126,7 +126,10 @@ export {
     wake,
 };
 
+export const version = '0.3.0';
+
 export default {
+    version,
     install(app) {
         // con Inertia il contenuto arriva al mount, dopo che il CSS ha già avviato il risveglio:
         // si riparte dal piatto al primo frame dopo il render, così si vede tutto.
