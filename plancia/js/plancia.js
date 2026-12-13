@@ -15,9 +15,9 @@
    data-ui-reveal                                   entra in dissolvenza
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
-   Plancia.wake()                                   riproduce il risveglio (piatto → rilievo, alert per ultimi)
+   Plancia.wake()                                   riproduce il risveglio (invisibile → a filo → rilievo, alert per ultimi)
    Plancia.sleep()                                  addormenta (tutto a filo); ai cambi di pagina Inertia è automatico
-   data-ui-wake-scroll                              si risveglia quando entra a schermo (card, kpi, tabelle… già incluse)
+   data-ui-wake-scroll                              compare e si risveglia quando entra a schermo (card, kpi, tabelle… già incluse)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -714,7 +714,8 @@
      fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
      si addormenta e si risveglia da solo. Ciò che al risveglio è sotto lo schermo resta
-     piatto e si risveglia la prima volta che entra a schermo.
+     invisibile e piatto e si risveglia (compare, poi sale) la prima volta che entra a schermo.
+     WAKE_SCROLL è ripetuta in tokens.css (regola dell'opacità): se cambi una, cambia le altre.
      Gemello di vue/components/useMotion.js. */
   const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';
   let wakeRun = null, scrollIO = null;
@@ -734,7 +735,7 @@
     const done = (e) => { if (e.target === el && e.animationName === 'ui-wake-alert') { el.classList.remove('ui-wake-in'); el.removeEventListener('animationend', done); } };
     el.addEventListener('animationend', done);
   }
-  // sotto lo schermo al risveglio → piatto finché non ci entra (una volta sola)
+  // sotto lo schermo al risveglio → invisibile e piatto finché non ci entra (una volta sola)
   function holdBelow() {
     scrollIO?.disconnect();
     if (reduce() || !('IntersectionObserver' in global)) return;

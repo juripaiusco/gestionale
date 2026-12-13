@@ -39,10 +39,16 @@
 :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-on { color: var(--ui-fg); }
 :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim.is-on { color: var(--ui-fg-muted); }
 
+/* in stampa anche ciò che non è mai entrato a schermo */
+@media print {
+  :root, .ui-wake-in { animation: none; }
+  [data-ui-asleep] { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  /* niente risveglio: rilievi e incassi pieni dal primo frame */
+  /* niente risveglio: superfici visibili, rilievi e incassi pieni dal primo frame */
   :root, :root.ui-asleep, .ui-wake-in { animation: none; }
-  [data-ui-asleep] { --ui-depth: 1; --ui-depth-alert: 1; }
+  [data-ui-asleep] { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }

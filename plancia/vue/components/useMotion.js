@@ -144,8 +144,8 @@ export async function leaveEl(el, axis = 'y') {
  * mentre girano spengono le transizioni (.ui-waking / .ui-asleep), che altrimenti
  * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/plancia.js.
  * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
- * risveglio è sotto lo schermo resta piatto e si risveglia la prima volta che entra a
- * schermo. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
+ * risveglio è sotto lo schermo resta invisibile e piatto e si risveglia (compare, poi sale)
+ * la prima volta che entra a schermo. WAKE_SCROLL è ripetuta in tokens.css: se cambi una, cambia le altre. Il plugin Vue chiama listenInertia(): a ogni cambio di pagina Inertia si
  * addormenta e la nuova pagina si risveglia.
  */
 const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel';

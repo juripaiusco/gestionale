@@ -17,27 +17,37 @@
 @property --ui-g-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
 @property --ui-g-bot { syntax: "<color>"; inherits: false; initial-value: transparent; }
 
-/* Risveglio: all'apertura la pagina parte a filo, tutta piatta; poi gli incassi
-   affondano e i rilievi salgono, e per ultime le card in allarme si staccano dal
-   piano, così l'occhio finisce sul dato che chiede attenzione.
+/* Risveglio: all'apertura le superfici (card, incassi, rilievi, kpi, tabelle…) sono
+   invisibili, del colore della pagina (--ui-ink 0 → opacità 0); prima compaiono a filo,
+   poi gli incassi affondano e i rilievi salgono, e per ultime le card in allarme si
+   staccano dal piano, così l'occhio finisce sul dato che chiede attenzione.
    Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
    colore) per --ui-depth: a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
    usano --ui-depth-alert. Animazione CSS su :root all'apertura del documento;
    "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
    Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
    :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
-   Allo scroll: ciò che al risveglio è sotto lo schermo resta piatto (data-ui-asleep) e
-   si risveglia da solo (.ui-wake-in) la prima volta che entra a schermo. */
+   Allo scroll: ciò che al risveglio è sotto lo schermo resta invisibile e piatto
+   (data-ui-asleep) e si risveglia da solo (.ui-wake-in: compare, poi sale) la prima
+   volta che entra a schermo. */
 @property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
 @property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes ui-ink        { from { --ui-ink: 0; } }
 @keyframes ui-wake       { from { --ui-depth: 0; } }
 @keyframes ui-wake-alert { from { --ui-depth-alert: 0; } }
-:root { animation: ui-wake .45s cubic-bezier(.2, .7, .2, 1) .15s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .6s backwards; }
+:root { animation: ui-ink .3s cubic-bezier(.2, .7, .2, 1) .15s backwards, ui-wake .45s cubic-bezier(.2, .7, .2, 1) .4s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .85s backwards; }
 :root[data-ui-wake="off"] { animation: none; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 :root.ui-asleep { animation: ui-sleep .18s cubic-bezier(.4, 0, 1, 1) forwards; }
-[data-ui-asleep] { --ui-depth: 0; --ui-depth-alert: 0; }
-.ui-wake-in { animation: ui-wake .45s cubic-bezier(.2, .7, .2, 1) backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .3s backwards; }
+[data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; }
+.ui-wake-in { animation: ui-ink .3s cubic-bezier(.2, .7, .2, 1) backwards, ui-wake .45s cubic-bezier(.2, .7, .2, 1) .25s backwards, ui-wake-alert .65s cubic-bezier(.16, 1, .3, 1) .55s backwards; }
+/* chi compare: stessa lista di WAKE_SCROLL in js/plancia.js e vue/components/useMotion.js
+   (se cambi una, cambia le altre). A opacità 0 si vede la pagina dietro: colore dello
+   sfondo. A 1 nessun contesto di sovrapposizione. Gli annidati restano a 1, altrimenti
+   l'opacità si moltiplicherebbe e comparirebbero dopo il contenitore. */
+:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel):not([data-ui-reveal]) { opacity: var(--ui-ink); }
+:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel):not([data-ui-reveal]) { opacity: 1; }
 
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }
