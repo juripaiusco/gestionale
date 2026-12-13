@@ -31,7 +31,8 @@ function run(from = props.from) {
     }
     const start = performance.now();
     const step = (now) => {
-        const p = Math.min(1, (now - start) / props.duration);
+        // il tempo del frame può precedere start: senza il limite a 0 il primo frame mostrerebbe un numero negativo
+        const p = Math.min(1, Math.max(0, (now - start) / props.duration));
         shown.value = from + (props.value - from) * (1 - Math.pow(1 - p, 4));
         if (p < 1) {
             raf = requestAnimationFrame(step);

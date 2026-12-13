@@ -392,7 +392,8 @@
     el._uiCounted = true;
     if (reduce()) { el.textContent = fmt.format(to); return; }
     const t0 = performance.now(); cancelAnimationFrame(el._raf);
-    const f = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = fmt.format(from + (to - from) * ease(p)); if (p < 1) el._raf = requestAnimationFrame(f); };
+    // il tempo del frame può precedere t0: senza il limite a 0 il primo frame mostrerebbe un numero negativo
+    const f = (now) => { const p = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = fmt.format(from + (to - from) * ease(p)); if (p < 1) el._raf = requestAnimationFrame(f); };
     el._raf = requestAnimationFrame(f);
   }
   let io;
@@ -442,7 +443,13 @@
       if (el.hasAttribute('data-ui-count') && el.closest('[data-ui-asleep]')) return;
       const r = el.getBoundingClientRect();
       if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= innerHeight) || (isNearBottom() && r.top < innerHeight && r.bottom > 0))) {
-        triggerObserved(el);
+        // già a schermo: parte col dato della pagina, non mentre è ancora invisibile
+        if (inkHeld && el.hasAttribute('data-ui-count')) el.textContent = countFormat(el).format(parseFloat(el.dataset.uiFrom || 0));
+        whenPageInked(() => {
+          // nel frattempo può essere finito sotto un contenitore spento: lo avvia il suo wakeIn
+          if (el.hasAttribute('data-ui-count') && el.closest('[data-ui-asleep]')) return;
+          triggerObserved(el);
+        });
         return;
       }
       pendingObs.add(el);
@@ -822,13 +829,38 @@
   // .ui-wake-in dura 650ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
   const WAKE_IN_MAX = 900;
   const wakeStill = () => reduce() || matchMedia('(forced-colors: active)').matches;
+  /* Il dato della pagina: contatori e reveal già a schermo aspettano che compaia il dato
+     (animationstart di ui-ink su :root), altrimenti conterebbero mentre sono ancora
+     invisibili. fallAsleep() e watchWake() trattengono, l'ui-ink del risveglio rilascia. */
+  let inkHeld = false;
+  const inkWaiters = new Set();
+  function releaseInk() {
+    inkHeld = false;
+    const fns = [...inkWaiters];
+    inkWaiters.clear();
+    fns.forEach((fn) => fn());
+  }
+  function whenPageInked(fn) {
+    if (inkHeld) inkWaiters.add(fn); else fn();
+  }
+  // rilascia quando parte l'ui-ink di questo risveglio (subito se è già partito)
+  function armInk(run) {
+    const root = document.documentElement;
+    const go = () => { root.removeEventListener('animationstart', onStart); if (wakeRun === run) releaseInk(); };
+    const onStart = (e) => { if (e.target === root && e.animationName === 'ui-ink') go(); };
+    if (run.playState === 'running' && run.currentTime >= (run.effect?.getTiming().delay || 0)) { go(); return; }
+    root.addEventListener('animationstart', onStart);
+    run.finished.then(go, go);
+  }
   function watchWake() {
     const root = document.documentElement;
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
-    if (!run) { settleClass(root, 'ui-waking', 'ui-woke'); return; } // niente risveglio: contenuto libero
+    if (!run) { settleClass(root, 'ui-waking', 'ui-woke'); releaseInk(); return; } // niente risveglio: contenuto libero
     root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
     wakeRun = run;
+    inkHeld = true;
+    armInk(run);
     // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
     const done = () => { if (wakeRun === run) settleClass(root, 'ui-waking', 'ui-woke'); };
     run.finished.then(done, done);
@@ -928,6 +960,7 @@
   });
   function fallAsleep() {
     if (reduce()) return;
+    inkHeld = true; // la pagina che arriva aspetta il suo dato
     const root = document.documentElement;
     root.classList.remove('ui-waking');
     root.classList.remove('ui-woke'); root.classList.add('ui-asleep');

@@ -184,6 +184,59 @@ let scrollObserver = null;
 let wakeMQBound = false;
 const syncTargets = new Set();
 
+/*
+ * Il dato della pagina: contatori e reveal già a schermo aspettano che compaia il dato
+ * (animationstart di ui-ink su :root), altrimenti conterebbero mentre sono ancora invisibili.
+ * holdInk() (plugin, prima del mount), fallAsleep() e watchWake() trattengono; l'ui-ink del
+ * risveglio rilascia.
+ */
+let inkHeld = false;
+const inkWaiters = new Set();
+
+/** Trattiene contatori e reveal fino al dato del prossimo risveglio (watchWake lo rilascia). */
+export function holdInk() {
+    inkHeld = true;
+}
+
+function releaseInk() {
+    inkHeld = false;
+    const fns = [...inkWaiters];
+    inkWaiters.clear();
+    fns.forEach((fn) => fn());
+}
+
+/** Esegue fn quando compare il dato della pagina (subito se è già comparso); restituisce l'annullamento. */
+function whenPageInked(fn) {
+    if (!inkHeld) {
+        fn();
+        return () => {};
+    }
+    inkWaiters.add(fn);
+    return () => inkWaiters.delete(fn);
+}
+
+/** Rilascia quando parte l'ui-ink di questo risveglio (subito se è già partito). */
+function armInk(run) {
+    const root = document.documentElement;
+    const onStart = (e) => {
+        if (e.target === root && e.animationName === 'ui-ink') {
+            go();
+        }
+    };
+    const go = () => {
+        root.removeEventListener('animationstart', onStart);
+        if (wakeRun === run) {
+            releaseInk();
+        }
+    };
+    if (run.playState === 'running' && run.currentTime >= (run.effect?.getTiming().delay || 0)) {
+        go();
+        return;
+    }
+    root.addEventListener('animationstart', onStart);
+    run.finished.then(go, go);
+}
+
 function isNearBottom() {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
         return true;
@@ -197,6 +250,7 @@ function isNearBottom() {
  * Con prefers-reduced-motion attiva subito senza osservare.
  * Con syncWake: true (UiCountUp), se l'elemento sta dentro una superficie [data-ui-asleep]
  * si sincronizza con l'animationstart di ui-ink del contenitore invece di osservare in autonomia.
+ * All'apertura e dopo un cambio di pagina aspetta il dato della pagina (onDefer mentre aspetta).
  * Ritorna la funzione di pulizia. Usata da UiCountUp e vReveal.
  */
 export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false, onDefer = null } = {}) {
@@ -207,6 +261,7 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
     let done = false;
     let observer = null;
     let host = null;
+    let cancelInk = null;
     const detachIO = () => {
         observer?.disconnect();
         observer = null;
@@ -215,6 +270,8 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
     };
     const cleanup = () => {
         detachIO();
+        cancelInk?.();
+        cancelInk = null;
         syncTargets.delete(entry);
         host = null;
     };
@@ -273,14 +330,26 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
             return cleanup;
         }
     }
-    const r = el.getBoundingClientRect();
-    if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= window.innerHeight) || (isNearBottom() && r.top < window.innerHeight && r.bottom > 0))) {
-        fire();
-        return cleanup;
+    const start = () => {
+        cancelInk = null;
+        // già partito, o agganciato nel frattempo a un contenitore spento: lo avvia il suo wakeIn
+        if (done || host) {
+            return;
+        }
+        const r = el.getBoundingClientRect();
+        if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= window.innerHeight) || (isNearBottom() && r.top < window.innerHeight && r.bottom > 0))) {
+            fire();
+            return;
+        }
+        mountObserver();
+        window.addEventListener('scroll', checkBottom, { passive: true });
+        wakeMQ?.addEventListener('change', onMqChange);
+    };
+    // all'apertura e dopo un cambio di pagina si parte col dato della pagina, non mentre è ancora invisibile
+    if (inkHeld) {
+        onDefer?.();
     }
-    mountObserver();
-    window.addEventListener('scroll', checkBottom, { passive: true });
-    wakeMQ?.addEventListener('change', onMqChange);
+    cancelInk = whenPageInked(start);
     return cleanup;
 }
 
@@ -356,11 +425,14 @@ export function watchWake() {
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
     if (!run) {
         settleClass(root, 'ui-waking', 'ui-woke'); // niente risveglio: contenuto libero
+        releaseInk();
         return;
     }
     root.classList.remove('ui-woke');
     root.classList.add('ui-waking');
     wakeRun = run;
+    inkHeld = true;
+    armInk(run);
     // un risveglio riavviato annulla il precedente: solo l'ultimo toglie la classe
     const done = () => {
         if (wakeRun === run) {
@@ -519,6 +591,7 @@ export function fallAsleep() {
     if (typeof document === 'undefined' || reduced()) {
         return;
     }
+    inkHeld = true; // la pagina che arriva aspetta il suo dato
     const root = document.documentElement;
     root.classList.remove('ui-waking');
     root.classList.remove('ui-woke'); root.classList.add('ui-asleep');
