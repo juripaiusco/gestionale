@@ -166,7 +166,8 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `input[data-ui-datepicker]` (`min`, `max` in ISO) | calendario italiano; l'input originale resta nel form con la data ISO, l'utente vede e digita gg/mm/aaaa |
 | `data-ui-pressable` su `.ui-tile` | interruttore (aria-pressed) |
 | `data-ui-count="1380"` (`data-ui-from`, `data-ui-dec`) | conta quando entra in vista, formattato in italiano |
-| `data-ui-reveal` | entra in dissolvenza |
+| `data-ui-reveal` | entra in dissolvenza (solo per contenuto senza rilievo: le superfici usano l'accensione) |
+| `data-ui-wake-scroll` | aggiunge un elemento qualsiasi all'accensione allo scroll (vedi [Movimento](#movimento-accensione-e-spegnimento)) |
 | `data-ui-wordfill` (`data-ui-dim="8"`) | le parole si colorano scorrendo |
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
 | `data-ui-water="ripple\|liquid"` (`data-cx`, `data-cy`, `data-scale`) | effetto acqua WebGL (`effects.js`) |
@@ -198,6 +199,77 @@ Token da conoscere oltre a colori e ombre:
 
 `data-ui-density="compact"` su `<html>` (o su un contenitore) porta i controlli a 32/36/44px, le voci di menu a 34px, le righe di tabella a circa 38px, il padding delle card a 20px e i titoli alla scala da applicazione (28/22/18px). È pensata per le schermate di lavoro del gestionale; la densità normale resta il default.
 
+## Movimento: accensione e spegnimento
+
+La plancia si **accende** quando la pagina si apre e si **spegne** quando la si lascia. Nel codice i nomi sono `wake` e `sleep`. Il gesto è quello del bottone ghost all'hover: la superficie parte a filo della pagina e si stacca dal piano, nitida, con la curva `--ui-ease`. Il CSS anima, il JS decide quando.
+
+### Principi
+
+1. **Prima la forma, poi il dato.** Le superfici salgono (rilievo) o affondano (incasso); solo a forma completa compare il contenuto. Allo spegnimento al contrario: prima si spegne il dato, poi la superficie torna a filo.
+2. **La superficie non sfuma mai.** Fondo e ombre restano pieni; l'opacità tocca solo il contenuto. Una dissolvenza sulla superficie nasconde il cambio di rilievo.
+3. **Un solo valore muove tutto.** Ogni ombra moltiplica spostamento e sfocatura per `--ui-depth`; animare quel numero fa salire l'intera pagina in modo coerente.
+4. **Si accende ciò che si vede.** Ciò che è sotto lo schermo aspetta a filo e si accende quando l'utente ci arriva scorrendo, una volta sola.
+5. **Movimento con una causa**: apertura, cambio di pagina, scroll. Niente spegnimento per inattività o scheda in secondo piano.
+
+### Tempi
+
+| Fase | Cosa | Durata | Parte a |
+|---|---|---|---|
+| Accensione | rilievi e incassi (`ui-wake` → `--ui-depth`) | 0,4 s | 0,1 s |
+| | card in allarme (`ui-wake-alert` → `--ui-depth-alert`) | 0,35 s | 0,4 s |
+| | dato (`ui-ink` → `--ui-ink`) | 0,22 s | 0,6 s |
+| Allo scroll (`.ui-wake-in`) | forma / alert / dato | 0,4 / 0,35 / 0,22 s | 0 / 0,3 / 0,4 s |
+| Spegnimento (`.ui-asleep`) | dato (`ui-sleep-ink`) | 0,1 s | 0 |
+| | superfici a filo (`ui-sleep`) | 0,18 s | 0,08 s |
+
+Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnimento del dato. Ritoccare un tempo significa ritoccare l'ordine: il dato parte sempre quando la forma è (quasi) completa.
+
+### CSS (`tokens.css`, `forms.css`, `utilities.css`)
+
+- **Variabili animabili** (registrate con `@property`, numeri da 0 a 1): `--ui-depth` (rilievo di tutto), `--ui-depth-alert` (rilievo extra di ciò che è in allarme), `--ui-ink` (presenza del dato).
+- **Ombre**: ogni token d'ombra (`--ui-raise-*`, `--ui-inset-*`, `--ui-m-*`, …) scrive spostamento **e** sfocatura come `calc(Npx * var(--ui-depth))`, in proporzione (niente `sqrt`: l'ombra resterebbe un alone prima della forma). Ciò che è in allarme usa `--ui-depth-alert`. I token sono dichiarati su `:root, [data-ui-asleep], .ui-wake-in`: così ogni elemento spento ricalcola le sue ombre con la sua profondità.
+- **Animazioni**: `ui-wake`, `ui-wake-alert`, `ui-ink` su `:root` all'apertura e su `.ui-wake-in` allo scroll; `ui-sleep-ink` e `ui-sleep` su `:root.ui-asleep`. Tutte con `backwards`/`forwards`: prima di partire la pagina è a filo.
+- **Il dato** (`--ui-ink`) si applica, solo mentre serve (`:root:not(.ui-woke)`, `[data-ui-asleep]`, `.ui-wake-in`), a:
+  - figli diretti delle superfici (`opacity`), mai la superficie; le superfici annidate tengono i figli a 1 per non moltiplicare l'opacità;
+  - etichette, aiuti e messaggi dei campi (`.ui-form-label`, `.ui-help`, `.ui-feedback`) e testo di check e switch (`opacity`);
+  - valore e placeholder di input, select e textarea, sul **colore** (`color-mix`), perché l'opacità spegnerebbe anche l'incasso del campo. Questa regola sta in `forms.css`, nello stesso layer dei componenti, altrimenti perde contro il colore del campo.
+- **Stati della pagina** su `<html>`: `.ui-waking` (accensione in corso: transizioni ferme, altrimenti ripartirebbero a ogni fotogramma), `.ui-woke` (accesa: le regole del dato si spengono), `.ui-asleep` (spenta). Sugli elementi: `[data-ui-asleep]` (in attesa sotto lo schermo), `.ui-wake-in` (si sta accendendo allo scroll).
+- **Elenco delle superfici** che spengono il dato: è ripetuto nelle regole di `tokens.css` e corrisponde alla prima parte di `WAKE_SCROLL` in JS. Se lo cambi, cambia tutti e tre i punti (`tokens.css`, `plancia.js`, `useMotion.js`).
+- **Senza JS** l'accensione all'apertura funziona comunque (è solo CSS); mancano attesa dei font, accensione allo scroll e spegnimento tra le pagine.
+
+### JS (`plancia.js`) e Vue (`useMotion.js`)
+
+Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e vanno tenuti allineati.
+
+- **Attesa del caricamento** (solo `plancia.js`, pagine statiche): mette in pausa a tempo 0 le animazioni di accensione finché DOM e font sono pronti, poi le fa partire; tetto 1,2 s, la pagina non resta mai ferma. Nel gestionale Inertia monta la pagina quando è pronta e non serve.
+- **`watchWake()`**: durante l'accensione mette `.ui-waking`; quando finisce l'ultima animazione (`ui-ink`) toglie `.ui-waking` e mette `.ui-woke`.
+- **`holdBelow()`**: marca `data-ui-asleep` sugli elementi di `WAKE_SCROLL` sotto la linea di accensione (bordo superiore sotto l'80% dello schermo), solo il contenitore più esterno: ciò che sta dentro una card spenta segue la card. Un `IntersectionObserver` (`WAKE_MARGIN`) li passa a `.ui-wake-in` quando entrano di un quinto di schermo o sono interi a schermo; a fine animazione restano accesi. A fondo pagina si accende ciò che resta.
+- **`WAKE_SCROLL`**: superfici (card, rilievi, incassi, KPI, statistiche, tabelle, tessere, liste, pannelli, segmented), controlli dei form (campi, gruppi, input, select, textarea, check, switch, range, file, combobox, datepicker, bottoni, gruppi di bottoni, chiudi), componenti (alert, accordion, timeline, step, stati vuoti, calendario, tab, paginazione, avanzamento, anelli, quadranti, barre, badge, chip, avatar, marchi) e `[data-ui-wake-scroll]`.
+- **API**: `Plancia.wake()` / `wake()` riaccende la pagina; `Plancia.sleep()` / `fallAsleep()` la spegne (toglie `.ui-woke`, mette `.ui-asleep`).
+- **Inertia** (`listenInertia()`, chiamata dal plugin Vue): `inertia:start` spegne, `inertia:navigate` riaccende (anche avanti/indietro); una visita che finisce senza cambiare pagina (errori di validazione) riaccende la stessa. Ricaricamenti parziali, richieste asincrone e prefetch non toccano niente. Con `plancia.js` e plugin Vue insieme gli ascoltatori si registrano una volta sola.
+- **Conteggi** (`data-ui-count`, `UiCountUp`) e `data-ui-reveal` partono alla stessa linea dell'accensione allo scroll.
+
+### HTML
+
+- `<html data-ui-wake="off">` disattiva l'accensione (rilievi pieni dal primo fotogramma).
+- `data-ui-wake-scroll` su un elemento qualsiasi lo aggiunge all'accensione allo scroll: serve per superfici disegnate a mano (per esempio gli incassi custom delle pagine in `_test/`).
+- Il contenuto che deve comparire **dopo** il rilievo va messo in un elemento figlio della superficie: il testo semplice (come l'etichetta di un bottone o di un badge) non può sfumare e resta visibile, sale solo il rilievo.
+
+### Accessibilità e stampa
+
+- `prefers-reduced-motion`: niente accensione né spegnimento; rilievi e dato pieni subito (`utilities.css` toglie le animazioni e forza `--ui-depth`, `--ui-depth-alert` e `--ui-ink` a 1 anche su `[data-ui-asleep]`; vale anche in stampa e con `forced-colors`).
+- Contrasto elevato di Windows (`forced-colors`): le ombre non esistono, quindi niente accensione né spegnimento; tutto acceso dal primo fotogramma.
+- In stampa tutto è acceso e visibile.
+- Il contenuto spento resta nel DOM e accessibile agli screen reader: l'accensione è solo visiva.
+
+### Checklist per un componente nuovo
+
+1. Ombre scritte con i token o con la geometria moltiplicata per `var(--ui-depth)` (`--ui-depth-alert` se è in allarme), spostamento e sfocatura in proporzione. Un'ombra fissa resta fuori dall'accensione.
+2. Stati che cambiano (hover, attivo) con le liste a quattro posti `--ui-m-*`, così si interpolano.
+3. Aggiungi la classe radice a `WAKE_SCROLL` in `plancia.js` **e** `useMotion.js`.
+4. Se ha contenuto da far comparire dopo il rilievo, aggiungila anche all'elenco delle superfici in `tokens.css`; se ha un valore digitato (come un campo), usa la regola sul colore in `forms.css`.
+5. Verifica a fotogrammi: a filo all'apertura, forma che sale, poi il dato; sotto lo schermo deve restare spento (anche le etichette) finché non ci arrivi; allo spegnimento prima il dato, poi la forma. Controlla anche la larghezza su mobile (`scrollWidth` uguale alla larghezza dello schermo).
+
 ## Accessibilità
 
 - Contrasto WCAG 2.2 AA in chiaro e scuro: testo ≥ 4.5:1, focus ed errori ≥ 3:1.
@@ -205,7 +277,7 @@ Token da conoscere oltre a colori e ombre:
 - Focus sempre visibile (`--ui-focus`), anche su toast e pannelli appesi al `<body>`.
 - Con il contrasto elevato di Windows (`forced-colors`) campi, card, stati selezionati e tracce restano disegnati con i colori di sistema.
 - Tastiera: frecce, Home/Fine ed Esc su dropdown, tab, segmented, combobox e calendario; Esc dentro un menu non chiude il modal che lo contiene.
-- `prefers-reduced-motion`: niente animazioni decorative né risveglio (rilievi pieni dal primo frame); spinner e caricamenti continuano, più lenti.
+- `prefers-reduced-motion`: niente animazioni decorative né accensione (rilievi pieni dal primo frame); spinner e caricamenti continuano, più lenti.
 - Target di almeno 24px, anche per la rimozione dei chip.
 
 ## Regole di stile
@@ -217,7 +289,5 @@ Token da conoscere oltre a colori e ombre:
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari.
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
-- **Accensione** (nel codice `wake`): la superficie si rivela passando da piatta a rilievo o incasso, poi compare il dato. All'apertura del documento le superfici (card, rilievi, incassi, KPI, statistiche, tabelle, tessere, liste) sono a filo: il fondo è `--ui-bg`, quindi del colore della pagina, e il dato è spento. `plancia.js` tiene la pagina ferma a filo finché DOM e font sono pronti (al massimo 1,2 s), poi: incassi e rilievi prendono forma con lo stesso gesto del bottone ghost all'hover (0,4 s da 0,1 s, curva `--ui-ease`, ombra nitida: spostamento e sfocatura crescono in proporzione), le card in allarme si staccano dal piano (0,35 s da 0,4 s) e solo a rilievo fatto compare il dato (`--ui-ink`, 0,22 s da 0,6 s). Fondo e ombre non sfumano mai: l'opacità tocca solo il contenuto. È CSS (`ui-wake`, `ui-wake-alert`, `ui-ink` su `:root`, `tokens.css`); intanto le transizioni dei componenti sono ferme (`.ui-waking`). `<html data-ui-wake="off">` la disattiva. Le ombre nuove vanno scritte con la geometria moltiplicata per `var(--ui-depth)` (o `--ui-depth-alert` per ciò che è in allarme), altrimenti restano fuori dall'accensione.
-- **Spegnimento e cambi di pagina** (nel codice `sleep`): a ogni visita Inertia (`inertia:start`) la plancia si spegne al contrario dell'accensione: prima il dato (0,1 s), poi tutte le superfici tornano a filo insieme (0,18 s, come l'uscita dall'hover del ghost; `.ui-asleep` su `:root`); quando arriva la nuova pagina (`inertia:navigate`, anche avanti/indietro del browser) si riaccende come all'apertura. Il login funziona allo stesso modo: la pagina si accende al caricamento, all'accesso si spegne e si accende la Dashboard. Se la visita finisce senza cambiare pagina (errori di validazione) si riaccende la stessa. Ricaricamenti parziali (`only`/`except`), richieste asincrone e prefetch non lo toccano; niente spegnimento per inattività o scheda in secondo piano. Lo attivano `plancia.js` o il plugin Vue (una volta sola anche con entrambi).
-- **Allo scroll**: all'accensione tutti i componenti con rilievo: card, rilievi, incassi, KPI, tabelle, tessere, liste, controlli dei form (campi, gruppi, select, textarea, check, switch, range, file, combobox, date, bottoni), alert, accordion, timeline, step, stati vuoti, calendario, tab, paginazione, avanzamento, anelli, quadranti, barre, badge, chip, avatar e marchi ( o qualsiasi elemento con `data-ui-wake-scroll`) che stanno sotto lo schermo restano a filo col dato spento (`data-ui-asleep`) e si accendono (`.ui-wake-in`: la forma sale in 0,4 s, alert da 0,3 s, il dato da 0,4 s) quando sono entrati di circa un quinto di schermo (bordo superiore sopra l'80% dell'altezza) o sono interamente a schermo; poi restano accesi. Lo stesso vale all'apertura per ciò che sbuca appena dal bordo. A fondo pagina si accende ciò che resta; se la pagina non scorre, niente aspetta. Nei bottoni l'etichetta non sfuma (è testo semplice): sale solo il rilievo. Conteggi (`data-ui-count`, `UiCountUp`) e `data-ui-reveal` partono alla stessa linea. In stampa sono sempre visibili. Con «riduci movimento» nessun effetto.
+- Accensione, spegnimento e accensione allo scroll seguono le regole di [Movimento: accensione e spegnimento](#movimento-accensione-e-spegnimento).
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
