@@ -323,6 +323,31 @@ function settleClass(el, removeCls, addCls) {
     el.classList.remove('ui-wake-settle');
 }
 
+/** Fine dell'accensione allo scroll: le classi si tolgono a tutti insieme, un solo ricalcolo per frame. */
+const settleQueue = new Set();
+
+function flushSettle() {
+    const els = [...settleQueue];
+    settleQueue.clear();
+    els.forEach((el) => {
+        el.classList.add('ui-wake-settle');
+        el.classList.remove('ui-wake-in');
+    });
+    void document.documentElement.offsetWidth;
+    els.forEach((el) => el.classList.remove('ui-wake-settle'));
+}
+
+function settleLater(el) {
+    if (!settleQueue.size) {
+        requestAnimationFrame(flushSettle);
+    }
+    settleQueue.add(el);
+}
+
+// .ui-wake-in dura 650ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
+const WAKE_IN_MAX = 900;
+const wakeStill = () => reduced() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
+
 export function watchWake() {
     if (typeof document === 'undefined') {
         return;
@@ -359,29 +384,47 @@ function wakeIn(el) {
         inkFired = true;
         linked.forEach((t) => t.fire());
     };
-    const runs = el.getAnimations?.() || [];
-    if (!runs.some((a) => a.animationName === 'ui-wake-alert')) {
-        settleClass(el, 'ui-wake-in');
+    // niente getAnimations(): forzerebbe un ricalcolo dello stile per ogni elemento acceso
+    // (a fondo pagina se ne accendono centinaia insieme). Bastano gli eventi, più un tetto.
+    let timer = 0;
+    let finished = false;
+    const finish = () => {
+        if (finished) {
+            return;
+        }
+        finished = true;
+        clearTimeout(timer);
+        el.removeEventListener('animationstart', onStart);
+        el.removeEventListener('animationend', onEnd);
+        settleLater(el);
         startInk();
-        return;
-    }
+    };
     const onStart = (e) => {
-        if (e.target === el && e.animationName === 'ui-ink') {
-            el.removeEventListener('animationstart', onStart);
+        if (e.target !== el) {
+            return;
+        }
+        if (e.animationName === 'ui-wake') {
+            // partita in ritardo (era nascosto): il tetto riparte da qui
+            clearTimeout(timer);
+            timer = setTimeout(finish, WAKE_IN_MAX);
+        }
+        if (e.animationName === 'ui-ink') {
             startInk();
         }
     };
     // ui-wake-alert finisce a 650ms (dopo ui-ink a 620ms): tenere .ui-wake-in fino alla fine evita troncamenti
     const onEnd = (e) => {
         if (e.target === el && e.animationName === 'ui-wake-alert') {
-            el.removeEventListener('animationstart', onStart);
-            el.removeEventListener('animationend', onEnd);
-            settleClass(el, 'ui-wake-in');
-            startInk();
+            finish();
         }
     };
+    if (wakeStill()) {
+        finish();
+        return;
+    }
     el.addEventListener('animationstart', onStart);
     el.addEventListener('animationend', onEnd);
+    timer = setTimeout(finish, WAKE_IN_MAX); // un elemento che non anima (nascosto) non manda eventi
 }
 
 function makeScrollObserver() {
