@@ -158,20 +158,20 @@
   --ui-info:          light-dark(#2c5268, #7cb0cc);   /* ardesia / petrolio tecnico */
   --ui-success:       light-dark(#336348, #6eb58c);   /* salvia ossido industriale */
   --ui-warning:       light-dark(#8a5710, #e3a83b);   /* ambra da quadrante analogico */
-  --ui-danger:        light-dark(#a63324, #e57a6b);   /* rosso ossido emergenza */
+  --ui-danger:        light-dark(#a82030, #f06e7c);   /* cremisi emergenza (ben distinto dall'arancio segnale) */
   --ui-light:         var(--ui-bg-raised-2);
   --ui-dark:          var(--ui-surface-ink);
   /* varianti piene (bottoni di conferma): testo bianco ≥ 4.5:1 in entrambi i temi */
   --ui-success-solid:   #336348;
   --ui-success-solid-h: #28503a;
-  --ui-danger-solid:    #a63324;
-  --ui-danger-solid-h:  #8c291c;
+  --ui-danger-solid:    #9e1c2b;
+  --ui-danger-solid-h:  #821522;
   --ui-on-solid:        #ffffff;
   /* tinte per badge/alert (fondo, testo) */
   --ui-info-bg:    light-dark(#dce5ea, #1d2b35);  --ui-info-fg:    light-dark(#244457, #9cc8e0);
   --ui-success-bg: light-dark(#dce6df, #1c2e24);  --ui-success-fg: light-dark(#29543c, #9ad1b0);
   --ui-warning-bg: light-dark(#efe3cb, #362916);  --ui-warning-fg: light-dark(#784a0b, #eec06e);
-  --ui-danger-bg:  light-dark(#f0dad6, #3a201d);  --ui-danger-fg:  light-dark(#8f291c, #f0a195);
+  --ui-danger-bg:  light-dark(#f2d8dc, #3d1d23);  --ui-danger-fg:  light-dark(#8f1b29, #f59ba6);
   --ui-neutral-bg: light-dark(#dfd9d0, #292622);  --ui-neutral-fg: light-dark(#47413a, #c9c2b8);
 
   /* ---------- tipografia (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) ---------- */
