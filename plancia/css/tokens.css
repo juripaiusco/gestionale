@@ -58,8 +58,11 @@
 :root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented):not([data-ui-reveal]) > *,
 [data-ui-asleep]:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, .ui-wake-in:is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *,
 :root:not(.ui-woke) .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
-[data-ui-asleep] .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback), .ui-wake-in.ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
-:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track) { opacity: var(--ui-ink); }
+:is([data-ui-asleep], .ui-wake-in) .ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
+:is([data-ui-asleep], .ui-wake-in).ui-field > :is(.ui-form-label, .ui-help, .ui-feedback),
+:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track),
+:is([data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch) > :not(input, .ui-switch-track),
+:is([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) > :not(input, .ui-switch-track) { opacity: var(--ui-ink); }
 :root:not(.ui-woke) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
 :root.ui-woke [data-ui-asleep] :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > *, :root.ui-woke .ui-wake-in :is([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented) > * { opacity: 1; }
 /* allo scroll: la superficie sale in 0,7 s, l'alert si stacca, poi compare il dato */
