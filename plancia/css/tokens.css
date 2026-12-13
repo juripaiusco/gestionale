@@ -69,7 +69,7 @@
 :root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
 :is([data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
 :is([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track) { opacity: var(--ui-ink); }
-/* allo scroll: la superficie sale in 0,7 s, l'alert si stacca, poi compare il dato */
+/* allo scroll: la forma sale in 0,4 s, l'alert si stacca da 0,3 s, il dato compare da 0,4 s */
 .ui-wake-in { animation: ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards; }
 
 :root { color-scheme: light dark; }
