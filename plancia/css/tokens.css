@@ -235,6 +235,26 @@
 
 }
 
+/* Luci superficiali dei rilievi chiari e dei pomelli. A riposo i valori pieni: la quiete non
+   dipende da color-mix() con calc(). Mentre il risveglio gira partono da --ui-bg e si
+   accendono con --ui-depth (a profondità 1 il colore è lo stesso; il passaggio non transita:
+   settleClass / flushSettle in plancia.js e useMotion.js). */
+:root {
+  --ui-bg-raised:   var(--ui-bg-raised-full);
+  --ui-bg-raised-2: var(--ui-bg-raised-2-full);
+  --ui-orb-1:       var(--ui-orb-1-full);
+  --ui-orb-2:       var(--ui-orb-2-full);
+  --ui-orb-3:       var(--ui-orb-3-full);
+  --ui-orb:         radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
+}
+:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in {
+  --ui-bg-raised:   color-mix(in srgb, var(--ui-bg-raised-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-bg-raised-2: color-mix(in srgb, var(--ui-bg-raised-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-1:       color-mix(in srgb, var(--ui-orb-1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-2:       color-mix(in srgb, var(--ui-orb-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb-3:       color-mix(in srgb, var(--ui-orb-3-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-orb:         radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
+}
 /* Ombre che dipendono dalla profondità: ricalcolate anche sugli elementi che si
    risvegliano allo scroll ([data-ui-asleep], .ui-wake-in), che hanno la loro
    --ui-depth. Su :root soltanto, var(--ui-depth) si risolverebbe una volta sola
@@ -243,13 +263,6 @@
    bottone ghost: la superficie si alza nitida dal piano invece di comparire come un
    alone. A profondità 1 nulla cambia. */
 :root, [data-ui-asleep], .ui-wake-in {
-  /* luci superficiali dei rilievi chiari e dei pomelli: partono da --ui-bg e si accendono con --ui-depth */
-  --ui-bg-raised:   color-mix(in srgb, var(--ui-bg-raised-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  --ui-bg-raised-2: color-mix(in srgb, var(--ui-bg-raised-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  --ui-orb-1:       color-mix(in srgb, var(--ui-orb-1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  --ui-orb-2:       color-mix(in srgb, var(--ui-orb-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  --ui-orb-3:       color-mix(in srgb, var(--ui-orb-3-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  --ui-orb:         radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
   --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo);
   --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
   /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */
