@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<title>Login 2 · Split con telemetria</title>
+<style>
+  body{min-height:100dvh}
+  .split{min-height:100dvh;display:grid;grid-template-columns:1.1fr 1fr}
+  .side{position:relative;overflow:hidden;margin:16px;border-radius:var(--ui-radius-panel);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+  .side > :not(canvas){position:relative}
+  .side > canvas{position:absolute;inset:0;width:100%;height:100%}
+  .form-col{display:grid;place-items:center;padding:48px 24px}
+  .form-col form{width:min(380px,100%)}
+  .stats{list-style:none;padding:0;margin:0}
+  @media (max-width:860px){.split{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body class="ui-root">
+<div class="split">
+  <section class="side ui-sunken-lg" aria-hidden="true">
+    <canvas class="ui-water" data-ui-water="ripple" data-cx=".7" data-cy=".55" data-scale=".8"></canvas>
+    <a class="ui-brand" href="#"><span class="ui-mark"></span>gestionale</a>
+    <div>
+      <p class="ui-display" style="font-size:clamp(40px,5vw,64px)">Ogni ora <span class="ui-dim">al suo cliente.</span></p>
+      <ul class="stats ui-stack ui-mt-6">
+        <li class="ui-stat-row"><span class="ui-dish ui-dish-md">1</span><span class="ui-stat-value ui-stat-value-sm">6</span><p>progetti aperti</p></li>
+        <li class="ui-stat-row"><span class="ui-dish ui-dish-md">2</span><span class="ui-stat-value ui-stat-value-sm is-accent">3</span><p>fatture da sollecitare</p></li>
+      </ul>
+    </div>
+    <div class="ui-sec-head"><span class="ui-label">Dati fittizi</span><span class="ui-sec-index">EVA // 02</span></div>
+  </section>
+
+  <main class="form-col">
+    <form class="ui-stack" novalidate>
+      <a class="ui-brand" href="#"><span class="ui-mark ui-mark-sm"></span>gestionale</a>
+      <h1 class="ui-h2 ui-mt-4">Accedi</h1>
+      <div class="ui-alert ui-alert-danger" role="alert"><div><span class="ui-alert-title">Credenziali non valide</span>Controlla email e password e riprova.</div></div>
+      <label class="ui-field"><span class="ui-form-label">Email</span><input class="ui-input is-invalid" type="email" autocomplete="username webauthn" value="juri@" aria-invalid="true" aria-describedby="e2"><span class="ui-feedback" id="e2">Manca il dominio dopo la @.</span></label>
+      <label class="ui-field"><span class="ui-form-label">Password</span>
+        <span class="ui-input-group"><input class="ui-input" id="pw2" type="password" autocomplete="current-password"><button type="button" class="ui-input-group-text" data-pw="pw2" aria-label="Mostra password" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg></button></span>
+      </label>
+      <div class="ui-split">
+        <label class="ui-switch"><input type="checkbox" role="switch" checked><span class="ui-switch-track"></span>Resta collegato</label>
+        <a class="ui-link ui-small" href="#">Recupera password</a>
+      </div>
+      <button class="ui-btn ui-btn-primary ui-btn-lg ui-mt-4" type="submit">Accedi</button>
+      <p class="ui-small ui-dim ui-text-center">oppure</p>
+      <button class="ui-btn ui-btn-soft" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12.5 8v2.5"/></svg> Usa una passkey</button>
+    </form>
+  </main>
+</div>
+<script src="../../plancia/js/plancia.js"></script>
+<script src="../../plancia/js/effects.js"></script>
+<script>document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{const i=document.getElementById(b.dataset.pw);const s=i.type==="password";i.type=s?"text":"password";b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"Nascondi password":"Mostra password")}));document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));</script>
+</body>
+</html>

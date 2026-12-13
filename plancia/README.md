@@ -257,7 +257,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 ### HTML
 
 - `<html data-ui-wake="off">` disattiva l'accensione (rilievi pieni dal primo fotogramma).
-- `data-ui-wake-scroll` su un elemento qualsiasi lo aggiunge all'accensione allo scroll: serve per superfici disegnate a mano (per esempio gli incassi custom delle pagine in `_test/`).
+- `data-ui-wake-scroll` su un elemento qualsiasi lo aggiunge all'accensione allo scroll: serve per superfici disegnate a mano (per esempio gli incassi custom delle pagine in `_mockup/_test/`).
 - I componenti piatti senza rilievo (badge colorati, alert solid, bottoni outline/ghost, tab) restano in `--ui-bg` durante la fase 1 e accendono tinta, filo e testo insieme nella fase 2 (`--ui-ink`).
 
 ### Accessibilità e stampa

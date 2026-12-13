@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<title>Login 3 · Console a passi (passkey + 2FA)</title>
+<style>
+  body{min-height:100dvh;display:grid;place-items:center;padding:24px}
+  .console{width:min(520px,100%)}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+  .otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .otp input{text-align:center;font-family:var(--ui-font-mono);font-size:22px;padding-inline:0}
+  [data-step][hidden]{display:none}
+</style>
+</head>
+<body class="ui-root" data-ui-density="compact">
+<main class="console">
+  <div class="top">
+    <a class="ui-brand" href="#"><span class="ui-mark"></span>gestionale</a>
+    <div class="ui-status"><span class="ui-dish is-live"></span><b>Sistema operativo</b><span class="ui-label">v0.1 · beta</span></div>
+  </div>
+
+  <div class="ui-card">
+    <div class="ui-segmented" role="radiogroup" aria-label="Metodo di accesso">
+      <input type="radio" name="m" id="m-pw" value="pw" checked><label for="m-pw">Password</label><input type="radio" name="m" id="m-pk" value="pk"><label for="m-pk">Passkey</label>
+    </div>
+
+    <!-- Passo 1: password -->
+    <form class="ui-stack ui-mt-6" data-step="pw" novalidate>
+      <div class="ui-sec-head"><span class="ui-label">Passo 1 di 2</span><span class="ui-sec-index">IDENTIFICAZIONE</span></div>
+      <label class="ui-field"><span class="ui-form-label">Email</span><input class="ui-input" type="email" autocomplete="username" placeholder="nome@dominio.it"></label>
+      <label class="ui-field"><span class="ui-form-label">Password</span>
+        <span class="ui-input-group"><input class="ui-input" id="pw3" type="password" autocomplete="current-password"><button type="button" class="ui-input-group-text" data-pw="pw3" aria-label="Mostra password" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg></button></span>
+      </label>
+      <label class="ui-check"><input type="checkbox"><span class="ui-check-box"></span>Ricordami su questo dispositivo</label>
+      <button class="ui-btn ui-btn-primary" type="button" data-go="otp">Continua</button>
+    </form>
+
+    <!-- Passo 1 alternativo: passkey -->
+    <div class="ui-stack ui-mt-6 ui-text-center" data-step="pk" hidden>
+      <span class="ui-orb" style="margin-inline:auto" aria-hidden="true"></span>
+      <p class="ui-lead">Usa Touch ID, Face ID o la chiave di sicurezza per entrare senza password.</p>
+      <button class="ui-btn ui-btn-primary" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12.5 8v2.5"/></svg> Accedi con passkey</button>
+    </div>
+
+    <!-- Passo 2: codice 2FA -->
+    <form class="ui-stack ui-mt-6" data-step="otp" hidden novalidate>
+      <div class="ui-sec-head"><span class="ui-label">Passo 2 di 2</span><span class="ui-sec-index">VERIFICA</span></div>
+      <p>Inserisci il codice a 6 cifre dell'app di autenticazione.</p>
+      <div class="otp" role="group" aria-label="Codice di verifica">
+        <input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 1" autocomplete="one-time-code"><input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 2"><input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 3"><input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 4"><input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 5"><input class="ui-input" inputmode="numeric" maxlength="1" aria-label="Cifra 6">
+      </div>
+      <button class="ui-btn ui-btn-primary" type="submit">Verifica ed entra</button>
+      <div class="ui-split"><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" data-go="pw">← Indietro</button><a class="ui-link ui-small" href="#">Usa un codice di recupero</a></div>
+    </form>
+  </div>
+  <p class="ui-small ui-dim ui-text-center ui-mt-6">Mockup: i passi si attraversano senza verifiche reali.</p>
+</main>
+<script src="../../plancia/js/plancia.js"></script>
+<script>document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{const i=document.getElementById(b.dataset.pw);const s=i.type==="password";i.type=s?"text":"password";b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"Nascondi password":"Mostra password")}));document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));</script>
+<script>
+const show=s=>document.querySelectorAll("[data-step]").forEach(el=>el.hidden=el.dataset.step!==s);
+document.querySelectorAll('[name="m"]').forEach(r=>r.addEventListener("change",()=>show(r.value)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+const otp=[...document.querySelectorAll(".otp input")];
+otp.forEach((i,n)=>{i.addEventListener("input",()=>{i.value=i.value.replace(/\D/g,"");if(i.value&&otp[n+1])otp[n+1].focus()});i.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!i.value&&otp[n-1])otp[n-1].focus()})});
+</script>
+</body>
+</html>
