@@ -180,26 +180,26 @@
 
   <!-- Prossima consegna e fatturato da sbloccare: piatte, in rilievo solo se in allarme -->
   <section class="pa-hdr" id="hdr" aria-label="Prossima consegna e fatturato" hidden>
-    <article class="ui-card ui-card-sm" id="c-next" data-ui-reveal>
+    <article class="ui-card ui-card-sm" id="c-next">
       <div class="ui-kpi">
         <div class="pa-next-top"><span class="ui-label">Prossima consegna</span><span id="next-when"></span></div>
         <b class="pa-next-client" id="next-client">–</b>
         <span class="ui-small ui-muted pa-sub ui-num" id="next-detail"></span>
       </div>
     </article>
-    <article class="ui-card ui-card-sm" data-ui-reveal>
+    <article class="ui-card ui-card-sm">
       <div class="ui-kpi"><span class="ui-label">Fatturato da sbloccare</span><span class="ui-stat-value ui-stat-value-sm" id="m-total">–</span><span class="ui-small ui-muted pa-sub" id="m-total-s"></span></div>
     </article>
-    <article class="ui-card ui-card-sm" data-ui-reveal>
+    <article class="ui-card ui-card-sm">
       <div class="ui-kpi"><span class="ui-label" id="m-month-l">Entro fine mese</span><span class="ui-stat-value ui-stat-value-sm" id="m-month">–</span><span class="ui-small ui-muted pa-sub" id="m-month-s"></span></div>
     </article>
-    <article class="ui-card ui-card-sm" id="c-blocked" data-ui-reveal>
+    <article class="ui-card ui-card-sm" id="c-blocked">
       <div class="ui-kpi"><span class="ui-label">Bloccato</span><span class="ui-stat-value ui-stat-value-sm" id="m-blocked">–</span><span class="ui-kpi-delta pa-sub" id="m-blocked-s"></span></div>
     </article>
   </section>
 
   <!-- Timeline: card piatta, elenco nel pozzetto incassato -->
-  <section class="ui-card" aria-labelledby="h-tl" data-ui-reveal>
+  <section class="ui-card" aria-labelledby="h-tl">
     <header class="ui-card-head">
       <h2 class="ui-h4" id="h-tl">Timeline</h2>
       <ul class="pa-legend">
@@ -216,7 +216,7 @@
   </section>
 
   <!-- Riepilogo -->
-  <section id="sum" aria-label="Riepilogo ore e margini" hidden data-ui-reveal>
+  <section id="sum" aria-label="Riepilogo ore e margini" hidden data-ui-wake-scroll>
     <div class="pa-sum">
       <div class="pa-sum-item"><span class="ui-label">Progetti attivi</span><span class="ui-stat-value ui-stat-value-sm" id="s-count">–</span><span class="ui-small ui-muted" id="s-count-s"></span></div>
       <div class="pa-sum-item" id="c-risk"><span class="ui-label">A rischio o scaduti</span><span class="ui-stat-value ui-stat-value-sm" id="s-risk">–</span><span class="ui-small ui-muted" id="s-risk-s"></span></div>
@@ -226,7 +226,7 @@
   </section>
 
   <!-- Elenco -->
-  <section class="ui-card" aria-labelledby="h-list" data-ui-reveal>
+  <section class="ui-card" aria-labelledby="h-list">
     <header class="ui-card-head">
       <h2 class="ui-h4" id="h-list">Progetti per priorità</h2>
       <div class="ui-segmented" id="filters" role="radiogroup" aria-label="Filtra per stato">
