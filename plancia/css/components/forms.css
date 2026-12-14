@@ -90,12 +90,17 @@
 .ui-input-group:has(.ui-input:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
 .ui-input-group:has(.ui-input:focus:not(:focus-visible)) { box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }
 .ui-input-group.is-invalid:has(.ui-input:focus) { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field), var(--ui-focus-halo); }
+.ui-input-group .ui-input { min-width: 0; flex: 1; }
 .ui-input-group .ui-input, .ui-input-group .ui-input:focus, .ui-input-group .ui-input:focus-visible { box-shadow: none; background: transparent; height: 100%; outline: none; }
+.ui-input-group.ui-input-sm .ui-input { padding: 0 10px; font-size: var(--ui-text-sm); line-height: 1; }
 .ui-input-group:has(button) .ui-input[type="search"]::-webkit-search-cancel-button,
 .ui-input-group:has(button) .ui-input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .ui-input-group-text { padding: 0 0 0 18px; color: var(--ui-fg-subtle); font-size: var(--ui-text-sm); white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .ui-input-group-text:last-child { padding: 0 18px 0 0; }
-.ui-input-group svg { width: 16px; height: 16px; }
+.ui-input-group.ui-input-sm .ui-input-group-text { padding: 0 0 0 11px; height: 100%; display: inline-flex; align-items: center; flex-shrink: 0; }
+.ui-input-group.ui-input-sm .ui-input-group-text:last-child { padding: 0 10px 0 0; }
+.ui-input-group-text .ui-kbd { height: 20px; min-width: 20px; padding: 0 5px; font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.ui-input-group svg { width: 16px; height: 16px; display: block; flex-shrink: 0; }
 .ui-input-group .ui-btn { margin-right: 5px; height: calc(100% - 10px); }
 
 /* ---------- checkbox e radio ---------- */

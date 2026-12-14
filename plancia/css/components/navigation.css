@@ -126,6 +126,7 @@
 .ui-nav-link .ui-badge { margin-left: auto; height: 20px; padding: 0 7px; font-size: var(--ui-text-2xs); }
 .ui-sidebar-foot { margin-top: auto; padding: 0; }
 .ui-sidebar-foot .ui-dropdown { display: block; width: 100%; }
+.ui-sidebar-foot .ui-dropdown-menu { left: 0; right: 0; width: 100%; min-width: 100%; }
 .ui-sidebar-user {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px;
   border-radius: var(--ui-radius-field); background: transparent; color: var(--ui-fg); text-align: left;
@@ -144,6 +145,7 @@
   .ui-app.is-collapsed .ui-sidebar-user { justify-content: center; padding: 7px; gap: 0; }
   .ui-app.is-collapsed .ui-sidebar-user-meta,
   .ui-app.is-collapsed .ui-sidebar-user-caret { display: none; }
+  .ui-app.is-collapsed .ui-sidebar-foot .ui-dropdown-menu { right: auto; width: 220px; min-width: 220px; }
 }
 
 /* ---------- tabs (linea) ---------- */
