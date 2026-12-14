@@ -304,7 +304,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 ### 0.6.4 · 14 dicembre 2026
 
 **Nuovo**
-- `.ui-screen.ui-screen-panel`: lo schermo LCD su più righe (riepiloghi, es. sidebar). Righe `.ui-screen-head` (spia ed etichetta a sinistra, dato a destra) e `.ui-screen-cells` (griglia, colonne da `--cols`, default 3) con celle `.ui-screen-cell`. Sul pannello `is-alert` fa solo lampeggiare la spia; i singoli valori scelgono `.ui-screen-val.is-alert` (segmento in negativo) o `.ui-screen-val.is-warn` (segmento bordato).
+- `.ui-screen.ui-screen-panel`: lo schermo LCD su più righe (riepiloghi, es. sidebar). Righe `.ui-screen-head` (spia ed etichetta a sinistra, dato a destra) e `.ui-screen-cells` (griglia, colonne da `--cols`, default 3) con celle `.ui-screen-cell` (`.ui-screen-cells.is-centered` per centrarle). Sul pannello `is-alert` fa solo lampeggiare la spia; i singoli valori scelgono `.ui-screen-val.is-alert` (segmento in negativo) o `.ui-screen-val.is-warn` (segmento bordato).
 
 **Correzioni**
 - Testo inciso più leggibile (`.ui-brand`, `.ui-mark`, `.ui-engraved`): il fondo dell'incisione ora è un tono sotto la superficie (nuovo `--ui-engraved-floor`) invece dello stesso colore, e scende con `--ui-depth`, quindi all'accensione emerge ancora senza fade. Luce dell'incisione in scuro da .16 a .26, ombra in chiaro da .48 a .58.

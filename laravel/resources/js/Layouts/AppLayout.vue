@@ -216,7 +216,7 @@ function logout() {
                         <span v-if="sidebarAlertsTotal > 0" class="ui-screen-val app-sb-screen-count">{{ sidebarAlertsTotal }}</span>
                     </span>
 
-                    <span class="ui-screen-cells">
+                    <span class="ui-screen-cells is-centered">
                         <span class="ui-screen-cell">
                             <span class="ui-screen-label">Aperti</span>
                             <span class="ui-screen-val">{{ sidebarStats.progettiAperti }}</span>

@@ -271,6 +271,7 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
 .ui-screen-head > :first-child { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .ui-screen-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
 .ui-screen-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.ui-screen-cells.is-centered .ui-screen-cell { align-items: center; text-align: center; }
 .ui-screen-cell .ui-screen-label { font-size: 9.5px; }
 .ui-screen-cell .ui-screen-val { font-size: 15px; line-height: 1.15; }
 .ui-screen .ui-spark { --w: 60px; --h: 16px; --c: var(--_screen-fg); flex: none; }
