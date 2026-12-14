@@ -36,6 +36,13 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
+}
+
+/* indice di sezione (01, 02…) sempre su una riga, accanto al titolo */
+.dash-eva-sec-id .ui-sec-index {
+    flex: none;
+    white-space: nowrap;
 }
 
 .dash-eva-sec-id .ui-dish {

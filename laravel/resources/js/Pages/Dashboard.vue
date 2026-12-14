@@ -1,7 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
-import { useToast } from '@plancia/vue';
 import DashboardTimeline from '@/Components/Dashboard/DashboardTimeline.vue';
 import Icon from '@/Components/Icon.vue';
 
@@ -17,13 +16,11 @@ const props = defineProps({
 });
 
 const BREAKEVEN = 0.75; // pareggio al 75% delle ore vendute
-const toast = useToast();
 
 const activeFilter = ref('all');
 const sortKey = ref(null);
 const sortDir = ref(null); // 'asc' | 'desc' | null
 const selectedCode = ref(null);
-const reloading = ref(false);
 
 const rows = computed(() => props.progetti?.righe ?? []);
 const hasPreventiviDaFare = computed(() => (props.preventiviDaFare?.totale ?? 0) > 0);
@@ -425,21 +422,6 @@ function jumpToProject(code) {
     });
 }
 
-function refreshData() {
-    if (reloading.value) {
-        return;
-    }
-    reloading.value = true;
-    router.reload({
-        only: ['oggi', 'aggiornato', 'preventiviDaFare', 'preventiviDaConfermare', 'progetti', 'scadenze', 'fatture', 'spese', 'shell'],
-        preserveScroll: true,
-        onSuccess: () => toast.show('Dati aggiornati.', { variant: 'success', timeout: 2400 }),
-        onFinish: () => {
-            reloading.value = false;
-        },
-    });
-}
-
 function sollecito(f) {
     const euro = Number(f.importo ?? 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
     const oggetto = encodeURIComponent(`Sollecito pagamento fattura ${f.numero}`);
@@ -470,9 +452,6 @@ function sollecito(f) {
                 </div>
                 <div class="dash-top-actions">
                     <span v-if="updatedStamp" class="dash-fresh" aria-live="polite">Aggiornato {{ updatedStamp }}</span>
-                    <UiButton variant="ghost" size="sm" :loading="reloading" aria-label="Aggiorna dati" @click="refreshData">
-                        Aggiorna
-                    </UiButton>
                 </div>
             </div>
         </header>
@@ -494,13 +473,12 @@ function sollecito(f) {
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish is-warning" aria-hidden="true" />
-                    <span class="ui-label">Priorità 01 · Preventivi da fare</span>
+                    <span class="ui-sec-index">01</span>
+                    <span class="ui-label">Preventivi da fare</span>
                 </span>
-                <span class="ui-sec-index"><UiScramble text="OPS // 01" /></span>
             </div>
 
             <article class="ui-card ui-card-sm is-alert dash-priority-card">
-                <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true" />
                 <div class="dash-ops-head">
                     <div>
                         <h2 id="h-prev-fare" class="ui-h3">
@@ -546,12 +524,12 @@ function sollecito(f) {
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish" :class="hasStaleQuotes ? 'is-warning' : 'is-signal'" aria-hidden="true" />
-                    <span class="ui-label">Priorità 02 · Preventivi da confermare</span>
+                    <span class="ui-sec-index">02</span>
+                    <span class="ui-label">Preventivi da confermare</span>
                 </span>
-                <span class="ui-sec-index"><UiScramble text="OPS // 02" /></span>
             </div>
 
-            <article class="ui-card ui-card-sm dash-priority-card" :class="hasStaleQuotes ? 'is-alert' : 'ui-card-outline'">
+            <article class="ui-card ui-card-sm ui-card-outline dash-priority-card">
                 <div class="dash-ops-head">
                     <div>
                         <h2 id="h-prev-conf" class="ui-h3">
@@ -594,9 +572,9 @@ function sollecito(f) {
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish" :class="counts.risk > 0 ? 'is-danger' : 'is-success'" aria-hidden="true" />
-                    <span id="h-progetti" class="ui-label">Priorità 03 · Progetti aperti</span>
+                    <span class="ui-sec-index">03</span>
+                    <span id="h-progetti" class="ui-label">Progetti aperti</span>
                 </span>
-                <span class="ui-sec-index"><UiScramble text="OPS // 03" /></span>
             </div>
 
             <!-- 3.1 KPI superiori (piatte di default, rilievo .is-alert solo se critiche) -->
@@ -864,9 +842,9 @@ function sollecito(f) {
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish" :class="(fatture.scadute ?? 0) > 0 ? 'is-danger' : 'is-warning'" aria-hidden="true" />
-                    <span class="ui-label">Priorità 04 · Fatture da incassare</span>
+                    <span class="ui-sec-index">04</span>
+                    <span class="ui-label">Fatture da incassare</span>
                 </span>
-                <span class="ui-sec-index"><UiScramble text="OPS // 04" /></span>
             </div>
 
             <article class="ui-card ui-card-sm dash-priority-card" :class="(fatture.scadute ?? 0) > 0 ? 'is-alert' : 'ui-card-outline'">
@@ -927,9 +905,9 @@ function sollecito(f) {
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish is-signal" aria-hidden="true" />
+                    <span class="ui-sec-index">05</span>
                     <span id="h-ops" class="ui-label">Scadenze e spese · prossimi 30 giorni</span>
                 </span>
-                <span class="ui-sec-index"><UiScramble text="OPS // 05" /></span>
             </div>
 
             <div class="dash-ops-grid" :class="{ 'is-single': !(hasScadenze && hasSpese) }">
