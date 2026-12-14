@@ -43,23 +43,20 @@ const currentNav = computed(() => {
 });
 
 const breadcrumbs = computed(() => {
-    const items = [{ label: appName, href: route('dashboard') }];
     const nav = NAV_LINKS.find((l) => l.id === currentNav.value);
 
     if (!nav || nav.id === 'dashboard') {
-        items.push({ label: 'Dashboard' });
-        return items;
+        return [{ label: 'Dashboard' }];
     }
 
     const parts = String(page.component || '').split('/');
     const view = parts[1] || '';
 
     if (view === 'Index' || !view) {
-        items.push({ label: nav.label });
-        return items;
+        return [{ label: nav.label, href: route(nav.route) }, { label: 'Lista' }];
     }
 
-    items.push({ label: nav.label, href: route(nav.route) });
+    const items = [{ label: nav.label, href: route(nav.route) }];
     if (view === 'Form') {
         const isEdit = String(page.url || '').includes('/modifica');
         items.push({ label: isEdit ? 'Modifica' : 'Nuovo' });

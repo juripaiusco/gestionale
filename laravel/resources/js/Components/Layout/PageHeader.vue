@@ -1,26 +1,21 @@
 <script setup>
-// Testata pagina Plancia: il breadcrumb sostituisce il titolo del modulo (es. Contenitori / Lista).
-import { Link } from '@inertiajs/vue3';
+// Testata pagina Plancia: titolo pulito (il percorso breadcrumb vive nella topbar globale).
+import { computed } from 'vue';
 
-defineProps({
-    // [{ label: 'Contenitori', href: route('contenitori') }, { label: 'Modifica', current: true }]
-    crumbs: { type: Array, required: true },
+const props = defineProps({
+    title: { type: String, default: null },
+    // Fallback per compatibilità: se title manca usa l'ultima voce di crumbs.
+    crumbs: { type: Array, default: () => [] },
     // Testata fissa in alto durante lo scroll (form con Annulla/Salva).
     sticky: { type: Boolean, default: false },
 });
+
+const heading = computed(() => props.title || props.crumbs[props.crumbs.length - 1]?.label || '');
 </script>
 
 <template>
     <header class="pl-page-head" :class="{ 'is-sticky': sticky }">
-        <nav aria-label="Percorso">
-            <ol class="ui-breadcrumb ui-breadcrumb-title">
-                <li v-for="(c, i) in crumbs" :key="i">
-                    <h1 v-if="c.current" aria-current="page">{{ c.label }}</h1>
-                    <Link v-else-if="c.href" :href="c.href">{{ c.label }}</Link>
-                    <span v-else>{{ c.label }}</span>
-                </li>
-            </ol>
-        </nav>
+        <h1 class="ui-h2">{{ heading }}</h1>
         <div v-if="$slots.actions" class="pl-page-head-actions">
             <slot name="actions" />
         </div>

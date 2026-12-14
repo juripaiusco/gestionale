@@ -19,7 +19,7 @@ const crumbLabel = computed(() => (props.editing ? 'Modifica' : props.newLabel))
 </script>
 
 <template>
-    <PageHeader sticky :crumbs="[{ label: section, href: route(routeName) }, { label: crumbLabel, current: true }]">
+    <PageHeader sticky :title="title || crumbLabel">
         <template #actions>
             <div class="pl-form-actions">
                 <slot name="extra" />
