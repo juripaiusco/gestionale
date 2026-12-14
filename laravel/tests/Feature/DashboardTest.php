@@ -53,6 +53,26 @@ class DashboardTest extends TestCase
         $this->assertSame('Pacchetto aperto', $aperto->avanzamento()['etichetta']);
     }
 
+    public function test_shell_counts_overdue_projects_and_packages_to_renew(): void
+    {
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'data_fine' => today()->subDay()->toDateString()]);
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'data_fine' => today()->addDays(30)->toDateString()]);
+        $esaurito = Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $esaurito->id, 'ore' => 10]);
+        $daRinnovare = Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $daRinnovare->id, 'ore' => 8]);
+        Contenitore::factory()->create(['tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => null]);
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'stato' => 'chiuso', 'data_fine' => today()->subDays(5)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('clienti'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.sidebarStats.progettiAperti', 5)
+                ->where('shell.sidebarStats.progettiScaduti', 1)
+                ->where('shell.sidebarStats.pacchettiDaRinnovare', 2));
+    }
+
     public function test_unpaid_invoices_are_listed_most_late_first(): void
     {
         $cliente = Cliente::factory()->create(['nome' => 'Rossi', 'email' => 'rossi@example.com']);

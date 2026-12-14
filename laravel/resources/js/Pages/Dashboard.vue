@@ -590,7 +590,7 @@ function sollecito(f) {
         </section>
 
         <!-- ===================================================== 03. PROGETTI APERTI -->
-        <section v-if="hasProgetti" class="dash-section dash-projects-wrap" aria-labelledby="h-progetti">
+        <section v-if="hasProgetti" id="progetti" class="dash-section dash-projects-wrap" aria-labelledby="h-progetti">
             <div class="ui-sec-head dash-eva-sec-head">
                 <span class="dash-eva-sec-id">
                     <span class="ui-dish" :class="counts.risk > 0 ? 'is-danger' : 'is-success'" aria-hidden="true" />

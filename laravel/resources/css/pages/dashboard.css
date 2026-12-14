@@ -552,3 +552,8 @@
     color: var(--ui-fg);
     white-space: nowrap;
 }
+
+/* Ancora dalla sidebar: la sezione non finisce sotto la topbar sticky */
+#progetti {
+    scroll-margin-top: calc(var(--app-topbar-h) + 16px);
+}

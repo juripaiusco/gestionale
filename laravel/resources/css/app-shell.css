@@ -19,9 +19,11 @@
     top: calc((var(--app-topbar-h) - 26px) / 2);
 }
 
-/* Pannello dati live EVA nella sidebar sinistra */
+/* Stato progetti nella sidebar: incasso che contiene il dato, tutto il riquadro porta alla dashboard */
 .app-sb-telemetry {
     display: flex;
+    text-decoration: none;
+    color: inherit;
     flex-direction: column;
     gap: 10px;
     padding: 12px 13px;
@@ -29,6 +31,16 @@
     background: var(--ui-bg);
     box-shadow: var(--ui-inset-sm);
     transition: padding .28s cubic-bezier(.22, .8, .22, 1);
+}
+
+.app-sb-telemetry:hover .app-sb-stat-label,
+.app-sb-telemetry:hover .ui-sec-index {
+    color: var(--ui-fg);
+}
+
+.app-sb-telemetry:focus-visible {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
 }
 
 .app-sb-telemetry-head {
@@ -69,16 +81,8 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 6px 6px;
-    border-radius: var(--ui-radius-sm);
-    text-decoration: none;
-    color: inherit;
-    transition: background-color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
-}
-
-.app-sb-stat:hover {
-    background: var(--ui-bg);
-    box-shadow: var(--ui-m-raise-xxs);
+    padding: 2px 0;
+    color: var(--ui-fg);
 }
 
 .app-sb-stat-label {
@@ -88,12 +92,12 @@
     text-transform: uppercase;
     color: var(--ui-fg-subtle);
     white-space: nowrap;
+    transition: color var(--ui-dur-fast);
 }
 
 .app-sb-stat-val {
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--ui-fg);
     white-space: nowrap;
 }
 

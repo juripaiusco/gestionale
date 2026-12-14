@@ -115,6 +115,8 @@ class HandleInertiaRequests extends Middleware
             ->filter(fn (Contenitore $c) => $c->avanzamento()['livello'] === 'urgente')
             ->values();
 
+        $etichette = $progettiAperti->map(fn (Contenitore $c) => $c->avanzamento()['etichetta']);
+
         // Scadenze attive scadute o entro 7 giorni
         $scadenzeVicine = Scadenza::query()
             ->where('attivo', true)
@@ -189,6 +191,8 @@ class HandleInertiaRequests extends Middleware
                 'preventiviDaConfermare' => $preventiviInviati,
                 'progettiAperti' => $progettiAperti->count(),
                 'progettiCritici' => $progettiUrgenti->count(),
+                'progettiScaduti' => $etichette->filter(fn (string $e) => $e === 'Scaduto')->count(),
+                'pacchettiDaRinnovare' => $etichette->filter(fn (string $e) => in_array($e, ['Esaurito', 'Da rinnovare'], true))->count(),
                 'fattureInRitardo' => $fattureScadute->count(),
                 'oreSettimana' => $oreSettimana,
             ],

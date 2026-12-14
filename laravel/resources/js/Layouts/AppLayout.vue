@@ -29,6 +29,8 @@ const sidebarStats = computed(() => shell.value?.sidebarStats ?? {
     preventiviDaConfermare: 0,
     progettiAperti: 0,
     progettiCritici: 0,
+    progettiScaduti: 0,
+    pacchettiDaRinnovare: 0,
     fattureInRitardo: 0,
     oreSettimana: 0,
 });
@@ -77,14 +79,14 @@ const telemetryDishClass = computed(() => {
 });
 
 const sidebarAlertsTotal = computed(
-    () => (sidebarStats.value.preventiviDaFare || 0) + (sidebarStats.value.fattureInRitardo || 0) + (sidebarStats.value.progettiCritici || 0),
+    () => (sidebarStats.value.progettiScaduti || 0) + (sidebarStats.value.pacchettiDaRinnovare || 0),
 );
 
 const sidebarDishClass = computed(() => {
-    if (sidebarStats.value.fattureInRitardo > 0 || sidebarStats.value.progettiCritici > 0) {
+    if (sidebarStats.value.progettiScaduti > 0) {
         return 'is-danger';
     }
-    if (sidebarStats.value.preventiviDaFare > 0) {
+    if (sidebarStats.value.pacchettiDaRinnovare > 0) {
         return 'is-warning';
     }
     return 'is-success';
@@ -98,9 +100,6 @@ function navBadge(id) {
     }
     if (id === 'fatture' && sidebarStats.value.fattureInRitardo > 0) {
         return { text: String(sidebarStats.value.fattureInRitardo), variant: 'danger' };
-    }
-    if (id === 'contenitori' && sidebarStats.value.progettiCritici > 0) {
-        return { text: String(sidebarStats.value.progettiCritici), variant: 'danger' };
     }
     return null;
 }
@@ -221,54 +220,42 @@ function logout() {
             </template>
 
             <div class="ui-sidebar-body">
-                <!-- Pannello dati live EVA sempre visibile (al posto del pulsante Registra ore) -->
-                <aside class="app-sb-telemetry" aria-label="Stato operativo live">
-                    <div class="app-sb-telemetry-head">
-                        <span class="app-sb-telemetry-status" :title="`${sidebarAlertsTotal} segnalazioni · ${sidebarStats.progettiAperti} progetti aperti`">
+                <!-- Stato progetti sempre visibile: aperti, scaduti, pacchetti da rinnovare -->
+                <Link
+                    :href="`${route('dashboard')}#progetti`"
+                    class="app-sb-telemetry"
+                    :title="`Progetti aperti: ${sidebarStats.progettiAperti} · scaduti: ${sidebarStats.progettiScaduti} · pacchetti da rinnovare: ${sidebarStats.pacchettiDaRinnovare}`"
+                    @click="sidebarOpen = false"
+                >
+                    <span class="app-sb-telemetry-head">
+                        <span class="app-sb-telemetry-status">
                             <span class="ui-dish" :class="sidebarDishClass" aria-hidden="true" />
-                            <span class="ui-sidebar-label ui-sec-index">STATO // LIVE</span>
+                            <span class="ui-sidebar-label ui-sec-index">PROGETTI</span>
                         </span>
                         <span v-if="sidebarAlertsTotal > 0" class="app-sb-collapsed-count ui-num">
                             {{ sidebarAlertsTotal }}
                         </span>
-                    </div>
+                    </span>
 
-                    <div class="app-sb-telemetry-grid">
-                        <Link
-                            :href="route('preventivi', { stato: 'bozza' })"
-                            class="app-sb-stat"
-                            title="Preventivi in bozza da preparare"
-                            @click="sidebarOpen = false"
-                        >
-                            <span class="app-sb-stat-label">Da fare</span>
-                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-warning': sidebarStats.preventiviDaFare > 0 }">
-                                {{ sidebarStats.preventiviDaFare }}
-                            </span>
-                        </Link>
-                        <Link
-                            :href="route('contenitori', { stato: 'aperto' })"
-                            class="app-sb-stat"
-                            title="Progetti e contenitori aperti"
-                            @click="sidebarOpen = false"
-                        >
+                    <span class="app-sb-telemetry-grid">
+                        <span class="app-sb-stat">
                             <span class="app-sb-stat-label">Aperti</span>
-                            <span class="app-sb-stat-val ui-num">
-                                {{ sidebarStats.progettiAperti }}
+                            <span class="app-sb-stat-val ui-num">{{ sidebarStats.progettiAperti }}</span>
+                        </span>
+                        <span class="app-sb-stat">
+                            <span class="app-sb-stat-label">Scaduti</span>
+                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-danger': sidebarStats.progettiScaduti > 0 }">
+                                {{ sidebarStats.progettiScaduti }}
                             </span>
-                        </Link>
-                        <Link
-                            :href="route('fatture', { stato: 'scaduta' })"
-                            class="app-sb-stat"
-                            title="Fatture scadute non incassate"
-                            @click="sidebarOpen = false"
-                        >
-                            <span class="app-sb-stat-label">Ritardi</span>
-                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-danger': sidebarStats.fattureInRitardo > 0 }">
-                                {{ sidebarStats.fattureInRitardo }}
+                        </span>
+                        <span class="app-sb-stat">
+                            <span class="app-sb-stat-label">Rinnovi</span>
+                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-warning': sidebarStats.pacchettiDaRinnovare > 0 }">
+                                {{ sidebarStats.pacchettiDaRinnovare }}
                             </span>
-                        </Link>
-                    </div>
-                </aside>
+                        </span>
+                    </span>
+                </Link>
 
                 <UiNavGroup label="Sezioni">
                     <UiNavLink
