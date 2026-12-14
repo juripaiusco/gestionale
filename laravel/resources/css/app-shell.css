@@ -132,6 +132,19 @@
 }
 
 
+/* Testata dei form: resta in vista con Annulla/Salva mentre si scorre (solo desktop:
+   su mobile in alto c'è già la topbar sticky). */
+@media (min-width: 1024px) {
+    .pl-page-head.is-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        margin-top: -12px;
+        padding-block: 12px;
+        background: var(--ui-bg);
+    }
+}
+
 .pl-page-head-actions {
     display: flex;
     flex-wrap: wrap;
@@ -313,10 +326,6 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 46rem;
-}
-
-.pl-form-wide {
     max-width: 56rem;
 }
 

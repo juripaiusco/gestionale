@@ -133,7 +133,7 @@ if (!editing.value) {
             </template>
         </ResourceForm>
 
-        <form class="pl-form pl-form-wide" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Scadenza" subtitle="Servizi di un cliente che si rinnovano insieme (ex ServiceM).">
                 <UiAlert v-if="form.errors.rinnovo && !form.errors.scadenza" variant="danger">
                     {{ form.errors.rinnovo }}

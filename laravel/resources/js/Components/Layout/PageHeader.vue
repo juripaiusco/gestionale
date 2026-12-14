@@ -5,11 +5,13 @@ import { Link } from '@inertiajs/vue3';
 defineProps({
     // [{ label: 'Contenitori', href: route('contenitori') }, { label: 'Modifica', current: true }]
     crumbs: { type: Array, required: true },
+    // Testata fissa in alto durante lo scroll (form con Annulla/Salva).
+    sticky: { type: Boolean, default: false },
 });
 </script>
 
 <template>
-    <header class="pl-page-head">
+    <header class="pl-page-head" :class="{ 'is-sticky': sticky }">
         <nav aria-label="Percorso">
             <ol class="ui-breadcrumb ui-breadcrumb-title">
                 <li v-for="(c, i) in crumbs" :key="i">
