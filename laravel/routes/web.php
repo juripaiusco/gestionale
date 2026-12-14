@@ -7,6 +7,7 @@ use App\Http\Controllers\FatturaController;
 use App\Http\Controllers\OreController;
 use App\Http\Controllers\PagamentoController;
 use App\Http\Controllers\PreventivoController;
+use App\Http\Controllers\RicercaController;
 use App\Http\Controllers\ScadenzaController;
 use App\Http\Controllers\ServizioController;
 use App\Http\Controllers\SpesaController;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('home');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/ricerca', RicercaController::class)->name('ricerca');
 
     Route::get('/clienti', [ClienteController::class, 'index'])->name('clienti');
     Route::get('/clienti/crea', [ClienteController::class, 'create'])->name('clienti.create');

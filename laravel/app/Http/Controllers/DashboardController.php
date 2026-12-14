@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Contenitore;
 use App\Models\Fattura;
+use App\Models\Preventivo;
 use App\Models\Scadenza;
 use App\Models\Spesa;
 use Illuminate\Support\Carbon;
@@ -32,11 +33,89 @@ class DashboardController extends Controller
         return Inertia::render('Dashboard', [
             'oggi' => today()->toDateString(),
             'aggiornato' => now()->toIso8601String(),
+            'preventiviDaFare' => $this->preventiviDaFare(),
+            'preventiviDaConfermare' => $this->preventiviDaConfermare(),
             'progetti' => $this->progettiAperti(),
             'scadenze' => $this->scadenze(),
             'fatture' => $this->fattureNonPagate(),
             'spese' => $this->speseInArrivo(),
         ]);
+    }
+
+    /**
+     * Preventivi in bozza (da fare), dal più vecchio al più recente.
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, totaleImporto: float}
+     */
+    private function preventiviDaFare(): array
+    {
+        $oggi = today();
+
+        $righe = Preventivo::query()
+            ->where('stato', 'bozza')
+            ->with('cliente:id,nome')
+            ->orderBy('data')
+            ->orderBy('id')
+            ->get()
+            ->map(function (Preventivo $p) use ($oggi): array {
+                $giorni = max(0, (int) $p->data->diffInDays($oggi, false));
+
+                return [
+                    'id' => $p->id,
+                    'numero' => $p->numero,
+                    'cliente' => $p->cliente?->nome,
+                    'oggetto' => $p->oggetto,
+                    'importo' => $p->importo !== null ? (float) $p->importo : null,
+                    'data' => $p->data->format('d/m/Y'),
+                    'giorni' => $giorni,
+                    'livello' => $giorni > 7 ? 'urgente' : 'attenzione',
+                    'href' => route('preventivi.edit', $p),
+                ];
+            });
+
+        return [
+            'righe' => $righe->all(),
+            'totale' => $righe->count(),
+            'totaleImporto' => round((float) $righe->sum(fn (array $r) => $r['importo'] ?? 0), 2),
+        ];
+    }
+
+    /**
+     * Preventivi inviati in attesa di conferma dal cliente, dal più vecchio.
+     *
+     * @return array{righe: list<array<string, mixed>>, totale: int, totaleImporto: float}
+     */
+    private function preventiviDaConfermare(): array
+    {
+        $oggi = today();
+
+        $righe = Preventivo::query()
+            ->where('stato', 'inviato')
+            ->with('cliente:id,nome')
+            ->orderBy('data')
+            ->orderBy('id')
+            ->get()
+            ->map(function (Preventivo $p) use ($oggi): array {
+                $giorniAttesa = max(0, (int) $p->data->diffInDays($oggi, false));
+
+                return [
+                    'id' => $p->id,
+                    'numero' => $p->numero,
+                    'cliente' => $p->cliente?->nome,
+                    'oggetto' => $p->oggetto,
+                    'importo' => $p->importo !== null ? (float) $p->importo : null,
+                    'data' => $p->data->format('d/m/Y'),
+                    'giorniAttesa' => $giorniAttesa,
+                    'livello' => $giorniAttesa > 14 ? 'attenzione' : 'ok',
+                    'href' => route('preventivi.edit', $p),
+                ];
+            });
+
+        return [
+            'righe' => $righe->all(),
+            'totale' => $righe->count(),
+            'totaleImporto' => round((float) $righe->sum(fn (array $r) => $r['importo'] ?? 0), 2),
+        ];
     }
 
     /**
@@ -218,7 +297,14 @@ class DashboardController extends Controller
                 ];
             });
 
-        return $this->blocco($righe);
+        $filtrate = $righe->filter(fn (array $r) => $r['giorni'] <= self::ORIZZONTE)->sortBy('giorni')->values();
+
+        return [
+            'righe' => $filtrate->take(self::LIMITE)->all(),
+            'totale' => $filtrate->count(),
+            'totaleImporto' => round((float) $filtrate->sum('importo'), 2),
+            'scadute' => $filtrate->filter(fn (array $r) => $r['ritardo'] > 0)->count(),
+        ];
     }
 
     /**

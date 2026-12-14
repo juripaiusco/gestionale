@@ -2,6 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Contenitore;
+use App\Models\Fattura;
+use App\Models\Preventivo;
+use App\Models\RegistrazioneOre;
+use App\Models\Scadenza;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -46,6 +51,151 @@ class HandleInertiaRequests extends Middleware
             ],
             'flash' => [
                 'toast' => fn () => $request->session()->get('toast'),
+            ],
+            'shell' => fn () => $request->user() ? $this->shellData() : null,
+        ];
+    }
+
+    /**
+     * Dati leggeri sempre disponibili nella shell (sidebar, topbar, telemetria e notifiche).
+     *
+     * @return array<string, mixed>
+     */
+    private function shellData(): array
+    {
+        $oggi = today();
+        $inizio14 = $oggi->copy()->subDays(13);
+
+        // Serie giornaliera ore ultimi 14 giorni per la sparkline nella topbar
+        $orePerGiorno = [];
+        for ($i = 13; $i >= 0; $i--) {
+            $orePerGiorno[$oggi->copy()->subDays($i)->toDateString()] = 0.0;
+        }
+
+        RegistrazioneOre::query()
+            ->whereDate('data', '>=', $inizio14->toDateString())
+            ->whereDate('data', '<=', $oggi->toDateString())
+            ->get(['data', 'ore'])
+            ->each(function (RegistrazioneOre $r) use (&$orePerGiorno): void {
+                $chiave = $r->data->toDateString();
+                if (array_key_exists($chiave, $orePerGiorno)) {
+                    $orePerGiorno[$chiave] = round($orePerGiorno[$chiave] + (float) $r->ore, 2);
+                }
+            });
+
+        $serie14gg = array_values($orePerGiorno);
+        $oreSettimana = round(array_sum(array_slice($serie14gg, -7)), 1);
+
+        // Preventivi pendenti
+        $preventiviBozza = Preventivo::query()
+            ->where('stato', 'bozza')
+            ->with('cliente:id,nome')
+            ->orderBy('data')
+            ->get();
+
+        $preventiviInviati = Preventivo::query()
+            ->where('stato', 'inviato')
+            ->count();
+
+        // Fatture scadute non pagate (escluse bozze autorinnovo)
+        $fattureScadute = Fattura::query()
+            ->nonPagate()
+            ->where('bozza', false)
+            ->with('cliente:id,nome')
+            ->where(fn ($q) => $q->whereDate('scadenza', '<', $oggi->toDateString())
+                ->orWhere(fn ($q) => $q->whereNull('scadenza')->whereDate('data', '<', $oggi->toDateString())))
+            ->orderBy('scadenza')
+            ->get();
+
+        // Progetti aperti con stato urgente (scaduti o pacchetti esauriti)
+        $progettiUrgenti = Contenitore::query()
+            ->where('stato', 'aperto')
+            ->with('cliente:id,nome')
+            ->withSum('ore', 'ore')
+            ->get()
+            ->filter(fn (Contenitore $c) => $c->avanzamento()['livello'] === 'urgente')
+            ->values();
+
+        // Scadenze attive scadute o entro 7 giorni
+        $scadenzeVicine = Scadenza::query()
+            ->where('attivo', true)
+            ->whereDate('scadenza', '<=', $oggi->copy()->addDays(7)->toDateString())
+            ->with('cliente:id,nome')
+            ->orderBy('scadenza')
+            ->get();
+
+        $notifiche = collect();
+
+        foreach ($progettiUrgenti as $c) {
+            $av = $c->avanzamento();
+            $notifiche->push([
+                'id' => "prj-{$c->id}",
+                'livello' => 'urgente',
+                'categoria' => 'Progetto',
+                'titolo' => $c->cliente?->nome ?? $c->codice,
+                'dettaglio' => "{$av['etichetta']} · {$c->codice}",
+                'href' => route('contenitori.edit', $c),
+            ]);
+        }
+
+        foreach ($fattureScadute as $f) {
+            $ritardo = max(1, (int) ($f->scadenza ?? $f->data)->diffInDays($oggi));
+            $notifiche->push([
+                'id' => "fat-{$f->id}",
+                'livello' => 'urgente',
+                'categoria' => 'Fattura',
+                'titolo' => $f->cliente?->nome ?? $f->numero,
+                'dettaglio' => "{$f->numero} · {$ritardo} gg di ritardo",
+                'href' => route('fatture.edit', $f),
+            ]);
+        }
+
+        foreach ($scadenzeVicine as $s) {
+            $giorni = (int) $oggi->diffInDays($s->scadenza, false);
+            $notifiche->push([
+                'id' => "scd-{$s->id}",
+                'livello' => $giorni < 0 ? 'urgente' : 'attenzione',
+                'categoria' => 'Scadenza',
+                'titolo' => $s->nome,
+                'dettaglio' => ($s->cliente?->nome ? "{$s->cliente->nome} · " : '').($giorni < 0 ? 'scaduta da '.(-$giorni).' gg' : ($giorni === 0 ? 'oggi' : "tra {$giorni} gg")),
+                'href' => route('scadenze.edit', $s),
+            ]);
+        }
+
+        foreach ($preventiviBozza as $p) {
+            $notifiche->push([
+                'id' => "prv-{$p->id}",
+                'livello' => 'attenzione',
+                'categoria' => 'Preventivo',
+                'titolo' => $p->cliente?->nome ?? $p->numero,
+                'dettaglio' => "Da fare · {$p->numero}",
+                'href' => route('preventivi.edit', $p),
+            ]);
+        }
+
+        $notificheOrdinate = $notifiche
+            ->sortBy(fn (array $n) => $n['livello'] === 'urgente' ? 0 : 1)
+            ->values();
+
+        $urgenti = $notificheOrdinate->where('livello', 'urgente')->count();
+
+        return [
+            'telemetry' => [
+                'ore14gg' => $serie14gg,
+                'oreSettimana' => $oreSettimana,
+                'critici' => $urgenti,
+            ],
+            'sidebarStats' => [
+                'preventiviDaFare' => $preventiviBozza->count(),
+                'preventiviDaConfermare' => $preventiviInviati,
+                'progettiCritici' => $progettiUrgenti->count(),
+                'fattureInRitardo' => $fattureScadute->count(),
+                'oreSettimana' => $oreSettimana,
+            ],
+            'notifiche' => [
+                'righe' => $notificheOrdinate->take(10)->all(),
+                'totale' => $notificheOrdinate->count(),
+                'urgenti' => $urgenti,
             ],
         ];
     }

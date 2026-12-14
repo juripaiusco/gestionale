@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\Fattura;
+use App\Models\Preventivo;
 use App\Models\RegistrazioneOre;
 use App\Models\Scadenza;
 use App\Models\Spesa;
@@ -174,5 +175,57 @@ class DashboardTest extends TestCase
                 ->where('progetti.righe.0.oreResidue', 190)
                 ->where('progetti.righe.0.stato.chiave', 'risk')
                 ->where('progetti.righe.0.stato.etichetta', 'A rischio'));
+    }
+
+    public function test_dashboard_exposes_quotes_to_do_and_to_confirm_and_hides_resolved_ones(): void
+    {
+        $cliente = Cliente::factory()->create(['nome' => 'Studio Ferri']);
+        $bozza = Preventivo::factory()->create([
+            'cliente_id' => $cliente->id,
+            'numero' => 'P-2026-001',
+            'data' => today()->subDays(9)->toDateString(),
+            'oggetto' => 'Sito istituzionale',
+            'importo' => 2500,
+            'stato' => 'bozza',
+        ]);
+        Preventivo::factory()->create([
+            'cliente_id' => $cliente->id,
+            'numero' => 'P-2026-002',
+            'data' => today()->subDays(18)->toDateString(),
+            'oggetto' => 'E-commerce',
+            'importo' => 4200,
+            'stato' => 'inviato',
+        ]);
+        Preventivo::factory()->create([
+            'cliente_id' => $cliente->id,
+            'numero' => 'P-2026-003',
+            'stato' => 'accettato',
+        ]);
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('preventiviDaFare.totale', 1)
+                ->where('preventiviDaFare.totaleImporto', 2500)
+                ->where('preventiviDaFare.righe.0.numero', 'P-2026-001')
+                ->where('preventiviDaFare.righe.0.livello', 'urgente')
+                ->where('preventiviDaConfermare.totale', 1)
+                ->where('preventiviDaConfermare.totaleImporto', 4200)
+                ->where('preventiviDaConfermare.righe.0.numero', 'P-2026-002')
+                ->where('preventiviDaConfermare.righe.0.livello', 'attenzione'));
+
+        // Risolvendo il preventivo da fare (passandolo a inviato), il blocco "da fare" diventa vuoto
+        $bozza->update(['stato' => 'inviato']);
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('preventiviDaFare.totale', 0)
+                ->where('preventiviDaFare.righe', [])
+                ->where('preventiviDaConfermare.totale', 2));
     }
 }
