@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\Fattura;
@@ -11,6 +12,8 @@ use App\Models\Scadenza;
 use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -71,6 +74,39 @@ class DashboardTest extends TestCase
                 ->where('shell.sidebarStats.progettiAperti', 5)
                 ->where('shell.sidebarStats.progettiScaduti', 1)
                 ->where('shell.sidebarStats.pacchettiDaRinnovare', 2));
+    }
+
+    public function test_shell_queries_do_not_grow_with_data(): void
+    {
+        $contaQuery = function (): int {
+            $request = Request::create('/clienti');
+            $request->setUserResolver(fn () => User::first());
+            $request->setLaravelSession(app('session.store'));
+            $shell = (new HandleInertiaRequests)->share($request)['shell'];
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $shell();
+            DB::disableQueryLog();
+
+            return count(DB::getQueryLog());
+        };
+        $popola = function (): void {
+            $contenitore = Contenitore::factory()->create(['tipo' => 'PRJ', 'data_fine' => today()->subDay()->toDateString()]);
+            RegistrazioneOre::factory()->create(['contenitore_id' => $contenitore->id, 'data' => today()->toDateString()]);
+            Preventivo::factory()->create(['stato' => 'bozza']);
+            Fattura::factory()->create(['bozza' => false, 'scadenza' => today()->subDays(3)->toDateString()]);
+            Scadenza::factory()->create(['scadenza' => today()->addDays(2)->toDateString()]);
+        };
+
+        User::factory()->create();
+        $popola();
+        $conPochi = $contaQuery();
+        foreach (range(1, 4) as $i) {
+            $popola();
+        }
+
+        $this->assertSame($conPochi, $contaQuery());
     }
 
     public function test_unpaid_invoices_are_listed_most_late_first(): void

@@ -72,14 +72,17 @@ class HandleInertiaRequests extends Middleware
             $orePerGiorno[$oggi->copy()->subDays($i)->toDateString()] = 0.0;
         }
 
+        // Somma per giorno nel database: arrivano al più 14 righe, non tutte le registrazioni
         RegistrazioneOre::query()
             ->whereDate('data', '>=', $inizio14->toDateString())
             ->whereDate('data', '<=', $oggi->toDateString())
-            ->get(['data', 'ore'])
-            ->each(function (RegistrazioneOre $r) use (&$orePerGiorno): void {
-                $chiave = $r->data->toDateString();
-                if (array_key_exists($chiave, $orePerGiorno)) {
-                    $orePerGiorno[$chiave] = round($orePerGiorno[$chiave] + (float) $r->ore, 2);
+            ->selectRaw('DATE(data) as giorno, SUM(ore) as totale')
+            ->groupByRaw('DATE(data)')
+            ->toBase()
+            ->get()
+            ->each(function (object $riga) use (&$orePerGiorno): void {
+                if (array_key_exists($riga->giorno, $orePerGiorno)) {
+                    $orePerGiorno[$riga->giorno] = round((float) $riga->totale, 2);
                 }
             });
 
@@ -88,6 +91,7 @@ class HandleInertiaRequests extends Middleware
 
         // Preventivi pendenti
         $preventiviBozza = Preventivo::query()
+            ->select(['id', 'cliente_id', 'numero', 'data'])
             ->where('stato', 'bozza')
             ->with('cliente:id,nome')
             ->orderBy('data')
@@ -99,26 +103,31 @@ class HandleInertiaRequests extends Middleware
 
         // Fatture scadute non pagate (escluse bozze autorinnovo)
         $fattureScadute = Fattura::query()
+            ->select(['id', 'cliente_id', 'numero', 'data', 'scadenza', 'bozza', 'pagata_il'])
             ->scadute()
             ->with('cliente:id,nome')
             ->orderBy('scadenza')
             ->get();
 
         // Progetti aperti (totale + quelli con stato urgente: scaduti o pacchetti esauriti)
+        // avanzamento() calcolato una volta sola per contenitore
         $progettiAperti = Contenitore::query()
+            ->select(['id', 'cliente_id', 'codice', 'tipo', 'ore_vendute', 'data_fine'])
             ->where('stato', 'aperto')
             ->with('cliente:id,nome')
             ->withSum('ore', 'ore')
-            ->get();
+            ->get()
+            ->map(fn (Contenitore $c) => ['contenitore' => $c, 'avanzamento' => $c->avanzamento()]);
 
         $progettiUrgenti = $progettiAperti
-            ->filter(fn (Contenitore $c) => $c->avanzamento()['livello'] === 'urgente')
+            ->filter(fn (array $p) => $p['avanzamento']['livello'] === 'urgente')
             ->values();
 
-        $etichette = $progettiAperti->map(fn (Contenitore $c) => $c->avanzamento()['etichetta']);
+        $etichette = $progettiAperti->map(fn (array $p) => $p['avanzamento']['etichetta']);
 
         // Scadenze attive scadute o entro 7 giorni
         $scadenzeVicine = Scadenza::query()
+            ->select(['id', 'cliente_id', 'nome', 'scadenza'])
             ->where('attivo', true)
             ->whereDate('scadenza', '<=', $oggi->copy()->addDays(7)->toDateString())
             ->with('cliente:id,nome')
@@ -127,8 +136,7 @@ class HandleInertiaRequests extends Middleware
 
         $notifiche = collect();
 
-        foreach ($progettiUrgenti as $c) {
-            $av = $c->avanzamento();
+        foreach ($progettiUrgenti as ['contenitore' => $c, 'avanzamento' => $av]) {
             $notifiche->push([
                 'id' => "prj-{$c->id}",
                 'livello' => 'urgente',
