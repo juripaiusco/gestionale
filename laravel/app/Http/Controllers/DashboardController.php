@@ -13,19 +13,25 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    /** Quanti elementi per blocco: il dettaglio è a un click. */
+    /** Quanti elementi per i blocchi secondari (scadenze, fatture, spese). */
     private const LIMITE = 6;
 
     /** Orizzonte delle scadenze e delle spese in arrivo, in giorni. */
     private const ORIZZONTE = 30;
 
+    /** Ore produttive giornaliere usate per stimare le ore disponibili fino alla deadline. */
+    private const ORE_GIORNO = 6.0;
+
     /**
-     * Cruscotto: progetti aperti, scadenze, fatture da incassare e spese in arrivo,
-     * con le cose urgenti in cima. Solo l'essenziale, niente grafici.
+     * Cruscotto Plancia: vista completa Progetti aperti (KPI, Timeline ECharts,
+     * riepilogo, elenco filtrabile/ordinabile) + blocchi operativi (scadenze,
+     * fatture da incassare e spese in arrivo).
      */
     public function index(): Response
     {
         return Inertia::render('Dashboard', [
+            'oggi' => today()->toDateString(),
+            'aggiornato' => now()->toIso8601String(),
             'progetti' => $this->progettiAperti(),
             'scadenze' => $this->scadenze(),
             'fatture' => $this->fattureNonPagate(),
@@ -34,8 +40,9 @@ class DashboardController extends Controller
     }
 
     /**
-     * Contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…),
-     * poi per priorità (1 = più urgente, vuota in fondo) e deadline.
+     * Tutti i contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…),
+     * poi per priorità (1 = più urgente, vuota in fondo) e deadline, arricchiti con
+     * ore residue, ore disponibili fino alla deadline, ore cumulate e chiave stato.
      *
      * @return array{righe: list<array<string, mixed>>, totale: int}
      */
@@ -43,21 +50,34 @@ class DashboardController extends Controller
     {
         $righe = Contenitore::query()
             ->where('stato', 'aperto')
-            ->with('cliente:id,nome')
+            ->with(['cliente:id,nome', 'parent:id,codice'])
             ->withSum('ore', 'ore')
             ->get()
-            ->map(fn (Contenitore $c) => [
-                'id' => $c->id,
-                'codice' => $c->codice,
-                'cliente' => $c->cliente?->nome,
-                'descrizione' => $c->descrizione,
-                'oreVendute' => $c->ore_vendute !== null ? (float) $c->ore_vendute : null,
-                'oreUsate' => $c->oreUsate(),
-                'deadline' => $c->data_fine?->format('d/m/Y'),
-                'deadlineIso' => $c->data_fine?->toDateString(),
-                'priorita' => $c->priorita,
-                'stato' => $c->avanzamento(),
-            ])
+            ->map(function (Contenitore $c): array {
+                $oreVendute = $c->ore_vendute !== null ? (float) $c->ore_vendute : null;
+                $oreUsate = $c->oreUsate();
+                $oreResidue = $oreVendute !== null ? round($oreVendute - $oreUsate, 2) : null;
+
+                return [
+                    'id' => $c->id,
+                    'codice' => $c->codice,
+                    'tipo' => Contenitore::TIPI[$c->tipo] ?? $c->tipo,
+                    'tipoCodice' => $c->tipo,
+                    'cliente' => $c->cliente?->nome,
+                    'padre' => $c->parent?->codice,
+                    'descrizione' => $c->descrizione,
+                    'oreVendute' => $oreVendute,
+                    'oreUsate' => $oreUsate,
+                    'oreResidue' => $oreResidue,
+                    'importo' => $c->importo !== null ? (float) $c->importo : null,
+                    'dataInizio' => $c->data_inizio?->toDateString(),
+                    'deadline' => $c->data_fine?->format('d/m/Y'),
+                    'deadlineIso' => $c->data_fine?->toDateString(),
+                    'priorita' => $c->priorita,
+                    'href' => route('contenitori.edit', $c),
+                    'stato' => $c->avanzamento(),
+                ];
+            })
             ->sortBy([
                 fn ($a, $b) => Contenitore::LIVELLI[$a['stato']['livello']] <=> Contenitore::LIVELLI[$b['stato']['livello']],
                 fn ($a, $b) => ($a['priorita'] ?? 10) <=> ($b['priorita'] ?? 10),
@@ -65,7 +85,74 @@ class DashboardController extends Controller
             ])
             ->values();
 
-        return ['righe' => $righe->take(self::LIMITE)->all(), 'totale' => $righe->count()];
+        $cumulate = 0.0;
+
+        $arricchite = $righe->map(function (array $r) use (&$cumulate): array {
+            $residuePos = max($r['oreResidue'] ?? 0.0, 0.0);
+            $cumulate = round($cumulate + $residuePos, 2);
+            $disponibili = $this->oreDisponibili($r['deadlineIso']);
+            $stato = $r['stato'];
+            $giorni = $stato['giorni'];
+
+            $chiave = match (true) {
+                $giorni === null && $r['tipoCodice'] === 'PKG' => match ($stato['etichetta']) {
+                    'Esaurito' => 'renew-x',
+                    'Da rinnovare' => 'renew',
+                    default => 'pkg',
+                },
+                $giorni === null => 'none',
+                $giorni < 0 => 'late',
+                $giorni <= 7 => 'soon',
+                $disponibili !== null && $residuePos > 0 && $cumulate > $disponibili => 'risk',
+                default => 'ok',
+            };
+
+            if ($chiave === 'risk') {
+                $stato['etichetta'] = 'A rischio';
+                $stato['livello'] = 'urgente';
+            }
+
+            $stato['chiave'] = $chiave;
+
+            return [
+                ...$r,
+                'oreCumulate' => $cumulate,
+                'oreDisponibili' => $disponibili,
+                'stato' => $stato,
+            ];
+        });
+
+        return ['righe' => $arricchite->all(), 'totale' => $arricchite->count()];
+    }
+
+    /**
+     * Ore lavorative disponibili da oggi alla deadline (lun–ven inclusi × ORE_GIORNO).
+     * Restituisce 0 se già scaduta, null se non c'è deadline.
+     */
+    private function oreDisponibili(?string $deadlineIso): ?float
+    {
+        if ($deadlineIso === null) {
+            return null;
+        }
+
+        $oggi = today();
+        $fine = Carbon::parse($deadlineIso)->startOfDay();
+
+        if ($fine->lt($oggi)) {
+            return 0.0;
+        }
+
+        $giorniLavorativi = 0;
+        $cursore = $oggi->copy();
+
+        while ($cursore->lte($fine)) {
+            if (! $cursore->isWeekend()) {
+                $giorniLavorativi++;
+            }
+            $cursore->addDay();
+        }
+
+        return round($giorniLavorativi * self::ORE_GIORNO, 1);
     }
 
     /**
@@ -77,7 +164,7 @@ class DashboardController extends Controller
     {
         $righe = Scadenza::query()
             ->where('attivo', true)
-            ->where('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
+            ->whereDate('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
             ->with('cliente:id,nome')
             ->get()
             ->map(function (Scadenza $s): array {
@@ -110,8 +197,8 @@ class DashboardController extends Controller
         $righe = Fattura::query()
             ->nonPagate()
             ->with('cliente:id,nome,email')
-            ->where(fn ($q) => $q->where('scadenza', '<=', $limite)
-                ->orWhere(fn ($q) => $q->whereNull('scadenza')->where('data', '<=', $limite)))
+            ->where(fn ($q) => $q->whereDate('scadenza', '<=', $limite)
+                ->orWhere(fn ($q) => $q->whereNull('scadenza')->whereDate('data', '<=', $limite)))
             ->get()
             ->map(function (Fattura $f): array {
                 $giorni = (int) today()->diffInDays($f->scadenza ?? $f->data, false);
@@ -143,7 +230,7 @@ class DashboardController extends Controller
     {
         $righe = Spesa::query()
             ->daPagare()
-            ->where('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
+            ->whereDate('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
             ->get()
             ->map(function (Spesa $s): array {
                 $giorni = (int) today()->diffInDays($s->scadenza, false);

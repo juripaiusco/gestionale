@@ -3,6 +3,7 @@
 @import 'tailwindcss';
 @import './pages/account-form.css';
 @import './pages/auth.css';
+@import './pages/dashboard.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

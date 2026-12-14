@@ -1,0 +1,548 @@
+/* ============================================================
+   App Shell Plancia + Dashboard Progetti aperti
+   Usa esclusivamente i token --ui-* di Plancia.
+   ============================================================ */
+
+/* ---------- AppLayout Plancia ---------- */
+.app-plancia {
+    background: var(--ui-bg);
+    color: var(--ui-fg-2);
+}
+
+.app-sb-cta {
+    padding: 0 4px;
+}
+
+.app-sb-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.app-sb-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.app-sb-user-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-sb-user-role {
+    font-size: 11.5px;
+    color: var(--ui-fg-subtle);
+}
+
+.app-main-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.app-mobile-bar {
+    display: none;
+    margin: -28px calc(-1 * clamp(20px, 3vw, 44px)) 20px;
+    padding: 10px clamp(16px, 3vw, 28px);
+}
+
+@media (max-width: 1023px) {
+    .app-mobile-bar {
+        display: flex;
+    }
+}
+
+.app-page-header {
+    margin-bottom: 20px;
+}
+
+.app-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.app-plancia-foot {
+    max-width: 1320px;
+    width: 100%;
+    margin: 36px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+    text-align: right;
+    font-size: 11px;
+    color: var(--ui-fg-faint);
+    font-family: var(--ui-font-mono);
+}
+
+/* ---------- Dashboard Progetti aperti ---------- */
+.dash-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 22px;
+}
+
+.dash-top-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.dash-fresh {
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dash-section {
+    margin-top: 30px;
+}
+
+.dash-sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+}
+
+/* ---------- Griglia 4 KPI superiori ---------- */
+.dash-hdr {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.dash-kpi-card {
+    padding: 18px 20px;
+    justify-content: center;
+}
+
+.dash-kpi-card.is-alert {
+    box-shadow: var(--ui-raise-sm-alert);
+}
+
+.dash-kpi-card .ui-kpi {
+    gap: 6px;
+    align-items: center;
+    text-align: center;
+}
+
+.dash-next-card .ui-kpi {
+    align-items: stretch;
+    text-align: left;
+}
+
+.dash-kpi-card .ui-label,
+.dash-sum-tile .ui-label {
+    white-space: normal;
+}
+
+.dash-next-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.dash-next-client {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -.025em;
+    color: var(--ui-fg);
+    margin-top: 2px;
+}
+
+.dash-stat-num {
+    font-size: 1.95rem;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+@media (max-width: 1180px) {
+    .dash-hdr {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575px) {
+    .dash-hdr {
+        gap: 12px;
+    }
+    .dash-next-card,
+    .dash-total-card {
+        grid-column: 1 / -1;
+    }
+    .dash-kpi-card {
+        padding: 14px 16px;
+    }
+    .dash-stat-num {
+        font-size: 1.625rem;
+    }
+}
+
+/* ---------- Legenda e Timeline ECharts ---------- */
+.dash-legend {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 6px 16px;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+}
+
+.dash-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dash-legend i {
+    display: inline-block;
+    width: 14px;
+    height: 7px;
+    border-radius: var(--ui-radius-pill);
+}
+
+.dash-sw-ok   { background: var(--ui-success); }
+.dash-sw-warn { background: var(--ui-warning); }
+.dash-sw-over { background: var(--ui-danger); }
+.dash-sw-rest { background: light-dark(#d6d0c6, #2f2c27); }
+
+.dash-tl-well {
+    margin-top: 14px;
+}
+
+.ui-echart {
+    width: 100%;
+    display: block;
+}
+
+.dash-tl-pkg {
+    margin-top: 6px;
+}
+
+.dash-tl-pkg.has-sep {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.dash-tl-pkg-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+    padding-inline: 6px;
+}
+
+/* Tooltip HTML ECharts in stile Plancia */
+.dash-tip {
+    width: 280px;
+    padding: 14px 16px;
+    color: var(--ui-fg-2);
+    font-family: var(--ui-font);
+    white-space: normal;
+}
+
+.dash-tip-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    line-height: 1.25;
+}
+
+.dash-tip-desc {
+    margin-top: 2px;
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+    line-height: 1.4;
+}
+
+.dash-tip-badge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.dash-tip-dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-line);
+    font-size: var(--ui-text-xs);
+}
+
+.dash-tip-dl dt {
+    color: var(--ui-fg-subtle);
+}
+
+.dash-tip-dl dd {
+    margin: 0;
+    color: var(--ui-fg-2);
+    text-align: right;
+}
+
+/* ---------- Riepilogo 4 riquadri ---------- */
+.dash-sum-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dash-sum-tile {
+    padding: 16px 20px;
+    justify-content: center;
+}
+
+.dash-sum-tile.ui-card-inset {
+    box-shadow: var(--ui-inset-field);
+}
+
+.dash-sum-tile.is-alert {
+    box-shadow: var(--ui-raise-sm-alert);
+}
+
+.dash-sum-tile .ui-kpi {
+    gap: 5px;
+    align-items: center;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .dash-sum-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .dash-sum-tile {
+        padding: 14px 16px;
+    }
+}
+
+/* ---------- Filtri e Tabella Progetti per priorità ---------- */
+.dash-filters {
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+}
+
+.dash-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.dash-filters > button {
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 6px;
+}
+
+.dash-filters .ui-badge {
+    min-width: 20px;
+    justify-content: center;
+}
+
+.dash-table-body {
+    margin-top: 16px;
+}
+
+.dash-tbl th:first-child,
+.dash-tbl td:first-child {
+    padding-left: 6px;
+}
+
+.dash-tbl th:last-child,
+.dash-tbl td:last-child {
+    padding-right: 6px;
+}
+
+.dash-tbl tbody tr {
+    cursor: pointer;
+}
+
+.dash-tbl tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dash-tbl .is-num .ui-sort {
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.dash-tbl td.c-ore {
+    min-width: 220px;
+}
+
+.dash-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--ui-fg-subtle);
+}
+
+.dash-meta .ui-badge-code {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 11px;
+}
+
+.dash-prog {
+    max-width: 176px;
+    margin-top: 6px;
+}
+
+.dash-prog.is-zero .ui-progress-bar {
+    display: none;
+}
+
+.dash-mg {
+    margin-top: 4px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dash-mg.is-warn,
+.dash-mg.is-loss {
+    font-weight: 600;
+}
+
+.dash-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    border-top: 1px solid var(--ui-line);
+    margin-top: 8px;
+    padding-top: 14px;
+}
+
+@media (max-width: 900px) {
+    .dash-tbl thead { display: none; }
+    .dash-tbl, .dash-tbl tbody, .dash-tbl tr, .dash-tbl td { display: block; }
+    .dash-tbl td.c-ore { min-width: 0; }
+    .dash-tbl tbody tr {
+        display: grid;
+        grid-template-columns: 36px 1fr 1fr 1fr;
+        gap: 10px 10px;
+        padding: 14px 6px;
+        border-bottom: 1px solid var(--ui-line);
+    }
+    .dash-tbl tbody tr:last-child { border-bottom: 0; }
+    .dash-tbl tbody tr.dash-empty-row { display: block; padding: 0; cursor: default; }
+    .dash-tbl td { border: 0; padding: 0 !important; }
+    .dash-tbl td.c-prio { grid-area: 1 / 1; align-self: start; padding-top: 2px !important; }
+    .dash-tbl td.c-name { grid-area: 1 / 2 / auto / -1; }
+    .dash-tbl td.c-st   { grid-area: 2 / 2 / auto / -1; }
+    .dash-tbl td.c-ore  { grid-column: 1 / -1; }
+    .dash-tbl td.c-res  { grid-column: 1 / 3; text-align: left !important; }
+    .dash-tbl td.c-imp  { grid-column: 3 / 4; text-align: left !important; }
+    .dash-tbl td.c-dl   { grid-column: 4 / 5; text-align: right !important; }
+    .dash-tbl td[data-l]::before {
+        content: attr(data-l);
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--ui-text-2xs);
+        font-weight: 600;
+        letter-spacing: var(--ui-track-label);
+        text-transform: uppercase;
+        color: var(--ui-fg-subtle);
+    }
+    .dash-prog { max-width: none; }
+}
+
+/* ---------- Blocchi operativi secondari (Scadenze, Fatture, Spese) ---------- */
+.dash-ops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+}
+
+@media (max-width: 1100px) {
+    .dash-ops-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dash-ops-card {
+    padding: 20px 22px;
+    gap: 14px;
+}
+
+.dash-ops-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dash-ops-list {
+    margin: 0;
+}
+
+.dash-ops-item {
+    min-height: 54px;
+    padding: 10px 4px;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.dash-ops-item-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.dash-ops-item-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-ops-item-sub {
+    font-size: 12px;
+    color: var(--ui-fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-ops-item-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}

@@ -129,4 +129,50 @@ class DashboardTest extends TestCase
                 ->where('progetti.righe.2.codice', 'PRJ-P3')
                 ->where('progetti.righe.3.codice', 'PRJ-SENZA'));
     }
+
+    public function test_dashboard_exposes_all_open_projects_with_timeline_and_margin_fields(): void
+    {
+        $cliente = Cliente::factory()->create(['nome' => 'Osteria del Ponte']);
+        $padre = Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'codice' => 'PKG-PADRE-01',
+            'tipo' => 'PKG',
+            'ore_vendute' => 20,
+            'importo' => 1000,
+            'data_fine' => null,
+        ]);
+        $figlio = Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'parent_id' => $padre->id,
+            'codice' => 'PRJ-FIGLIO-01',
+            'tipo' => 'PRJ',
+            'priorita' => 1,
+            'ore_vendute' => 200,
+            'importo' => 3200,
+            'data_inizio' => today()->subDays(5)->toDateString(),
+            'data_fine' => today()->addDays(12)->toDateString(),
+        ]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $figlio->id, 'ore' => 10]);
+
+        // Crea altri 6 contenitori aperti per verificare che la dashboard non tronchi a 6
+        Contenitore::factory(6)->create(['cliente_id' => $cliente->id, 'tipo' => 'PRJ', 'data_fine' => today()->addDays(60)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Dashboard')
+                ->where('oggi', today()->toDateString())
+                ->has('aggiornato')
+                ->where('progetti.totale', 8)
+                ->has('progetti.righe', 8)
+                ->where('progetti.righe.0.codice', 'PRJ-FIGLIO-01')
+                ->where('progetti.righe.0.tipo', 'Progetto')
+                ->where('progetti.righe.0.tipoCodice', 'PRJ')
+                ->where('progetti.righe.0.padre', 'PKG-PADRE-01')
+                ->where('progetti.righe.0.importo', 3200)
+                ->where('progetti.righe.0.oreResidue', 190)
+                ->where('progetti.righe.0.stato.chiave', 'risk')
+                ->where('progetti.righe.0.stato.etichetta', 'A rischio'));
+    }
 }

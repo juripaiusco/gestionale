@@ -16,7 +16,7 @@ Gestionale per uno studio: clienti, contenitori di lavoro (pacchetti ore, proget
 
 - PHP **8.5** (`"php": "^8.5"`), Composer 2
 - Laravel 13, Fortify (login, 2FA, passkey), Inertia 3 + Vue 3, Ziggy
-- Node 22, Vite 8, Tailwind 4
+- Node 22, Vite 8, Tailwind 4, Apache ECharts
 - MariaDB 10.5 (SQLite in memoria nei test)
 - Pest 4, Pint
 
@@ -40,7 +40,7 @@ Senza utenti nel database, `/register` crea il primo amministratore; dopo, la re
 
 | Modulo | Rotta | Contenuto |
 |---|---|---|
-| Dashboard | `/dashboard` | contatori e contenitori aperti con avanzamento ore |
+| Dashboard | `/dashboard` | progetti aperti (KPI, timeline ECharts, riepilogo, elenco filtrabile), scadenze, fatture da incassare e spese in arrivo |
 | Clienti | `/clienti` | anagrafica; il `codice` cliente compone i codici contenitore |
 | Contenitori | `/contenitori` | `PKG`, `PRJ`, `ABB`, `INV`, `INT`, `MKT`: ore vendute, stato, date, contenitore padre |
 | Ore | `/ore` | registrazioni ore per contenitore |

@@ -3,8 +3,8 @@
    Basato su Plancia (mockup 4_area_riservata.html).
    ============================================================ */
 
-html:has(.auth-shell, .ui-splash),
-body:has(.auth-shell, .ui-splash) {
+html:has(.ui-root, .ui-splash),
+body:has(.ui-root, .ui-splash) {
     background: var(--ui-bg);
     color: var(--ui-fg-2);
 }
