@@ -914,6 +914,7 @@
   }
   function watchWake() {
     const root = document.documentElement;
+    if (root.dataset.uiWake === 'manual' && !wakeStill()) { root.classList.remove('ui-woke'); inkHeld = true; return; }
     const run = root.getAnimations?.().find((a) => a.animationName === 'ui-ink' && a.playState !== 'finished');
     if (!run) { settleClass(root, 'ui-waking', 'ui-woke'); releaseInk(); return; } // niente risveglio: contenuto libero
     root.classList.remove('ui-woke');
@@ -1027,6 +1028,7 @@
   }
   function wake() {
     const root = document.documentElement;
+    if (root.dataset.uiWake === 'manual') delete root.dataset.uiWake;
     root.classList.remove('ui-asleep');
     root.style.animation = 'none';
     void root.offsetWidth; // riparte da capo

@@ -173,6 +173,17 @@
 .ui-drop-loader::after { animation-delay: .9s; }
 @keyframes ui-ripple-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
 
+/* attesa iniziale a schermo pieno: superficie liscia con loader centrale che si appiattisce a filo prima del risveglio */
+.ui-splash {
+  position: fixed; inset: 0; z-index: var(--ui-z-modal);
+  display: grid; place-items: center; background: var(--ui-bg);
+  --ui-depth: 1; --ui-ink: 1;
+  transition: --ui-depth .38s var(--ui-ease), opacity .38s var(--ui-ease), visibility 0s linear .38s;
+}
+.ui-splash.is-flat { --ui-depth: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.ui-splash .ui-drop-loader { transition: transform .38s var(--ui-ease); }
+.ui-splash.is-flat .ui-drop-loader { transform: scale(.88); }
+
 /* ---------- skeleton ---------- */
 .ui-skeleton {
   display: block; height: 14px; border-radius: var(--ui-radius-xs); background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm);

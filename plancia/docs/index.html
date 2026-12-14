@@ -461,7 +461,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     <section class="doc-sec" id="loading" data-group="Feedback" data-title="Caricamento e vuoti" data-keys="spinner skeleton loader vuoto empty">
       <h2>Caricamento e vuoti</h2>
-      <p class="ui-lead">Con «riduci movimento» gli spinner continuano a girare, più lenti: il caricamento resta visibile.</p>
+      <p class="ui-lead">Con «riduci movimento» gli spinner continuano a girare, più lenti: il caricamento resta visibile. Per un'attesa iniziale a schermo pieno prima del risveglio c'è <code>.ui-splash</code> abbinato a <code>data-ui-wake="manual"</code> su <code>&lt;html&gt;</code> e <code>Plancia.wake()</code>.</p>
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-4 ui-cluster" style="--ui-gap:26px"><span class="ui-spinner" role="status" aria-label="Caricamento"></span><span class="ui-spinner ui-spinner-lg" role="status" aria-label="Caricamento"></span><span class="ui-drop-loader" role="status" aria-label="Caricamento"></span></div>
         <div class="ui-col-md-8 ui-stack" style="--ui-gap:10px"><span class="ui-skeleton ui-skeleton-title"></span><span class="ui-skeleton"></span><span class="ui-skeleton" style="width:70%"></span></div>

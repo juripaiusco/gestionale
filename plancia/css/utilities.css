@@ -63,13 +63,15 @@
 }
 @media print, (forced-colors: active) {
   :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before { animation: none; }
-  [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
+  [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
+  .ui-splash { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* niente accensione: superfici visibili, rilievi e incassi pieni dal primo frame */
   :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before { animation: none; }
-  [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
+  [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
+  .ui-splash { display: none; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   .ui-spark-line, .ui-spark-area, .ui-spark-dot { transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }

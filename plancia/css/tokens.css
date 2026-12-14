@@ -50,6 +50,7 @@
   animation: ui-wake .4s var(--ui-ease) .1s backwards, ui-wake-alert .35s var(--ui-ease) .4s backwards, ui-ink .22s ease-out .6s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
+:root[data-ui-wake="manual"] { animation: none; --ui-depth: 0; --ui-depth-alert: 0; --ui-ink: 0; --ui-fill: 0; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 /* addormentamento al contrario: prima si spegne il dato, poi la superficie torna a filo */
 :root.ui-asleep { animation: ui-sleep-ink .1s ease-in forwards, ui-sleep .18s var(--ui-ease) .08s forwards; }
@@ -267,7 +268,7 @@
   --ui-orb-3:       var(--ui-orb-3-full);
   --ui-orb:         radial-gradient(circle at 38% 32%, var(--ui-orb-1), var(--ui-orb-2) 60%, var(--ui-orb-3));
 }
-:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in {
+:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in, .ui-splash {
   --ui-bg-raised:   color-mix(in srgb, var(--ui-bg-raised-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-bg-raised-2: color-mix(in srgb, var(--ui-bg-raised-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-orb-1:       color-mix(in srgb, var(--ui-orb-1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
@@ -282,7 +283,7 @@
    Spostamento e sfocatura × profondità, in proporzione, come nella transizione del
    bottone ghost: la superficie si alza nitida dal piano invece di comparire come un
    alone. A profondità 1 nulla cambia. */
-:root, [data-ui-asleep], .ui-wake-in {
+:root, [data-ui-asleep], .ui-wake-in, .ui-splash {
   --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo);
   --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
   /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */
