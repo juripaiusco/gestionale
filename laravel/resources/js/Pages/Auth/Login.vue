@@ -20,9 +20,10 @@ const form = useForm({
     remember: true,
 });
 
-function focusFirstInvalid() {
+function focusAfterError() {
     nextTick(() => {
-        formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+        const selector = form.email ? '#password' : '#email';
+        formEl.value?.querySelector(selector)?.focus({ preventScroll: true });
     });
 }
 
@@ -30,7 +31,7 @@ function submit() {
     form.post(route('login'), {
         onError: () => {
             faultKey.value++;
-            focusFirstInvalid();
+            focusAfterError();
         },
         onFinish: () => form.reset('password'),
     });
@@ -50,27 +51,33 @@ function submit() {
         <Head title="Area riservata" />
 
         <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
+            <span class="ui-sr-only" role="alert" aria-live="assertive">
+                {{ form.hasErrors ? 'Accesso negato. Verifica le credenziali.' : '' }}
+            </span>
+
             <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
 
-            <UiField id="email" label="Email" :error="form.errors.email">
+            <UiField id="email" label="Email">
                 <UiInput
                     v-model="form.email"
                     v-focus-wake
                     type="email"
                     placeholder="nome@dominio.it"
                     autocomplete="username webauthn"
+                    :invalid="form.hasErrors"
                     required
-                    @update:model-value="form.clearErrors('email')"
+                    @update:model-value="form.clearErrors()"
                 />
             </UiField>
 
-            <UiField id="password" label="Password" :error="form.errors.password">
+            <UiField id="password" label="Password">
                 <UiInput
                     v-model="form.password"
                     :type="showPw ? 'text' : 'password'"
                     autocomplete="current-password"
+                    :invalid="form.hasErrors"
                     required
-                    @update:model-value="form.clearErrors('password')"
+                    @update:model-value="form.clearErrors()"
                 >
                     <template #suffix>
                         <button
