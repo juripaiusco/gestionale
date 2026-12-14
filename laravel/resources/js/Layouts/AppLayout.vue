@@ -68,16 +68,6 @@ const breadcrumbs = computed(() => {
     return items;
 });
 
-const telemetryDishClass = computed(() => {
-    if (telemetry.value.critici > 0) {
-        return 'is-danger';
-    }
-    if (sidebarStats.value.preventiviDaFare > 0) {
-        return 'is-warning';
-    }
-    return 'is-signal';
-});
-
 const sidebarAlertsTotal = computed(
     () => (sidebarStats.value.progettiScaduti || 0) + (sidebarStats.value.pacchettiDaRinnovare || 0),
 );
@@ -335,13 +325,12 @@ function logout() {
                         aria-label="Ore registrate negli ultimi 7 giorni"
                         :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni) — clicca per aprire Ore`"
                     >
-                        <span class="ui-dish" :class="telemetryDishClass" aria-hidden="true" />
+                        <span class="ui-dish" aria-hidden="true" />
                         <span class="ui-screen-label">Ore 7gg</span>
                         <UiSparkline
                             v-if="telemetry.ore14gg?.length >= 2"
                             :values="telemetry.ore14gg"
                             height="16px"
-                            :color="telemetry.critici > 0 ? '#f2642a' : '#4fd18b'"
                         />
                         <span class="ui-screen-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
                     </Link>

@@ -301,6 +301,16 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ## Versioni
 
+### 0.6.3 · 14 dicembre 2026
+
+**Nuovo**
+- `.ui-screen`: schermo strumento, LCD ambra retroilluminato dentro una cornice scura incassata. Inchiostro scuro per `.ui-screen-label`, `.ui-screen-val`, spia e sparkline (la traccia prende l'inchiostro, niente `--c`). Resa uguale in chiaro e in scuro: è una sorgente di luce. `.ui-screen.is-alert` inverte il valore (segmento in negativo) e fa lampeggiare la spia, ferma con movimento ridotto.
+- `<UiBreadcrumb scramble :erasing>` e `<UiScramble>`: il breadcrumb si ritira al cambio sezione e si ricompone con la decodifica.
+
+**Correzioni**
+- All'apertura si accende subito tutto ciò che è visibile nella finestra iniziale; allo scroll solo ciò che sta sotto.
+- `.ui-input-group.ui-input-sm` senza doppio padding; `.ui-telemetry-inline .ui-spark` a larghezza fissa.
+
 ### 0.6.2 · 14 dicembre 2026
 
 **Nuovo**

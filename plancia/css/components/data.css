@@ -202,49 +202,57 @@
 .ui-telemetry-inline .ui-spark-dot { stroke-width: 3.5; }
 .ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* visore / schermo strumento EVA incassato (telemetria attiva distinta dai campi chiari) */
+/* visore / schermo strumento: LCD ambra retroilluminato in una cornice scura incassata.
+   È una sorgente di luce: stessa resa in chiaro e in scuro (in scuro appena più bassa).
+   Inchiostro scuro per testo, spia e traccia; il valore critico si inverte (.is-alert). */
 .ui-screen {
-  --_screen-bg: light-dark(#22201d, #11100f);
-  --_screen-fg: #f5f2eb;
-  --_screen-muted: rgba(238, 234, 227, .64);
-  --_screen-grid: rgba(255, 255, 255, .042);
+  --_screen-bezel: light-dark(#2a2723, #0f0e0d);
+  --_screen-bg: light-dark(#f39a4c, #e0843a);
+  --_screen-glow: light-dark(#ffc27e, #f5a25a);
+  --_screen-fg: #2b1608;
+  --_screen-muted: rgba(43, 22, 8, .62);
+  --_screen-grid: rgba(43, 22, 8, .07);
   display: inline-flex; align-items: center; gap: 10px; min-width: 0;
-  height: var(--ui-control-h-sm); padding: 0 11px; border-radius: var(--ui-radius-field-sm);
+  height: var(--ui-control-h-sm); padding: 0 12px; border-radius: var(--ui-radius-field-sm);
   background-color: var(--_screen-bg);
   background-image:
+    radial-gradient(120% 140% at 50% 50%, color-mix(in srgb, var(--_screen-glow) 70%, transparent) 0%, transparent 62%),
     linear-gradient(var(--_screen-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--_screen-grid) 1px, transparent 1px);
-  background-size: 8px 8px;
+  background-size: 100% 100%, 6px 6px, 6px 6px;
   box-shadow:
     var(--ui-inset-sm),
-    inset 0 1px 0 rgba(255, 255, 255, .07),
-    inset 0 0 0 1px rgba(0, 0, 0, .3);
+    inset 0 0 0 3px var(--_screen-bezel),
+    inset 0 0 0 4px rgba(0, 0, 0, .28),
+    inset 0 2px 7px 3px rgba(90, 30, 0, .3);
   color: var(--_screen-fg);
   font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em;
   overflow: hidden;
   transition: box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
 }
 a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
-:is(a, button).ui-screen:hover {
-  box-shadow:
-    var(--ui-inset-sm),
-    inset 0 1px 0 rgba(255, 255, 255, .1),
-    inset 0 0 0 1px color-mix(in srgb, var(--ui-signal) 52%, transparent);
-}
+:is(a, button).ui-screen:hover { --_screen-bg: light-dark(#f7a85e, #e8904a); }
 :is(a, button).ui-screen:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
-.ui-screen .ui-dish { width: 8px; height: 8px; flex: none; box-shadow: none; }
+.ui-screen .ui-dish {
+  width: 7px; height: 7px; flex: none; box-shadow: none;
+  background: var(--_screen-fg); opacity: .75;
+}
 .ui-screen-label {
-  font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   color: var(--_screen-muted); white-space: nowrap;
 }
 .ui-screen-val {
-  font-size: 12px; font-weight: 600; color: var(--_screen-fg);
+  font-size: 12px; font-weight: 700; color: var(--_screen-fg);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.ui-screen .ui-spark {
-  --w: 60px; --h: 16px; flex: none;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 45%, transparent));
+/* dato critico: il valore si accende in negativo, come un segmento LCD invertito */
+.ui-screen.is-alert .ui-screen-val {
+  padding: 1px 4px; border-radius: 2px;
+  background: var(--_screen-fg); color: var(--_screen-bg);
 }
+.ui-screen.is-alert .ui-dish { animation: ui-screen-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes ui-screen-blink { 50% { opacity: .15; } }
+.ui-screen .ui-spark { --w: 60px; --h: 16px; --c: var(--_screen-fg); flex: none; }
 .ui-screen .ui-spark-dot { stroke-width: 3.5; }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
 :where([data-ui-asleep], .ui-wake-in).ui-screen {

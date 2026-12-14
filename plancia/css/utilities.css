@@ -62,14 +62,14 @@
   .ui-engraved, .ui-brand, .ui-mark { color: var(--ui-fg); text-shadow: none; }
 }
 @media print, (forced-colors: active) {
-  :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before { animation: none; }
+  :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before, .ui-screen.is-alert .ui-dish { animation: none; }
   [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   .ui-splash { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   /* niente accensione: superfici visibili, rilievi e incassi pieni dal primo frame */
-  :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before { animation: none; }
+  :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before, .ui-screen.is-alert .ui-dish { animation: none; }
   [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   .ui-splash { display: none; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
