@@ -174,9 +174,9 @@ export function wakeMargin() {
 export const WAKE_LINE = wakeLine();
 export const WAKE_MARGIN = wakeMargin();
 
-const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark';
+const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark';
 // contenitori del dato: i loro figli senza forma propria sfumano col dato
-const CONTAINERS = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
+const CONTAINERS = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
 // forme: salgono e non sfumano
 const FORMS = `${WAKE_SCROLL}, .ui-tile, .ui-empty-mark`;
 let wakeRun = null;
@@ -628,14 +628,51 @@ export function holdBelow() {
     }
 }
 
+// Durata animazione :root.ui-asleep (ui-sleep-ink 100ms + ui-sleep 180ms con 80ms delay = 260ms) + breve margine di assestamento
+const SLEEP_MS = 280;
+let sleepStartedAt = 0;
+let currentComponent = null;
+let currentPath = null;
+let sleptInResolve = false;
+
+function pathnameOf(url) {
+    if (!url) {
+        return typeof window !== 'undefined' ? window.location.pathname : '';
+    }
+    try {
+        const base = typeof window !== 'undefined' ? window.location.origin : 'http://localhost';
+        return new URL(String(url), base).pathname;
+    } catch {
+        return String(url).split('?')[0].split('#')[0];
+    }
+}
+
 export function fallAsleep() {
-    if (typeof document === 'undefined' || reduced()) {
+    if (typeof document === 'undefined' || wakeStill()) {
+        return;
+    }
+    const root = document.documentElement;
+    if (root.dataset.uiWake === 'off') {
         return;
     }
     inkHeld = true; // la pagina che arriva aspetta il suo dato
-    const root = document.documentElement;
-    root.classList.remove('ui-waking');
-    root.classList.remove('ui-woke'); root.classList.add('ui-asleep');
+    if (!root.classList.contains('ui-asleep')) {
+        sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        root.classList.remove('ui-waking');
+        root.classList.remove('ui-woke');
+        root.classList.add('ui-asleep');
+    }
+}
+
+/** Attende il completamento visivo di fallAsleep() (0ms se già trascorso o in reduced-motion). */
+export function waitForSleep(minMs = SLEEP_MS) {
+    if (typeof document === 'undefined' || wakeStill() || document.documentElement.dataset.uiWake === 'off') {
+        return Promise.resolve();
+    }
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const elapsed = sleepStartedAt ? now - sleepStartedAt : 0;
+    const remaining = Math.max(0, minMs - elapsed);
+    return remaining > 0 ? sleep(remaining) : Promise.resolve();
 }
 
 export function wake() {
@@ -643,12 +680,39 @@ export function wake() {
     if (root.dataset.uiWake === 'manual') {
         delete root.dataset.uiWake;
     }
+    sleepStartedAt = 0;
     root.classList.remove('ui-asleep');
     root.style.animation = 'none';
     void root.offsetWidth; // riparte da capo
     root.style.animation = '';
     watchWake();
     holdBelow();
+}
+
+/**
+ * Avvolge il resolver di createInertiaApp({ resolve }) per garantire lo spegnimento completo
+ * (fallAsleep → attesa 280ms → swap DOM → wake) ad ogni cambio di pagina, inclusi redirect
+ * da form POST (es. Login → Dashboard, Logout → Login, salvataggi) e avanti/indietro.
+ * Ricaricamenti parziali, query sullo stesso percorso ed errori di validazione sulla stessa
+ * pagina non addormentano lo schermo.
+ */
+export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS } = {}) {
+    return (name, page) => {
+        const nextPath = pathnameOf(page?.url);
+        if (currentComponent === null) {
+            currentComponent = name;
+            currentPath = nextPath;
+            return resolve(name, page);
+        }
+        const samePage = name === currentComponent && nextPath === currentPath;
+        const hasErrors = Object.keys(page?.props?.errors || {}).length > 0;
+        if (samePage || hasErrors) {
+            return resolve(name, page);
+        }
+        sleptInResolve = true;
+        fallAsleep();
+        return Promise.all([Promise.resolve(resolve(name, page)), waitForSleep(sleepMs)]).then(([mod]) => mod);
+    };
 }
 
 /**
@@ -688,9 +752,9 @@ export function releaseSplash(el, { minMs = 900 } = {}) {
 
 /**
  * Navigazione Inertia (eventi inertia:start / navigate / finish su document): si addormenta
- * alla partenza delle navigazioni GET, la nuova pagina si risveglia. Submit di form
- * (POST/PUT/PATCH/DELETE), ricaricamenti parziali (only/except), richieste asincrone e
- * prefetch non addormentano la pagina corrente (mantengono visibili spinner e validazione).
+ * alla partenza delle navigazioni GET verso una pagina diversa (in parallelo alla rete) e,
+ * con withInertiaSleep(), completa lo spegnimento anche sui redirect POST (Login/Logout/form)
+ * e su avanti/indietro del browser prima che la nuova pagina si risvegli.
  * Una sola volta anche con js/plancia.js.
  */
 export function listenInertia() {
@@ -702,6 +766,7 @@ export function listenInertia() {
     let firstPage = true; // il primo navigate è l'apertura: lì il risveglio è già partito
     const wakeLater = () => {
         sleptFor = null;
+        sleptInResolve = false;
         requestAnimationFrame(wake);
     };
     document.addEventListener('inertia:start', (e) => {
@@ -710,17 +775,31 @@ export function listenInertia() {
         if (method !== 'get' || visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
             return;
         }
+        const targetPath = pathnameOf(visit.url);
+        if (currentPath !== null && targetPath === currentPath) {
+            return; // filtro, ordinamento o paginazione sulla stessa pagina
+        }
         sleptFor = visit;
         fallAsleep();
     });
-    // anche avanti/indietro del browser, che non passa da inertia:start
-    document.addEventListener('inertia:navigate', () => {
-        if (firstPage && !sleptFor) {
+    // anche avanti/indietro del browser e redirect da POST
+    document.addEventListener('inertia:navigate', (e) => {
+        const page = e.detail?.page;
+        if (page) {
+            currentComponent = page.component ?? currentComponent;
+            currentPath = pathnameOf(page.url);
+        } else if (typeof window !== 'undefined') {
+            currentPath = window.location.pathname;
+        }
+        const shouldWake = Boolean(sleptFor || sleptInResolve || e.detail?.type === 'history');
+        if (firstPage && !shouldWake) {
             firstPage = false;
-
             return;
         }
         firstPage = false;
+        if (!shouldWake) {
+            return; // errore di validazione o reload parziale sulla stessa pagina
+        }
         if (!reduced()) {
             document.documentElement.classList.remove('ui-woke');
         }

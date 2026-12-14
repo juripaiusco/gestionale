@@ -5,6 +5,9 @@
 .ui-raised-sm { background: var(--ui-bg); box-shadow: var(--ui-raise-sm); }
 .ui-sunken { background: var(--ui-bg); box-shadow: var(--ui-inset); }
 .ui-sunken-lg { background: var(--ui-bg); box-shadow: var(--ui-inset-lg); }
+/* contenitore incassato per grafici (ECharts, SVG timeline): rilievo interno leggero coerente coi campi */
+.ui-chart-well { position: relative; padding: 16px 20px 12px; border-radius: var(--ui-radius-panel); background: var(--ui-bg); box-shadow: var(--ui-inset-field); }
+@media (max-width: 575px) { .ui-chart-well { padding: 12px 12px 8px; } }
 
 /* pallino incassato / spia di plancia (status, indice statistiche, bottone soft) */
 .ui-dish {

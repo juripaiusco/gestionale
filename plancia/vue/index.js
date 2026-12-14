@@ -64,7 +64,7 @@ import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, wake, watchWake, whenWoke } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, waitForSleep, wake, watchWake, whenWoke, withInertiaSleep } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -130,8 +130,10 @@ export {
     vReveal,
     releaseSplash,
     sleep,
+    waitForSleep,
     wake,
     whenWoke,
+    withInertiaSleep,
 };
 
 export const version = '0.6.0';
