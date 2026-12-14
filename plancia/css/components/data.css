@@ -191,14 +191,16 @@
 /* variante inline compatta (es. topbar accanto ai breadcrumb) */
 .ui-telemetry-inline {
   display: inline-flex; align-items: center; gap: 10px; min-width: 0;
-  padding: 4px 10px; border-radius: var(--ui-radius-field);
+  height: var(--ui-control-h-sm); padding: 0 11px; border-radius: var(--ui-radius-field-sm);
   background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
   font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2;
   letter-spacing: .04em; color: var(--ui-fg-muted);
+  overflow: hidden;
 }
-.ui-telemetry-inline .ui-dish { width: 10px; height: 10px; flex: none; }
-.ui-telemetry-inline .ui-spark { width: 64px; --h: 16px; flex: none; }
-.ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; }
+.ui-telemetry-inline .ui-dish { width: 9px; height: 9px; flex: none; }
+.ui-telemetry-inline .ui-spark { --w: 64px; --h: 16px; flex: none; }
+.ui-telemetry-inline .ui-spark-dot { stroke-width: 3.5; }
+.ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
