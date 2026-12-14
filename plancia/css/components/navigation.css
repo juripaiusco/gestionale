@@ -141,10 +141,15 @@
 
 /* ---------- breadcrumb ---------- */
 .ui-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; margin: 0; padding: 0; font-size: 13px; color: var(--ui-fg-subtle); }
+.ui-breadcrumb li { display: inline-flex; align-items: center; }
 .ui-breadcrumb li + li::before { content: "/"; margin-right: 10px; color: var(--ui-fg-faint); }
-.ui-breadcrumb a { display: inline-flex; align-items: center; min-height: 24px; }
+.ui-breadcrumb a { display: inline-flex; align-items: center; min-height: 24px; transition: color var(--ui-dur-fast); }
 .ui-breadcrumb a:hover { color: var(--ui-fg); }
 .ui-breadcrumb [aria-current] { color: var(--ui-fg); font-weight: 500; }
+/* variante testata: il breadcrumb sostituisce il titolo di pagina (es. "Contenitori / Lista") */
+.ui-breadcrumb-title { gap: 12px; font-size: var(--ui-h2-size); line-height: 1.18; font-weight: 300; letter-spacing: -.035em; color: var(--ui-fg-subtle); }
+.ui-breadcrumb-title li + li::before { margin-right: 12px; font-weight: 300; }
+.ui-breadcrumb-title [aria-current] { color: var(--ui-fg); font-weight: 300; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
 
 /* ---------- pagination ---------- */
 .ui-pagination { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }

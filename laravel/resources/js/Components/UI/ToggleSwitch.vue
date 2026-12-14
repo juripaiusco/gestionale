@@ -2,21 +2,19 @@
 defineProps({
     modelValue: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
+    id: { type: String, default: null },
 });
 
 defineEmits(['update:modelValue']);
 </script>
 
 <template>
-    <button
-        type="button"
-        role="switch"
-        :aria-checked="modelValue"
+    <UiSwitch
+        :id="id"
+        :model-value="modelValue"
         :disabled="disabled"
-        class="acc-toggle"
-        :class="{ 'acc-toggle--on': modelValue }"
-        @click="!disabled && $emit('update:modelValue', !modelValue)"
+        @update:model-value="$emit('update:modelValue', $event)"
     >
-        <span class="acc-toggle-thumb" />
-    </button>
+        <slot />
+    </UiSwitch>
 </template>

@@ -2,9 +2,7 @@
 import { computed, watch } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
-import ToggleSwitch from '@/Components/UI/ToggleSwitch.vue';
 
 const props = defineProps({
     fattura: { type: Object, default: null },
@@ -14,6 +12,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.fattura));
+const pageTitle = computed(() => (editing.value ? 'Modifica fattura' : 'Nuova fattura'));
 const f = props.fattura;
 
 const form = useForm({
@@ -31,13 +30,20 @@ const form = useForm({
 const euro = (n) => Number(n ?? 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
 const totale = computed(() => Math.round((Number(form.importo) || 0) * (100 + (Number(form.aliquota_iva) || 0))) / 100);
 
+const clientiOptions = computed(() => props.clienti.map((cl) => ({ value: cl.id, label: cl.nome })));
 const contenitoriCliente = computed(() => props.contenitori.filter((c) => c.cliente_id === Number(form.cliente_id)));
+const contenitoriOptions = computed(() => [
+    { value: '', label: '— nessuno —' },
+    ...contenitoriCliente.value.map((c) => ({ value: c.id, label: c.codice })),
+]);
 
 // Cambiando cliente, il contenitore scelto prima non è più valido.
 watch(
     () => form.cliente_id,
     () => {
-        if (!contenitoriCliente.value.some((c) => c.id === Number(form.contenitore_id))) form.contenitore_id = '';
+        if (!contenitoriCliente.value.some((c) => c.id === Number(form.contenitore_id))) {
+            form.contenitore_id = '';
+        }
     },
 );
 
@@ -48,56 +54,67 @@ function save() {
         scadenza: d.scadenza || null,
         pagata_il: d.pagata_il || null,
     }));
-    if (editing.value) form.put(route('fatture.update', props.fattura.id));
-    else form.post(route('fatture.store'));
+    if (editing.value) {
+        form.put(route('fatture.update', props.fattura.id));
+    } else {
+        form.post(route('fatture.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica fattura' : 'Nuova fattura'" />
-        <ResourceForm section="Fatture" route-name="fatture" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Fatture"
+            route-name="fatture"
+            :title="pageTitle"
+            new-label="Nuova"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Fattura" subtitle="Registro delle fatture emesse (oggi da FattureInCloud) e del loro incasso.">
-                <div class="acc-field-row">
-                    <FieldRow id="ft-numero" label="Numero *" :error="form.errors.numero">
-                        <input id="ft-numero" v-model="form.numero" class="control" type="text" placeholder="F-2026-01" />
-                    </FieldRow>
-                    <FieldRow id="ft-data" label="Data *" :error="form.errors.data">
-                        <input id="ft-data" v-model="form.data" class="control" type="date" />
-                    </FieldRow>
-                </div>
-                <FieldRow id="ft-bozza" label="Da emettere" help="Bozza con numero provvisorio (es. dall'autorinnovo): emettila su FattureInCloud, poi metti il numero vero e togli la spunta." :error="form.errors.bozza">
-                    <ToggleSwitch id="ft-bozza" v-model="form.bozza" />
-                </FieldRow>
-                <FieldRow id="ft-cliente" label="Cliente *" :error="form.errors.cliente_id">
-                    <select id="ft-cliente" v-model="form.cliente_id" class="control">
-                        <option value="">— scegli —</option>
-                        <option v-for="cl in clienti" :key="cl.id" :value="cl.id">{{ cl.nome }}</option>
-                    </select>
-                </FieldRow>
-                <FieldRow id="ft-cont" label="Contenitore" :error="form.errors.contenitore_id">
-                    <select id="ft-cont" v-model="form.contenitore_id" class="control">
-                        <option value="">— nessuno —</option>
-                        <option v-for="c in contenitoriCliente" :key="c.id" :value="c.id">{{ c.codice }}</option>
-                    </select>
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="ft-importo" label="Imponibile (€) *" :error="form.errors.importo">
-                        <input id="ft-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
-                    </FieldRow>
-                    <FieldRow id="ft-iva" label="IVA (%) *" :help="`Totale: ${euro(totale)}`" :error="form.errors.aliquota_iva">
-                        <input id="ft-iva" v-model="form.aliquota_iva" class="control" type="number" min="0" max="100" step="0.01" />
-                    </FieldRow>
-                </div>
-                <div class="acc-field-row">
-                    <FieldRow id="ft-scad" label="Scadenza pagamento" :error="form.errors.scadenza" style="margin-bottom: 0">
-                        <input id="ft-scad" v-model="form.scadenza" class="control" type="date" />
-                    </FieldRow>
-                    <FieldRow id="ft-pagata" label="Pagata il" help="Vuoto finché non è incassata." :error="form.errors.pagata_il" style="margin-bottom: 0">
-                        <input id="ft-pagata" v-model="form.pagata_il" class="control" type="date" />
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="ft-numero" label="Numero" required :error="form.errors.numero">
+                        <UiInput v-model="form.numero" type="text" placeholder="F-2026-01" />
+                    </UiField>
+                    <UiField id="ft-data" label="Data" required :error="form.errors.data">
+                        <UiDatepicker v-model="form.data" />
+                    </UiField>
+                    <UiField
+                        id="ft-bozza"
+                        label="Da emettere"
+                        wide
+                        help="Bozza con numero provvisorio (es. dall'autorinnovo): emettila su FattureInCloud, poi metti il numero vero e togli la spunta."
+                        :error="form.errors.bozza"
+                    >
+                        <UiSwitch v-model="form.bozza">Bozza in attesa di emissione</UiSwitch>
+                    </UiField>
+                    <UiField id="ft-cliente" label="Cliente" required :error="form.errors.cliente_id">
+                        <UiSelect v-model="form.cliente_id" :options="clientiOptions" placeholder="— scegli —" />
+                    </UiField>
+                    <UiField id="ft-cont" label="Contenitore" :error="form.errors.contenitore_id">
+                        <UiSelect v-model="form.contenitore_id" :options="contenitoriOptions" />
+                    </UiField>
+                    <UiField id="ft-importo" label="Imponibile" required :error="form.errors.importo">
+                        <UiInput v-model="form.importo" type="number" min="0" step="0.01">
+                            <template #suffix>€</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="ft-iva" label="IVA" required :help="`Totale: ${euro(totale)}`" :error="form.errors.aliquota_iva">
+                        <UiInput v-model="form.aliquota_iva" type="number" min="0" max="100" step="0.01">
+                            <template #suffix>%</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="ft-scad" label="Scadenza pagamento" :error="form.errors.scadenza">
+                        <UiDatepicker v-model="form.scadenza" />
+                    </UiField>
+                    <UiField id="ft-pagata" label="Pagata il" help="Vuoto finché non è incassata." :error="form.errors.pagata_il">
+                        <UiDatepicker v-model="form.pagata_il" />
+                    </UiField>
                 </div>
             </SectionCard>
             <button type="submit" hidden></button>

@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 
 const props = defineProps({
@@ -14,6 +13,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.contenitore));
+const pageTitle = computed(() => (editing.value ? 'Modifica contenitore' : 'Nuovo contenitore'));
 const c = props.contenitore;
 
 const form = useForm({
@@ -29,6 +29,11 @@ const form = useForm({
     data_inizio: c?.data_inizio ?? '',
     data_fine: c?.data_fine ?? '',
 });
+
+const clientiOptions = computed(() => props.clienti.map((cl) => ({ value: cl.id, label: cl.nome })));
+const tipiOptions = computed(() => Object.entries(props.tipi).map(([value, label]) => ({ value, label: `${label} (${value})` })));
+const statiOptions = computed(() => Object.entries(props.stati).map(([value, label]) => ({ value, label })));
+const padriOptions = computed(() => [{ value: '', label: '— nessuno —' }, ...props.padri.map((p) => ({ value: p.id, label: p.codice }))]);
 
 // Codice proposto TIPO-ANNO-CLIENTE-01 finché l'utente non lo scrive a mano.
 const suggerito = computed(() => {
@@ -47,69 +52,74 @@ function save() {
         data_inizio: d.data_inizio || null,
         data_fine: d.data_fine || null,
     }));
-    if (editing.value) form.put(route('contenitori.update', props.contenitore.id));
-    else form.post(route('contenitori.store'));
+    if (editing.value) {
+        form.put(route('contenitori.update', props.contenitore.id));
+    } else {
+        form.post(route('contenitori.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica contenitore' : 'Nuovo contenitore'" />
-        <ResourceForm section="Contenitori" route-name="contenitori" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Contenitori"
+            route-name="contenitori"
+            :title="pageTitle"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Contenitore" subtitle="Pacchetto ore, progetto, abbonamento o intervento a cui si registrano le ore.">
-                <div class="acc-field-row">
-                    <FieldRow id="ct-cliente" label="Cliente *" :error="form.errors.cliente_id">
-                        <select id="ct-cliente" v-model="form.cliente_id" class="control">
-                            <option value="">— scegli —</option>
-                            <option v-for="cl in clienti" :key="cl.id" :value="cl.id">{{ cl.nome }}</option>
-                        </select>
-                    </FieldRow>
-                    <FieldRow id="ct-tipo" label="Tipo *" :error="form.errors.tipo">
-                        <select id="ct-tipo" v-model="form.tipo" class="control">
-                            <option v-for="(label, id) in tipi" :key="id" :value="id">{{ label }} ({{ id }})</option>
-                        </select>
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="ct-cliente" label="Cliente" required :error="form.errors.cliente_id">
+                        <UiSelect v-model="form.cliente_id" :options="clientiOptions" placeholder="— scegli —" />
+                    </UiField>
+                    <UiField id="ct-tipo" label="Tipo" required :error="form.errors.tipo">
+                        <UiSelect v-model="form.tipo" :options="tipiOptions" />
+                    </UiField>
+                    <UiField
+                        id="ct-codice"
+                        label="Codice"
+                        required
+                        wide
+                        :help="suggerito && !form.codice ? `Se vuoto: ${suggerito}` : 'Es. PKG-2026-CLIENTE-01'"
+                        :error="form.errors.codice"
+                    >
+                        <UiInput v-model="form.codice" type="text" autocomplete="off" :placeholder="suggerito" class="pl-input-upper" />
+                    </UiField>
+                    <UiField id="ct-descr" label="Descrizione" wide :error="form.errors.descrizione">
+                        <UiInput v-model="form.descrizione" type="text" />
+                    </UiField>
+                    <UiField id="ct-stato" label="Stato" required :error="form.errors.stato">
+                        <UiSelect v-model="form.stato" :options="statiOptions" />
+                    </UiField>
+                    <UiField id="ct-ore" label="Ore vendute" :error="form.errors.ore_vendute">
+                        <UiInput v-model="form.ore_vendute" type="number" min="0" step="0.25">
+                            <template #suffix>h</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="ct-importo" label="Importo" :error="form.errors.importo">
+                        <UiInput v-model="form.importo" type="number" min="0" step="0.01">
+                            <template #suffix>€</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="ct-priorita" label="Priorità" help="1 = più urgente (come nel registro)." :error="form.errors.priorita">
+                        <UiInput v-model="form.priorita" type="number" min="1" max="9" step="1" />
+                    </UiField>
+                    <UiField id="ct-inizio" label="Data inizio" :error="form.errors.data_inizio">
+                        <UiDatepicker v-model="form.data_inizio" />
+                    </UiField>
+                    <UiField id="ct-fine" label="Deadline / data fine" :error="form.errors.data_fine">
+                        <UiDatepicker v-model="form.data_fine" />
+                    </UiField>
+                    <UiField id="ct-padre" label="Contenitore padre" wide help="Per gli interventi legati a un altro contenitore." :error="form.errors.parent_id">
+                        <UiSelect v-model="form.parent_id" :options="padriOptions" />
+                    </UiField>
                 </div>
-                <FieldRow id="ct-codice" label="Codice *" :help="suggerito && !form.codice ? `Se vuoto: ${suggerito}` : 'Es. PKG-2026-CLIENTE-01'" :error="form.errors.codice">
-                    <input id="ct-codice" v-model="form.codice" class="control" type="text" autocomplete="off" :placeholder="suggerito" style="text-transform: uppercase" />
-                </FieldRow>
-                <FieldRow id="ct-descr" label="Descrizione" :error="form.errors.descrizione">
-                    <input id="ct-descr" v-model="form.descrizione" class="control" type="text" />
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="ct-stato" label="Stato *" :error="form.errors.stato">
-                        <select id="ct-stato" v-model="form.stato" class="control">
-                            <option v-for="(label, id) in stati" :key="id" :value="id">{{ label }}</option>
-                        </select>
-                    </FieldRow>
-                    <FieldRow id="ct-ore" label="Ore vendute" :error="form.errors.ore_vendute">
-                        <input id="ct-ore" v-model="form.ore_vendute" class="control" type="number" min="0" step="0.25" />
-                    </FieldRow>
-                </div>
-                <div class="acc-field-row">
-                    <FieldRow id="ct-importo" label="Importo (€)" :error="form.errors.importo">
-                        <input id="ct-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
-                    </FieldRow>
-                    <FieldRow id="ct-priorita" label="Priorità" help="1 = più urgente (come nel registro)." :error="form.errors.priorita">
-                        <input id="ct-priorita" v-model="form.priorita" class="control" type="number" min="1" max="9" step="1" />
-                    </FieldRow>
-                </div>
-                <div class="acc-field-row">
-                    <FieldRow id="ct-inizio" label="Data inizio" :error="form.errors.data_inizio">
-                        <input id="ct-inizio" v-model="form.data_inizio" class="control" type="date" />
-                    </FieldRow>
-                    <FieldRow id="ct-fine" label="Deadline / data fine" :error="form.errors.data_fine">
-                        <input id="ct-fine" v-model="form.data_fine" class="control" type="date" />
-                    </FieldRow>
-                </div>
-                <FieldRow id="ct-padre" label="Contenitore padre" help="Per gli interventi legati a un altro contenitore." :error="form.errors.parent_id" style="margin-bottom: 0">
-                    <select id="ct-padre" v-model="form.parent_id" class="control">
-                        <option value="">— nessuno —</option>
-                        <option v-for="p in padri" :key="p.id" :value="p.id">{{ p.codice }}</option>
-                    </select>
-                </FieldRow>
             </SectionCard>
             <button type="submit" hidden></button>
         </form>

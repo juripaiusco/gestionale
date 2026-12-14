@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 
 const props = defineProps({
@@ -10,6 +9,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.cliente));
+const pageTitle = computed(() => (editing.value ? 'Modifica cliente' : 'Nuovo cliente'));
 
 const form = useForm({
     nome: props.cliente?.nome ?? '',
@@ -21,38 +21,48 @@ const form = useForm({
 });
 
 function save() {
-    if (editing.value) form.put(route('clienti.update', props.cliente.id));
-    else form.post(route('clienti.store'));
+    if (editing.value) {
+        form.put(route('clienti.update', props.cliente.id));
+    } else {
+        form.post(route('clienti.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica cliente' : 'Nuovo cliente'" />
-        <ResourceForm section="Clienti" route-name="clienti" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Clienti"
+            route-name="clienti"
+            :title="pageTitle"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Cliente" subtitle="Anagrafica di base. Il codice è la sigla usata nei codici contenitore.">
-                <FieldRow id="cl-nome" label="Nome *" :error="form.errors.nome">
-                    <input id="cl-nome" v-model="form.nome" class="control" type="text" autocomplete="off" />
-                </FieldRow>
-                <FieldRow id="cl-codice" label="Codice *" help="Solo lettere e numeri, es. BIANCHI" :error="form.errors.codice">
-                    <input id="cl-codice" v-model="form.codice" class="control" type="text" autocomplete="off" style="text-transform: uppercase" />
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="cl-email" label="Email" :error="form.errors.email">
-                        <input id="cl-email" v-model="form.email" class="control" type="email" />
-                    </FieldRow>
-                    <FieldRow id="cl-tel" label="Telefono" :error="form.errors.telefono">
-                        <input id="cl-tel" v-model="form.telefono" class="control" type="tel" />
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="cl-nome" label="Nome" required wide :error="form.errors.nome">
+                        <UiInput v-model="form.nome" type="text" autocomplete="off" />
+                    </UiField>
+                    <UiField id="cl-codice" label="Codice" required help="Solo lettere e numeri, es. BIANCHI" :error="form.errors.codice">
+                        <UiInput v-model="form.codice" type="text" autocomplete="off" class="pl-input-upper" />
+                    </UiField>
+                    <UiField id="cl-piva" label="Partita IVA" :error="form.errors.partita_iva">
+                        <UiInput v-model="form.partita_iva" type="text" />
+                    </UiField>
+                    <UiField id="cl-email" label="Email" :error="form.errors.email">
+                        <UiInput v-model="form.email" type="email" />
+                    </UiField>
+                    <UiField id="cl-tel" label="Telefono" :error="form.errors.telefono">
+                        <UiInput v-model="form.telefono" type="tel" />
+                    </UiField>
+                    <UiField id="cl-note" label="Note" wide :error="form.errors.note">
+                        <UiTextarea v-model="form.note" :rows="4" />
+                    </UiField>
                 </div>
-                <FieldRow id="cl-piva" label="Partita IVA" :error="form.errors.partita_iva">
-                    <input id="cl-piva" v-model="form.partita_iva" class="control" type="text" />
-                </FieldRow>
-                <FieldRow id="cl-note" label="Note" :error="form.errors.note" style="margin-bottom: 0">
-                    <textarea id="cl-note" v-model="form.note" class="control" rows="4"></textarea>
-                </FieldRow>
             </SectionCard>
             <button type="submit" hidden></button>
         </form>

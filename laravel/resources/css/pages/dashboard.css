@@ -784,3 +784,107 @@
         color: var(--ui-fg-subtle);
     }
 }
+
+/* ============================================================
+   Form CRUD Plancia (ResourceForm, SectionCard, 8 Form.vue)
+   ============================================================ */
+.pl-form-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 46rem;
+}
+
+.pl-form-wide {
+    max-width: 56rem;
+}
+
+.pl-form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.pl-sec-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.pl-sec-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pl-sec-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pl-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+@media (max-width: 767px) {
+    .pl-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pl-riga-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.pl-riga-row:last-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.pl-riga-del {
+    margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .pl-riga-row {
+        grid-template-columns: 1fr;
+    }
+    .pl-riga-del {
+        margin-top: 0;
+        justify-self: end;
+    }
+}
+
+.pl-inline-copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pl-inline-copy > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.pl-input-upper {
+    text-transform: uppercase;
+}

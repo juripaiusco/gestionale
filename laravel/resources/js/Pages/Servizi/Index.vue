@@ -32,7 +32,7 @@ const TABS = computed(() => [
 <template>
     <div class="page-view">
         <Head title="Servizi" />
-        <PageHeader :crumbs="[{ label: 'Servizi', current: true }]" />
+        <PageHeader title="Servizi" :crumbs="[{ label: 'Servizi' }, { label: 'Lista', current: true }]" />
         <ResourceList
             route-name="servizi"
             :rows="servizi"

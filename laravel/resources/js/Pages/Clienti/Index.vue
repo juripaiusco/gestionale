@@ -23,7 +23,7 @@ const COLUMNS = [
 <template>
     <div class="page-view">
         <Head title="Clienti" />
-        <PageHeader :crumbs="[{ label: 'Clienti', current: true }]" />
+        <PageHeader title="Clienti" :crumbs="[{ label: 'Clienti' }, { label: 'Lista', current: true }]" />
         <ResourceList
             route-name="clienti"
             :rows="clienti"

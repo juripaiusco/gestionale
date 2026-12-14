@@ -4,14 +4,13 @@ defineProps({
     label: { type: String, default: null },
     help: { type: String, default: null },
     error: { type: String, default: null },
+    required: { type: Boolean, default: false },
+    wide: { type: Boolean, default: false },
 });
 </script>
 
 <template>
-    <div class="acc-field">
-        <label v-if="label" class="acc-row-label" :for="id">{{ label }}</label>
-        <span v-if="help" class="acc-row-help">{{ help }}</span>
+    <UiField :id="id" :label="label" :help="help" :error="error" :required="required" :wide="wide">
         <slot />
-        <span v-if="error" class="acc-row-error" role="alert">{{ error }}</span>
-    </div>
+    </UiField>
 </template>

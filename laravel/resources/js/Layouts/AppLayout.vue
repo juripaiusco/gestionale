@@ -54,7 +54,16 @@ function onInertiaStart(e) {
         return;
     }
     const targetId = navIdFromUrl(visit.url);
-    if (targetId && targetId !== currentNav.value) {
+    if (!targetId) {
+        return;
+    }
+    let targetPath = '';
+    try {
+        targetPath = new URL(String(visit.url), window.location.origin).pathname;
+    } catch {
+        return;
+    }
+    if (targetId !== currentNav.value || targetPath !== window.location.pathname) {
         loadingNav.value = targetId;
     }
 }

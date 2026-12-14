@@ -1,7 +1,5 @@
 <script setup>
-// Card di sezione con titolo/sottotitolo. Lo slot #aside ospita un chip a
-// destra dell'intestazione; withAside allinea l'header su due colonne anche
-// quando lo slot #aside è assente (vedi Account/Form.vue).
+// Card di sezione Plancia (piatta con contorno sottile .ui-card-outline).
 defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: null },
@@ -10,14 +8,16 @@ defineProps({
 </script>
 
 <template>
-    <div class="acc-card">
-        <div class="acc-sec-head" :class="{ 'with-aside': withAside || $slots.aside }">
-            <div>
-                <div class="acc-sec-title">{{ title }}</div>
-                <div v-if="subtitle" class="acc-sec-sub">{{ subtitle }}</div>
+    <section class="ui-card ui-card-outline pl-form-card">
+        <header class="pl-sec-head" :class="{ 'has-aside': withAside || $slots.aside }">
+            <div class="pl-sec-head-text">
+                <h2 class="ui-h4">{{ title }}</h2>
+                <p v-if="subtitle" class="ui-small ui-muted">{{ subtitle }}</p>
             </div>
             <slot name="aside" />
+        </header>
+        <div class="pl-sec-body">
+            <slot />
         </div>
-        <slot />
-    </div>
+    </section>
 </template>

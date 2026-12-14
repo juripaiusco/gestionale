@@ -2,7 +2,6 @@
 import { computed, watch } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 
 const props = defineProps({
@@ -13,6 +12,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.preventivo));
+const pageTitle = computed(() => (editing.value ? 'Modifica preventivo' : 'Nuovo preventivo'));
 const p = props.preventivo;
 
 const form = useForm({
@@ -25,64 +25,75 @@ const form = useForm({
     stato: p?.stato ?? 'bozza',
 });
 
+const clientiOptions = computed(() => props.clienti.map((cl) => ({ value: cl.id, label: cl.nome })));
+const statiOptions = computed(() => Object.entries(props.stati).map(([value, label]) => ({ value, label })));
+
 // Solo i contenitori del cliente scelto.
 const contenitoriCliente = computed(() => props.contenitori.filter((c) => c.cliente_id === Number(form.cliente_id)));
+const contenitoriOptions = computed(() => [
+    { value: '', label: '— nessuno —' },
+    ...contenitoriCliente.value.map((c) => ({ value: c.id, label: c.codice })),
+]);
 
 // Cambiando cliente, il contenitore scelto prima non è più valido.
 watch(
     () => form.cliente_id,
     () => {
-        if (!contenitoriCliente.value.some((c) => c.id === Number(form.contenitore_id))) form.contenitore_id = '';
+        if (!contenitoriCliente.value.some((c) => c.id === Number(form.contenitore_id))) {
+            form.contenitore_id = '';
+        }
     },
 );
 
 function save() {
     form.transform((d) => ({ ...d, contenitore_id: d.contenitore_id || null }));
-    if (editing.value) form.put(route('preventivi.update', props.preventivo.id));
-    else form.post(route('preventivi.store'));
+    if (editing.value) {
+        form.put(route('preventivi.update', props.preventivo.id));
+    } else {
+        form.post(route('preventivi.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica preventivo' : 'Nuovo preventivo'" />
-        <ResourceForm section="Preventivi" route-name="preventivi" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Preventivi"
+            route-name="preventivi"
+            :title="pageTitle"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Preventivo" subtitle="Offerta a un cliente: quando è accettata si collega al contenitore.">
-                <div class="acc-field-row">
-                    <FieldRow id="pv-numero" label="Numero *" :error="form.errors.numero">
-                        <input id="pv-numero" v-model="form.numero" class="control" type="text" placeholder="P-2026-01" />
-                    </FieldRow>
-                    <FieldRow id="pv-data" label="Data *" :error="form.errors.data">
-                        <input id="pv-data" v-model="form.data" class="control" type="date" />
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="pv-numero" label="Numero" required :error="form.errors.numero">
+                        <UiInput v-model="form.numero" type="text" placeholder="P-2026-01" />
+                    </UiField>
+                    <UiField id="pv-data" label="Data" required :error="form.errors.data">
+                        <UiDatepicker v-model="form.data" />
+                    </UiField>
+                    <UiField id="pv-cliente" label="Cliente" required wide :error="form.errors.cliente_id">
+                        <UiSelect v-model="form.cliente_id" :options="clientiOptions" placeholder="— scegli —" />
+                    </UiField>
+                    <UiField id="pv-oggetto" label="Oggetto" required wide :error="form.errors.oggetto">
+                        <UiInput v-model="form.oggetto" type="text" />
+                    </UiField>
+                    <UiField id="pv-importo" label="Importo" required :error="form.errors.importo">
+                        <UiInput v-model="form.importo" type="number" min="0" step="0.01">
+                            <template #suffix>€</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="pv-stato" label="Stato" required :error="form.errors.stato">
+                        <UiSelect v-model="form.stato" :options="statiOptions" />
+                    </UiField>
+                    <UiField id="pv-cont" label="Contenitore" wide help="Il pacchetto o progetto nato dal preventivo." :error="form.errors.contenitore_id">
+                        <UiSelect v-model="form.contenitore_id" :options="contenitoriOptions" />
+                    </UiField>
                 </div>
-                <FieldRow id="pv-cliente" label="Cliente *" :error="form.errors.cliente_id">
-                    <select id="pv-cliente" v-model="form.cliente_id" class="control">
-                        <option value="">— scegli —</option>
-                        <option v-for="cl in clienti" :key="cl.id" :value="cl.id">{{ cl.nome }}</option>
-                    </select>
-                </FieldRow>
-                <FieldRow id="pv-oggetto" label="Oggetto *" :error="form.errors.oggetto">
-                    <input id="pv-oggetto" v-model="form.oggetto" class="control" type="text" />
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="pv-importo" label="Importo (€) *" :error="form.errors.importo">
-                        <input id="pv-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
-                    </FieldRow>
-                    <FieldRow id="pv-stato" label="Stato *" :error="form.errors.stato">
-                        <select id="pv-stato" v-model="form.stato" class="control">
-                            <option v-for="(label, id) in stati" :key="id" :value="id">{{ label }}</option>
-                        </select>
-                    </FieldRow>
-                </div>
-                <FieldRow id="pv-cont" label="Contenitore" help="Il pacchetto o progetto nato dal preventivo." :error="form.errors.contenitore_id" style="margin-bottom: 0">
-                    <select id="pv-cont" v-model="form.contenitore_id" class="control">
-                        <option value="">— nessuno —</option>
-                        <option v-for="c in contenitoriCliente" :key="c.id" :value="c.id">{{ c.codice }}</option>
-                    </select>
-                </FieldRow>
             </SectionCard>
             <button type="submit" hidden></button>
         </form>

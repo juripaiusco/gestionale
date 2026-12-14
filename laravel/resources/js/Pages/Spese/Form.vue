@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 
 const props = defineProps({
@@ -11,6 +10,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.spesa));
+const pageTitle = computed(() => (editing.value ? 'Modifica spesa' : 'Nuova spesa'));
 const s = props.spesa;
 
 const form = useForm({
@@ -22,43 +22,54 @@ const form = useForm({
     pagata_il: s?.pagata_il ?? '',
 });
 
+const categorieOptions = computed(() => Object.entries(props.categorie).map(([value, label]) => ({ value, label })));
+
 function save() {
     form.transform((d) => ({ ...d, pagata_il: d.pagata_il || null }));
-    if (editing.value) form.put(route('spese.update', props.spesa.id));
-    else form.post(route('spese.store'));
+    if (editing.value) {
+        form.put(route('spese.update', props.spesa.id));
+    } else {
+        form.post(route('spese.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica spesa' : 'Nuova spesa'" />
-        <ResourceForm section="Spese" route-name="spese" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Spese"
+            route-name="spese"
+            :title="pageTitle"
+            new-label="Nuova"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Spesa" subtitle="Una spesa da sostenere: fornitore, importo e scadenza.">
-                <FieldRow id="sp-forn" label="Fornitore *" :error="form.errors.fornitore">
-                    <input id="sp-forn" v-model="form.fornitore" class="control" type="text" />
-                </FieldRow>
-                <FieldRow id="sp-descr" label="Descrizione" :error="form.errors.descrizione">
-                    <input id="sp-descr" v-model="form.descrizione" class="control" type="text" />
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="sp-cat" label="Categoria *" :error="form.errors.categoria">
-                        <select id="sp-cat" v-model="form.categoria" class="control">
-                            <option v-for="(label, id) in categorie" :key="id" :value="id">{{ label }}</option>
-                        </select>
-                    </FieldRow>
-                    <FieldRow id="sp-importo" label="Importo (€) *" :error="form.errors.importo">
-                        <input id="sp-importo" v-model="form.importo" class="control" type="number" min="0" step="0.01" />
-                    </FieldRow>
-                </div>
-                <div class="acc-field-row">
-                    <FieldRow id="sp-scad" label="Scadenza *" :error="form.errors.scadenza" style="margin-bottom: 0">
-                        <input id="sp-scad" v-model="form.scadenza" class="control" type="date" />
-                    </FieldRow>
-                    <FieldRow id="sp-pagata" label="Pagata il" :error="form.errors.pagata_il" style="margin-bottom: 0">
-                        <input id="sp-pagata" v-model="form.pagata_il" class="control" type="date" />
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="sp-forn" label="Fornitore" required wide :error="form.errors.fornitore">
+                        <UiInput v-model="form.fornitore" type="text" />
+                    </UiField>
+                    <UiField id="sp-descr" label="Descrizione" wide :error="form.errors.descrizione">
+                        <UiInput v-model="form.descrizione" type="text" />
+                    </UiField>
+                    <UiField id="sp-cat" label="Categoria" required :error="form.errors.categoria">
+                        <UiSelect v-model="form.categoria" :options="categorieOptions" />
+                    </UiField>
+                    <UiField id="sp-importo" label="Importo" required :error="form.errors.importo">
+                        <UiInput v-model="form.importo" type="number" min="0" step="0.01">
+                            <template #suffix>€</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="sp-scad" label="Scadenza" required :error="form.errors.scadenza">
+                        <UiDatepicker v-model="form.scadenza" />
+                    </UiField>
+                    <UiField id="sp-pagata" label="Pagata il" :error="form.errors.pagata_il">
+                        <UiDatepicker v-model="form.pagata_il" />
+                    </UiField>
                 </div>
             </SectionCard>
             <button type="submit" hidden></button>

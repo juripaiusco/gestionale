@@ -1,28 +1,32 @@
 <script setup>
-// Guscio comune delle pagine di modifica: header con breadcrumb, Annulla/Salva.
+// Guscio comune delle pagine di modifica in Plancia: header con breadcrumb, Annulla/Salva.
+import { computed } from 'vue';
 import { router } from '@inertiajs/vue3';
 import PageHeader from '@/Components/Layout/PageHeader.vue';
 
-defineProps({
+const props = defineProps({
     section: { type: String, required: true },
     routeName: { type: String, required: true },
+    title: { type: String, default: null },
+    newLabel: { type: String, default: 'Nuovo' },
     editing: { type: Boolean, default: false },
     saving: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['save']);
+
+const crumbLabel = computed(() => (props.editing ? 'Modifica' : props.newLabel));
 </script>
 
 <template>
-    <PageHeader :crumbs="[{ label: section, href: route(routeName) }, { label: editing ? 'Modifica' : 'Nuovo', current: true }]">
+    <PageHeader :crumbs="[{ label: section, href: route(routeName) }, { label: crumbLabel, current: true }]">
         <template #actions>
-            <div class="acc-head-meta">
+            <div class="pl-form-actions">
                 <slot name="extra" />
-                <button type="button" class="btn btn-secondary btn-sm" @click="router.get(route(routeName))">Annulla</button>
-                <button type="button" class="btn btn-dark btn-sm" :disabled="saving" @click="emit('save')">
-                    <span v-if="saving" class="btn-spinner" aria-hidden="true"></span>
+                <UiButton variant="ghost" size="sm" @click="router.get(route(routeName))">Annulla</UiButton>
+                <UiButton variant="primary" size="sm" :loading="saving" @click="emit('save')">
                     {{ saving ? 'Salvataggio…' : 'Salva' }}
-                </button>
+                </UiButton>
             </div>
         </template>
     </PageHeader>

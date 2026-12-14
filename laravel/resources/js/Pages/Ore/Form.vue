@@ -2,7 +2,6 @@
 import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
-import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
 
 const props = defineProps({
@@ -11,6 +10,7 @@ const props = defineProps({
 });
 
 const editing = computed(() => Boolean(props.registrazione));
+const pageTitle = computed(() => (editing.value ? 'Modifica ore' : 'Registra ore'));
 const r = props.registrazione;
 
 const form = useForm({
@@ -20,36 +20,48 @@ const form = useForm({
     descrizione: r?.descrizione ?? '',
 });
 
+const contenitoriOptions = computed(() => props.contenitori.map((c) => ({ value: c.id, label: c.codice })));
+
 function save() {
-    if (editing.value) form.put(route('ore.update', props.registrazione.id));
-    else form.post(route('ore.store'));
+    if (editing.value) {
+        form.put(route('ore.update', props.registrazione.id));
+    } else {
+        form.post(route('ore.store'));
+    }
 }
 </script>
 
 <template>
     <div class="page-view">
-        <Head :title="editing ? 'Modifica ore' : 'Registra ore'" />
-        <ResourceForm section="Ore" route-name="ore" :editing="editing" :saving="form.processing" @save="save" />
+        <Head :title="pageTitle" />
+        <ResourceForm
+            section="Ore"
+            route-name="ore"
+            :title="pageTitle"
+            new-label="Registra"
+            :editing="editing"
+            :saving="form.processing"
+            @save="save"
+        />
 
-        <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
+        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Registrazione ore" subtitle="Ore lavorate su un contenitore aperto.">
-                <FieldRow id="or-cont" label="Contenitore *" :error="form.errors.contenitore_id">
-                    <select id="or-cont" v-model="form.contenitore_id" class="control">
-                        <option value="">— scegli —</option>
-                        <option v-for="c in contenitori" :key="c.id" :value="c.id">{{ c.codice }}</option>
-                    </select>
-                </FieldRow>
-                <div class="acc-field-row">
-                    <FieldRow id="or-data" label="Data *" :error="form.errors.data">
-                        <input id="or-data" v-model="form.data" class="control" type="date" />
-                    </FieldRow>
-                    <FieldRow id="or-ore" label="Ore *" :error="form.errors.ore">
-                        <input id="or-ore" v-model="form.ore" class="control" type="number" min="0.25" max="24" step="0.25" />
-                    </FieldRow>
+                <div class="ui-form-grid">
+                    <UiField id="or-cont" label="Contenitore" required wide :error="form.errors.contenitore_id">
+                        <UiSelect v-model="form.contenitore_id" :options="contenitoriOptions" placeholder="— scegli —" />
+                    </UiField>
+                    <UiField id="or-data" label="Data" required :error="form.errors.data">
+                        <UiDatepicker v-model="form.data" />
+                    </UiField>
+                    <UiField id="or-ore" label="Ore" required :error="form.errors.ore">
+                        <UiInput v-model="form.ore" type="number" min="0.25" max="24" step="0.25">
+                            <template #suffix>h</template>
+                        </UiInput>
+                    </UiField>
+                    <UiField id="or-descr" label="Descrizione" wide :error="form.errors.descrizione">
+                        <UiInput v-model="form.descrizione" type="text" />
+                    </UiField>
                 </div>
-                <FieldRow id="or-descr" label="Descrizione" :error="form.errors.descrizione" style="margin-bottom: 0">
-                    <input id="or-descr" v-model="form.descrizione" class="control" type="text" />
-                </FieldRow>
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
