@@ -465,15 +465,27 @@
       const dim = +(el.dataset.uiDim || 0);
       const words = el.textContent.trim().split(/\s+/);
       el.innerHTML = words.map((w, i) => `<span class="ui-w${i < dim ? ' is-dim' : ''}">${w.replace(/</g, '&lt;')}</span>`).join(' ');
-      fills.push(el); queueFill();
+      fills.push(el); fillIO()?.observe(el); queueFill();
     });
   }
   // un solo calcolo per frame: prima tutte le letture di layout, poi le scritture
-  let fillQueued = false;
+  // lo scroll si ascolta solo mentre almeno un paragrafo è a schermo (niente letture di layout a pagina ferma altrove)
+  let fillQueued = false, fillObs = null;
+  const fillsOn = new Set();
+  function fillIO() {
+    if (fillObs || !('IntersectionObserver' in global)) return fillObs;
+    fillObs = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? fillsOn.add(e.target) : fillsOn.delete(e.target)));
+      if (fillsOn.size) global.addEventListener('scroll', queueFill, { passive: true });
+      else global.removeEventListener('scroll', queueFill);
+      queueFill(); // anche all'uscita: il paragrafo resta col riempimento finale corretto
+    }, { rootMargin: '25% 0px' });
+    return fillObs;
+  }
   function queueFill() { if (!fillQueued && fills.length) { fillQueued = true; requestAnimationFrame(fillWords); } }
   function fillWords() {
     fillQueued = false;
-    fills = fills.filter((el) => el.isConnected);
+    fills = fills.filter((el) => { if (el.isConnected) return true; fillObs?.unobserve(el); fillsOn.delete(el); return false; });
     const vh = innerHeight;
     const lit = fills.map((el) => {
       const r = el.getBoundingClientRect();
@@ -484,7 +496,7 @@
       ws.forEach((w, i) => w.classList.toggle('is-on', i < n));
     });
   }
-  addEventListener('scroll', queueFill, { passive: true });
+  if (!('IntersectionObserver' in global)) addEventListener('scroll', queueFill, { passive: true });
 
   /* ---------------- tema ---------------- */
   const THEME_KEY = 'ui-theme';

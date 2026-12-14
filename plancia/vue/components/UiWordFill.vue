@@ -16,6 +16,21 @@ const words = computed(() => {
 });
 
 let raf = 0;
+let io = null;
+let listening = false;
+
+// lo scroll si ascolta solo mentre il paragrafo è a schermo
+function listen(on) {
+    if (on === listening) {
+        return;
+    }
+    listening = on;
+    if (on) {
+        window.addEventListener('scroll', queue, { passive: true });
+    } else {
+        window.removeEventListener('scroll', queue);
+    }
+}
 
 function update() {
     raf = 0;
@@ -37,10 +52,19 @@ function queue() {
 
 onMounted(() => {
     update();
-    window.addEventListener('scroll', queue, { passive: true });
+    if (!('IntersectionObserver' in window)) {
+        listen(true);
+        return;
+    }
+    io = new IntersectionObserver(([e]) => {
+        listen(e.isIntersecting);
+        queue(); // anche all'uscita: resta col riempimento finale corretto
+    }, { rootMargin: '25% 0px' });
+    io.observe(el.value);
 });
 onBeforeUnmount(() => {
-    window.removeEventListener('scroll', queue);
+    io?.disconnect();
+    listen(false);
     cancelAnimationFrame(raf);
 });
 </script>
