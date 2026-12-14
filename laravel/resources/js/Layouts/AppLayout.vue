@@ -108,6 +108,7 @@ function navBadge(id) {
 const { pull, refreshing, threshold: ptrThreshold } = usePullToRefresh();
 const toast = useToast();
 const loadingNav = ref(null);
+const crumbErasing = ref(false);
 const reloadingPage = ref(false);
 
 function navIdFromUrl(url) {
@@ -143,6 +144,7 @@ function onInertiaStart(e) {
     }
     if (targetId !== currentNav.value || targetPath !== window.location.pathname) {
         loadingNav.value = targetId;
+        crumbErasing.value = true;
     }
 }
 
@@ -152,6 +154,7 @@ function onInertiaFinish(e) {
         return;
     }
     loadingNav.value = null;
+    crumbErasing.value = false;
 }
 
 onMounted(() => {
@@ -334,7 +337,7 @@ function logout() {
                         <Icon name="menu" :size="18" />
                     </UiButton>
 
-                    <UiBreadcrumb :as="Link" :items="breadcrumbs" scramble class="app-topbar-crumb" />
+                    <UiBreadcrumb :as="Link" :items="breadcrumbs" scramble :erasing="crumbErasing" class="app-topbar-crumb" />
                 </div>
 
                 <div class="ui-topbar-end app-topbar-end">
