@@ -8,7 +8,7 @@
 .ui-brand {
   display: inline-flex; align-items: center; gap: 12px;
   font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.055em;
-  color: var(--ui-bg);
+  color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg));
   text-shadow:
     calc(-1 * clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .016em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
     calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .016em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
@@ -24,7 +24,7 @@
   width: 42px; height: 42px; border-radius: var(--ui-radius-btn);
   background: var(--ui-bg); box-shadow: var(--ui-raise-sm);
   font-size: 26px; line-height: 1; font-weight: 750; letter-spacing: -.04em;
-  color: var(--ui-bg); user-select: none;
+  color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg)); user-select: none;
   text-shadow:
     calc(-1 * clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .018em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
     calc(clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .018em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);

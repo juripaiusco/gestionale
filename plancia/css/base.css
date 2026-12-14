@@ -73,7 +73,7 @@
 
 /* testo inciso (wordmark e titoli scolpiti nella superficie) */
 .ui-engraved {
-  color: var(--ui-bg); font-weight: 700; letter-spacing: -.065em; line-height: 1;
+  color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg)); font-weight: 700; letter-spacing: -.065em; line-height: 1;
   text-shadow:
     calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
     calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
