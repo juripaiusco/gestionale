@@ -17,7 +17,7 @@
     grid-template-rows: 1fr auto;
     justify-items: center;
     align-items: center;
-    padding: 32px 20px 24px;
+    padding: 32px 20px 22px;
     gap: 24px;
   }
 
@@ -31,7 +31,7 @@
   .login-gate {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
 
   .login-gate-head {
@@ -39,6 +39,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    opacity: .66;
+    filter: saturate(.62);
   }
 
   .login-gate-flag {
@@ -51,12 +53,26 @@
     margin: 0;
   }
 
+  .login-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .login-actions .ui-btn-primary {
+    flex: 1;
+  }
+
+  .login-actions .ui-btn-ghost {
+    flex: none;
+    white-space: nowrap;
+  }
+
   .login-credit {
-    font-size: 11.5px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: .06em;
-    color: var(--ui-fg-subtle);
-    opacity: .72;
+    letter-spacing: .08em;
+    color: color-mix(in srgb, var(--ui-fg-subtle) 36%, var(--ui-bg));
     text-align: center;
   }
 </style>
@@ -64,7 +80,7 @@
 <body class="ui-root">
 <main class="login">
   <header class="login-gate">
-    <div class="ui-hazard ui-hazard-xs" aria-hidden="true"></div>
+    <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true"></div>
     <div class="login-gate-head">
       <span class="login-gate-flag">
         <span class="ui-dish is-signal" aria-hidden="true"></span>
@@ -95,11 +111,13 @@
       <a class="ui-link ui-small" href="#">Password dimenticata?</a>
     </div>
 
-    <button class="ui-btn ui-btn-primary ui-mt-4" type="submit">Accedi</button>
-    <button class="ui-btn ui-btn-soft" type="button">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12.5 8v2.5"/></svg>
-      Accedi con passkey
-    </button>
+    <div class="login-actions ui-mt-4">
+      <button class="ui-btn ui-btn-primary" type="submit">Accedi</button>
+      <button class="ui-btn ui-btn-ghost" type="button" aria-label="Accedi con passkey">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12.5 8v2.5"/></svg>
+        Passkey
+      </button>
+    </div>
   </form>
 
   <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
