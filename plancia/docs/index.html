@@ -52,7 +52,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.5.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.6.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -664,6 +664,32 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     { value: 94, suffix: '%', text: 'scadenze gestite prima del sollecito del cliente' },
     { value: 1380, text: 'ore registrate quest\'anno' },
 ]" /&gt;</script>
+    </section>
+
+    <section class="doc-sec" id="telemetry" data-group="Dati" data-title="Sparkline e telemetria" data-keys="sparkline grafico trend serie scramble decodifica codice stagger sequenza molla spring">
+      <h2>Sparkline e telemetria</h2>
+      <p class="ui-lead">Tre gesti da strumentazione: la traccia di una serie che si disegna, il codice che si decodifica e le righe che si accendono in sequenza. Tutti partono alla linea di accensione e rispettano <code>prefers-reduced-motion</code>.</p>
+      <div class="doc-example">
+        <div class="ui-row">
+          <div class="ui-col-md-6"><article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Ore registrate · 12 settimane</span><span class="ui-stat-value ui-stat-value-sm"><span data-ui-count="96.5" data-ui-dec="1">96,5</span><small>h</small></span><div data-ui-spark="62 70 66 81 77 74 88 85 79 92 90 96.5" data-ui-spark-base="80"></div><span class="ui-kpi-delta is-up">↑ sopra l'obiettivo di 80 h</span></div></article></div>
+          <div class="ui-col-md-6"><article class="ui-card ui-card-sm"><div class="ui-kpi"><span class="ui-label">Da incassare</span><span class="ui-stat-value ui-stat-value-sm">€ <span data-ui-count="4820">4.820</span></span><div data-ui-spark="2100 2600 3900 3400 4100 4820" style="--c:var(--ui-danger)" data-ui-spark-area="off"></div><span class="ui-kpi-delta is-down">↓ 3 fatture scadute</span></div></article></div>
+        </div>
+        <p style="margin-top:20px">Contenitore <span class="ui-badge ui-badge-code" data-ui-scramble>VERL-PKG-0042</span> · stato <b data-ui-scramble>IN LAVORAZIONE</b></p>
+        <ul class="ui-list" data-ui-stagger style="margin-top:16px">
+          <li class="ui-list-item" data-ui-reveal>Bianchi Srl · 18,5 h su 20</li>
+          <li class="ui-list-item" data-ui-reveal>Forno Verdi · 9 h su 10</li>
+          <li class="ui-list-item" data-ui-reveal>Studio Rossi · 4 h su 12</li>
+          <li class="ui-list-item" data-ui-reveal>Gustarti · 2 h su 8</li>
+        </ul>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiSparkline :values="[62, 70, 66, 81, 77, 74, 88, 85, 79, 92, 90, 96.5]" :base="80" /&gt;
+&lt;UiSparkline :values="incassi" color="var(--ui-danger)" :area="false" height="28px" /&gt;
+&lt;UiScramble text="VERL-PKG-0042" class="ui-badge ui-badge-code" /&gt;
+
+&lt;!-- sequenza: indice in --ui-i, scarto in --ui-stagger (60ms) --&gt;
+&lt;ul class="ui-list" data-ui-stagger&gt;
+  &lt;li v-for="(c, i) in contenitori" :key="c.id" v-reveal class="ui-list-item" :style="{ '--ui-i': i }"&gt;…&lt;/li&gt;
+&lt;/ul&gt;</script>
     </section>
 
     <section class="doc-sec" id="accordion" data-group="Dati" data-title="Accordion e timeline" data-keys="accordion details faq timeline cronologia">

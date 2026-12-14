@@ -1,5 +1,5 @@
 /**
- * Plancia 0.5.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Plancia 0.6.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
  * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -18,6 +18,8 @@ import UiChip from './components/UiChip.vue';
 import UiClose from './components/UiClose.vue';
 import UiCombobox from './components/UiCombobox.vue';
 import UiCountUp from './components/UiCountUp.vue';
+import UiScramble from './components/UiScramble.vue';
+import UiSparkline from './components/UiSparkline.vue';
 import UiDatepicker from './components/UiDatepicker.vue';
 import UiDial from './components/UiDial.vue';
 import UiDropdown from './components/UiDropdown.vue';
@@ -79,6 +81,8 @@ export {
     UiClose,
     UiCombobox,
     UiCountUp,
+    UiScramble,
+    UiSparkline,
     UiDatepicker,
     UiDial,
     UiDropdown,
@@ -126,7 +130,7 @@ export {
     wake,
 };
 
-export const version = '0.5.0';
+export const version = '0.6.0';
 
 export default {
     version,
@@ -162,6 +166,8 @@ export default {
         app.component('UiClose', UiClose);
         app.component('UiCombobox', UiCombobox);
         app.component('UiCountUp', UiCountUp);
+        app.component('UiScramble', UiScramble);
+        app.component('UiSparkline', UiSparkline);
         app.component('UiDatepicker', UiDatepicker);
         app.component('UiDial', UiDial);
         app.component('UiDropdown', UiDropdown);

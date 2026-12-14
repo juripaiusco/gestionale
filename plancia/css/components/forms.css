@@ -87,7 +87,7 @@
 .ui-check-box::after {
   content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px;
   border: solid var(--ui-fg); border-width: 0 2px 2px 0; transform: rotate(45deg) scale(.4); opacity: 0;
-  transition: transform var(--ui-dur-fast) var(--ui-ease-back), opacity var(--ui-dur-fast);
+  transition: transform var(--ui-dur-spring) var(--ui-ease-back), opacity var(--ui-dur-fast);
 }
 /* spuntata: resta incassata, il segno è la spunta scura (un solo elemento pieno per area: il bottone primario) */
 .ui-check input:checked + .ui-check-box::after { opacity: 1; transform: rotate(45deg) scale(1); }
