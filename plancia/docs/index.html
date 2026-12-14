@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plancia · documentazione</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,7 +41,7 @@
 <body class="ui-root">
 <div class="ui-app">
   <aside class="ui-sidebar doc-sidebar">
-    <a class="ui-brand" href="#top"><span class="ui-mark"></span>Plancia</a>
+    <a class="ui-brand" href="#top">Plancia</a>
     <input class="ui-input ui-input-sm" type="search" id="doc-search" placeholder="Cerca un componente (/)" aria-label="Cerca un componente" aria-controls="doc-nav" autocomplete="off">
     <p id="doc-search-empty" class="ui-small ui-muted" hidden aria-live="polite">Nessuna voce trovata.</p>
     <nav class="ui-nav-group" id="doc-nav" aria-label="Sezioni della documentazione"></nav>
@@ -477,13 +478,27 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     </section>
 
     <!-- ===================================================== NAVIGAZIONE -->
-    <section class="doc-sec doc-group" id="nav" data-group="Navigazione" data-title="Topbar e sidebar" data-keys="topbar navbar menu sidebar brand status mobile">
+    <section class="doc-sec doc-group" id="nav" data-group="Navigazione" data-title="Topbar e sidebar" data-keys="topbar navbar menu sidebar brand logo marchio mark p inciso status mobile">
       <div class="ui-sec-head"><span class="ui-label">Navigazione</span><span class="ui-label">06</span></div>
       <h2>Topbar e sidebar</h2>
-      <p class="ui-lead">Sotto i 1024px la sidebar dell'app diventa un pannello laterale, aperto dal bottone <span class="ui-mono">.ui-app-menu</span>: prova a stringere questa finestra.</p>
+      <p class="ui-lead">Il marchio usa il testo inciso (<span class="ui-mono">.ui-brand</span>) per il nome esteso e la <span class="ui-mono">P</span> incisa nel quadrato (<span class="ui-mono">.ui-mark</span>) per icone quadrate e favicon. Sotto i 1024px la sidebar dell'app diventa un pannello laterale, aperto dal bottone <span class="ui-mono">.ui-app-menu</span>.</p>
+      <h3 class="doc-sub ui-h4">Marchio e icona quadrata</h3>
+      <div class="doc-example ui-cluster" style="--ui-gap:28px">
+        <a class="ui-brand" href="#">Plancia</a>
+        <a class="ui-brand ui-brand-sm" href="#">Plancia</a>
+        <span class="ui-vr"></span>
+        <span class="ui-mark ui-mark-sm" aria-label="Plancia">P</span>
+        <span class="ui-mark" aria-label="Plancia">P</span>
+        <span class="ui-mark ui-mark-lg" aria-label="Plancia">P</span>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiBrand name="Plancia" :as="Link" href="/" /&gt;
+&lt;UiBrand name="Plancia" small /&gt;
+&lt;UiBrand mark aria-label="Plancia" /&gt;
+&lt;UiBrand mark large aria-label="Plancia" /&gt;</script>
+      <h3 class="doc-sub ui-h4">Topbar</h3>
       <div class="doc-example">
         <header class="ui-topbar">
-          <a class="ui-brand" href="#"><span class="ui-mark"></span>gestionale</a>
+          <a class="ui-brand" href="#">gestionale</a>
           <span class="ui-vr ui-hide-mobile"></span>
           <div class="ui-status ui-hide-mobile"><span class="ui-dish is-live"></span><b>14:02 · fattura 14/2026</b><span class="ui-label">Ultimo invio · 6 min fa</span></div>
           <span class="ui-vr ui-hide-mobile"></span>
@@ -503,7 +518,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <div class="doc-example" style="padding:0;overflow:hidden">
         <div style="display:grid;grid-template-columns:240px 1fr;min-height:320px">
           <aside class="ui-sidebar" style="position:static;height:auto;transform:none;visibility:visible;box-shadow:none">
-            <a class="ui-brand" href="#"><span class="ui-mark ui-mark-sm"></span>gestionale</a>
+            <a class="ui-brand ui-brand-sm" href="#">gestionale</a>
             <nav class="ui-nav-group" aria-label="Lavoro"><span class="ui-label">Lavoro</span>
               <a class="ui-nav-link is-active" href="#" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg>Oggi<span class="ui-badge">7</span></a>
               <a class="ui-nav-link" href="#"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="4"/></svg>Clienti</a>

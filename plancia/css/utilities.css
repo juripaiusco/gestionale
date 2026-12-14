@@ -58,6 +58,9 @@
 
 /* in stampa anche ciò che non è mai entrato a schermo; con forced-colors le ombre non
    esistono, quindi l'accensione non avrebbe niente da mostrare e lascerebbe solo il dato spento */
+@media print {
+  .ui-engraved, .ui-brand, .ui-mark { color: var(--ui-fg); text-shadow: none; }
+}
 @media print, (forced-colors: active) {
   :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before { animation: none; }
   [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
@@ -95,8 +98,9 @@
   .ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-combobox-control, .ui-drop, .ui-segmented,
   .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-ring, .ui-tile,
   .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
-  .ui-list-inset, .ui-table-inset, .ui-chip, .ui-badge, .ui-kbd, .ui-avatar, .ui-pill-panel,
+  .ui-list-inset, .ui-table-inset, .ui-chip, .ui-badge, .ui-kbd, .ui-avatar, .ui-mark, .ui-pill-panel,
   [data-ui-tip]::after, .ui-step::before, .ui-timeline > li::before { border: 1px solid CanvasText; }
+  .ui-engraved, .ui-brand, .ui-mark { color: CanvasText; text-shadow: none; }
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
   .ui-btn-primary, .ui-btn-dark, .ui-btn.is-solid { border: 2px solid ButtonText; }
   .ui-btn-link, .ui-input-group .ui-input { border: 0; }

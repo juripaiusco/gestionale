@@ -138,8 +138,8 @@
   --ui-backdrop:      light-dark(rgba(198, 191, 180, .52), rgba(10, 9, 8, .58));   /* più leggero: la sfocatura fa il resto */
   --ui-backdrop-blur: 6px;
   --ui-shimmer:       light-dark(rgba(255, 252, 246, .58), rgba(255, 248, 236, .06));
-  --ui-mark-arc:      light-dark(rgba(255, 253, 248, .88), rgba(255, 246, 232, .26));
-  --ui-mark-arc-soft: light-dark(rgba(255, 253, 248, .34), rgba(255, 246, 232, .09));
+  --ui-engraved-hi:   light-dark(rgba(255, 253, 248, .95), rgba(255, 248, 236, .16));
+  --ui-engraved-lo:   light-dark(rgba(120, 110, 94, .48), rgba(0, 0, 0, .72));
 
   /* ---------- serigrafia tecnica (tratteggio diagonale per residui e zone di guardia) ---------- */
   --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11)) 4px 5.5px);

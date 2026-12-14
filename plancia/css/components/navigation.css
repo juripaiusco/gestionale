@@ -4,19 +4,32 @@
    ========================================================================== */
 
 /* ---------- brand ---------- */
-.ui-brand { display: inline-flex; align-items: center; gap: 17px; font-size: 20px; line-height: 24px; font-weight: 500; color: var(--ui-fg); }
+/* wordmark inciso nella superficie; .ui-brand:has(img) mantiene il testo pieno per loghi esterni */
+.ui-brand {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.055em;
+  color: var(--ui-bg);
+  text-shadow:
+    calc(-1 * clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .016em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
+    calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .016em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
+}
+.ui-brand-sm { font-size: 22px; gap: 10px; }
+.ui-brand:has(img) { color: var(--ui-fg); font-size: 20px; font-weight: 500; letter-spacing: -.015em; text-shadow: none; }
+
+/* logo quadrato / icona quadrata con P incisa (mostra "P" di default se vuoto) */
 .ui-mark {
-  position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--ui-bg);
-  box-shadow: var(--ui-raise-sm);
+  position: relative; flex: none; display: inline-grid; place-items: center;
+  width: 42px; height: 42px; border-radius: var(--ui-radius-btn);
+  background: var(--ui-bg); box-shadow: var(--ui-raise-sm);
+  font-size: 26px; line-height: 1; font-weight: 750; letter-spacing: -.04em;
+  color: var(--ui-bg); user-select: none;
+  text-shadow:
+    calc(-1 * clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .018em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
+    calc(clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .032em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .018em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
 }
-.ui-mark::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; box-shadow: var(--ui-inset-sm), inset calc(3px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-lo-soft); }
-.ui-mark::after {
-  content: ""; position: absolute; left: 14px; top: 13px; width: 16px; height: 16px; border-radius: 50%;
-  border: 2.5px solid var(--ui-mark-arc); border-right-color: transparent; border-bottom-color: var(--ui-mark-arc-soft);
-  transform: rotate(-15deg); box-shadow: calc(-1px * var(--ui-depth)) calc(-1px * var(--ui-depth)) calc(2px * var(--ui-depth)) var(--ui-lo-soft);
-}
-.ui-mark-sm { width: 32px; height: 32px; }
-.ui-mark-sm::before { inset: 5px; } .ui-mark-sm::after { left: 10px; top: 9px; width: 12px; height: 12px; border-width: 2px; }
+.ui-mark:empty::before { content: "P"; }
+.ui-mark-sm { width: 32px; height: 32px; border-radius: var(--ui-radius-sm); font-size: 20px; }
+.ui-mark-lg { width: 56px; height: 56px; border-radius: var(--ui-radius-pop); font-size: 36px; }
 
 /* ---------- topbar ---------- */
 .ui-topbar { position: relative; z-index: var(--ui-z-sticky); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; min-height: var(--ui-topbar-h); }
@@ -58,7 +71,8 @@
   .ui-app > .ui-sidebar.is-open { transform: none; visibility: visible; transition: transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 }
 .ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 28px; padding: 26px 18px; border-right: 1px solid var(--ui-line); overflow: auto; }
-.ui-sidebar .ui-brand { padding: 0 8px; }
+.ui-sidebar .ui-brand { padding: 2px 8px; font-size: 32px; }
+.ui-sidebar .ui-brand.ui-brand-sm { font-size: 26px; }
 .ui-nav-group { display: flex; flex-direction: column; gap: 4px; }
 .ui-nav-group > .ui-label { padding: 0 12px 8px; }
 .ui-nav-link {
@@ -145,9 +159,7 @@
 .ui-dropdown-divider { height: 1px; margin: 6px 8px; background: var(--ui-line); }
 .ui-dropdown-header { padding: 8px 12px 6px; }
 
-/* Accensione e spegnimento: arco del marchio, tab (piatti → linea e voci con --ui-ink) e paginazione (incasso prima, numeri dopo) */
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-mark::after,
-:where([data-ui-asleep], .ui-wake-in).ui-mark::after { opacity: var(--ui-ink); }
+/* Accensione e spegnimento: tab (piatti → linea e voci con --ui-ink) e paginazione (incasso prima, numeri dopo) */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-tabs,
 :where([data-ui-asleep], .ui-wake-in).ui-tabs {
   border-bottom-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);

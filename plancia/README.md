@@ -150,9 +150,9 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 | `.table .table-hover` | `.ui-table .ui-table-hover` (+`-sm`, `-inset`, `.ui-sort`, `.is-num`) |
 | `.container .row .col-md-6` | `.ui-container .ui-row .ui-col-md-6` (breakpoint `-sm -md -lg -xl`; come in Bootstrap `.ui-col-N` senza breakpoint vale a ogni larghezza, i figli senza classe occupano tutta la riga) (+`.ui-bento`, `.ui-stack`, `.ui-cluster`, `.ui-split`) |
 
-Componenti senza equivalente in Bootstrap: `.ui-sec-head` (linea + etichette), `.ui-label`, `.ui-display` + `.ui-dim`, `.ui-stats .ui-stat-row .ui-stat-value`, `.ui-kpi`, `.ui-dial` (quadrante ad anelli), `.ui-tiles .ui-tile` (tessere on/off), `.ui-bars .ui-bar` (barre baseline), `.ui-timeline`, `.ui-steps`, `.ui-avatar`, `.ui-empty`, `.ui-dish`, `.ui-orb`, `.ui-mark`, `.ui-app` + `.ui-app-menu` (sidebar che diventa pannello sotto i 1024px).
+Componenti senza equivalente in Bootstrap: `.ui-sec-head` (linea + etichette), `.ui-label`, `.ui-display` + `.ui-dim`, `.ui-engraved` (testo inciso), `.ui-brand` (wordmark inciso), `.ui-mark` (logo quadrato con `P` incisa, taglie `-sm`/`-lg`), `.ui-stats .ui-stat-row .ui-stat-value`, `.ui-kpi`, `.ui-dial` (quadrante ad anelli), `.ui-tiles .ui-tile` (tessere on/off), `.ui-bars .ui-bar` (barre baseline), `.ui-timeline`, `.ui-steps`, `.ui-avatar`, `.ui-empty`, `.ui-dish`, `.ui-orb`, `.ui-app` + `.ui-app-menu` (sidebar che diventa pannello sotto i 1024px).
 
-Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`, `.ui-engraved`, `.ui-switch-lg`, `.ui-btn-icon.ui-btn-xl`, `data-ui-wordfill`, `data-ui-water`.
+Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`, `.ui-switch-lg`, `.ui-btn-icon.ui-btn-xl`, `data-ui-wordfill`, `data-ui-water`.
 
 ## Attributi JS
 
