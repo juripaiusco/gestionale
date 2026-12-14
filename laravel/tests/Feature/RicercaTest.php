@@ -108,6 +108,7 @@ class RicercaTest extends TestCase
                 ->has('shell.telemetry.ore14gg', 14)
                 ->where('shell.telemetry.oreSettimana', 4.5)
                 ->where('shell.sidebarStats.preventiviDaFare', 1)
+                ->where('shell.sidebarStats.progettiAperti', 1)
                 ->where('shell.sidebarStats.fattureInRitardo', 1)
                 ->where('shell.sidebarStats.progettiCritici', 1)
                 ->where('shell.notifiche.totale', 3)

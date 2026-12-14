@@ -14,18 +14,6 @@ const props = defineProps({
     user: { type: String, default: null },
 });
 
-const SECTION_CODES = {
-    dashboard: 'DASH // 01',
-    clienti: 'CLI // 02',
-    contenitori: 'CNT // 03',
-    ore: 'ORE // 04',
-    preventivi: 'PRV // 05',
-    fatture: 'FAT // 06',
-    spese: 'SPE // 07',
-    scadenze: 'SCD // 08',
-    servizi: 'SRV // 09',
-};
-
 const page = usePage();
 const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
 const sidebarOpen = ref(false);
@@ -39,6 +27,7 @@ const telemetry = computed(() => shell.value?.telemetry ?? { ore14gg: [], oreSet
 const sidebarStats = computed(() => shell.value?.sidebarStats ?? {
     preventiviDaFare: 0,
     preventiviDaConfermare: 0,
+    progettiAperti: 0,
     progettiCritici: 0,
     fattureInRitardo: 0,
     oreSettimana: 0,
@@ -52,8 +41,6 @@ const currentNav = computed(() => {
     const prefix = comp.split('/')[0];
     return NAV_LINKS.some((l) => l.id === prefix) ? prefix : 'dashboard';
 });
-
-const sectionCode = computed(() => SECTION_CODES[currentNav.value] ?? 'OPS // 00');
 
 const breadcrumbs = computed(() => {
     const items = [{ label: appName, href: route('dashboard') }];
@@ -237,7 +224,7 @@ function logout() {
                 <!-- Pannello dati live EVA sempre visibile (al posto del pulsante Registra ore) -->
                 <aside class="app-sb-telemetry" aria-label="Stato operativo live">
                     <div class="app-sb-telemetry-head">
-                        <span class="app-sb-telemetry-status" :title="`${sidebarAlertsTotal} segnalazioni · ${fmtHoursShort(sidebarStats.oreSettimana)} ultimi 7gg`">
+                        <span class="app-sb-telemetry-status" :title="`${sidebarAlertsTotal} segnalazioni · ${sidebarStats.progettiAperti} progetti aperti`">
                             <span class="ui-dish" :class="sidebarDishClass" aria-hidden="true" />
                             <span class="ui-sidebar-label ui-sec-index">STATO // LIVE</span>
                         </span>
@@ -250,6 +237,7 @@ function logout() {
                         <Link
                             :href="route('preventivi', { stato: 'bozza' })"
                             class="app-sb-stat"
+                            title="Preventivi in bozza da preparare"
                             @click="sidebarOpen = false"
                         >
                             <span class="app-sb-stat-label">Da fare</span>
@@ -258,23 +246,25 @@ function logout() {
                             </span>
                         </Link>
                         <Link
+                            :href="route('contenitori', { stato: 'aperto' })"
+                            class="app-sb-stat"
+                            title="Progetti e contenitori aperti"
+                            @click="sidebarOpen = false"
+                        >
+                            <span class="app-sb-stat-label">Aperti</span>
+                            <span class="app-sb-stat-val ui-num">
+                                {{ sidebarStats.progettiAperti }}
+                            </span>
+                        </Link>
+                        <Link
                             :href="route('fatture', { stato: 'scaduta' })"
                             class="app-sb-stat"
+                            title="Fatture scadute non incassate"
                             @click="sidebarOpen = false"
                         >
                             <span class="app-sb-stat-label">Ritardi</span>
                             <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-danger': sidebarStats.fattureInRitardo > 0 }">
                                 {{ sidebarStats.fattureInRitardo }}
-                            </span>
-                        </Link>
-                        <Link
-                            :href="route('ore')"
-                            class="app-sb-stat"
-                            @click="sidebarOpen = false"
-                        >
-                            <span class="app-sb-stat-label">Ore 7gg</span>
-                            <span class="app-sb-stat-val ui-num">
-                                {{ fmtHoursShort(sidebarStats.oreSettimana) }}
                             </span>
                         </Link>
                     </div>
@@ -349,16 +339,21 @@ function logout() {
 
                     <UiBreadcrumb :as="Link" :items="breadcrumbs" class="app-topbar-crumb" />
 
-                    <div v-if="shell" class="ui-telemetry-inline app-topbar-telemetry" aria-label="Telemetria ore e stato">
+                    <div
+                        v-if="shell"
+                        class="ui-telemetry-inline app-topbar-telemetry"
+                        aria-label="Ore registrate negli ultimi 7 giorni"
+                        :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni)`"
+                    >
                         <span class="ui-dish" :class="telemetryDishClass" aria-hidden="true" />
-                        <span class="ui-sec-index">{{ sectionCode }}</span>
+                        <span class="app-topbar-telemetry-label">Ore registrate (7gg)</span>
                         <UiSparkline
                             v-if="telemetry.ore14gg?.length >= 2"
                             :values="telemetry.ore14gg"
                             height="16px"
                             :color="telemetry.critici > 0 ? 'var(--ui-signal)' : 'var(--ui-success)'"
                         />
-                        <span class="ui-telemetry-val">{{ fmtHoursShort(telemetry.oreSettimana) }} · 7gg</span>
+                        <span class="ui-telemetry-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
                     </div>
                 </div>
 

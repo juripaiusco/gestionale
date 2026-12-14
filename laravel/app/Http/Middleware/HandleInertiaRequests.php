@@ -107,12 +107,14 @@ class HandleInertiaRequests extends Middleware
             ->orderBy('scadenza')
             ->get();
 
-        // Progetti aperti con stato urgente (scaduti o pacchetti esauriti)
-        $progettiUrgenti = Contenitore::query()
+        // Progetti aperti (totale + quelli con stato urgente: scaduti o pacchetti esauriti)
+        $progettiAperti = Contenitore::query()
             ->where('stato', 'aperto')
             ->with('cliente:id,nome')
             ->withSum('ore', 'ore')
-            ->get()
+            ->get();
+
+        $progettiUrgenti = $progettiAperti
             ->filter(fn (Contenitore $c) => $c->avanzamento()['livello'] === 'urgente')
             ->values();
 
@@ -188,6 +190,7 @@ class HandleInertiaRequests extends Middleware
             'sidebarStats' => [
                 'preventiviDaFare' => $preventiviBozza->count(),
                 'preventiviDaConfermare' => $preventiviInviati,
+                'progettiAperti' => $progettiAperti->count(),
                 'progettiCritici' => $progettiUrgenti->count(),
                 'fattureInRitardo' => $fattureScadute->count(),
                 'oreSettimana' => $oreSettimana,

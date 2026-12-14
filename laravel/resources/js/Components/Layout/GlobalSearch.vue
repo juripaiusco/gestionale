@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
                     >
                         <Icon name="x" :size="14" />
                     </button>
-                    <kbd v-else class="ui-kbd app-gsearch-kbd" aria-hidden="true">/</kbd>
+                    <kbd v-else class="ui-kbd" aria-hidden="true">/</kbd>
                 </template>
             </UiInput>
         </div>
