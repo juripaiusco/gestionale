@@ -80,7 +80,7 @@
   :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop), :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *,
   :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *::before, :is(.ui-root, .ui-toasts, .ui-modal, .ui-offcanvas, .ui-backdrop) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   /* il "sto caricando" deve arrivare comunque: gli indicatori restano visibili senza movimenti bruschi */
-  .ui-spinner, .ui-btn.is-loading::after { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+  .ui-spinner, .ui-nav-spinner, .ui-btn.is-loading::after { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
   .ui-drop-loader::before { animation: none !important; opacity: 1; transform: scale(.6); }
   .ui-drop-loader::after { display: none; }
   .ui-skeleton { animation: none !important; background-image: none; }
