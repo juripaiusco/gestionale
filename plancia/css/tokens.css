@@ -17,6 +17,10 @@
    (un linear-gradient non si anima). Piatto = entrambi --ui-bg. */
 @property --ui-g-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
 @property --ui-g-bot { syntax: "<color>"; inherits: false; initial-value: transparent; }
+/* testo dei bottoni: registrato come colore così light-dark() si risolve sul bottone, col tema
+   giusto. Senza, Chrome disegna color-mix(var(--_btn-fg) …) dell'accensione col valore chiaro
+   (in scuro il primario partiva bianco e scattava scuro a fine accensione). */
+@property --_btn-fg { syntax: "<color>"; inherits: false; initial-value: transparent; }
 
 /* Risveglio: la superficie si rivela passando da piatta a rilievo o incasso. All'apertura
    le superfici (card, incassi, rilievi, kpi, tabelle…) sono a filo: il loro fondo è
