@@ -62,9 +62,10 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                 <UiInput
                     v-model="form.email"
                     v-focus-wake
+                    name="email"
                     type="email"
                     placeholder="nome@dominio.it"
-                    autocomplete="username webauthn"
+                    :autocomplete="canPasskey ? 'username webauthn' : 'username'"
                     :invalid="form.hasErrors"
                     required
                     @update:model-value="form.clearErrors()"
@@ -74,6 +75,7 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
             <UiField id="password" label="Password">
                 <UiInput
                     v-model="form.password"
+                    name="password"
                     :type="showPw ? 'text' : 'password'"
                     autocomplete="current-password"
                     :invalid="form.hasErrors"
