@@ -22,10 +22,8 @@
   }
 
   .login {
-    width: min(380px, 100%);
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
+    width: min(444px, 100%);
+    gap: 40px;
   }
 
   .login-gate {
@@ -75,10 +73,17 @@
     color: color-mix(in srgb, var(--ui-fg-subtle) 36%, var(--ui-bg));
     text-align: center;
   }
+
+  @media (max-width: 479px) {
+    .login.ui-card {
+      padding: 24px 20px;
+      gap: 34px;
+    }
+  }
 </style>
 </head>
 <body class="ui-root">
-<main class="login">
+<main class="login ui-card ui-card-outline">
   <header class="login-gate">
     <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true"></div>
     <div class="login-gate-head">
