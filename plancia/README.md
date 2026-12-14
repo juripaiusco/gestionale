@@ -301,6 +301,14 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ## Versioni
 
+### 0.6.1 · 14 dicembre 2026
+
+**Nuovo**
+- `.ui-empty-sm` (`<UiEmpty small>`): stato vuoto compatto per card e pannelli, con spia da 44px e padding ridotto.
+
+**Correzioni**
+- `.ui-table th` allineato al centro: le intestazioni ordinabili (`.ui-sort`, alte 24px) e quelle semplici ora stanno sulla stessa linea.
+
 ### 0.6.0 · 14 dicembre 2026
 
 Idee prese da Motion, anime.js, Bklit UI, Kokonut UI e unslop, riscritte senza dipendenze.

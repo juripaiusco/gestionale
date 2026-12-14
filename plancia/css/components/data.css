@@ -7,7 +7,7 @@
 .ui-table-wrap { position: relative; overflow-x: auto; border-radius: var(--ui-radius-panel); }
 .ui-table { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); color: var(--ui-fg-2); }
 .ui-table th {
-  text-align: left; padding: 0 var(--ui-cell-px) calc(var(--ui-cell-py) - 2px); white-space: nowrap; vertical-align: bottom;
+  text-align: left; padding: 0 var(--ui-cell-px) calc(var(--ui-cell-py) - 2px); white-space: nowrap; vertical-align: middle;
   font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle);
   border-bottom: 1px solid var(--ui-line);
 }

@@ -247,6 +247,11 @@
 .ui-empty-mark { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--ui-inset); margin-bottom: 8px; }
 .ui-empty-mark::before { content: ""; width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--ui-raise-sm); }
 .ui-empty h4, .ui-empty .ui-h4 { color: var(--ui-fg); }
+/* vuoto compatto: dentro card e pannelli, senza sbilanciare le card vicine */
+.ui-empty-sm { gap: 6px; padding: 28px 16px; font-size: var(--ui-text-sm); }
+.ui-empty-sm .ui-empty-mark { width: 44px; height: 44px; margin-bottom: 4px; }
+.ui-empty-sm .ui-empty-mark::before { width: 14px; height: 14px; }
+.ui-empty-sm h4, .ui-empty-sm .ui-h4 { font-size: var(--ui-text-md); }
 
 /* Accensione e spegnimento: prima la forma in --ui-bg (rilievi e incassi), poi tinte, pallini, barre e testo (--ui-ink) */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-badge,
