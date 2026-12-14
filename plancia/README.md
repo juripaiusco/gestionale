@@ -308,6 +308,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 **Correzioni**
 - Bottoni all'accensione in scuro: Chrome disegnava il testo di `color-mix(var(--_btn-fg) …)` col valore chiaro di `light-dark()` (primario bianco che a fine accensione scattava scuro). `--_btn-fg` ora è registrato come `<color>` (`@property` in `tokens.css`): si risolve sul bottone col tema giusto.
+- Bottoni-link già visitati (`<a class="ui-btn">`, es. «+ Nuovo cliente»): durante l'accensione Chrome dipingeva `color` con il colore ereditato dalla pagina (bianco in scuro), anche con colore costante. Il colore finale del bottone passa ora da `--_btn-ink` (registrata `<color>`), applicata a `color`, `-webkit-text-fill-color` e allo `stroke` delle icone SVG `currentColor`; le varianti cambiano `--_btn-fg`, non `color`.
 - Testo inciso più leggibile (`.ui-brand`, `.ui-mark`, `.ui-engraved`): il fondo dell'incisione ora è un tono sotto la superficie (nuovo `--ui-engraved-floor`) invece dello stesso colore, e scende con `--ui-depth`, quindi all'accensione emerge ancora senza fade. Luce dell'incisione in scuro da .16 a .26, ombra in chiaro da .48 a .58.
 
 ### 0.6.3 · 14 dicembre 2026
