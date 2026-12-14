@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<title>Paiusco Studio · Area riservata</title>
+<style>
+  body {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+  }
+
+  .login {
+    width: min(380px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .login-gate {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-gate-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .login-gate-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .login-brand {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 4px 0;
+    font-size: clamp(28px, 6.5vw, 32px);
+  }
+</style>
+</head>
+<body class="ui-root">
+<main class="login">
+  <header class="login-gate">
+    <div class="login-gate-head">
+      <span class="login-gate-flag">
+        <span class="ui-dish is-signal" aria-hidden="true"></span>
+        <span class="ui-label" data-ui-scramble>Area riservata</span>
+      </span>
+      <span class="ui-sec-index" data-ui-scramble>AUTH // 01</span>
+    </div>
+    <div class="ui-hazard" aria-hidden="true"></div>
+  </header>
+
+  <h1 class="ui-brand login-brand">Paiusco Studio</h1>
+
+  <form class="ui-stack" novalidate>
+    <label class="ui-field">
+      <span class="ui-form-label">Email</span>
+      <input class="ui-input" type="email" autocomplete="username webauthn" placeholder="nome@dominio.it" required>
+    </label>
+
+    <label class="ui-field">
+      <span class="ui-form-label">Password</span>
+      <span class="ui-input-group">
+        <input class="ui-input" id="pw4" type="password" autocomplete="current-password" required>
+        <button type="button" class="ui-input-group-text" data-pw="pw4" aria-label="Mostra password" aria-pressed="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>
+        </button>
+      </span>
+    </label>
+
+    <div class="ui-split">
+      <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Ricordami</label>
+      <a class="ui-link ui-small" href="#">Password dimenticata?</a>
+    </div>
+
+    <button class="ui-btn ui-btn-primary ui-mt-4" type="submit">Accedi</button>
+    <button class="ui-btn ui-btn-soft" type="button">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="5.5" cy="8" r="3"/><path d="M8.5 8h6M12.5 8v2.5"/></svg>
+      Accedi con passkey
+    </button>
+  </form>
+
+  <aside class="ui-telemetry" aria-label="Telemetria di connessione">
+    <div class="ui-telemetry-row">
+      <span class="ui-telemetry-id">
+        <span class="ui-dish is-success" aria-hidden="true"></span>
+        <span data-ui-scramble>TLS 1.3 · Canale cifrato</span>
+      </span>
+      <span class="ui-telemetry-val ui-num"><span data-ui-count="12" data-ui-from="44">12</span> ms</span>
+    </div>
+
+    <div class="ui-telemetry-spark" data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
+
+    <div class="ui-telemetry-row ui-telemetry-foot">
+      <span data-ui-scramble>Nodo IT-01 · Auth pronto</span>
+      <span class="ui-num" id="telem-clock">--:--:-- UTC</span>
+    </div>
+  </aside>
+</main>
+
+<script src="../../plancia/js/plancia.js"></script>
+<script>
+document.querySelectorAll("[data-pw]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const i = document.getElementById(b.dataset.pw);
+    const s = i.type === "password";
+    i.type = s ? "text" : "password";
+    b.setAttribute("aria-pressed", s);
+    b.setAttribute("aria-label", s ? "Nascondi password" : "Mostra password");
+  });
+});
+
+document.querySelectorAll("form").forEach((f) => {
+  f.addEventListener("submit", (e) => e.preventDefault());
+});
+
+(() => {
+  const el = document.getElementById("telem-clock");
+  if (!el) return;
+  const tick = () => {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    el.textContent = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+  };
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
