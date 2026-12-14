@@ -349,7 +349,7 @@
     <section class="doc-sec doc-group" id="cards" data-group="Superfici" data-title="Card e bento" data-keys="card bento kpi riquadro">
       <div class="ui-sec-head"><span class="ui-label">Superfici</span><span class="ui-label">04</span></div>
       <h2>Card e bento</h2>
-      <p class="ui-lead">Card piatte con etichetta e numero in alto, contenuto al centro, didascalia in basso. Si compongono in griglie bento. Il rilievo esterno (<code>.is-alert</code>) va solo sulla card che chiede attenzione. All'apertura la card in allarme si stacca per ultima.</p>
+      <p class="ui-lead">Card piatte con etichetta e numero in alto, contenuto al centro, didascalia in basso. Si compongono in griglie bento. Per racchiudere un gruppo o un pannello con un filo sottile c'è la variante <code>.ui-card-outline</code>; il rilievo esterno (<code>.is-alert</code>) va solo sulla card che chiede attenzione. All'apertura la card in allarme si stacca per ultima.</p>
       <p class="ui-mb-5"><a class="ui-btn ui-btn-link ui-btn-sm" href="#motion">Prova accensione e spegnimento</a></p>
       <div class="doc-example">
         <div class="ui-bento">
@@ -369,6 +369,10 @@
             <p class="ui-card-caption">Scadenze, solleciti, backup attivi · report spento.</p>
           </article>
         </div>
+        <article class="ui-card ui-card-sm ui-card-outline ui-mt-5">
+          <header class="ui-card-head"><span class="ui-label">Cornice sottile · .ui-card-outline</span><span class="ui-sec-index">OUTLINE</span></header>
+          <p class="ui-card-text ui-mt-3">Delimita un pannello o un'area autonoma (come il login) con un bordo interno da 1 px in <code>--ui-line</code>, senza rilievo esterno.</p>
+        </article>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiCard label="Progetti aperti" index="01" caption="Due consegne entro venerdì." art&gt;
     &lt;UiDial :value="6" unit="aperti" label="2 in scadenza" :size="220" :alive="false" /&gt;
@@ -377,6 +381,8 @@
 &lt;UiCard label="Automatismi" index="02" art&gt;
     &lt;UiTiles v-model="automatismi" :labels="['Promemoria scadenze', 'Solleciti fatture', 'Backup notturno', 'Report settimanale']" /&gt;
 &lt;/UiCard&gt;
+
+&lt;UiCard size="sm" variant="outline" label="Cornice sottile" index="OUTLINE"&gt;…&lt;/UiCard&gt;
 
 &lt;UiCard size="sm" alert&gt;
     &lt;UiKpi label="Da incassare" :value="4820" prefix="€ " delta="3 fatture scadute" trend="down" /&gt;
