@@ -36,6 +36,7 @@ npm install && npm run dev                         # Vite
 - Rotte CRUD esplicite in `routes/web.php` con slug italiani: `/clienti`, `/clienti/crea`, `/clienti/{cliente}/modifica`; nomi `clienti`, `clienti.create`, `clienti.store`, ….
 - Controller: validazione in un metodo privato `validated()`, colonne ordinabili in whitelist (`SORTABLE`), eliminazione bloccata se esistono figli (errore sessione `delete`).
 - Frontend: pagine in `resources/js/Pages/<Modulo>/{Index,Form}.vue`; liste con `Components/ResourceList.vue`, form con `Components/ResourceForm.vue`, componenti UI in `Components/UI/`; voci di menu in `resources/js/lib/nav.js`.
+- **Plancia (`plancia/`)**: quando si lavora sul layout (pagine o mockup) e manca un elemento o una variante riutilizzabile, crearla prima in `plancia/` (CSS, regole di risveglio/accessibilità e esempio in `plancia/docs/index.html`) e usarla da lì, così resta sempre un riferimento unico e codice riutilizzabile senza stili locali paralleli.
 - Ogni modulo ha il suo test Feature Pest in `tests/Feature/<Modulo>Test.php`; ogni modifica di comportamento arriva con test.
 - Messaggi di validazione e testi in italiano (`lang/it`).
 
