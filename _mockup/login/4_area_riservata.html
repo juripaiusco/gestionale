@@ -7,20 +7,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../plancia/css/plancia.css">
-<title>Paiusco Studio · Area riservata</title>
+<title>Area riservata · Accesso</title>
 <style>
   body {
+    box-sizing: border-box;
+    margin: 0;
     min-height: 100dvh;
     display: grid;
-    place-items: center;
-    padding: 32px 20px;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    align-items: center;
+    padding: 32px 20px 24px;
+    gap: 24px;
   }
 
   .login {
     width: min(380px, 100%);
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 26px;
   }
 
   .login-gate {
@@ -42,29 +47,32 @@
     gap: 8px;
   }
 
-  .login-brand {
-    display: block;
-    width: 100%;
+  .login-gate-head h1 {
+    margin: 0;
+  }
+
+  .login-credit {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--ui-fg-subtle);
+    opacity: .72;
     text-align: center;
-    margin: 4px 0;
-    font-size: clamp(28px, 6.5vw, 32px);
   }
 </style>
 </head>
 <body class="ui-root">
 <main class="login">
   <header class="login-gate">
+    <div class="ui-hazard ui-hazard-xs" aria-hidden="true"></div>
     <div class="login-gate-head">
       <span class="login-gate-flag">
         <span class="ui-dish is-signal" aria-hidden="true"></span>
-        <span class="ui-label" data-ui-scramble>Area riservata</span>
+        <h1 class="ui-label" data-ui-scramble>Area riservata</h1>
       </span>
       <span class="ui-sec-index" data-ui-scramble>AUTH // 01</span>
     </div>
-    <div class="ui-hazard" aria-hidden="true"></div>
   </header>
-
-  <h1 class="ui-brand login-brand">Paiusco Studio</h1>
 
   <form class="ui-stack" novalidate>
     <label class="ui-field">
@@ -94,7 +102,7 @@
     </button>
   </form>
 
-  <aside class="ui-telemetry" aria-label="Telemetria di connessione">
+  <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
     <div class="ui-telemetry-row">
       <span class="ui-telemetry-id">
         <span class="ui-dish is-success" aria-hidden="true"></span>
@@ -111,6 +119,8 @@
     </div>
   </aside>
 </main>
+
+<footer class="login-credit">Paiusco Studio</footer>
 
 <script src="../../plancia/js/plancia.js"></script>
 <script>
