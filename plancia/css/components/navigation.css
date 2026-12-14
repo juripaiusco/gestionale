@@ -80,6 +80,7 @@
   .ui-app.is-collapsed .ui-sidebar-label { opacity: 0; max-width: 0; pointer-events: none; }
   .ui-app.is-collapsed .ui-brand-word > .ui-sidebar-label { padding-right: 0; margin-right: 0; }
   .ui-app.is-collapsed .ui-nav-group > .ui-label { opacity: 0; max-height: 0; padding-bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
+  .ui-app.is-collapsed .ui-nav-link .ui-badge { display: none; }
   .ui-app.is-collapsed .ui-sidebar-toggle svg { transform: rotate(180deg); }
 }
 @media (max-width: 1023px) {
@@ -94,9 +95,9 @@
   }
   .ui-app > .ui-sidebar.is-open { transform: none; visibility: visible; transition: transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 }
-.ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding: 26px 16px; border-right: 1px solid var(--ui-line); overflow: visible; z-index: 2; }
+.ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding: 26px 16px; border-right: 1px solid var(--ui-line); overflow: visible; z-index: calc(var(--ui-z-sticky) + 1); }
 /* spazio interno ampio (16px) così le ombre --ui-raise-sm delle voci attive non vengono mai tagliate dallo scroll */
-.ui-sidebar-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 22px; padding: 14px 16px 20px; margin: -14px -16px -20px; }
+.ui-sidebar-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--ui-line-strong) transparent; display: flex; flex-direction: column; gap: 22px; padding: 14px 16px 20px; margin: -14px -16px -20px; }
 .ui-sidebar .ui-brand { padding: 2px 6px; font-size: 32px; }
 .ui-sidebar .ui-brand:not(:has(.ui-mark)) { min-height: 36px; padding: 2px 12px; }
 .ui-sidebar .ui-brand.ui-brand-sm { font-size: 26px; }
@@ -124,6 +125,26 @@
 .ui-nav-link.is-active svg, .ui-nav-link[aria-current="page"] svg { color: var(--ui-signal); }
 .ui-nav-link .ui-badge { margin-left: auto; height: 20px; padding: 0 7px; font-size: var(--ui-text-2xs); }
 .ui-sidebar-foot { margin-top: auto; padding: 0; }
+.ui-sidebar-foot .ui-dropdown { display: block; width: 100%; }
+.ui-sidebar-user {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px;
+  border-radius: var(--ui-radius-field); background: transparent; color: var(--ui-fg); text-align: left;
+  box-shadow: var(--ui-m-flat);
+  transition: background-color var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease);
+}
+.ui-sidebar-user:hover { background-color: var(--ui-bg); box-shadow: var(--ui-m-raise-xxs); transition-duration: var(--ui-dur); }
+.ui-sidebar-user:active { background-color: var(--ui-bg); box-shadow: var(--ui-m-inset-sm); transition-duration: var(--ui-dur-press); }
+.ui-dropdown.is-open > .ui-sidebar-user { background-color: var(--ui-bg); box-shadow: var(--ui-m-inset-sm); }
+.ui-sidebar-user-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.ui-sidebar-user-name { font-size: 13.5px; font-weight: 600; color: var(--ui-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-sidebar-user-role { font-size: 11.5px; color: var(--ui-fg-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-sidebar-user-caret { width: 15px; height: 15px; flex: none; color: var(--ui-fg-subtle); transition: transform var(--ui-dur) var(--ui-ease); }
+.ui-dropdown.is-open > .ui-sidebar-user .ui-sidebar-user-caret { transform: rotate(180deg); }
+@media (min-width: 1024px) {
+  .ui-app.is-collapsed .ui-sidebar-user { justify-content: center; padding: 7px; gap: 0; }
+  .ui-app.is-collapsed .ui-sidebar-user-meta,
+  .ui-app.is-collapsed .ui-sidebar-user-caret { display: none; }
+}
 
 /* ---------- tabs (linea) ---------- */
 .ui-tabs { display: flex; gap: 28px; border-bottom: 1px solid var(--ui-line); overflow-x: auto; scrollbar-width: none; padding: 4px 2px 0; margin-top: -4px; }
@@ -188,6 +209,8 @@
   transition: opacity var(--ui-dur-fast), transform var(--ui-dur) var(--ui-ease), visibility var(--ui-dur-fast);
 }
 .ui-dropdown-menu.is-end { left: auto; right: 0; transform-origin: top right; }
+.ui-dropdown-menu.is-up { top: auto; bottom: calc(100% + 10px); transform: translateY(6px) scale(.98); transform-origin: bottom left; }
+.ui-dropdown-menu.is-up.is-end { transform-origin: bottom right; }
 /* visibility scatta subito all'apertura: la prima voce deve poter ricevere il focus */
 .ui-dropdown.is-open > .ui-dropdown-menu { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ui-dur-fast), transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 .ui-dropdown-item {

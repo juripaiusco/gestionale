@@ -43,8 +43,10 @@
   <aside class="ui-sidebar doc-sidebar">
     <a class="ui-brand" href="#top">Plancia</a>
     <input class="ui-input ui-input-sm" type="search" id="doc-search" placeholder="Cerca un componente (/)" aria-label="Cerca un componente" aria-controls="doc-nav" autocomplete="off">
-    <p id="doc-search-empty" class="ui-small ui-muted" hidden aria-live="polite">Nessuna voce trovata.</p>
-    <nav class="ui-nav-group" id="doc-nav" aria-label="Sezioni della documentazione"></nav>
+    <div class="ui-sidebar-body">
+      <p id="doc-search-empty" class="ui-small ui-muted" hidden aria-live="polite">Nessuna voce trovata.</p>
+      <nav class="ui-nav-group" id="doc-nav" aria-label="Sezioni della documentazione"></nav>
+    </div>
     <div class="ui-sidebar-foot ui-stack" style="--ui-gap:8px">
       <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle aria-pressed="false">Tema scuro</button>
       <button class="ui-btn ui-btn-soft ui-btn-sm" id="doc-density" aria-pressed="true">Densità compatta</button>
@@ -53,7 +55,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.6.1</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.6.2</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -589,9 +591,11 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     <section class="doc-sec" id="dropdown" data-group="Navigazione" data-title="Dropdown" data-keys="dropdown menu azioni tendina">
       <h2>Dropdown</h2>
       <p class="ui-lead">Frecce per muoversi fra le voci, Home e Fine per gli estremi, Esc per chiudere e tornare al bottone.</p>
-      <div class="doc-example">
+      <div class="doc-example ui-cluster">
         <div class="ui-dropdown"><button class="ui-btn ui-btn-soft" data-ui-toggle="dropdown" aria-expanded="false">Azioni <span aria-hidden="true">▾</span></button>
           <div class="ui-dropdown-menu"><span class="ui-dropdown-header ui-label">Contenitore</span><button class="ui-dropdown-item">Registra ore<span class="ui-kbd">R</span></button><button class="ui-dropdown-item">Duplica</button><div class="ui-dropdown-divider"></div><button class="ui-dropdown-item is-danger">Elimina</button></div></div>
+        <div class="ui-dropdown"><button class="ui-btn ui-btn-soft" data-ui-toggle="dropdown" aria-expanded="false">Menu verso l'alto <span aria-hidden="true">▴</span></button>
+          <div class="ui-dropdown-menu is-up"><span class="ui-dropdown-header ui-label">Account</span><button class="ui-dropdown-item is-danger">Esci</button></div></div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiDropdown&gt;
     &lt;template #trigger="{ toggle }"&gt;&lt;UiButton variant="soft" @click="toggle"&gt;Azioni&lt;/UiButton&gt;&lt;/template&gt;
@@ -714,6 +718,14 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <div class="ui-telemetry-spark" data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
           <div class="ui-telemetry-row ui-telemetry-foot"><span data-ui-scramble>Nodo IT-01 · Auth pronto</span><span class="ui-num">SYNC OK</span></div>
         </aside>
+        <div class="ui-mt-5">
+          <div class="ui-telemetry-inline" aria-label="Telemetria inline">
+            <span class="ui-dish is-signal" aria-hidden="true"></span>
+            <span class="ui-sec-index">DASH // 01</span>
+            <span data-ui-spark="4 6 5 7 3 8 6 5 7 6 4 5 6 7"></span>
+            <span class="ui-telemetry-val">28,5 h · 7gg</span>
+          </div>
+        </div>
         <ul class="ui-list" data-ui-stagger style="margin-top:16px">
           <li class="ui-list-item" data-ui-reveal>Bianchi Srl · 18,5 h su 20</li>
           <li class="ui-list-item" data-ui-reveal>Forno Verdi · 9 h su 10</li>

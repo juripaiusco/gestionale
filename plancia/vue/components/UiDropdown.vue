@@ -5,7 +5,10 @@ import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
 // <UiDropdown align="end"><template #trigger="{ toggle }"><UiButton variant="soft" @click="toggle">Azioni</UiButton></template> … </UiDropdown>
 // Il trigger riceve da solo aria-haspopup, aria-expanded e aria-controls.
 // Tastiera: frecce, Home/Fine, Esc (torna al trigger), Tab chiude.
-defineProps({ align: { type: String, default: 'start' } });
+defineProps({
+    align: { type: String, default: 'start' },
+    up: { type: Boolean, default: false },
+});
 
 const open = ref(false);
 const root = ref(null);
@@ -104,7 +107,7 @@ defineExpose({ close, toggle });
 <template>
     <div ref="root" class="ui-dropdown" :class="{ 'is-open': open }" @keydown="onKey" @focusout="onFocusOut">
         <slot name="trigger" :toggle="toggle" :open="open" />
-        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end' }" role="menu" @click="onMenuClick">
+        <div :id="menuId" ref="menu" class="ui-dropdown-menu" :class="{ 'is-end': align === 'end', 'is-up': up }" role="menu" @click="onMenuClick">
             <slot :close="close" />
         </div>
     </div>

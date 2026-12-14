@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.6.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.6.2** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -300,6 +300,16 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.6.2 · 14 dicembre 2026
+
+**Nuovo**
+- `.ui-dropdown-menu.is-up` (`<UiDropdown up>`): apertura del menu a tendina verso l'alto (es. footer sidebar).
+- `.ui-sidebar-user`: trigger utente per il footer della sidebar (avatar, nome, ruolo, caret rotante e stato compresso `.ui-app.is-collapsed`).
+- `.ui-telemetry-inline`: striscia compatta incassata di telemetria + sparkline per topbar e breadcrumbs.
+
+**Correzioni**
+- `docs/index.html`: aggiunta `.ui-sidebar-body` scrollabile nella sidebar sinistra della documentazione (con scrollbar sottile).
 
 ### 0.6.1 · 14 dicembre 2026
 

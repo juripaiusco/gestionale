@@ -188,6 +188,17 @@
 .ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3; opacity: .75; }
 .ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: color-mix(in srgb, var(--ui-fg-subtle) 56%, var(--ui-bg)); }
 .ui-telemetry-quiet .ui-dish { width: 11px; height: 11px; opacity: .68; filter: saturate(.62); }
+/* variante inline compatta (es. topbar accanto ai breadcrumb) */
+.ui-telemetry-inline {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  padding: 4px 10px; border-radius: var(--ui-radius-field);
+  background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2;
+  letter-spacing: .04em; color: var(--ui-fg-muted);
+}
+.ui-telemetry-inline .ui-dish { width: 10px; height: 10px; flex: none; }
+.ui-telemetry-inline .ui-spark { width: 64px; --h: 16px; flex: none; }
+.ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; }
 
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
