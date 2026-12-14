@@ -3,6 +3,74 @@
    Usa esclusivamente i token --ui-* di Plancia.
    ============================================================ */
 
+/* ---------- Intestazione EVA ---------- */
+.dash-eva-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.dash-eva-hazard {
+    width: 100%;
+}
+
+.dash-eva-flag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 2px;
+}
+
+.dash-eva-flag .ui-dish {
+    width: 10px;
+    height: 10px;
+}
+
+.dash-eva-sec-head {
+    margin-bottom: 14px;
+}
+
+.dash-eva-sec-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash-eva-sec-id .ui-dish {
+    width: 10px;
+    height: 10px;
+}
+
+.dash-priority-card {
+    padding: 20px 22px;
+    gap: 14px;
+}
+
+.dash-priority-card.is-alert {
+    box-shadow: var(--ui-raise-sm-alert);
+}
+
+.dash-ops-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.dash-inline-code {
+    height: 18px;
+    padding: 0 6px;
+    font-size: 10.5px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.dash-subsec {
+    margin-top: 26px;
+}
+
 /* ---------- Dashboard Progetti aperti ---------- */
 .dash-top {
     display: flex;
@@ -10,7 +78,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px 18px;
-    margin-bottom: 22px;
 }
 
 .dash-top-meta {
@@ -392,12 +459,16 @@
     .dash-prog { max-width: none; }
 }
 
-/* ---------- Blocchi operativi secondari (Scadenze, Fatture, Spese) ---------- */
+/* ---------- Blocchi operativi secondari (Scadenze, Spese) ---------- */
 .dash-ops-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin-top: 14px;
+}
+
+.dash-ops-grid.is-single {
+    grid-template-columns: 1fr;
 }
 
 @media (max-width: 1100px) {
