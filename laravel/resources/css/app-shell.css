@@ -185,8 +185,14 @@
     flex-shrink: 0;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
     .app-topbar-telemetry .ui-spark {
+        display: none;
+    }
+}
+
+@media (max-width: 1120px) {
+    .app-topbar-telemetry {
         display: none;
     }
 }
@@ -197,9 +203,6 @@
         padding: 10px clamp(16px, 3vw, 24px);
         margin-bottom: 18px;
     }
-    .app-topbar-telemetry {
-        display: none;
-    }
     .app-topbar-end {
         width: 100%;
         justify-content: flex-end;
@@ -209,7 +212,7 @@
 /* Ricerca generale topbar */
 .app-gsearch {
     position: relative;
-    width: 320px;
+    width: 310px;
     max-width: 100%;
 }
 
@@ -220,7 +223,7 @@
     right: auto;
     z-index: var(--ui-z-popup);
     width: 100%;
-    min-width: 320px;
+    min-width: 310px;
     max-width: calc(100vw - 24px);
     max-height: 70vh;
     overflow-y: auto;
@@ -286,6 +289,12 @@
     padding: 16px 12px;
 }
 
+@media (max-width: 1180px) {
+    .app-gsearch {
+        width: clamp(230px, 26vw, 310px);
+    }
+}
+
 @media (max-width: 900px) {
     .app-gsearch {
         flex: 1 1 auto;
@@ -294,7 +303,7 @@
     .app-gsearch-panel {
         left: 0;
         right: auto;
-        width: calc(100vw - 32px);
+        width: calc(100vw - 2 * clamp(16px, 3vw, 24px));
         min-width: 0;
     }
 }
