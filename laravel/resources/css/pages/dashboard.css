@@ -63,11 +63,6 @@
 
 .dash-kpi-card .ui-kpi {
     gap: 6px;
-    align-items: center;
-    text-align: center;
-}
-
-.dash-next-card .ui-kpi {
     align-items: stretch;
     text-align: left;
 }
@@ -255,8 +250,8 @@
 
 .dash-sum-tile .ui-kpi {
     gap: 5px;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    text-align: left;
 }
 
 @media (max-width: 767px) {
@@ -461,4 +456,23 @@
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
+}
+
+.dash-ops-item-end.is-stacked {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+/* stesso ingombro del bottone «Sollecita»: importi in colonna anche senza bottone */
+.dash-ops-slot {
+    width: var(--ui-control-h-sm);
+    flex-shrink: 0;
+}
+
+.dash-ops-amount {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
 }

@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { useToast } from '@plancia/vue';
 import DashboardTimeline from '@/Components/Dashboard/DashboardTimeline.vue';
+import Icon from '@/Components/Icon.vue';
 
 const props = defineProps({
     oggi: { type: String, required: true },
@@ -236,10 +237,20 @@ const marginSummary = computed(() => {
     return { total, lossesCount: losses.length, lossSum };
 });
 
-const urgentTotal = computed(() =>
-    [props.progetti, props.scadenze, props.fatture, props.spese]
-        .flatMap((b) => b?.righe ?? [])
-        .filter((r) => (r.stato?.livello ?? r.livello) === 'urgente').length,
+// Elementi urgenti per blocco, detti per nome: il sottotitolo deve dire cosa guardare.
+const URGENT_LABELS = [
+    ['progetti', 'progetto scaduto o esaurito', 'progetti scaduti o esauriti'],
+    ['scadenze', 'scadenza passata', 'scadenze passate'],
+    ['fatture', 'fattura in ritardo', 'fatture in ritardo'],
+    ['spese', 'spesa scaduta', 'spese scadute'],
+];
+const urgentSummary = computed(() =>
+    URGENT_LABELS.map(([key, one, many]) => {
+        const n = (props[key]?.righe ?? []).filter((r) => (r.stato?.livello ?? r.livello) === 'urgente').length;
+        return n ? pl(n, one, many) : null;
+    })
+        .filter(Boolean)
+        .join(' · '),
 );
 
 /* ---------- Filtri e ordinamento tabella ---------- */
@@ -388,7 +399,8 @@ function sollecito(f) {
             <div class="dash-top-meta">
                 <h1 class="ui-h2">Progetti aperti</h1>
                 <p class="ui-small ui-muted">
-                    {{ urgentTotal ? `${pl(urgentTotal, 'elemento richiede', 'elementi richiedono')} attenzione immediata` : 'Nessuna criticità immediata' }}
+                    <template v-if="urgentSummary">Da guardare subito: {{ urgentSummary }}</template>
+                    <template v-else>Nessuna criticità immediata</template>
                 </p>
             </div>
             <div class="dash-top-actions">
@@ -615,10 +627,13 @@ function sollecito(f) {
                                     <div v-if="p.tipoCodice !== 'PRJ' && p.importo != null" class="ui-small ui-muted">non a consegna</div>
                                 </td>
                                 <td class="c-dl is-num" data-l="Deadline">
-                                    {{ fmtShortDate(p.deadlineIso) }}
-                                    <div class="ui-small" :class="p.stato.giorni < 0 ? 'ui-text-danger ui-fw-500' : 'ui-muted'">
-                                        {{ daysText(p.stato.giorni) || (isPkg(p) ? 'a consumo' : 'da inserire') }}
-                                    </div>
+                                    <template v-if="p.deadlineIso">
+                                        {{ fmtShortDate(p.deadlineIso) }}
+                                        <div class="ui-small" :class="p.stato.giorni < 0 ? 'ui-text-danger ui-fw-500' : 'ui-muted'">
+                                            {{ daysText(p.stato.giorni) }}
+                                        </div>
+                                    </template>
+                                    <span v-else class="ui-small ui-muted">{{ isPkg(p) ? 'a consumo' : 'da inserire' }}</span>
                                 </td>
                                 <td class="c-st">
                                     <UiBadge :variant="badgeVariant(p.stato.chiave)" dot :square="badgeSquare(p.stato.chiave)">
@@ -683,7 +698,7 @@ function sollecito(f) {
                             </div>
                         </li>
                     </ul>
-                    <UiEmpty v-else title="Nessuna scadenza" text="Nessun rinnovo nei prossimi 30 giorni." />
+                    <UiEmpty v-else small title="Nessuna scadenza" text="Nessun rinnovo nei prossimi 30 giorni." />
                 </article>
 
                 <!-- Fatture da incassare -->
@@ -704,17 +719,29 @@ function sollecito(f) {
                         >
                             <div class="dash-ops-item-main">
                                 <div class="dash-ops-item-title">{{ f.cliente }}</div>
-                                <div class="dash-ops-item-sub ui-num">{{ f.numero }} · {{ fmtEur(f.importo) }}</div>
+                                <div class="dash-ops-item-sub ui-num">{{ f.numero }}</div>
                             </div>
-                            <div class="dash-ops-item-end">
+                            <div class="dash-ops-item-end is-stacked">
+                                <span class="dash-ops-amount ui-num">{{ fmtEur(f.importo) }}</span>
                                 <UiBadge :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
                                     {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
                                 </UiBadge>
-                                <UiButton v-if="f.ritardo" variant="soft" size="sm" @click.stop="sollecito(f)">Sollecita</UiButton>
                             </div>
+                            <UiButton
+                                v-if="f.ritardo"
+                                variant="ghost"
+                                icon
+                                size="sm"
+                                title="Sollecita via email"
+                                :aria-label="`Sollecita ${f.cliente}, fattura ${f.numero}`"
+                                @click.stop="sollecito(f)"
+                            >
+                                <Icon name="send" :size="15" />
+                            </UiButton>
+                            <span v-else class="dash-ops-slot" aria-hidden="true" />
                         </li>
                     </ul>
-                    <UiEmpty v-else title="Tutto incassato" text="Nessuna fattura scaduta o in scadenza." />
+                    <UiEmpty v-else small title="Tutto incassato" text="Nessuna fattura scaduta o in scadenza." />
                 </article>
 
                 <!-- Spese in arrivo -->
@@ -735,14 +762,15 @@ function sollecito(f) {
                         >
                             <div class="dash-ops-item-main">
                                 <div class="dash-ops-item-title">{{ s.descrizione }}</div>
-                                <div class="dash-ops-item-sub ui-num">{{ s.fornitore }} · {{ fmtEur(s.importo) }}</div>
+                                <div class="dash-ops-item-sub">{{ s.fornitore }}</div>
                             </div>
-                            <div class="dash-ops-item-end">
+                            <div class="dash-ops-item-end is-stacked">
+                                <span class="dash-ops-amount ui-num">{{ fmtEur(s.importo) }}</span>
                                 <UiBadge :variant="opsBadgeVariant(s.livello)" dot :square="s.giorni < 0">{{ quandoOps(s.giorni) }}</UiBadge>
                             </div>
                         </li>
                     </ul>
-                    <UiEmpty v-else title="Nessuna spesa" text="Nessuna spesa da pagare nei prossimi 30 giorni." />
+                    <UiEmpty v-else small title="Nessuna spesa" text="Nessuna spesa da pagare nei prossimi 30 giorni." />
                 </article>
             </div>
         </section>
