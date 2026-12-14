@@ -28,15 +28,32 @@ class DatabaseSeederTest extends TestCase
 
         $this->assertNotNull($user);
         $this->assertTrue(Hash::check('12345', $user->password));
-        $this->assertSame(3, Cliente::count());
-        $this->assertSame(6, Contenitore::count());
-        $this->assertSame(18, RegistrazioneOre::count());
-        $this->assertSame(3, Preventivo::count());
-        $this->assertSame(6, Fattura::count());
+        $this->assertSame(5, Cliente::count());
+        $this->assertSame(11, Contenitore::count());
+        $this->assertSame(10, Contenitore::where('stato', 'aperto')->count());
+        $this->assertGreaterThanOrEqual(6, Contenitore::where('stato', 'aperto')->whereNotNull('data_fine')->count());
+        $this->assertSame(25, RegistrazioneOre::count());
+        $this->assertSame(6, Preventivo::count());
+        $this->assertSame(2, Preventivo::where('stato', 'bozza')->count());
+        $this->assertSame(3, Preventivo::where('stato', 'inviato')->count());
+        $this->assertSame(7, Fattura::count());
+        $this->assertSame(5, Fattura::nonPagate()->count());
         $this->assertSame(2, Servizio::count());
-        $this->assertSame(3, Scadenza::count());
-        $this->assertSame(6, ScadenzaRiga::count());
-        $this->assertSame(4, Spesa::count());
+        $this->assertSame(4, Scadenza::count());
+        $this->assertSame(8, ScadenzaRiga::count());
+        $this->assertSame(5, Spesa::count());
+
+        // Verifica che la dashboard con i dati demo copra tutti gli stati progetto previsti
+        $response = $this->actingAs($user)->get(route('dashboard'))->assertOk();
+        $chiavi = collect($response->viewData('page')['props']['progetti']['righe'])
+            ->pluck('stato.chiave')
+            ->unique()
+            ->values()
+            ->all();
+
+        foreach (['late', 'risk', 'soon', 'ok', 'renew-x', 'renew', 'pkg', 'none'] as $statoAtteso) {
+            $this->assertContains($statoAtteso, $chiavi, "Stato dashboard mancante nei dati demo: {$statoAtteso}");
+        }
     }
 
     public function test_seeder_does_nothing_in_production(): void
