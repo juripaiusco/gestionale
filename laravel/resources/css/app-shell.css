@@ -1,0 +1,410 @@
+/* ============================================================
+   App shell Plancia (AppLayout), testata pagina, liste e form CRUD.
+   Usa esclusivamente i token --ui-* di Plancia.
+   ============================================================ */
+
+/* ---------- AppLayout Plancia ---------- */
+.app-plancia {
+    background: var(--ui-bg);
+    color: var(--ui-fg-2);
+}
+
+
+.app-sb-cta {
+    padding: 0;
+}
+
+.app-sb-cta-btn {
+    padding-inline: 14px;
+    justify-content: flex-start;
+    overflow: hidden;
+    gap: 10px;
+    transition: gap .28s cubic-bezier(.22, .8, .22, 1), background-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
+}
+
+.app-sb-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 4px 6px 7px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.app-sb-logout {
+    margin-left: auto;
+    padding-inline: 10px;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.app-sb-logout-ico {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .app-plancia.is-collapsed .app-sb-cta-btn {
+        gap: 0;
+    }
+    .app-plancia.is-collapsed .app-sb-user {
+        padding: 14px 0 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 0;
+    }
+    .app-plancia.is-collapsed .app-sb-logout {
+        margin-left: 0;
+        padding: 0;
+        width: 36px;
+        gap: 0;
+    }
+    .app-plancia.is-collapsed .app-sb-logout-ico {
+        display: inline-block;
+    }
+}
+
+.app-sb-user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.app-sb-user-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-sb-user-role {
+    font-size: 11.5px;
+    color: var(--ui-fg-subtle);
+}
+
+.app-main-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-top: 26px;
+}
+
+.app-mobile-bar {
+    display: none;
+    margin: -28px calc(-1 * clamp(20px, 3vw, 44px)) 20px;
+    padding: 10px clamp(16px, 3vw, 28px);
+}
+
+@media (max-width: 1023px) {
+    .app-mobile-bar {
+        display: flex;
+    }
+}
+
+
+.app-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.app-plancia-foot {
+    max-width: 1320px;
+    width: 100%;
+    margin: 36px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+    text-align: right;
+    font-size: 11px;
+    color: var(--ui-fg-faint);
+    font-family: var(--ui-font-mono);
+}
+
+/* ---------- Testata pagina e Tabelle CRUD Plancia (ResourceList) ---------- */
+.pl-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    min-height: 36px;
+    margin-bottom: 24px;
+}
+
+
+.pl-page-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.pl-search {
+    margin-left: auto;
+    min-width: 240px;
+    flex: 0 1 320px;
+}
+
+@media (max-width: 767px) {
+    .pl-search {
+        margin-left: 0;
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+}
+
+.pl-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    color: var(--ui-fg-subtle);
+    cursor: pointer;
+}
+
+.pl-search-clear:hover {
+    color: var(--ui-fg);
+}
+
+.pl-filter-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+}
+
+.pl-filter-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.pl-filter-tabs > button {
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 6px;
+}
+
+.pl-tbl th:first-child,
+.pl-tbl td:first-child {
+    padding-left: 6px;
+}
+
+.pl-tbl th:last-child,
+.pl-tbl td:last-child {
+    padding-right: 6px;
+}
+
+.pl-tbl tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pl-tbl .is-num .ui-sort {
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.pl-row-click {
+    cursor: pointer;
+}
+
+.pl-empty-row {
+    cursor: default;
+}
+
+.pl-col-actions {
+    width: 92px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pl-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.pl-action-danger:hover {
+    color: var(--ui-danger);
+}
+
+.pl-cell-gap {
+    margin-left: 6px;
+}
+
+.pl-ore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 148px;
+}
+
+.pl-ore-txt {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.pl-ore-prog {
+    flex: 1;
+    min-width: 64px;
+    max-width: 110px;
+}
+
+.pl-list-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+}
+
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.dash-foot, .pl-list-foot)[data-ui-host] {
+    border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}
+
+@media (max-width: 900px) {
+    .pl-tbl thead { display: none; }
+    .pl-tbl, .pl-tbl tbody, .pl-tbl tr, .pl-tbl td { display: block; }
+    .pl-tbl tbody tr:not(.pl-empty-row) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 12px;
+        padding: 14px 6px;
+        border-bottom: 1px solid var(--ui-line);
+    }
+    .pl-tbl tbody tr:last-child { border-bottom: 0; }
+    .pl-tbl td { border: 0; padding: 0 !important; text-align: left !important; }
+    .pl-tbl td:first-child { grid-column: 1 / -1; }
+    .pl-tbl td.pl-col-actions {
+        grid-column: 1 / -1;
+        width: auto;
+        padding-top: 4px !important;
+    }
+    .pl-tbl td[data-l]:not([data-l=""])::before {
+        content: attr(data-l);
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--ui-text-2xs);
+        font-weight: 600;
+        letter-spacing: var(--ui-track-label);
+        text-transform: uppercase;
+        color: var(--ui-fg-subtle);
+    }
+}
+
+/* ============================================================
+   Form CRUD Plancia (ResourceForm, SectionCard, 8 Form.vue)
+   ============================================================ */
+.pl-form-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 46rem;
+}
+
+.pl-form-wide {
+    max-width: 56rem;
+}
+
+.pl-form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.pl-sec-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.pl-sec-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.pl-sec-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pl-form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+@media (max-width: 767px) {
+    .pl-form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pl-riga-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.pl-riga-row:last-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.pl-riga-del {
+    margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .pl-riga-row {
+        grid-template-columns: 1fr;
+    }
+    .pl-riga-del {
+        margin-top: 0;
+        justify-self: end;
+    }
+}
+
+.pl-inline-copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pl-inline-copy > :first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.pl-input-upper {
+    text-transform: uppercase;
+}
