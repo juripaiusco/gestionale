@@ -10,6 +10,15 @@
     color: var(--ui-fg-2);
 }
 
+/* Allinea il wordmark e il toggle di compressione al centro verticale della topbar (--app-topbar-h) */
+.app-plancia .ui-sidebar {
+    padding-top: calc((var(--app-topbar-h) - 36px) / 2);
+}
+
+.app-plancia .ui-sidebar-toggle {
+    top: calc((var(--app-topbar-h) - 26px) / 2);
+}
+
 /* Pannello dati live EVA nella sidebar sinistra */
 .app-sb-telemetry {
     display: flex;
