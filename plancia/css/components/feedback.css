@@ -142,12 +142,12 @@
 /* ---------- skeleton ---------- */
 .ui-skeleton {
   display: block; height: 14px; border-radius: var(--ui-radius-xs); background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm);
-  background-image: linear-gradient(90deg, transparent, var(--ui-shimmer), transparent);
-  background-size: 200% 100%; background-repeat: no-repeat; animation: ui-shimmer 1.6s ease-in-out infinite;
+  background-image: linear-gradient(90deg, transparent 10%, var(--ui-shimmer) 50%, transparent 90%);
+  background-size: 200% 100%; background-repeat: no-repeat; animation: ui-shimmer 1.8s linear infinite;
 }
 .ui-skeleton-title { height: 26px; width: 60%; }
 .ui-skeleton-circle { width: 44px; height: 44px; border-radius: 50%; }
-@keyframes ui-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes ui-shimmer { from { background-position: 200% 0; } to { background-position: -100% 0; } }
 
 /* ---------- tooltip (CSS, attributo data-ui-tip) ---------- */
 [data-ui-tip] { position: relative; }
@@ -216,7 +216,7 @@
   animation: ui-spin .8s linear infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
 }
 .ui-skeleton.ui-wake-in {
-  animation: ui-shimmer 1.6s ease-in-out infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
+  animation: ui-shimmer 1.8s linear infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-ring::after,
 :where([data-ui-asleep], .ui-wake-in).ui-ring::after,
@@ -227,5 +227,5 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-skeleton,
 :where([data-ui-asleep], .ui-wake-in).ui-skeleton {
   background-color: color-mix(in srgb, var(--ui-bg-sunken) calc(var(--ui-depth) * 100%), var(--ui-bg));
-  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-shimmer) calc(var(--ui-ink) * 100%), transparent), transparent);
+  background-image: linear-gradient(90deg, transparent 10%, color-mix(in srgb, var(--ui-shimmer) calc(var(--ui-ink) * 100%), transparent) 50%, transparent 90%);
 }
