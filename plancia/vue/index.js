@@ -35,6 +35,7 @@ import UiModal from './components/UiModal.vue';
 import UiNavGroup from './components/UiNavGroup.vue';
 import UiNavLink from './components/UiNavLink.vue';
 import UiOffcanvas from './components/UiOffcanvas.vue';
+import UiPageLoader from './components/UiPageLoader.vue';
 import UiPagination from './components/UiPagination.vue';
 import UiProgress from './components/UiProgress.vue';
 import UiRange from './components/UiRange.vue';
@@ -99,6 +100,7 @@ export {
     UiNavGroup,
     UiNavLink,
     UiOffcanvas,
+    UiPageLoader,
     UiPagination,
     UiProgress,
     UiRange,
@@ -193,6 +195,7 @@ export default {
         app.component('UiNavGroup', UiNavGroup);
         app.component('UiNavLink', UiNavLink);
         app.component('UiOffcanvas', UiOffcanvas);
+        app.component('UiPageLoader', UiPageLoader);
         app.component('UiPagination', UiPagination);
         app.component('UiProgress', UiProgress);
         app.component('UiRange', UiRange);

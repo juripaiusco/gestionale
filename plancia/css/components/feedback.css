@@ -198,6 +198,16 @@
 .ui-splash .ui-drop-loader { transition: transform .38s var(--ui-ease); }
 .ui-splash.is-flat .ui-drop-loader { transform: scale(.88); }
 
+/* indicatore di caricamento pagina non bloccante (sostituisce barre di progresso in alto) */
+.ui-page-loader {
+  position: fixed; inset: 0; z-index: var(--ui-z-toast);
+  display: grid; place-items: center; pointer-events: none;
+  --ui-depth: 1; --ui-ink: 1;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s var(--ui-ease), visibility 0s linear .2s;
+}
+.ui-page-loader.is-on { opacity: 1; visibility: visible; transition: opacity .2s var(--ui-ease), visibility 0s; }
+
 /* ---------- skeleton ---------- */
 .ui-skeleton {
   display: block; height: 14px; border-radius: var(--ui-radius-xs); background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm);

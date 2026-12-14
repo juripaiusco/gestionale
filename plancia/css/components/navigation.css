@@ -55,7 +55,7 @@
 @media (max-width: 900px) { .ui-topbar .ui-hide-mobile { display: none; } }
 
 /* ---------- sidebar (app) ---------- */
-.ui-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns var(--ui-dur) var(--ui-ease); }
+.ui-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns .28s cubic-bezier(.22, .8, .22, 1); }
 .ui-app-main { min-width: 0; padding: 28px clamp(20px, 3vw, 44px) 56px; }
 /* sotto i 1024px la sidebar diventa un pannello laterale aperto dal bottone .ui-app-menu */
 .ui-app-menu { display: none; }
@@ -67,16 +67,16 @@
 }
 .ui-sidebar-toggle:hover { color: var(--ui-fg); box-shadow: var(--ui-m-raise-soft); }
 .ui-sidebar-toggle:active { box-shadow: var(--ui-m-inset-sm); }
-.ui-sidebar-toggle svg { width: 13px; height: 13px; transition: transform var(--ui-dur) var(--ui-ease); }
+.ui-sidebar-toggle svg { width: 13px; height: 13px; transition: transform .28s cubic-bezier(.22, .8, .22, 1); }
+.ui-sidebar-label {
+  display: inline-block; overflow: hidden; white-space: nowrap; max-width: 180px; opacity: 1;
+  transition: opacity .18s var(--ui-ease), max-width .28s cubic-bezier(.22, .8, .22, 1);
+}
 @media (min-width: 1024px) {
   .ui-app.is-collapsed { grid-template-columns: 76px minmax(0, 1fr); }
-  .ui-app.is-collapsed > .ui-sidebar { padding-inline: 12px; align-items: center; gap: 22px; }
-  .ui-app.is-collapsed .ui-sidebar-label,
-  .ui-app.is-collapsed .ui-nav-group > .ui-label { display: none; }
-  .ui-app.is-collapsed .ui-sidebar-body { align-items: center; }
-  .ui-app.is-collapsed .ui-nav-group { align-items: center; width: 100%; }
-  .ui-app.is-collapsed .ui-nav-link { width: 44px; padding: 6px 0; justify-content: center; }
-  .ui-app.is-collapsed .ui-sidebar-foot { width: 100%; padding: 0; }
+  /* padding-inline 16px costante (76 - 32 = 44px): le icone restano ferme sull'asse X sia in apertura che in chiusura */
+  .ui-app.is-collapsed .ui-sidebar-label { opacity: 0; max-width: 0; pointer-events: none; }
+  .ui-app.is-collapsed .ui-nav-group > .ui-label { opacity: 0; max-height: 0; padding-bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
   .ui-app.is-collapsed .ui-sidebar-toggle svg { transform: rotate(180deg); }
 }
 @media (max-width: 1023px) {
@@ -91,15 +91,16 @@
   }
   .ui-app > .ui-sidebar.is-open { transform: none; visibility: visible; transition: transform var(--ui-dur) var(--ui-ease), visibility 0s; }
 }
-.ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding: 26px 18px; border-right: 1px solid var(--ui-line); overflow: visible; z-index: 2; }
-.ui-sidebar-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; width: 100%; padding: 2px; margin: -2px; }
-.ui-sidebar .ui-brand { padding: 2px 8px; font-size: 32px; }
+.ui-sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 24px; padding: 26px 16px; border-right: 1px solid var(--ui-line); overflow: visible; z-index: 2; }
+/* spazio interno ampio (16px) così le ombre --ui-raise-sm delle voci attive non vengono mai tagliate dallo scroll */
+.ui-sidebar-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 22px; padding: 14px 16px 20px; margin: -14px -16px -20px; }
+.ui-sidebar .ui-brand { padding: 2px 6px; font-size: 32px; }
 .ui-sidebar .ui-brand.ui-brand-sm { font-size: 26px; }
 .ui-nav-group { display: flex; flex-direction: column; gap: 4px; }
-.ui-nav-group > .ui-label { padding: 0 12px 8px; }
+.ui-nav-group > .ui-label { padding: 0 13px 8px; max-height: 24px; opacity: 1; transition: opacity .16s var(--ui-ease), max-height .24s var(--ui-ease), padding .24s var(--ui-ease); }
 .ui-nav-link {
-  display: flex; align-items: center; gap: 12px; min-height: var(--ui-item-h); padding: 6px 12px; border-radius: var(--ui-radius-field);
-  font-size: 14.5px; font-weight: 500; color: var(--ui-fg-muted); min-width: 0;
+  display: flex; align-items: center; gap: 12px; min-height: var(--ui-item-h); padding: 6px 13px; border-radius: var(--ui-radius-field);
+  font-size: 14.5px; font-weight: 500; color: var(--ui-fg-muted); min-width: 0; width: 100%; overflow: hidden;
   background-color: transparent; box-shadow: var(--ui-m-flat);
   transition: color var(--ui-dur), box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
 }
