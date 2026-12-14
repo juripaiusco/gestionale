@@ -14,6 +14,8 @@
     calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .026em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .016em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
 }
 .ui-brand-sm { font-size: 22px; gap: 10px; }
+.ui-brand-word { display: inline-flex; align-items: baseline; }
+.ui-brand-word > .ui-sidebar-label { padding: 2px 3px 2px 0; margin: -2px -3px -2px 0; }
 .ui-brand:has(img) { color: var(--ui-fg); font-size: 20px; font-weight: 500; letter-spacing: -.015em; text-shadow: none; }
 
 /* logo quadrato / icona quadrata con P incisa (mostra "P" di default se vuoto) */
@@ -76,6 +78,7 @@
   .ui-app.is-collapsed { grid-template-columns: 76px minmax(0, 1fr); }
   /* padding-inline 16px costante (76 - 32 = 44px): le icone restano ferme sull'asse X sia in apertura che in chiusura */
   .ui-app.is-collapsed .ui-sidebar-label { opacity: 0; max-width: 0; pointer-events: none; }
+  .ui-app.is-collapsed .ui-brand-word > .ui-sidebar-label { padding-right: 0; margin-right: 0; }
   .ui-app.is-collapsed .ui-nav-group > .ui-label { opacity: 0; max-height: 0; padding-bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
   .ui-app.is-collapsed .ui-sidebar-toggle svg { transform: rotate(180deg); }
 }
@@ -95,6 +98,7 @@
 /* spazio interno ampio (16px) così le ombre --ui-raise-sm delle voci attive non vengono mai tagliate dallo scroll */
 .ui-sidebar-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 22px; padding: 14px 16px 20px; margin: -14px -16px -20px; }
 .ui-sidebar .ui-brand { padding: 2px 6px; font-size: 32px; }
+.ui-sidebar .ui-brand:not(:has(.ui-mark)) { min-height: 36px; padding: 2px 12px; }
 .ui-sidebar .ui-brand.ui-brand-sm { font-size: 26px; }
 .ui-nav-group { display: flex; flex-direction: column; gap: 4px; }
 .ui-nav-group > .ui-label { padding: 0 13px 8px; max-height: 24px; opacity: 1; transition: opacity .16s var(--ui-ease), max-height .24s var(--ui-ease), padding .24s var(--ui-ease); }

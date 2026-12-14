@@ -97,8 +97,8 @@ function logout() {
     <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-density="compact">
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
-                <UiBrand :as="Link" :href="route('dashboard')" :mark="appName.charAt(0)" small :title="sidebarCollapsed ? appName : undefined">
-                    <span class="ui-sidebar-label">{{ appName }}</span>
+                <UiBrand :as="Link" :href="route('dashboard')" small :aria-label="appName" :title="sidebarCollapsed ? appName : undefined">
+                    <span class="ui-brand-word" aria-hidden="true"><span>{{ appName.charAt(0) }}</span><span class="ui-sidebar-label">{{ appName.slice(1) }}</span></span>
                 </UiBrand>
                 <UiButton
                     class="ui-sidebar-toggle"
@@ -186,7 +186,7 @@ function logout() {
                 >
                     <Icon name="menu" :size="18" />
                 </UiButton>
-                <UiBrand :as="Link" :href="route('dashboard')" :name="appName" :mark="appName.charAt(0)" small />
+                <UiBrand :as="Link" :href="route('dashboard')" :name="appName" small />
                 <div class="ui-topbar-end">
                     <UiButton :as="Link" :href="route('ore.create')" variant="ghost" size="sm">
                         <Icon name="plus" :size="15" />
