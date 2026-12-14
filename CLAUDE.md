@@ -45,6 +45,26 @@ npm install && npm run dev                         # Vite
 - Branch di lavoro `dev/<argomento>`; `main` stabile.
 - Niente commit di `.env`, `storage/`, `vendor/`, `node_modules/`.
 
+## README
+
+`README.md` in radice è la documentazione pubblica del progetto; `laravel/README.md` rimanda solo a quello. Descrive lo **stato attuale**, non la cronologia (niente changelog).
+
+Va aggiornato **nello stesso commit** della modifica quando cambia:
+- un modulo o una rotta principale (tabella «Moduli», voce in `nav.js`);
+- un comando artisan o una pianificazione in `routes/console.php` («Attività pianificate»);
+- una variabile `GESTIONALE_*` o un requisito di produzione (cron, mail, servizi esterni);
+- stack o requisiti (versione major/minor di PHP, Laravel, Node, DB, pacchetti di primo livello);
+- i comandi di avvio, test o CI;
+- una cartella di primo livello della repo.
+
+Non va toccato per bugfix, stile, test o modifiche interne che non cambiano nessuna di queste voci.
+
+Plancia ha il suo `plancia/README.md`: le modifiche a Plancia si documentano lì (sezione «Versioni»); il README in radice cambia solo se cambia il ruolo della cartella.
+
+Non ci vanno: istruzioni per agenti (stanno in `CLAUDE.md`/`AGENTS.md`), note interne o strumenti di lavoro, configurazione dell'ambiente locale (container, porte, credenziali reali), dati o nomi di clienti reali.
+
+In una PR che cambia una delle voci sopra senza toccare il README, segnalarlo nella descrizione.
+
 ## Guidelines Laravel Boost
 
 Generate da `php artisan boost:install`. File generati e versionati: `laravel/AGENTS.md`, `laravel/boost.json`, `laravel/.mcp.json`, `laravel/opencode.json` e le cartelle `laravel/.claude/skills/`, `laravel/.agents/`, `laravel/.junie/` (tranne `.junie/mcp/`, ignorata: contiene percorsi assoluti locali). **Non modificarli a mano.**
