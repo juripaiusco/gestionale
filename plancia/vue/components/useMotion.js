@@ -371,7 +371,7 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
             return;
         }
         const r = el.getBoundingClientRect();
-        if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= window.innerHeight) || (isNearBottom() && r.top < window.innerHeight && r.bottom > 0))) {
+        if (r.bottom > r.top && r.top < window.innerHeight && r.bottom > 0) {
             fire();
             return;
         }
@@ -605,14 +605,13 @@ export function holdBelow(container = document) {
     if (isNearBottom()) {
         return; // pagina che non scorre o già a fondo pagina: niente da aspettare
     }
-    const lineY = h * (1 - wakeLine());
     makeScrollObserver();
     bindWakeMQ();
     let held = 0;
     root.querySelectorAll(WAKE_SCROLL).forEach((el) => {
         const r = el.getBoundingClientRect();
-        // sidebar esclusa; basta il contenitore più esterno; già sopra la linea o interamente a schermo: niente attesa
-        if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]') || r.top < lineY || r.bottom <= h) {
+        // sidebar esclusa; basta il contenitore più esterno; tutto ciò che è visibile nella finestra iniziale si accende subito
+        if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]') || r.top < h) {
             return;
         }
         el.setAttribute('data-ui-asleep', '');

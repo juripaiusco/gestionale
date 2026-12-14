@@ -995,13 +995,12 @@
     if (!('IntersectionObserver' in global)) return;
     const h = innerHeight;
     if (isNearBottom()) return; // pagina che non scorre o già a fondo pagina: niente da aspettare
-    const lineY = h * (1 - wakeLine());
     makeScrollIO();
     let held = 0;
     $$(WAKE_SCROLL).forEach((el) => {
       if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]')) return; // sidebar esclusa; basta il contenitore più esterno
       const r = el.getBoundingClientRect();
-      if (r.top < lineY || r.bottom <= h) return; // già sopra la linea o interamente a schermo
+      if (r.top < h) return; // tutto ciò che è visibile nella finestra iniziale si accende subito
       el.setAttribute('data-ui-asleep', '');
       // eventuali contatori già osservati dentro questo contenitore passano sotto il suo wakeIn
       $$('[data-ui-count]', el).forEach((c) => { if (!c._uiCounted) { pendingObs.delete(c); io?.unobserve(c); } });
