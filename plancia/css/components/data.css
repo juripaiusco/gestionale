@@ -202,6 +202,55 @@
 .ui-telemetry-inline .ui-spark-dot { stroke-width: 3.5; }
 .ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* visore / schermo strumento EVA incassato (telemetria attiva distinta dai campi chiari) */
+.ui-screen {
+  --_screen-bg: light-dark(#22201d, #11100f);
+  --_screen-fg: #f5f2eb;
+  --_screen-muted: rgba(238, 234, 227, .64);
+  --_screen-grid: rgba(255, 255, 255, .042);
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  height: var(--ui-control-h-sm); padding: 0 11px; border-radius: var(--ui-radius-field-sm);
+  background-color: var(--_screen-bg);
+  background-image:
+    linear-gradient(var(--_screen-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_screen-grid) 1px, transparent 1px);
+  background-size: 8px 8px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    inset 0 0 0 1px rgba(0, 0, 0, .3);
+  color: var(--_screen-fg);
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em;
+  overflow: hidden;
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
+}
+a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
+:is(a, button).ui-screen:hover {
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 1px 0 rgba(255, 255, 255, .1),
+    inset 0 0 0 1px color-mix(in srgb, var(--ui-signal) 52%, transparent);
+}
+:is(a, button).ui-screen:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+.ui-screen .ui-dish { width: 8px; height: 8px; flex: none; box-shadow: none; }
+.ui-screen-label {
+  font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--_screen-muted); white-space: nowrap;
+}
+.ui-screen-val {
+  font-size: 12px; font-weight: 600; color: var(--_screen-fg);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.ui-screen .ui-spark {
+  --w: 60px; --h: 16px; flex: none;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 45%, transparent));
+}
+.ui-screen .ui-spark-dot { stroke-width: 3.5; }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
+:where([data-ui-asleep], .ui-wake-in).ui-screen {
+  background-color: color-mix(in srgb, var(--_screen-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar,
