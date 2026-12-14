@@ -8,11 +8,12 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Fattura emessa a un cliente. `importo` è l'imponibile, il totale si calcola con
- * `aliquota_iva`. Lo stato di incasso è calcolato da `pagata_il` e `scadenza`:
- * mai un campo scritto a mano.
+ * `aliquota_iva`. Lo stato di incasso è calcolato da `pagata_il` e `scadenza`
+ * (senza scadenza vale la data di emissione): mai un campo scritto a mano.
  */
 #[Fillable(['cliente_id', 'contenitore_id', 'numero', 'bozza', 'data', 'scadenza', 'importo', 'aliquota_iva', 'pagata_il'])]
 class Fattura extends Model
@@ -61,6 +62,42 @@ class Fattura extends Model
         $query->whereNull('pagata_il');
     }
 
+    /**
+     * Fatture emesse, non pagate e oltre la scadenza (o la data, se manca la scadenza).
+     *
+     * @param  Builder<Fattura>  $query
+     */
+    public function scopeScadute(Builder $query): void
+    {
+        $oggi = today()->toDateString();
+
+        $query->whereNull('pagata_il')
+            ->where('bozza', false)
+            ->where(fn (Builder $q) => $q->whereDate('scadenza', '<', $oggi)
+                ->orWhere(fn (Builder $q) => $q->whereNull('scadenza')->whereDate('data', '<', $oggi)));
+    }
+
+    /**
+     * Fatture emesse e non pagate, non ancora oltre la scadenza.
+     *
+     * @param  Builder<Fattura>  $query
+     */
+    public function scopeDaIncassare(Builder $query): void
+    {
+        $oggi = today()->toDateString();
+
+        $query->whereNull('pagata_il')
+            ->where('bozza', false)
+            ->where(fn (Builder $q) => $q->whereDate('scadenza', '>=', $oggi)
+                ->orWhere(fn (Builder $q) => $q->whereNull('scadenza')->whereDate('data', '>=', $oggi)));
+    }
+
+    /** Data da cui la fattura è dovuta: la scadenza o, se manca, la data di emissione. */
+    public function dovutaDal(): Carbon
+    {
+        return $this->scadenza ?? $this->data;
+    }
+
     /** Totale da incassare: imponibile più IVA, arrotondato al centesimo. */
     public function totale(): float
     {
@@ -84,13 +121,13 @@ class Fattura extends Model
             return 'bozza';
         }
 
-        return $this->scadenza && $this->scadenza->lt(today()) ? 'scaduta' : 'da_incassare';
+        return $this->dovutaDal()->lt(today()) ? 'scaduta' : 'da_incassare';
     }
 
     /** Giorni di ritardo sul pagamento (0 se non scaduta o già pagata). */
     public function giorniRitardo(): int
     {
-        return $this->stato() === 'scaduta' ? (int) $this->scadenza->diffInDays(today()) : 0;
+        return $this->stato() === 'scaduta' ? (int) $this->dovutaDal()->diffInDays(today()) : 0;
     }
 
     /** Prossimo numero provvisorio dell'anno: AR-2026-001, AR-2026-002, … */

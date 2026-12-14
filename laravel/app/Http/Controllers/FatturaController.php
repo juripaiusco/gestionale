@@ -21,15 +21,13 @@ class FatturaController extends Controller
         $stato = $request->query('stato');
         $stato = array_key_exists((string) $stato, Fattura::STATI) ? $stato : null;
         [$sort, $dir] = $this->sorting($request, self::SORTABLE, 'data', 'desc');
-        $oggi = today()->toDateString();
 
         $fatture = Fattura::query()
             ->with(['cliente:id,nome', 'contenitore:id,codice'])
             ->when($stato === 'pagata', fn ($q) => $q->whereNotNull('pagata_il'))
             ->when($stato === 'bozza', fn ($q) => $q->whereNull('pagata_il')->where('bozza', true))
-            ->when($stato === 'scaduta', fn ($q) => $q->whereNull('pagata_il')->where('bozza', false)->where('scadenza', '<', $oggi))
-            ->when($stato === 'da_incassare', fn ($q) => $q->whereNull('pagata_il')->where('bozza', false)
-                ->where(fn ($q) => $q->whereNull('scadenza')->orWhere('scadenza', '>=', $oggi)))
+            ->when($stato === 'scaduta', fn ($q) => $q->scadute())
+            ->when($stato === 'da_incassare', fn ($q) => $q->daIncassare())
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('numero', 'like', "%{$search}%")
                 ->orWhereHas('cliente', fn ($q) => $q->where('nome', 'like', "%{$search}%"))))

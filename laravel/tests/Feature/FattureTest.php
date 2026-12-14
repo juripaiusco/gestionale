@@ -30,6 +30,22 @@ class FattureTest extends TestCase
                 ->where('fatture.data.0.giorniRitardo', 10));
     }
 
+    public function test_invoice_without_due_date_is_overdue_from_issue_date_in_list_and_shell(): void
+    {
+        Fattura::factory()->create(['numero' => 'F-SENZA', 'data' => today()->subDays(6)->toDateString(), 'scadenza' => null]);
+        Fattura::factory()->create(['numero' => 'F-OGGI', 'data' => today()->toDateString(), 'scadenza' => null]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('fatture', ['stato' => 'scaduta']))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('fatture.data', 1)
+                ->where('fatture.data.0.numero', 'F-SENZA')
+                ->where('fatture.data.0.stato', 'scaduta')
+                ->where('fatture.data.0.giorniRitardo', 6)
+                ->where('shell.sidebarStats.fattureInRitardo', 1));
+    }
+
     public function test_store_creates_fattura(): void
     {
         $cliente = Cliente::factory()->create();

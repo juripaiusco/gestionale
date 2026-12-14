@@ -99,11 +99,8 @@ class HandleInertiaRequests extends Middleware
 
         // Fatture scadute non pagate (escluse bozze autorinnovo)
         $fattureScadute = Fattura::query()
-            ->nonPagate()
-            ->where('bozza', false)
+            ->scadute()
             ->with('cliente:id,nome')
-            ->where(fn ($q) => $q->whereDate('scadenza', '<', $oggi->toDateString())
-                ->orWhere(fn ($q) => $q->whereNull('scadenza')->whereDate('data', '<', $oggi->toDateString())))
             ->orderBy('scadenza')
             ->get();
 
@@ -141,7 +138,7 @@ class HandleInertiaRequests extends Middleware
         }
 
         foreach ($fattureScadute as $f) {
-            $ritardo = max(1, (int) ($f->scadenza ?? $f->data)->diffInDays($oggi));
+            $ritardo = max(1, $f->giorniRitardo());
             $notifiche->push([
                 'id' => "fat-{$f->id}",
                 'livello' => 'urgente',
