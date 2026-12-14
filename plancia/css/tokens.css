@@ -242,7 +242,12 @@
 
   /* ---------- movimento ---------- */
   --ui-ease:      cubic-bezier(.2, .7, .2, 1);
-  --ui-ease-back: cubic-bezier(.34, 1.56, .64, 1);   /* leggero rimbalzo all'arrivo (switch, spunte) */
+  /* molla fisica (rigidità 170, smorzamento 16) campionata con linear(): arriva, supera di poco e si assesta,
+     come le molle di Motion e anime.js ma in puro CSS. Durata consigliata --ui-dur-spring. */
+  --ui-spring: linear(0, .016, .06, .124, .202, .29, .381, .473, .563, .648, .726, .797, .86, .914, .96, .997, 1.027, 1.05, 1.067, 1.078, 1.085, 1.087, 1.086, 1.083, 1.078, 1.071, 1.064, 1.056, 1.048, 1.04, 1.032, 1.025, 1.019, 1.013, 1.008, 1.004, 1.001, .998, .996, .998, 1);
+  --ui-dur-spring: .55s;
+  --ui-ease-back: var(--ui-spring);   /* leggero rimbalzo all'arrivo (switch, spunte) */
+  --ui-stagger: 60ms;   /* scarto tra un elemento e il successivo in [data-ui-stagger] */
   --ui-dur-press: .12s;   /* affondo al clic: subito; il rilascio usa --ui-dur */
   --ui-dur-fast:  .18s;
   --ui-dur:       .35s;

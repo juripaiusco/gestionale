@@ -1,5 +1,5 @@
 /* ==========================================================================
-   plancia.js 0.5.0 — comportamenti dei componenti, senza dipendenze.
+   plancia.js 0.6.0 — comportamenti dei componenti, senza dipendenze.
    Tutto si attiva con attributi data-ui-*; chiamare Plancia.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
@@ -401,8 +401,14 @@
   function triggerObserved(el) {
     pendingObs.delete(el);
     io?.unobserve(el);
-    if (el.hasAttribute('data-ui-reveal')) el.classList.add('is-in');
+    if (el.hasAttribute('data-ui-reveal')) {
+      el.classList.add('is-in');
+      // in una sequenza basta il primo: i fratelli partono insieme, ognuno col suo scarto --ui-i
+      if (el.parentElement?.hasAttribute('data-ui-stagger')) [...el.parentElement.children].forEach((c) => { if (c !== el && c.hasAttribute('data-ui-reveal') && !c.classList.contains('is-in')) triggerObserved(c); });
+    }
     if (el.hasAttribute('data-ui-count') && !el._uiCounted) count(el);
+    if (el.hasAttribute('data-ui-spark')) el.querySelector('.ui-spark')?.classList.add('is-in');
+    if (el.hasAttribute('data-ui-scramble') && !el._uiScrambled) scramble(el);
     if (!pendingObs.size) global.removeEventListener('scroll', flushObservedAtBottom);
   }
   function flushObservedAtBottom() {
@@ -433,9 +439,51 @@
     });
     flushObservedAtBottom();
   }
+  // sparkline: data-ui-spark="3,5,4,8" → SVG con linea, area e punto finale (scala sui valori)
+  function sparkSVG(values, { area = true, base = null } = {}) {
+    const v = values.filter((n) => Number.isFinite(n));
+    if (v.length < 2) return '';
+    const W = 100, H = 30, P = 2;
+    const lo = Math.min(...v, base ?? Infinity), hi = Math.max(...v, base ?? -Infinity), span = hi - lo || 1;
+    const x = (i) => (i / (v.length - 1)) * W, y = (n) => P + (H - 2 * P) * (1 - (n - lo) / span);
+    const pts = v.map((n, i) => `${x(i).toFixed(2)},${y(n).toFixed(2)}`);
+    const last = pts[pts.length - 1].split(',');
+    return `<svg class="ui-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">`
+      + (base != null ? `<line class="ui-spark-base" x1="0" x2="${W}" y1="${y(base).toFixed(2)}" y2="${y(base).toFixed(2)}"/>` : '')
+      + (area ? `<polygon class="ui-spark-area" points="0,${H} ${pts.join(' ')} ${W},${H}"/>` : '')
+      + `<polyline class="ui-spark-line" points="${pts.join(' ')}"/>`
+      + `<line class="ui-spark-dot" x1="${last[0]}" y1="${last[1]}" x2="${last[0]}" y2="${last[1]}"/></svg>`;
+  }
+  // decodifica da telemetria (come scrambleText di anime.js): i caratteri si fissano da sinistra a destra
+  const GLYPHS = '0123456789ABCDEFHKLMNPRSTXZ#/+-';
+  function scramble(el, dur = 900) {
+    const text = el.dataset.uiScrambleText ?? (el.dataset.uiScrambleText = el.textContent);
+    el._uiScrambled = true;
+    if (reduce()) { el.textContent = text; return; }
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
+    const chars = [...text], t0 = performance.now(); cancelAnimationFrame(el._raf);
+    const esc = (c) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const f = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / dur)), fixed = Math.floor(ease(p) * chars.length);
+      el.innerHTML = chars.map((c, i) => (i < fixed || /\s/.test(c)) ? esc(c)
+        : `<span class="ui-scr" aria-hidden="true">${GLYPHS[(Math.random() * GLYPHS.length) | 0]}</span>`).join('');
+      if (p < 1) el._raf = requestAnimationFrame(f); else el.textContent = text;
+    };
+    el._raf = requestAnimationFrame(f);
+  }
   function initObserve(root) {
     const obs = observer();
-    $$('[data-ui-reveal], [data-ui-count]', root).forEach((el) => {
+    // sequenza: ogni figlio data-ui-reveal di [data-ui-stagger] riceve il suo indice (max 12, poi tutti insieme)
+    $$('[data-ui-stagger]', root).forEach((p) => {
+      [...p.children].filter((c) => c.hasAttribute('data-ui-reveal')).forEach((c, i) => c.style.setProperty('--ui-i', Math.min(i, 12)));
+    });
+    $$('[data-ui-spark]', root).forEach((el) => {
+      if (el._uiSpark) return; el._uiSpark = true;
+      const base = el.dataset.uiSparkBase;
+      el.insertAdjacentHTML('beforeend', sparkSVG(el.dataset.uiSpark.split(/[ ,;]+/).map(Number), { area: el.dataset.uiSparkArea !== 'off', base: base != null && base !== '' ? +base : null }));
+    });
+    $$('[data-ui-scramble]', root).forEach((el) => el.classList.add('ui-scramble'));
+    $$('[data-ui-reveal], [data-ui-count], [data-ui-spark], [data-ui-scramble]', root).forEach((el) => {
       if (el._uiObs) return;
       el._uiObs = true;
       if (reduce()) { triggerObserved(el); return; }
@@ -1029,5 +1077,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.5.0', init, toast, open: openOverlay, close: closeOverlay, count, setTheme, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.6.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

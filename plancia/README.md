@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.5.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.6.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -30,7 +30,7 @@ plancia/
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
 ├─ vue/
 │  ├─ index.js                export di tutti i componenti + plugin app.use(Plancia)
-│  └─ components/             55 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, vReveal
+│  └─ components/             57 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -295,9 +295,22 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
 - Accensione, spegnimento e accensione allo scroll seguono le regole di [Movimento: accensione e spegnimento](#movimento-accensione-e-spegnimento).
+- **Anti-slop** (da [unslop](https://github.com/heydamir/unslop)): niente gradienti viola, bagliori, emoji come etichette, testi urlati o spaziature irregolari. Una schermata nuova si controlla in quest'ordine: spazi, colore, icone, testi, tipografia, layout, dettagli, visual, movimento. I visual mostrano dati veri del gestionale (ore, contenitori, fatture), mai decorazioni generiche; una schermata già buona si rifinisce, non si ridisegna.
+- Grafici: tracce sottili in tinta unita (`.ui-spark`), un solo colore per serie, riferimento tratteggiato per obiettivi e budget; niente assi, griglie o legende dove basta un numero accanto.
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.6.0 · 14 dicembre 2026
+
+Idee prese da Motion, anime.js, Bklit UI, Kokonut UI e unslop, riscritte senza dipendenze.
+
+**Nuovo**
+- Molla fisica in puro CSS: `--ui-spring` (curva `linear()` campionata da una molla con rigidità 170 e smorzamento 16) e `--ui-dur-spring`. `--ui-ease-back` ora punta alla molla: spunte e switch arrivano, superano di poco e si assestano.
+- Sequenze: `data-ui-stagger` sul padre dà a ogni figlio `data-ui-reveal` l'indice `--ui-i` (max 12) e lo scarto `--ui-stagger` (60 ms); basta che entri il primo e partono tutti. In Vue: `v-reveal` sui figli e `:style="{ '--ui-i': i }"`.
+- Sparkline: `data-ui-spark="62 70 66…"` (con `data-ui-spark-base` per la riga di obiettivo e `data-ui-spark-area="off"`) o `<UiSparkline :values :base color height>`. La traccia si disegna alla linea di accensione; colore da `--c`. `Plancia.sparkSVG(values, opts)` restituisce l'SVG.
+- Decodifica da telemetria: `data-ui-scramble` o `<UiScramble text>` per codici e stati (caratteri che si fissano da sinistra, in JetBrains Mono). `Plancia.scramble(el)` la rilancia. Il testo vero resta in `aria-label`.
+- Regole di stile: checklist anti-slop e regole per i grafici.
 
 ### 0.5.0 · 13 dicembre 2026
 

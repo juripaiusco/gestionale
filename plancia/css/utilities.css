@@ -33,6 +33,23 @@
 /* animazione d'ingresso (attivata da plancia.js con data-ui-reveal) */
 [data-ui-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--ui-dur-slow) ease, transform var(--ui-dur-slow) var(--ui-ease); }
 [data-ui-reveal].is-in { opacity: 1; transform: none; }
+/* sequenza: plancia.js / vStagger danno a ogni figlio il suo indice --ui-i (max 12) */
+[data-ui-stagger] > [data-ui-reveal] { transition-delay: calc(var(--ui-i, 0) * var(--ui-stagger)); }
+
+/* decodifica da telemetria (data-ui-scramble / UiScramble): i caratteri ancora in decodifica sono attenuati */
+.ui-scramble { font-family: var(--ui-font-mono); font-variant-numeric: tabular-nums; }
+.ui-scramble .ui-scr { color: var(--ui-signal, var(--ui-primary)); opacity: .55; }
+
+/* sparkline (data-ui-spark / UiSparkline): traccia che si disegna quando entra in vista */
+.ui-spark { display: block; width: var(--w, 100%); height: var(--h, 36px); overflow: visible; color: var(--c, var(--ui-signal, var(--ui-primary))); }
+.ui-spark-line { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  clip-path: inset(-4px 100% -4px -4px); transition: clip-path 1.1s var(--ui-ease); }
+.ui-spark-area { fill: currentColor; opacity: 0; transition: opacity var(--ui-dur-slow) ease .5s; }
+.ui-spark-dot { stroke: currentColor; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; /* punto rotondo anche con l'SVG stirato */ opacity: 0; transition: opacity var(--ui-dur) ease 1s; }
+.ui-spark-base { stroke: var(--ui-line, currentColor); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; opacity: .5; }
+.ui-spark.is-in .ui-spark-line { clip-path: inset(-4px -4px -4px -4px); }
+.ui-spark.is-in .ui-spark-area { opacity: .12; }
+.ui-spark.is-in .ui-spark-dot { opacity: 1; }
 /* parole che si colorano scorrendo (data-ui-wordfill): anche spente restano leggibili (≥ 4.5:1) */
 :is([data-ui-wordfill], [data-ui-wordfill-vue]) { color: var(--ui-fg-subtle); }
 :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { transition: color var(--ui-dur-fast) linear; }
@@ -51,6 +68,7 @@
   :root, :root.ui-asleep, .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before { animation: none; }
   [data-ui-asleep], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
+  .ui-spark-line, .ui-spark-area, .ui-spark-dot { transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w.is-dim { color: var(--ui-fg-muted); }
   /* gli pseudo-elementi non valgono dentro :is(): vanno scritti a parte (pomelli, pallini, spunte) */
