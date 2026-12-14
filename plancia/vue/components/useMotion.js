@@ -586,17 +586,18 @@ function bindWakeMQ() {
 }
 
 /** Sotto la linea di accensione all'apertura → piatto e dato spento finché non la supera (una volta sola). */
-export function holdBelow() {
+export function holdBelow(container = document) {
     scrollObserver?.disconnect();
     if (typeof document === 'undefined') {
         return;
     }
+    const root = container || document;
     window.removeEventListener('scroll', wakeRest);
-    document.querySelectorAll('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
+    root.querySelectorAll('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
     if (reduced()) {
         return;
     }
-    markHosts();
+    markHosts(root);
     if (typeof IntersectionObserver === 'undefined') {
         return;
     }
@@ -608,7 +609,7 @@ export function holdBelow() {
     makeScrollObserver();
     bindWakeMQ();
     let held = 0;
-    document.querySelectorAll(WAKE_SCROLL).forEach((el) => {
+    root.querySelectorAll(WAKE_SCROLL).forEach((el) => {
         const r = el.getBoundingClientRect();
         // sidebar esclusa; basta il contenitore più esterno; già sopra la linea o interamente a schermo: niente attesa
         if (el.closest('.ui-sidebar') || el.parentElement?.closest('[data-ui-asleep]') || r.top < lineY || r.bottom <= h) {
@@ -634,6 +635,13 @@ let sleepStartedAt = 0;
 let currentComponent = null;
 let currentPath = null;
 let sleptInResolve = false;
+let activeSleepScope = null;
+let shellClassifier = null;
+let scopeWakeCleanup = null;
+
+function getPageScope() {
+    return typeof document !== 'undefined' ? document.querySelector('[data-ui-page-scope]') : null;
+}
 
 function pathnameOf(url) {
     if (!url) {
@@ -647,7 +655,7 @@ function pathnameOf(url) {
     }
 }
 
-export function fallAsleep() {
+export function fallAsleep(scope = null) {
     if (typeof document === 'undefined' || wakeStill()) {
         return;
     }
@@ -656,6 +664,22 @@ export function fallAsleep() {
         return;
     }
     inkHeld = true; // la pagina che arriva aspetta il suo dato
+    if (scope && scope !== root) {
+        scopeWakeCleanup?.();
+        activeSleepScope = scope;
+        if (!scope.classList.contains('ui-asleep')) {
+            sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            scope.classList.remove('ui-wake-in', 'ui-waking');
+            scope.setAttribute('data-ui-asleep', '');
+            scope.classList.add('ui-asleep');
+        }
+        return;
+    }
+    if (activeSleepScope && activeSleepScope !== root) {
+        activeSleepScope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
+        activeSleepScope.removeAttribute('data-ui-asleep');
+    }
+    activeSleepScope = null;
     if (!root.classList.contains('ui-asleep')) {
         sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
         root.classList.remove('ui-waking');
@@ -675,8 +699,79 @@ export function waitForSleep(minMs = SLEEP_MS) {
     return remaining > 0 ? sleep(remaining) : Promise.resolve();
 }
 
-export function wake() {
+function wakeScope(scope) {
+    scopeWakeCleanup?.();
+    sleepStartedAt = 0;
+    scope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
+    scope.removeAttribute('data-ui-asleep');
+    if (wakeStill() || document.documentElement.dataset.uiWake === 'off') {
+        markHosts(scope);
+        releaseInk();
+        releaseWoke();
+        return;
+    }
+    markHosts(scope);
+    void scope.offsetWidth;
+    scope.classList.add('ui-wake-in', 'ui-waking');
+    holdBelow(scope);
+
+    let finished = false;
+    let inkDone = false;
+    let timer = 0;
+    const fireInk = () => {
+        if (inkDone) {
+            return;
+        }
+        inkDone = true;
+        releaseInk();
+    };
+    const finish = () => {
+        if (finished) {
+            return;
+        }
+        finished = true;
+        clearTimeout(timer);
+        scope.removeEventListener('animationstart', onStart);
+        scope.removeEventListener('animationend', onEnd);
+        scopeWakeCleanup = null;
+        settleClass(scope, 'ui-wake-in');
+        scope.classList.remove('ui-waking');
+        fireInk();
+        releaseWoke();
+    };
+    const onStart = (e) => {
+        if (e.target === scope && e.animationName === 'ui-ink') {
+            fireInk();
+        }
+    };
+    const onEnd = (e) => {
+        if (e.target === scope && e.animationName === 'ui-wake-alert') {
+            finish();
+        }
+    };
+    scopeWakeCleanup = () => {
+        clearTimeout(timer);
+        scope.removeEventListener('animationstart', onStart);
+        scope.removeEventListener('animationend', onEnd);
+        scopeWakeCleanup = null;
+    };
+    scope.addEventListener('animationstart', onStart);
+    scope.addEventListener('animationend', onEnd);
+    timer = setTimeout(finish, WAKE_IN_MAX);
+}
+
+export function wake(scope = null) {
     const root = document.documentElement;
+    if (scope && scope !== root && scope.isConnected) {
+        wakeScope(scope);
+        return;
+    }
+    scopeWakeCleanup?.();
+    const pageScope = getPageScope();
+    if (pageScope) {
+        pageScope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
+        pageScope.removeAttribute('data-ui-asleep');
+    }
     if (root.dataset.uiWake === 'manual') {
         delete root.dataset.uiWake;
     }
@@ -693,10 +788,11 @@ export function wake() {
  * Avvolge il resolver di createInertiaApp({ resolve }) per garantire lo spegnimento completo
  * (fallAsleep → attesa 280ms → swap DOM → wake) ad ogni cambio di pagina, inclusi redirect
  * da form POST (es. Login → Dashboard, Logout → Login, salvataggi) e avanti/indietro.
- * Ricaricamenti parziali, query sullo stesso percorso ed errori di validazione sulla stessa
- * pagina non addormentano lo schermo.
+ * Se isShellPage(current) && isShellPage(next) e esiste [data-ui-page-scope] (<main>),
+ * spegne e risveglia solo il contenuto di <main> lasciando fissa e accesa la cornice (sidebar).
  */
-export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS } = {}) {
+export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS, isShellPage = null } = {}) {
+    shellClassifier = isShellPage;
     return (name, page) => {
         const nextPath = pathnameOf(page?.url);
         if (currentComponent === null) {
@@ -709,8 +805,10 @@ export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS } = {}) {
         if (samePage || hasErrors) {
             return resolve(name, page);
         }
+        const pageScope = getPageScope();
+        const stayInShell = Boolean(isShellPage?.(currentComponent) && isShellPage?.(name) && pageScope);
         sleptInResolve = true;
-        fallAsleep();
+        fallAsleep(stayInShell ? pageScope : null);
         return Promise.all([Promise.resolve(resolve(name, page)), waitForSleep(sleepMs)]).then(([mod]) => mod);
     };
 }
@@ -765,9 +863,11 @@ export function listenInertia() {
     let sleptFor = null;
     let firstPage = true; // il primo navigate è l'apertura: lì il risveglio è già partito
     const wakeLater = () => {
+        const scope = activeSleepScope && activeSleepScope.isConnected ? activeSleepScope : null;
         sleptFor = null;
         sleptInResolve = false;
-        requestAnimationFrame(wake);
+        activeSleepScope = null;
+        requestAnimationFrame(() => wake(scope));
     };
     document.addEventListener('inertia:start', (e) => {
         const visit = e.detail?.visit || {};
@@ -780,7 +880,8 @@ export function listenInertia() {
             return; // filtro, ordinamento o paginazione sulla stessa pagina
         }
         sleptFor = visit;
-        fallAsleep();
+        const pageScope = shellClassifier?.(currentComponent) ? getPageScope() : null;
+        fallAsleep(pageScope);
     });
     // anche avanti/indietro del browser e redirect da POST
     document.addEventListener('inertia:navigate', (e) => {
@@ -800,7 +901,7 @@ export function listenInertia() {
         if (!shouldWake) {
             return; // errore di validazione o reload parziale sulla stessa pagina
         }
-        if (!reduced()) {
+        if (!reduced() && !activeSleepScope) {
             document.documentElement.classList.remove('ui-woke');
         }
         wakeLater();

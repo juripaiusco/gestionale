@@ -52,8 +52,12 @@
 :root[data-ui-wake="off"] { animation: none; }
 :root[data-ui-wake="manual"] { animation: none; --ui-depth: 0; --ui-depth-alert: 0; --ui-ink: 0; --ui-fill: 0; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
+@keyframes ui-scope-sleep-ink { from { --ui-ink: 1; } to { --ui-ink: 0; } }
+@keyframes ui-scope-sleep     { from { --ui-depth: 1; --ui-depth-alert: 1; } to { --ui-depth: 0; --ui-depth-alert: 0; } }
 /* addormentamento al contrario: prima si spegne il dato, poi la superficie torna a filo */
 :root.ui-asleep { animation: ui-sleep-ink .1s ease-in forwards, ui-sleep .18s var(--ui-ease) .08s forwards; }
+/* addormentamento locale su <main data-ui-page-scope>: lascia ferma e accesa la cornice fissa (sidebar, topbar) */
+[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .1s ease-in forwards, ui-scope-sleep .18s var(--ui-ease) .08s forwards; }
 [data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; --ui-fill: 0; }
 /* Il dato: affiora quando la forma è già salita (--ui-ink parte dopo --ui-depth).
    Sfumano solo i figli dei contenitori del dato che non hanno forma propria: testi,
