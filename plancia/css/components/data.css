@@ -173,20 +173,22 @@
 .ui-telemetry-spark { padding: 4px 0 2px; }
 .ui-telemetry-spark .ui-spark { --h: 26px; }
 .ui-telemetry-foot { padding-top: 8px; border-top: 1px solid var(--ui-line); color: var(--ui-fg-subtle); }
-/* variante discreta / in secondo piano (es. login, footer di stato) */
+/* variante discreta / opaca in secondo piano (es. login, footer di stato) */
 .ui-telemetry-quiet {
-  gap: 7px; padding: 14px 0 0; border-radius: 0;
-  background: transparent; box-shadow: none; border-top: 1px solid var(--ui-line);
+  gap: 6px; padding: 14px 0 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+  border-top: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+  filter: saturate(.58) contrast(.9);
 }
-.ui-telemetry-quiet .ui-telemetry-row { font-size: 10.5px; color: var(--ui-fg-subtle); }
-.ui-telemetry-quiet .ui-telemetry-val { color: var(--ui-fg-muted); font-weight: 400; }
+.ui-telemetry-quiet .ui-telemetry-row { font-size: 10px; color: color-mix(in srgb, var(--ui-fg-subtle) 72%, var(--ui-bg)); }
+.ui-telemetry-quiet .ui-telemetry-val { color: color-mix(in srgb, var(--ui-fg-subtle) 82%, var(--ui-bg)); font-weight: 400; }
 .ui-telemetry-quiet .ui-telemetry-spark { padding: 2px 0; }
-.ui-telemetry-quiet .ui-telemetry-spark .ui-spark { --h: 16px; color: color-mix(in srgb, var(--ui-signal) 34%, var(--ui-fg-subtle)); }
-.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-line { stroke-width: 1.25; }
-.ui-telemetry-quiet .ui-telemetry-spark .ui-spark.is-in .ui-spark-area { opacity: .06; }
-.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3.5; }
-.ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: var(--ui-fg-subtle); opacity: .78; }
-.ui-telemetry-quiet .ui-dish { width: 11px; height: 11px; }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark { --h: 15px; color: color-mix(in srgb, var(--ui-signal) 26%, var(--ui-fg-faint)); }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-line { stroke-width: 1.15; opacity: .78; }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark.is-in .ui-spark-area { opacity: .05; }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3; opacity: .75; }
+.ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: color-mix(in srgb, var(--ui-fg-subtle) 58%, var(--ui-bg)); }
+.ui-telemetry-quiet .ui-dish { width: 10px; height: 10px; opacity: .65; }
 
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */

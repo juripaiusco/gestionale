@@ -130,6 +130,15 @@
 .ui-hazard-lg::before { inset: 3px; background: repeating-linear-gradient(-45deg, var(--_hz) 0 9px, transparent 9px 18px); }
 .ui-hazard.is-warning { --_hz: var(--ui-warning); }
 .ui-hazard.is-danger  { --_hz: var(--ui-danger); }
+/* variante opaca / vissuta (serigrafia attenuata) */
+.ui-hazard.is-muted {
+  background: color-mix(in srgb, var(--ui-fg) 4%, transparent);
+  filter: saturate(.62) contrast(.88);
+}
+.ui-hazard.is-muted::before {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--_hz) 64%, var(--ui-fg-subtle)) 0 4px, transparent 4px 8px);
+  opacity: .52;
+}
 .ui-hazard.is-live::before {
   background-image: linear-gradient(-45deg, transparent 25%, var(--_hz) 25% 50%, transparent 50% 75%, var(--_hz) 75%);
   background-size: 20px 20px; animation: ui-hazard-flow 2.4s linear infinite;
@@ -234,6 +243,8 @@
 :where([data-ui-asleep], .ui-wake-in).ui-progress-ticks::after { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-hazard::before,
 :where([data-ui-asleep], .ui-wake-in).ui-hazard::before { opacity: calc(.9 * var(--ui-ink)); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-hazard.is-muted::before,
+:where([data-ui-asleep], .ui-wake-in).ui-hazard.is-muted::before { opacity: calc(.52 * var(--ui-ink)); }
 /* attesa sotto lo schermo: barre e anelli restano scarichi (0) finché non si rivelano */
 :is([data-ui-asleep], [data-ui-asleep] .ui-progress) .ui-progress-bar,
 :is([data-ui-asleep], [data-ui-asleep] .ui-ring).ui-ring::after { animation: none; --ui-fill: 0; }
