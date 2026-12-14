@@ -13,7 +13,9 @@ use App\Models\Servizio;
 use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
@@ -59,6 +61,50 @@ class DatabaseSeederTest extends TestCase
 
         foreach (['late', 'risk', 'soon', 'ok', 'renew-x', 'renew', 'pkg', 'none'] as $statoAtteso) {
             $this->assertContains($statoAtteso, $chiavi, "Stato dashboard mancante nei dati demo: {$statoAtteso}");
+        }
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function giorniSettimana(): array
+    {
+        return [
+            'lunedi' => ['2026-12-14'],
+            'martedi' => ['2026-12-15'],
+            'mercoledi' => ['2026-12-16'],
+            'giovedi' => ['2026-12-17'],
+            'venerdi' => ['2026-12-18'],
+            'sabato' => ['2026-12-19'],
+            'domenica' => ['2026-12-20'],
+        ];
+    }
+
+    #[DataProvider('giorniSettimana')]
+    public function test_seeder_covers_all_dashboard_states_on_every_day_of_week(string $data): void
+    {
+        Carbon::setTestNow(Carbon::parse("{$data} 09:00:00"));
+
+        try {
+            $this->seed();
+            $user = User::where('email', 'admin@example.com')->firstOrFail();
+
+            $response = $this->actingAs($user)->get(route('dashboard'))->assertOk();
+            $chiavi = collect($response->viewData('page')['props']['progetti']['righe'])
+                ->pluck('stato.chiave')
+                ->unique()
+                ->values()
+                ->all();
+
+            foreach (['late', 'risk', 'soon', 'ok', 'renew-x', 'renew', 'pkg', 'none'] as $statoAtteso) {
+                $this->assertContains(
+                    $statoAtteso,
+                    $chiavi,
+                    "Stato dashboard mancante il {$data}: {$statoAtteso}"
+                );
+            }
+        } finally {
+            Carbon::setTestNow();
         }
     }
 
