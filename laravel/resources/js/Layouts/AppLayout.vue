@@ -72,16 +72,6 @@ const sidebarAlertsTotal = computed(
     () => (sidebarStats.value.progettiScaduti || 0) + (sidebarStats.value.pacchettiDaRinnovare || 0),
 );
 
-const sidebarDishClass = computed(() => {
-    if (sidebarStats.value.progettiScaduti > 0) {
-        return 'is-danger';
-    }
-    if (sidebarStats.value.pacchettiDaRinnovare > 0) {
-        return 'is-warning';
-    }
-    return 'is-success';
-});
-
 const fmtHoursShort = (n) => `${(Math.round((Number(n) || 0) * 10) / 10).toLocaleString('it-IT')} h`;
 
 function navBadge(id) {
@@ -210,39 +200,34 @@ function logout() {
             </template>
 
             <div class="ui-sidebar-body">
-                <!-- Stato progetti sempre visibile: aperti, scaduti, pacchetti da rinnovare -->
+                <!-- Stato progetti sempre visibile: schermo a pannello come quello della topbar -->
                 <Link
                     :href="`${route('dashboard')}#progetti`"
-                    class="app-sb-telemetry"
+                    class="ui-screen ui-screen-panel app-sb-screen"
+                    :class="{ 'is-alert': sidebarStats.progettiScaduti > 0 }"
                     :title="`Progetti aperti: ${sidebarStats.progettiAperti} · scaduti: ${sidebarStats.progettiScaduti} · pacchetti da rinnovare: ${sidebarStats.pacchettiDaRinnovare}`"
                     @click="sidebarOpen = false"
                 >
-                    <span class="app-sb-telemetry-head">
-                        <span class="app-sb-telemetry-status">
-                            <span class="ui-dish" :class="sidebarDishClass" aria-hidden="true" />
-                            <span class="ui-sidebar-label ui-sec-index">PROGETTI</span>
+                    <span class="ui-screen-head">
+                        <span>
+                            <span class="ui-dish" aria-hidden="true" />
+                            <span class="ui-screen-label ui-sidebar-label">Progetti</span>
                         </span>
-                        <span v-if="sidebarAlertsTotal > 0" class="app-sb-collapsed-count ui-num">
-                            {{ sidebarAlertsTotal }}
-                        </span>
+                        <span v-if="sidebarAlertsTotal > 0" class="ui-screen-val app-sb-screen-count">{{ sidebarAlertsTotal }}</span>
                     </span>
 
-                    <span class="app-sb-telemetry-grid">
-                        <span class="app-sb-stat">
-                            <span class="app-sb-stat-label">Aperti</span>
-                            <span class="app-sb-stat-val ui-num">{{ sidebarStats.progettiAperti }}</span>
+                    <span class="ui-screen-cells">
+                        <span class="ui-screen-cell">
+                            <span class="ui-screen-label">Aperti</span>
+                            <span class="ui-screen-val">{{ sidebarStats.progettiAperti }}</span>
                         </span>
-                        <span class="app-sb-stat">
-                            <span class="app-sb-stat-label">Scaduti</span>
-                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-danger': sidebarStats.progettiScaduti > 0 }">
-                                {{ sidebarStats.progettiScaduti }}
-                            </span>
+                        <span class="ui-screen-cell">
+                            <span class="ui-screen-label">Scaduti</span>
+                            <span class="ui-screen-val" :class="{ 'is-alert': sidebarStats.progettiScaduti > 0 }">{{ sidebarStats.progettiScaduti }}</span>
                         </span>
-                        <span class="app-sb-stat">
-                            <span class="app-sb-stat-label">Rinnovi</span>
-                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-warning': sidebarStats.pacchettiDaRinnovare > 0 }">
-                                {{ sidebarStats.pacchettiDaRinnovare }}
-                            </span>
+                        <span class="ui-screen-cell">
+                            <span class="ui-screen-label">Rinnovi</span>
+                            <span class="ui-screen-val" :class="{ 'is-warn': sidebarStats.pacchettiDaRinnovare > 0 }">{{ sidebarStats.pacchettiDaRinnovare }}</span>
                         </span>
                     </span>
                 </Link>

@@ -19,86 +19,9 @@
     top: calc((var(--app-topbar-h) - 26px) / 2);
 }
 
-/* Stato progetti nella sidebar: incasso che contiene il dato, tutto il riquadro porta alla dashboard */
-.app-sb-telemetry {
-    display: flex;
-    text-decoration: none;
-    color: inherit;
-    flex-direction: column;
-    gap: 10px;
-    padding: 12px 13px;
-    border-radius: var(--ui-radius-panel);
-    background: var(--ui-bg);
-    box-shadow: var(--ui-inset-sm);
-    transition: padding .28s cubic-bezier(.22, .8, .22, 1);
-}
-
-.app-sb-telemetry:hover .app-sb-stat-label,
-.app-sb-telemetry:hover .ui-sec-index {
-    color: var(--ui-fg);
-}
-
-.app-sb-telemetry:focus-visible {
-    outline: 2px solid var(--ui-focus);
-    outline-offset: 2px;
-}
-
-.app-sb-telemetry-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.app-sb-telemetry-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-}
-
-.app-sb-telemetry-status .ui-dish {
-    width: 10px;
-    height: 10px;
-    flex: none;
-}
-
-.app-sb-collapsed-count {
+/* Schermo «Progetti» nella sidebar (Plancia .ui-screen-panel): qui solo il layout */
+.app-sb-screen-count {
     display: none;
-    font-family: var(--ui-font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ui-fg);
-}
-
-.app-sb-telemetry-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-}
-
-.app-sb-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 2px 0;
-    color: var(--ui-fg);
-}
-
-.app-sb-stat-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--ui-fg-subtle);
-    white-space: nowrap;
-    transition: color var(--ui-dur-fast);
-}
-
-.app-sb-stat-val {
-    font-size: 13.5px;
-    font-weight: 600;
-    white-space: nowrap;
 }
 
 .app-sb-foot-wrap {
@@ -125,24 +48,23 @@
 }
 
 @media (min-width: 1024px) {
-    .app-plancia.is-collapsed .app-sb-telemetry {
-        padding: 10px 6px;
+    .app-plancia.is-collapsed .app-sb-screen {
         align-items: center;
+        gap: 4px;
+        padding: 10px 6px;
     }
-    .app-plancia.is-collapsed .app-sb-telemetry-head {
+    .app-plancia.is-collapsed .app-sb-screen .ui-screen-head {
         flex-direction: column;
         gap: 4px;
     }
-    .app-plancia.is-collapsed .app-sb-telemetry-status {
-        gap: 0;
-    }
-    .app-plancia.is-collapsed .app-sb-telemetry-grid {
+    .app-plancia.is-collapsed .app-sb-screen .ui-screen-cells {
         display: none;
     }
-    .app-plancia.is-collapsed .app-sb-collapsed-count {
+    .app-plancia.is-collapsed .app-sb-screen-count {
         display: inline;
     }
 }
+
 
 .app-main-col {
     display: flex;
