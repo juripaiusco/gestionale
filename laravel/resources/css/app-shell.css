@@ -155,7 +155,7 @@
 .pl-search {
     margin-left: auto;
     min-width: 240px;
-    flex: 0 1 320px;
+    flex: 0 1 380px;
 }
 
 @media (max-width: 767px) {
@@ -187,12 +187,6 @@
 
 .pl-filter-tabs::-webkit-scrollbar {
     display: none;
-}
-
-.pl-filter-tabs > button {
-    font-size: 13px;
-    padding: 0 12px;
-    gap: 6px;
 }
 
 .pl-tbl th:first-child,

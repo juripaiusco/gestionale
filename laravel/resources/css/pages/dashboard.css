@@ -280,12 +280,6 @@
     display: none;
 }
 
-.dash-filters > button {
-    font-size: 13px;
-    padding: 0 12px;
-    gap: 6px;
-}
-
 .dash-filters .ui-badge {
     min-width: 20px;
     justify-content: center;

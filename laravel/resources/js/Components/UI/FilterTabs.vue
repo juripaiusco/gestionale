@@ -10,7 +10,7 @@ defineEmits(['update:modelValue']);
 </script>
 
 <template>
-    <div class="ui-segmented pl-filter-tabs" role="tablist">
+    <div class="ui-segmented ui-segmented-sm pl-filter-tabs" role="tablist">
         <button
             v-for="t in tabs"
             :key="t.id"

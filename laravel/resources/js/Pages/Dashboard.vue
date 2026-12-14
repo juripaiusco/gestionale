@@ -529,7 +529,7 @@ function sollecito(f) {
         <section class="dash-section" aria-labelledby="h-list">
             <header class="dash-sec-bar">
                 <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
-                <div class="ui-segmented dash-filters" role="group" aria-label="Filtra per stato">
+                <div class="ui-segmented ui-segmented-sm dash-filters" role="group" aria-label="Filtra per stato">
                     <button
                         v-for="opt in FILTER_OPTIONS"
                         :key="opt.key"
