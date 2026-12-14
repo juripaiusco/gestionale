@@ -235,7 +235,7 @@ function tooltipHtml(p) {
     `;
 }
 
-const datedHeight = computed(() => Math.max(120, 44 + datedProjects.value.length * 46 + 14));
+const datedHeight = computed(() => Math.max(120, 44 + datedProjects.value.length * 46 + 30));
 const packageHeight = computed(() => Math.max(90, 26 + packageProjects.value.length * 46 + 12));
 
 const datedOption = computed(() => {
@@ -296,7 +296,7 @@ const datedOption = computed(() => {
     return {
         grid: {
             top: 30,
-            bottom: 8,
+            bottom: 24,
             left: leftWidth,
             right: rightWidth,
             containLabel: false,
@@ -410,7 +410,8 @@ const datedOption = computed(() => {
                     lineStyle: { color: pal.danger, width: 1.5, type: [4, 3] },
                     label: {
                         show: true,
-                        position: 'start',
+                        // in fondo: in cima l'asse delle date è già occupato dalle etichette dei mesi
+                        position: 'end',
                         formatter: 'oggi',
                         color: pal.danger,
                         fontFamily: pal.font,
