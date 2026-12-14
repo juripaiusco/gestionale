@@ -187,7 +187,7 @@
 .ui-telemetry-quiet .ui-telemetry-spark .ui-spark.is-in .ui-spark-area { opacity: .05; }
 .ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3; opacity: .75; }
 .ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: color-mix(in srgb, var(--ui-fg-subtle) 56%, var(--ui-bg)); }
-.ui-telemetry-quiet .ui-dish { width: 11px; height: 11px; }
+.ui-telemetry-quiet .ui-dish { width: 11px; height: 11px; opacity: .68; filter: saturate(.62); }
 
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
