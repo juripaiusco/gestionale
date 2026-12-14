@@ -9,6 +9,7 @@ const props = defineProps({
     options: { type: Array, required: true },
     disabled: { type: Boolean, default: false },
     ariaLabel: { type: String, default: null },
+    small: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['update:modelValue']);
@@ -37,7 +38,7 @@ function onKey(event) {
 </script>
 
 <template>
-    <div class="ui-segmented" :class="{ 'is-disabled': disabled }" role="radiogroup" :aria-label="ariaLabel" :aria-disabled="disabled || undefined">
+    <div class="ui-segmented" :class="{ 'is-disabled': disabled, 'ui-segmented-sm': small }" role="radiogroup" :aria-label="ariaLabel" :aria-disabled="disabled || undefined">
         <button
             v-for="o in items"
             :key="o.value"

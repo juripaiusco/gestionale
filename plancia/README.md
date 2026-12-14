@@ -304,6 +304,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 ### 0.6.1 · 14 dicembre 2026
 
 **Nuovo**
+- `.ui-segmented-sm` (`<UiSegmented small>`): segmentato alto quanto `.ui-btn-sm` e `.ui-input-sm`, per le barre strumenti.
 - `.ui-empty-sm` (`<UiEmpty small>`): stato vuoto compatto per card e pannelli, con spia da 44px e padding ridotto.
 
 **Correzioni**

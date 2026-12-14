@@ -218,6 +218,8 @@
   --_seg-fg: var(--ui-fg); --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg-raised); box-shadow: var(--ui-m-raise-xs); transition-duration: var(--ui-dur);
 }
 .ui-segmented .ui-badge { height: 18px; padding: 0 6px; font-size: var(--ui-text-2xs); }
+/* taglia piccola: stessa altezza di .ui-btn-sm e .ui-input-sm, per le barre strumenti */
+.ui-segmented-sm > button, .ui-segmented-sm > a, .ui-segmented-sm label { height: calc(var(--ui-control-h-sm) - var(--ui-seg-pad) * 2); padding: 0 12px; gap: 6px; font-size: 13px; }
 
 /* layout dei form */
 .ui-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
