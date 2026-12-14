@@ -157,6 +157,23 @@
 .ui-tile.is-off, .ui-tile[aria-pressed="false"] { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
 .ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }
 
+/* ---------- pannello telemetria incassato (stato + sparkline + metadati) ---------- */
+.ui-telemetry {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px; border-radius: var(--ui-radius-panel);
+  background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
+}
+.ui-telemetry-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2;
+  letter-spacing: .04em; color: var(--ui-fg-muted); text-transform: uppercase;
+}
+.ui-telemetry-id { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-telemetry-val { color: var(--ui-fg-2); font-weight: 500; white-space: nowrap; }
+.ui-telemetry-spark { padding: 4px 0 2px; }
+.ui-telemetry-spark .ui-spark { --h: 26px; }
+.ui-telemetry-foot { padding-top: 8px; border-top: 1px solid var(--ui-line); color: var(--ui-fg-subtle); }
+
 /* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
    legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar,
@@ -185,8 +202,8 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline::before,
 :where([data-ui-asleep], .ui-wake-in).ui-timeline::before,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dial-value { opacity: var(--ui-ink); }
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stats, .ui-accordion),
-:where([data-ui-asleep], .ui-wake-in):is(.ui-stats, .ui-accordion) {
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stats, .ui-accordion, .ui-telemetry-foot),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-stats, .ui-accordion, .ui-telemetry-foot) {
   border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
 }
 /* Righe che ospitano un controllo (data-ui-host): non sfumano, quindi il loro filetto segue

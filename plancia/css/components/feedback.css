@@ -111,6 +111,29 @@
 .ui-progress.is-ink { --p-c: var(--ui-surface-ink); }
 .ui-progress.is-info { --p-c: var(--ui-info); }
 
+/* ---------- barra warning / area riservata (stile EVA) ---------- */
+.ui-hazard {
+  --_hz: var(--ui-signal);
+  position: relative; height: 11px; border-radius: var(--ui-radius-xs);
+  background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm); overflow: hidden;
+}
+.ui-hazard::before {
+  content: ""; position: absolute; inset: 2px; border-radius: calc(var(--ui-radius-xs) - 1px);
+  background: repeating-linear-gradient(-45deg, var(--_hz) 0 7px, transparent 7px 14px);
+  opacity: .9; pointer-events: none;
+}
+.ui-hazard-sm { height: 7px; }
+.ui-hazard-sm::before { inset: 1.5px; }
+.ui-hazard-lg { height: 16px; }
+.ui-hazard-lg::before { inset: 3px; background: repeating-linear-gradient(-45deg, var(--_hz) 0 9px, transparent 9px 18px); }
+.ui-hazard.is-warning { --_hz: var(--ui-warning); }
+.ui-hazard.is-danger  { --_hz: var(--ui-danger); }
+.ui-hazard.is-live::before {
+  background-image: linear-gradient(-45deg, transparent 25%, var(--_hz) 25% 50%, transparent 50% 75%, var(--_hz) 75%);
+  background-size: 20px 20px; animation: ui-hazard-flow 2.4s linear infinite;
+}
+@keyframes ui-hazard-flow { from { background-position: 0 0; } to { background-position: 20px 0; } }
+
 /* anello di avanzamento: <div class="ui-ring" style="--v:64"><b>64%</b></div>
    ::before disegna la scanalatura incassata sotto; ::after l'arco a tinta piena nitida sopra (zero sfumatura sul colore) */
 .ui-ring {
@@ -207,6 +230,8 @@
 :where([data-ui-asleep], .ui-wake-in).ui-progress-hatch::before,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-ticks::after,
 :where([data-ui-asleep], .ui-wake-in).ui-progress-ticks::after { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-hazard::before,
+:where([data-ui-asleep], .ui-wake-in).ui-hazard::before { opacity: calc(.9 * var(--ui-ink)); }
 /* attesa sotto lo schermo: barre e anelli restano scarichi (0) finché non si rivelano */
 :is([data-ui-asleep], [data-ui-asleep] .ui-progress) .ui-progress-bar,
 :is([data-ui-asleep], [data-ui-asleep] .ui-ring).ui-ring::after { animation: none; --ui-fill: 0; }
