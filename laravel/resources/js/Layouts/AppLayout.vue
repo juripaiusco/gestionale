@@ -334,7 +334,7 @@ function logout() {
                         <Icon name="menu" :size="18" />
                     </UiButton>
 
-                    <UiBreadcrumb :as="Link" :items="breadcrumbs" class="app-topbar-crumb" />
+                    <UiBreadcrumb :as="Link" :items="breadcrumbs" scramble class="app-topbar-crumb" />
                 </div>
 
                 <div class="ui-topbar-end app-topbar-end">
