@@ -1,8 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue';
-import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { useToast } from '@plancia/vue';
-import AppLayout from '@/Layouts/AppLayout.vue';
 import DashboardTimeline from '@/Components/Dashboard/DashboardTimeline.vue';
 
 const props = defineProps({
@@ -16,7 +15,6 @@ const props = defineProps({
 
 const BREAKEVEN = 0.75; // pareggio al 75% delle ore vendute
 const toast = useToast();
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 
 const activeFilter = ref('all');
 const sortKey = ref(null);
@@ -382,7 +380,7 @@ function sollecito(f) {
 </script>
 
 <template>
-    <AppLayout current="dashboard" :user="userName">
+    <div class="page-view">
         <Head title="Dashboard" />
 
         <!-- Intestazione -->
@@ -748,5 +746,5 @@ function sollecito(f) {
                 </article>
             </div>
         </section>
-    </AppLayout>
+    </div>
 </template>

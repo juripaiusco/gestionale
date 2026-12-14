@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head } from '@inertiajs/vue3';
 import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 import FilterTabs from '@/Components/UI/FilterTabs.vue';
@@ -12,15 +11,21 @@ const props = defineProps({
     stati: { type: Object, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const euro = (n) => Number(n ?? 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+
+const STATUS_VARIANT = {
+    bozza: null,
+    inviato: 'info',
+    accettato: 'success',
+    rifiutato: 'danger',
+};
 
 const COLUMNS = [
     { key: 'numero', label: 'Numero', sortable: true },
     { key: 'data', label: 'Data', sortable: true },
     { key: 'cliente', label: 'Cliente' },
     { key: 'oggetto', label: 'Oggetto' },
-    { key: 'importo', label: 'Importo', sortable: true },
+    { key: 'importo', label: 'Importo', sortable: true, align: 'right' },
     { key: 'stato', label: 'Stato', sortable: true },
 ];
 
@@ -31,20 +36,30 @@ const TABS = computed(() => [
 </script>
 
 <template>
-    <Head title="Preventivi" />
-    <AppLayout current="preventivi" :user="userName">
-        <template #page-header>
-            <PageHeader :crumbs="[{ label: 'Preventivi', current: true }]" />
-        </template>
-        <ResourceList route-name="preventivi" :rows="preventivi" :filters="filters" :columns="COLUMNS"
-            create-label="Nuovo preventivo" search-placeholder="Cerca numero, cliente o oggetto…" icon="pencil"
-            :noun="['preventivo', 'preventivi']" :row-label="(r) => r.numero">
+    <div class="page-view">
+        <Head title="Preventivi" />
+        <PageHeader :crumbs="[{ label: 'Preventivi', current: true }]" />
+        <ResourceList
+            route-name="preventivi"
+            :rows="preventivi"
+            :filters="filters"
+            :columns="COLUMNS"
+            create-label="Nuovo preventivo"
+            search-placeholder="Cerca numero, cliente o oggetto…"
+            icon="pencil"
+            :noun="['preventivo', 'preventivi']"
+            :row-label="(r) => r.numero"
+        >
             <template #toolbar="{ reload }">
                 <FilterTabs :model-value="filters.stato ?? ''" :tabs="TABS" @update:model-value="(v) => reload({ stato: v || null, page: undefined })" />
             </template>
-            <template #cell-numero="{ row }"><b>{{ row.numero }}</b></template>
-            <template #cell-importo="{ row }">{{ euro(row.importo) }}</template>
-            <template #cell-stato="{ row }">{{ stati[row.stato] ?? row.stato }}</template>
+            <template #cell-numero="{ row }"><UiBadge code>{{ row.numero }}</UiBadge></template>
+            <template #cell-data="{ row }"><span class="ui-num ui-muted">{{ row.data }}</span></template>
+            <template #cell-cliente="{ row }"><span class="is-strong">{{ row.cliente ?? '—' }}</span></template>
+            <template #cell-importo="{ row }"><span class="ui-num">{{ euro(row.importo) }}</span></template>
+            <template #cell-stato="{ row }">
+                <UiBadge :variant="STATUS_VARIANT[row.stato] ?? null" dot>{{ stati[row.stato] ?? row.stato }}</UiBadge>
+            </template>
         </ResourceList>
-    </AppLayout>
+    </div>
 </template>

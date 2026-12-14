@@ -1,8 +1,7 @@
 <script setup>
 import Icon from '@/Components/Icon.vue';
 
-// Input di ricerca controllato con icona e tasto clear. Nessun debounce qui:
-// chi lo usa decide (es. useTableFilters fa watch debounced sul v-model).
+// Campo di ricerca Plancia incassato senza bordo (--ui-inset-field).
 defineProps({
     modelValue: { type: String, default: '' },
     placeholder: { type: String, default: 'Cerca…' },
@@ -12,23 +11,26 @@ defineEmits(['update:modelValue', 'clear']);
 </script>
 
 <template>
-    <div class="search-box">
-        <Icon name="search" :size="16" />
-        <input
-            :value="modelValue"
-            type="text"
-            :placeholder="placeholder"
-            :aria-label="placeholder"
-            @input="$emit('update:modelValue', $event.target.value)"
-        />
-        <button
-            v-if="modelValue"
-            type="button"
-            class="search-box__clear"
-            aria-label="Cancella ricerca"
-            @click="$emit('clear')"
-        >
-            <Icon name="x" :size="14" />
-        </button>
-    </div>
+    <UiInput
+        :model-value="modelValue"
+        size="sm"
+        type="search"
+        :placeholder="placeholder"
+        :aria-label="placeholder"
+        @update:model-value="$emit('update:modelValue', $event)"
+    >
+        <template #prefix>
+            <Icon name="search" :size="15" />
+        </template>
+        <template v-if="modelValue" #suffix>
+            <button
+                type="button"
+                class="pl-search-clear"
+                aria-label="Cancella ricerca"
+                @click="$emit('clear')"
+            >
+                <Icon name="x" :size="14" />
+            </button>
+        </template>
+    </UiInput>
 </template>

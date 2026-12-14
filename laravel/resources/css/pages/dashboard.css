@@ -9,6 +9,13 @@
     color: var(--ui-fg-2);
 }
 
+.app-sb-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
 .app-sb-cta {
     padding: 0 4px;
 }
@@ -19,6 +26,26 @@
     gap: 10px;
     padding-top: 12px;
     border-top: 1px solid var(--ui-line);
+}
+
+@media (min-width: 1024px) {
+    .app-plancia.is-collapsed .app-sb-head {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .app-plancia.is-collapsed .ui-brand {
+        padding: 0;
+        gap: 0;
+    }
+    .app-plancia.is-collapsed .app-sb-cta {
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+    .app-plancia.is-collapsed .app-sb-user {
+        flex-direction: column;
+        gap: 10px;
+    }
 }
 
 .app-sb-user-meta {
@@ -545,4 +572,189 @@
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
+}
+
+/* ---------- Testata pagina e Tabelle CRUD Plancia (ResourceList) ---------- */
+.pl-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 22px;
+}
+
+.pl-page-head-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pl-page-head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pl-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.pl-search {
+    margin-left: auto;
+    min-width: 240px;
+    flex: 0 1 320px;
+}
+
+@media (max-width: 767px) {
+    .pl-search {
+        margin-left: 0;
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+}
+
+.pl-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    color: var(--ui-fg-subtle);
+    cursor: pointer;
+}
+
+.pl-search-clear:hover {
+    color: var(--ui-fg);
+}
+
+.pl-filter-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+}
+
+.pl-filter-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.pl-filter-tabs > button {
+    font-size: 13px;
+    padding: 0 12px;
+    gap: 6px;
+}
+
+.pl-tbl th:first-child,
+.pl-tbl td:first-child {
+    padding-left: 6px;
+}
+
+.pl-tbl th:last-child,
+.pl-tbl td:last-child {
+    padding-right: 6px;
+}
+
+.pl-tbl tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pl-tbl .is-num .ui-sort {
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.pl-row-click {
+    cursor: pointer;
+}
+
+.pl-empty-row {
+    cursor: default;
+}
+
+.pl-col-actions {
+    width: 92px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pl-row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.pl-action-danger:hover {
+    color: var(--ui-danger);
+}
+
+.pl-cell-gap {
+    margin-left: 6px;
+}
+
+.pl-ore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 148px;
+}
+
+.pl-ore-txt {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.pl-ore-prog {
+    flex: 1;
+    min-width: 64px;
+    max-width: 110px;
+}
+
+.pl-list-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+}
+
+@media (max-width: 900px) {
+    .pl-tbl thead { display: none; }
+    .pl-tbl, .pl-tbl tbody, .pl-tbl tr, .pl-tbl td { display: block; }
+    .pl-tbl tbody tr:not(.pl-empty-row) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 12px;
+        padding: 14px 6px;
+        border-bottom: 1px solid var(--ui-line);
+    }
+    .pl-tbl tbody tr:last-child { border-bottom: 0; }
+    .pl-tbl td { border: 0; padding: 0 !important; text-align: left !important; }
+    .pl-tbl td:first-child { grid-column: 1 / -1; }
+    .pl-tbl td.pl-col-actions {
+        grid-column: 1 / -1;
+        width: auto;
+        padding-top: 4px !important;
+    }
+    .pl-tbl td[data-l]:not([data-l=""])::before {
+        content: attr(data-l);
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--ui-text-2xs);
+        font-weight: 600;
+        letter-spacing: var(--ui-track-label);
+        text-transform: uppercase;
+        color: var(--ui-fg-subtle);
+    }
 }

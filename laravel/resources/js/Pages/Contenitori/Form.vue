@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
@@ -14,7 +13,6 @@ const props = defineProps({
     stati: { type: Object, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const editing = computed(() => Boolean(props.contenitore));
 const c = props.contenitore;
 
@@ -55,11 +53,9 @@ function save() {
 </script>
 
 <template>
-    <Head :title="editing ? 'Modifica contenitore' : 'Nuovo contenitore'" />
-    <AppLayout current="contenitori" :user="userName">
-        <template #page-header>
-            <ResourceForm section="Contenitori" route-name="contenitori" :editing="editing" :saving="form.processing" @save="save" />
-        </template>
+    <div class="page-view">
+        <Head :title="editing ? 'Modifica contenitore' : 'Nuovo contenitore'" />
+        <ResourceForm section="Contenitori" route-name="contenitori" :editing="editing" :saving="form.processing" @save="save" />
 
         <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
             <SectionCard title="Contenitore" subtitle="Pacchetto ore, progetto, abbonamento o intervento a cui si registrano le ore.">
@@ -117,5 +113,5 @@ function save() {
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
-    </AppLayout>
+    </div>
 </template>

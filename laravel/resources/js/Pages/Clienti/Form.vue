@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
@@ -10,7 +9,6 @@ const props = defineProps({
     cliente: { type: Object, default: null },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const editing = computed(() => Boolean(props.cliente));
 
 const form = useForm({
@@ -29,11 +27,9 @@ function save() {
 </script>
 
 <template>
-    <Head :title="editing ? 'Modifica cliente' : 'Nuovo cliente'" />
-    <AppLayout current="clienti" :user="userName">
-        <template #page-header>
-            <ResourceForm section="Clienti" route-name="clienti" :editing="editing" :saving="form.processing" @save="save" />
-        </template>
+    <div class="page-view">
+        <Head :title="editing ? 'Modifica cliente' : 'Nuovo cliente'" />
+        <ResourceForm section="Clienti" route-name="clienti" :editing="editing" :saving="form.processing" @save="save" />
 
         <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
             <SectionCard title="Cliente" subtitle="Anagrafica di base. Il codice è la sigla usata nei codici contenitore.">
@@ -60,5 +56,5 @@ function save() {
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
-    </AppLayout>
+    </div>
 </template>

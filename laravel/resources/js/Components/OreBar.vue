@@ -1,6 +1,5 @@
 <script setup>
-// Ore usate su ore vendute; oltre l'80% la barra diventa rossa (avviso per
-// fatturare o rinnovare il pacchetto, vedi wiki progetti-ore).
+// Ore usate su ore vendute in stile Plancia (UiProgress + ui-num).
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -9,14 +8,22 @@ const props = defineProps({
 });
 
 const pct = computed(() => (props.vendute ? Math.min(100, Math.round((props.usate / props.vendute) * 100)) : null));
+const variant = computed(() => (pct.value === null ? null : pct.value >= 75 ? 'danger' : pct.value > 50 ? 'warning' : 'success'));
 const fmt = (n) => Number(n ?? 0).toLocaleString('it-IT', { maximumFractionDigits: 2 });
 </script>
 
 <template>
-    <div style="display: flex; align-items: center; gap: 10px">
-        <span style="white-space: nowrap">{{ fmt(usate) }}<template v-if="vendute"> / {{ fmt(vendute) }}</template> h</span>
-        <div v-if="pct !== null" class="ore-bar" :class="{ 'is-warn': pct >= 80 }" :title="`${pct}%`">
-            <span :style="{ width: pct + '%' }"></span>
-        </div>
+    <div class="pl-ore">
+        <span class="ui-num pl-ore-txt">
+            {{ fmt(usate) }}<span v-if="vendute" class="ui-small ui-muted"> / {{ fmt(vendute) }}</span> h
+        </span>
+        <UiProgress
+            v-if="pct !== null"
+            class="pl-ore-prog"
+            size="sm"
+            :value="pct"
+            :variant="variant"
+            :aria-label="`Ore usate: ${pct}%`"
+        />
     </div>
 </template>

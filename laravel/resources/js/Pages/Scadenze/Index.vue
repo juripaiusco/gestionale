@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head } from '@inertiajs/vue3';
 import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 import FilterTabs from '@/Components/UI/FilterTabs.vue';
@@ -12,16 +11,15 @@ const props = defineProps({
     stati: { type: Object, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const euro = (n) => Number(n ?? 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
 
 const COLUMNS = [
     { key: 'nome', label: 'Scadenza', sortable: true },
     { key: 'cliente', label: 'Cliente' },
     { key: 'rinnovo', label: 'Rinnovo' },
-    { key: 'scadenza', label: 'Data', sortable: true },
-    { key: 'importo', label: 'Importo' },
-    { key: 'utile', label: 'Utile/anno' },
+    { key: 'scadenza', label: 'Data', sortable: true, align: 'right' },
+    { key: 'importo', label: 'Importo', align: 'right' },
+    { key: 'utile', label: 'Utile/anno', align: 'right' },
 ];
 
 const TABS = computed(() => [
@@ -31,24 +29,39 @@ const TABS = computed(() => [
 </script>
 
 <template>
-    <Head title="Scadenze" />
-    <AppLayout current="scadenze" :user="userName">
-        <template #page-header>
-            <PageHeader :crumbs="[{ label: 'Scadenze', current: true }]" />
-        </template>
-        <ResourceList route-name="scadenze" :rows="scadenze" :filters="filters" :columns="COLUMNS"
-            create-label="Nuova scadenza" search-placeholder="Cerca scadenza, cliente o riferimento…" icon="calendar"
-            :noun="['scadenza', 'scadenze']" :row-label="(r) => r.nome">
+    <div class="page-view">
+        <Head title="Scadenze" />
+        <PageHeader :crumbs="[{ label: 'Scadenze', current: true }]" />
+        <ResourceList
+            route-name="scadenze"
+            :rows="scadenze"
+            :filters="filters"
+            :columns="COLUMNS"
+            create-label="Nuova scadenza"
+            search-placeholder="Cerca scadenza, cliente o riferimento…"
+            icon="calendar"
+            :noun="['scadenza', 'scadenze']"
+            :row-label="(r) => r.nome"
+        >
             <template #toolbar="{ reload }">
                 <FilterTabs :model-value="filters.stato ?? ''" :tabs="TABS" @update:model-value="(v) => reload({ stato: v || null, page: undefined })" />
             </template>
-            <template #cell-nome="{ row }"><b>{{ row.nome }}</b><span v-if="!row.attivo" class="muted"> (disattiva)</span></template>
-            <template #cell-rinnovo="{ row }">{{ row.rinnovo }}<span v-if="row.autorinnovo" class="muted"> · auto</span></template>
-            <template #cell-scadenza="{ row }">
-                {{ row.scadenza }}<span v-if="row.attivo && row.giorni < 0" class="muted"> · scaduta</span><span v-else-if="row.attivo && row.giorni <= 30" class="muted"> · tra {{ row.giorni }} gg</span>
+            <template #cell-nome="{ row }">
+                <span class="is-strong">{{ row.nome }}</span>
+                <UiBadge v-if="!row.attivo" class="pl-cell-gap">Disattiva</UiBadge>
             </template>
-            <template #cell-importo="{ row }">{{ euro(row.importo) }}<span v-if="row.rinnovo === 'Mensile'" class="muted"> /mese</span></template>
-            <template #cell-utile="{ row }">{{ euro(row.utile) }}</template>
+            <template #cell-rinnovo="{ row }">
+                {{ row.rinnovo }}<span v-if="row.autorinnovo" class="ui-small ui-muted"> · auto</span>
+            </template>
+            <template #cell-scadenza="{ row }">
+                <span class="ui-num">{{ row.scadenza }}</span>
+                <UiBadge v-if="row.attivo && row.giorni < 0" variant="danger" dot square class="pl-cell-gap">scaduta</UiBadge>
+                <UiBadge v-else-if="row.attivo && row.giorni <= 30" variant="warning" dot class="pl-cell-gap">tra {{ row.giorni }} gg</UiBadge>
+            </template>
+            <template #cell-importo="{ row }">
+                <span class="ui-num">{{ euro(row.importo) }}</span><span v-if="row.rinnovo === 'Mensile'" class="ui-small ui-muted"> /mese</span>
+            </template>
+            <template #cell-utile="{ row }"><span class="is-strong ui-num">{{ euro(row.utile) }}</span></template>
         </ResourceList>
-    </AppLayout>
+    </div>
 </template>

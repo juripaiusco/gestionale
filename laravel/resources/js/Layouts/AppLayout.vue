@@ -4,21 +4,35 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { useToast } from '@plancia/vue';
 import Icon from '@/Components/Icon.vue';
 import { usePullToRefresh } from '@/Composables/usePullToRefresh';
+import { useSidebarCollapse } from '@/Composables/useSidebarCollapse';
 import { NAV_LINKS } from '@/lib/nav';
 
-defineProps({
-    current: { type: String, required: true },
-    user: { type: String, required: true },
+const props = defineProps({
+    current: { type: String, default: null },
+    user: { type: String, default: null },
 });
 
+const page = usePage();
 const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
 const sidebarOpen = ref(false);
-const appVersion = computed(() => usePage().props.app?.version);
+const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useSidebarCollapse();
+const appVersion = computed(() => page.props.app?.version);
+const userName = computed(() => props.user || page.props.auth?.user?.name || '');
+
+const currentNav = computed(() => {
+    if (props.current) {
+        return props.current;
+    }
+    const comp = String(page.component || '').toLowerCase();
+    const prefix = comp.split('/')[0];
+    return NAV_LINKS.some((l) => l.id === prefix) ? prefix : 'dashboard';
+});
+
 const { pull, refreshing, threshold: ptrThreshold } = usePullToRefresh();
 const toast = useToast();
 
 watch(
-    () => usePage().props.flash?.toast,
+    () => page.props.flash?.toast,
     (msg) => {
         if (msg) {
             toast.show(msg, { variant: 'success', timeout: 3600 });
@@ -34,16 +48,44 @@ function logout() {
 </script>
 
 <template>
-    <div class="ui-root ui-app app-plancia" data-ui-density="compact">
+    <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-density="compact">
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
-                <UiBrand :as="Link" :href="route('dashboard')" :name="appName" :mark="appName.charAt(0)" small />
+                <div class="app-sb-head">
+                    <UiBrand :as="Link" :href="route('dashboard')" :mark="appName.charAt(0)" small :title="sidebarCollapsed ? appName : undefined">
+                        <span class="ui-sidebar-label">{{ appName }}</span>
+                    </UiBrand>
+                    <UiButton
+                        class="ui-sidebar-toggle"
+                        variant="ghost"
+                        icon
+                        size="sm"
+                        :aria-label="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
+                        :title="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
+                        :aria-expanded="!sidebarCollapsed"
+                        @click="toggleSidebar"
+                    >
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 3.5 5.5 8 10 12.5" />
+                        </svg>
+                    </UiButton>
+                </div>
             </template>
 
             <div class="app-sb-cta">
-                <UiButton :as="Link" :href="route('ore.create')" variant="primary" size="sm" block @click="sidebarOpen = false">
+                <UiButton
+                    :as="Link"
+                    :href="route('ore.create')"
+                    variant="primary"
+                    size="sm"
+                    :icon="sidebarCollapsed"
+                    :block="!sidebarCollapsed"
+                    :title="sidebarCollapsed ? 'Registra ore' : undefined"
+                    :aria-label="sidebarCollapsed ? 'Registra ore' : undefined"
+                    @click="sidebarOpen = false"
+                >
                     <Icon name="plus" :size="15" />
-                    Registra ore
+                    <span class="ui-sidebar-label">Registra ore</span>
                 </UiButton>
             </div>
 
@@ -53,22 +95,34 @@ function logout() {
                     :key="l.id"
                     :as="Link"
                     :href="route(l.route)"
-                    :active="current === l.id"
+                    :active="currentNav === l.id"
+                    :title="sidebarCollapsed ? l.label : undefined"
+                    :aria-label="l.label"
                     @click="sidebarOpen = false"
                 >
                     <template #icon><Icon :name="l.icon" :size="18" /></template>
-                    {{ l.label }}
+                    <span class="ui-sidebar-label">{{ l.label }}</span>
                 </UiNavLink>
             </UiNavGroup>
 
             <template #foot>
                 <div class="app-sb-user">
-                    <UiAvatar :name="user" size="sm" />
-                    <div class="app-sb-user-meta">
-                        <div class="app-sb-user-name">{{ user }}</div>
+                    <UiAvatar :name="userName" size="sm" />
+                    <div class="app-sb-user-meta ui-sidebar-label">
+                        <div class="app-sb-user-name">{{ userName }}</div>
                         <div class="app-sb-user-role">Amministratore</div>
                     </div>
-                    <UiButton variant="ghost" size="sm" aria-label="Esci" title="Esci" @click="logout">Esci</UiButton>
+                    <UiButton
+                        variant="ghost"
+                        :icon="sidebarCollapsed"
+                        size="sm"
+                        aria-label="Esci"
+                        title="Esci"
+                        @click="logout"
+                    >
+                        <Icon v-if="sidebarCollapsed" name="logout" :size="16" />
+                        <span v-else>Esci</span>
+                    </UiButton>
                 </div>
             </template>
         </UiSidebar>
@@ -94,11 +148,7 @@ function logout() {
                 </div>
             </header>
 
-            <div v-if="$slots['page-header']" class="app-page-header">
-                <slot name="page-header" />
-            </div>
-
-            <main class="app-content">
+            <main class="app-content" data-ui-page-scope>
                 <slot />
             </main>
 

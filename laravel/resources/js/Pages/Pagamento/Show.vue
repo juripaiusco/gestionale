@@ -21,85 +21,95 @@ function scegli() {
 </script>
 
 <template>
-    <div class="pay-page">
+    <div class="ui-root pay-page">
         <Head :title="`Rinnovo ${pagamento.nome}`">
             <meta name="robots" content="noindex, nofollow" />
             <meta name="referrer" content="no-referrer" />
         </Head>
 
-        <div class="card pay-card">
-            <div class="card-pad">
-                <p class="muted">{{ appName }}</p>
-                <h1>Rinnovo {{ pagamento.nome }}</h1>
-                <p class="muted">{{ pagamento.cliente }} · scadenza {{ pagamento.scadenza }}</p>
+        <main class="ui-card ui-card-outline pay-card">
+            <header class="ui-stack">
+                <span class="ui-label">{{ appName }}</span>
+                <h1 class="ui-h3">Rinnovo {{ pagamento.nome }}</h1>
+                <p class="ui-small ui-muted">{{ pagamento.cliente }} · scadenza {{ pagamento.scadenza }}</p>
+            </header>
+
+            <div class="ui-table-wrap">
+                <table class="ui-table ui-table-sm">
+                    <tbody>
+                        <tr v-for="(riga, i) in pagamento.righe" :key="i">
+                            <td>
+                                <div class="is-strong">{{ riga.servizio }}</div>
+                                <div v-if="riga.riferimento" class="ui-small ui-muted">{{ riga.riferimento }}</div>
+                            </td>
+                            <td class="is-num">{{ euro(riga.prezzo) }}</td>
+                        </tr>
+                        <tr>
+                            <td class="ui-muted">Imponibile</td>
+                            <td class="is-num ui-muted">{{ euro(pagamento.importo) }}</td>
+                        </tr>
+                        <tr>
+                            <td class="is-strong">Totale IVA {{ iva }}% inclusa</td>
+                            <td class="is-num is-strong">{{ euro(pagamento.totale) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
-            <table class="table">
-                <tbody>
-                    <tr v-for="(riga, i) in pagamento.righe" :key="i">
-                        <td><b>{{ riga.servizio }}</b><div v-if="riga.riferimento" class="muted">{{ riga.riferimento }}</div></td>
-                        <td style="text-align: right">{{ euro(riga.prezzo) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="muted">Imponibile</td>
-                        <td style="text-align: right">{{ euro(pagamento.importo) }}</td>
-                    </tr>
-                    <tr>
-                        <td><b>Totale IVA {{ iva }}% inclusa</b></td>
-                        <td style="text-align: right"><b>{{ euro(pagamento.totale) }}</b></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="card-pad">
+            <div class="pay-foot">
                 <template v-if="pagamento.metodo">
-                    <p>Hai scelto: <b>{{ pagamento.metodo }}</b>. Ti abbiamo mandato le istruzioni anche per email.</p>
-                    <ul v-if="bonifico" class="pay-bonifico">
-                        <li>Intestatario: <b>{{ bonifico.intestatario ?? '—' }}</b></li>
-                        <li>IBAN: <b>{{ bonifico.iban ?? '—' }}</b></li>
-                        <li>Causale: <b>{{ bonifico.causale }}</b></li>
+                    <p class="ui-small">Hai scelto: <b>{{ pagamento.metodo }}</b>. Ti abbiamo mandato le istruzioni anche per email.</p>
+                    <ul v-if="bonifico" class="ui-list ui-list-inset pay-bonifico">
+                        <li class="ui-list-item"><span>Intestatario</span><span class="ui-list-meta is-strong">{{ bonifico.intestatario ?? '—' }}</span></li>
+                        <li class="ui-list-item"><span>IBAN</span><span class="ui-list-meta ui-mono">{{ bonifico.iban ?? '—' }}</span></li>
+                        <li class="ui-list-item"><span>Causale</span><span class="ui-list-meta">{{ bonifico.causale }}</span></li>
                     </ul>
                 </template>
-                <form v-else @submit.prevent="scegli">
+                <form v-else class="ui-stack" @submit.prevent="scegli">
                     <fieldset class="pay-metodi">
-                        <legend><b>Come vuoi pagare?</b></legend>
-                        <label v-for="(label, id) in metodi" :key="id" class="pay-metodo">
-                            <input v-model="form.metodo" type="radio" name="metodo" :value="id" /> {{ label }}
+                        <legend class="ui-label">Come vuoi pagare?</legend>
+                        <label v-for="(label, id) in metodi" :key="id" class="ui-check pay-metodo">
+                            <input v-model="form.metodo" type="radio" name="metodo" :value="id" />
+                            <span class="ui-check-box" aria-hidden="true" />
+                            <span>{{ label }}</span>
                         </label>
                     </fieldset>
-                    <p v-if="form.errors.metodo" class="acc-row-error" role="alert">{{ form.errors.metodo }}</p>
-                    <button type="submit" class="btn btn-dark" :disabled="form.processing || !form.metodo">Conferma</button>
+                    <UiAlert v-if="form.errors.metodo" variant="danger" role="alert">{{ form.errors.metodo }}</UiAlert>
+                    <UiButton type="submit" variant="primary" :loading="form.processing" :disabled="!form.metodo">Conferma</UiButton>
                 </form>
             </div>
-        </div>
+        </main>
     </div>
 </template>
 
 <style scoped>
 .pay-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
-    padding: 1.5rem;
-    background: var(--bg-surface);
+    padding: 24px 16px;
+    background: var(--ui-bg);
 }
 .pay-card {
-    width: 100%;
-    max-width: 32rem;
+    width: min(520px, 100%);
+    gap: 24px;
 }
 .pay-metodi {
     border: 0;
     padding: 0;
-    margin: 0 0 1rem;
-}
-.pay-metodo {
+    margin: 0;
     display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    margin-top: 0.5rem;
+    flex-direction: column;
+    gap: 10px;
+}
+.pay-metodi legend {
+    margin-bottom: 8px;
 }
 .pay-bonifico {
-    margin: 0.75rem 0 0;
-    padding-left: 1.1rem;
+    margin-top: 12px;
+}
+.pay-bonifico .ui-list-item {
+    min-height: 42px;
+    padding: 8px 2px;
 }
 </style>

@@ -1,7 +1,6 @@
 <script setup>
 import { computed, watch } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
@@ -14,7 +13,6 @@ const props = defineProps({
     iva: { type: Number, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const editing = computed(() => Boolean(props.fattura));
 const f = props.fattura;
 
@@ -56,11 +54,9 @@ function save() {
 </script>
 
 <template>
-    <Head :title="editing ? 'Modifica fattura' : 'Nuova fattura'" />
-    <AppLayout current="fatture" :user="userName">
-        <template #page-header>
-            <ResourceForm section="Fatture" route-name="fatture" :editing="editing" :saving="form.processing" @save="save" />
-        </template>
+    <div class="page-view">
+        <Head :title="editing ? 'Modifica fattura' : 'Nuova fattura'" />
+        <ResourceForm section="Fatture" route-name="fatture" :editing="editing" :saving="form.processing" @save="save" />
 
         <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
             <SectionCard title="Fattura" subtitle="Registro delle fatture emesse (oggi da FattureInCloud) e del loro incasso.">
@@ -106,5 +102,5 @@ function save() {
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
-    </AppLayout>
+    </div>
 </template>

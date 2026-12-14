@@ -1,7 +1,6 @@
 <script setup>
 import { computed, watch } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
@@ -13,7 +12,6 @@ const props = defineProps({
     stati: { type: Object, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const editing = computed(() => Boolean(props.preventivo));
 const p = props.preventivo;
 
@@ -46,11 +44,9 @@ function save() {
 </script>
 
 <template>
-    <Head :title="editing ? 'Modifica preventivo' : 'Nuovo preventivo'" />
-    <AppLayout current="preventivi" :user="userName">
-        <template #page-header>
-            <ResourceForm section="Preventivi" route-name="preventivi" :editing="editing" :saving="form.processing" @save="save" />
-        </template>
+    <div class="page-view">
+        <Head :title="editing ? 'Modifica preventivo' : 'Nuovo preventivo'" />
+        <ResourceForm section="Preventivi" route-name="preventivi" :editing="editing" :saving="form.processing" @save="save" />
 
         <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
             <SectionCard title="Preventivo" subtitle="Offerta a un cliente: quando è accettata si collega al contenitore.">
@@ -90,5 +86,5 @@ function save() {
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
-    </AppLayout>
+    </div>
 </template>

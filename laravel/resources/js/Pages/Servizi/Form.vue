@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import FieldRow from '@/Components/UI/FieldRow.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
@@ -12,7 +11,6 @@ const props = defineProps({
     tipi: { type: Object, required: true },
 });
 
-const userName = computed(() => usePage().props.auth?.user?.name ?? '');
 const editing = computed(() => Boolean(props.servizio));
 const s = props.servizio;
 
@@ -34,11 +32,9 @@ function save() {
 </script>
 
 <template>
-    <Head :title="editing ? 'Modifica servizio' : 'Nuovo servizio'" />
-    <AppLayout current="servizi" :user="userName">
-        <template #page-header>
-            <ResourceForm section="Servizi" route-name="servizi" :editing="editing" :saving="form.processing" @save="save" />
-        </template>
+    <div class="page-view">
+        <Head :title="editing ? 'Modifica servizio' : 'Nuovo servizio'" />
+        <ResourceForm section="Servizi" route-name="servizi" :editing="editing" :saving="form.processing" @save="save" />
 
         <form class="acc-content" style="max-width: 40rem" @submit.prevent="save">
             <SectionCard title="Servizio" subtitle="Catalogo dei servizi che rivendi: hosting, domini, manutenzioni, licenze.">
@@ -79,5 +75,5 @@ function save() {
             </SectionCard>
             <button type="submit" hidden></button>
         </form>
-    </AppLayout>
+    </div>
 </template>
