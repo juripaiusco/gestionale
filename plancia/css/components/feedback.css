@@ -122,6 +122,8 @@
   background: repeating-linear-gradient(-45deg, var(--_hz) 0 7px, transparent 7px 14px);
   opacity: .9; pointer-events: none;
 }
+.ui-hazard-xs { height: 4px; border-radius: 2px; box-shadow: none; background: color-mix(in srgb, var(--ui-fg) 6%, transparent); }
+.ui-hazard-xs::before { inset: 0; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--_hz) 0 4px, transparent 4px 8px); }
 .ui-hazard-sm { height: 7px; }
 .ui-hazard-sm::before { inset: 1.5px; }
 .ui-hazard-lg { height: 16px; }
