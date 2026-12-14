@@ -14,6 +14,7 @@
 .ui-backdrop.is-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* blocca lo scroll della pagina sottostante quando un dialog nativo è aperto */
+:root:has(.ui-root), :root.ui-root { scrollbar-gutter: stable; }
 :root:has(dialog.ui-modal[open]), :root:has(dialog.ui-offcanvas[open]) { overflow: hidden; }
 
 /* ---------- modal (usa <dialog> oppure un div) ---------- */
