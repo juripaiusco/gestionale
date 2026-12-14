@@ -130,6 +130,11 @@
 
 .dash-kpi-card .ui-kpi {
     gap: 6px;
+    align-items: center;
+    text-align: center;
+}
+
+.dash-next-card .ui-kpi {
     align-items: stretch;
     text-align: left;
 }
@@ -317,8 +322,8 @@
 
 .dash-sum-tile .ui-kpi {
     gap: 5px;
-    align-items: stretch;
-    text-align: left;
+    align-items: center;
+    text-align: center;
 }
 
 @media (max-width: 767px) {
