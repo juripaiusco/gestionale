@@ -17,30 +17,55 @@
 }
 
 .app-sb-cta {
-    padding: 0 4px;
+    padding: 0;
+}
+
+.app-sb-cta-btn {
+    padding-inline: 14px;
+    justify-content: flex-start;
+    overflow: hidden;
+    gap: 10px;
+    transition: gap .28s cubic-bezier(.22, .8, .22, 1), background-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
 }
 
 .app-sb-user {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding-top: 12px;
+    padding: 12px 0 0 7px;
     border-top: 1px solid var(--ui-line);
+    overflow: hidden;
+}
+
+.app-sb-logout {
+    margin-left: auto;
+    padding-inline: 10px;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.app-sb-logout-ico {
+    display: none;
 }
 
 @media (min-width: 1024px) {
-    .app-plancia.is-collapsed .ui-brand {
-        padding: 0;
+    .app-plancia.is-collapsed .app-sb-cta-btn {
         gap: 0;
     }
-    .app-plancia.is-collapsed .app-sb-cta {
-        padding: 0;
-        display: flex;
-        justify-content: center;
-    }
     .app-plancia.is-collapsed .app-sb-user {
-        flex-direction: column;
-        gap: 10px;
+        padding-left: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 0;
+    }
+    .app-plancia.is-collapsed .app-sb-logout {
+        margin-left: 0;
+        padding: 0;
+        width: 36px;
+        gap: 0;
+    }
+    .app-plancia.is-collapsed .app-sb-logout-ico {
+        display: inline-block;
     }
 }
 
@@ -67,6 +92,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
+    padding-top: 26px;
 }
 
 .app-mobile-bar {
@@ -577,7 +603,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px 18px;
-    margin-bottom: 22px;
+    min-height: 36px;
+    margin-bottom: 24px;
 }
 
 .pl-page-head-main {

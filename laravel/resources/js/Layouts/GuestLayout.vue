@@ -105,5 +105,6 @@ onBeforeUnmount(() => {
         </main>
 
         <footer class="auth-credit">Paiusco Studio</footer>
+        <UiPageLoader />
     </div>
 </template>

@@ -77,8 +77,8 @@ function logout() {
                         :href="route('ore.create')"
                         variant="primary"
                         size="sm"
-                        :icon="sidebarCollapsed"
-                        :block="!sidebarCollapsed"
+                        block
+                        class="app-sb-cta-btn"
                         :title="sidebarCollapsed ? 'Registra ore' : undefined"
                         :aria-label="sidebarCollapsed ? 'Registra ore' : undefined"
                         @click="sidebarOpen = false"
@@ -113,15 +113,15 @@ function logout() {
                         <div class="app-sb-user-role">Amministratore</div>
                     </div>
                     <UiButton
+                        class="app-sb-logout"
                         variant="ghost"
-                        :icon="sidebarCollapsed"
                         size="sm"
                         aria-label="Esci"
                         title="Esci"
                         @click="logout"
                     >
-                        <Icon v-if="sidebarCollapsed" name="logout" :size="16" />
-                        <span v-else>Esci</span>
+                        <Icon name="logout" :size="16" class="app-sb-logout-ico" />
+                        <span class="ui-sidebar-label">Esci</span>
                     </UiButton>
                 </div>
             </template>
@@ -174,6 +174,7 @@ function logout() {
             </span>
         </div>
 
+        <UiPageLoader />
         <UiToasts />
     </div>
 </template>

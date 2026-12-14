@@ -34,7 +34,5 @@ createInertiaApp({
             .use(Plancia)
             .mount(el);
     },
-    progress: {
-        color: '#e8541e', // --ui-signal (Plancia)
-    },
+    progress: false,
 });
