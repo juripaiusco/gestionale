@@ -29,10 +29,6 @@
 }
 
 @media (min-width: 1024px) {
-    .app-plancia.is-collapsed .app-sb-head {
-        flex-direction: column;
-        gap: 10px;
-    }
     .app-plancia.is-collapsed .ui-brand {
         padding: 0;
         gap: 0;
@@ -727,6 +723,10 @@
     gap: 12px;
     padding-top: 14px;
     border-top: 1px solid var(--ui-line);
+}
+
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.dash-foot, .pl-list-foot)[data-ui-host] {
+    border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
 }
 
 @media (max-width: 900px) {

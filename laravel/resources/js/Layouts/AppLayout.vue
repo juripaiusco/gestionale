@@ -51,59 +51,59 @@ function logout() {
     <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-density="compact">
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
-                <div class="app-sb-head">
-                    <UiBrand :as="Link" :href="route('dashboard')" :mark="appName.charAt(0)" small :title="sidebarCollapsed ? appName : undefined">
-                        <span class="ui-sidebar-label">{{ appName }}</span>
-                    </UiBrand>
-                    <UiButton
-                        class="ui-sidebar-toggle"
-                        variant="ghost"
-                        icon
-                        size="sm"
-                        :aria-label="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
-                        :title="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
-                        :aria-expanded="!sidebarCollapsed"
-                        @click="toggleSidebar"
-                    >
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M10 3.5 5.5 8 10 12.5" />
-                        </svg>
-                    </UiButton>
-                </div>
+                <UiBrand :as="Link" :href="route('dashboard')" :mark="appName.charAt(0)" small :title="sidebarCollapsed ? appName : undefined">
+                    <span class="ui-sidebar-label">{{ appName }}</span>
+                </UiBrand>
+                <UiButton
+                    class="ui-sidebar-toggle"
+                    variant="ghost"
+                    icon
+                    size="sm"
+                    :aria-label="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
+                    :title="sidebarCollapsed ? 'Espandi menu' : 'Comprimi menu'"
+                    :aria-expanded="!sidebarCollapsed"
+                    @click="toggleSidebar"
+                >
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 3.5 5.5 8 10 12.5" />
+                    </svg>
+                </UiButton>
             </template>
 
-            <div class="app-sb-cta">
-                <UiButton
-                    :as="Link"
-                    :href="route('ore.create')"
-                    variant="primary"
-                    size="sm"
-                    :icon="sidebarCollapsed"
-                    :block="!sidebarCollapsed"
-                    :title="sidebarCollapsed ? 'Registra ore' : undefined"
-                    :aria-label="sidebarCollapsed ? 'Registra ore' : undefined"
-                    @click="sidebarOpen = false"
-                >
-                    <Icon name="plus" :size="15" />
-                    <span class="ui-sidebar-label">Registra ore</span>
-                </UiButton>
-            </div>
+            <div class="ui-sidebar-body">
+                <div class="app-sb-cta">
+                    <UiButton
+                        :as="Link"
+                        :href="route('ore.create')"
+                        variant="primary"
+                        size="sm"
+                        :icon="sidebarCollapsed"
+                        :block="!sidebarCollapsed"
+                        :title="sidebarCollapsed ? 'Registra ore' : undefined"
+                        :aria-label="sidebarCollapsed ? 'Registra ore' : undefined"
+                        @click="sidebarOpen = false"
+                    >
+                        <Icon name="plus" :size="15" />
+                        <span class="ui-sidebar-label">Registra ore</span>
+                    </UiButton>
+                </div>
 
-            <UiNavGroup label="Moduli">
-                <UiNavLink
-                    v-for="l in NAV_LINKS"
-                    :key="l.id"
-                    :as="Link"
-                    :href="route(l.route)"
-                    :active="currentNav === l.id"
-                    :title="sidebarCollapsed ? l.label : undefined"
-                    :aria-label="l.label"
-                    @click="sidebarOpen = false"
-                >
-                    <template #icon><Icon :name="l.icon" :size="18" /></template>
-                    <span class="ui-sidebar-label">{{ l.label }}</span>
-                </UiNavLink>
-            </UiNavGroup>
+                <UiNavGroup label="Moduli">
+                    <UiNavLink
+                        v-for="l in NAV_LINKS"
+                        :key="l.id"
+                        :as="Link"
+                        :href="route(l.route)"
+                        :active="currentNav === l.id"
+                        :title="sidebarCollapsed ? l.label : undefined"
+                        :aria-label="l.label"
+                        @click="sidebarOpen = false"
+                    >
+                        <template #icon><Icon :name="l.icon" :size="18" /></template>
+                        <span class="ui-sidebar-label">{{ l.label }}</span>
+                    </UiNavLink>
+                </UiNavGroup>
+            </div>
 
             <template #foot>
                 <div class="app-sb-user">
