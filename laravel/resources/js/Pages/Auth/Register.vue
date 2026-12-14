@@ -1,9 +1,11 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 const showPw = ref(false);
+const faultKey = ref(0);
+const formEl = ref(null);
 
 const form = useForm({
     name: '',
@@ -14,24 +16,39 @@ const form = useForm({
 
 function submit() {
     form.post(route('register.store'), {
+        onError: () => {
+            faultKey.value++;
+            nextTick(() => {
+                formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+            });
+        },
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 }
 </script>
 
 <template>
-    <GuestLayout title="Primo accesso" code="AUTH // 00" telemetry-status="Nodo IT-01 · Inizializzazione">
+    <GuestLayout
+        title="Primo accesso"
+        code="AUTH // 00"
+        telemetry-status="Nodo IT-01 · Inizializzazione"
+        :fault="form.hasErrors"
+        :fault-key="faultKey"
+        fault-code="AUTH // ERR"
+        fault-status="Registrazione respinta · Verifica dati"
+    >
         <Head title="Primo accesso" />
 
-        <form class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
             <UiField id="name" label="Nome" :error="form.errors.name">
                 <UiInput
                     v-model="form.name"
+                    v-focus-wake
                     type="text"
                     placeholder="Nome e cognome"
                     autocomplete="name"
-                    autofocus
                     required
+                    @update:model-value="form.clearErrors('name')"
                 />
             </UiField>
 
@@ -42,6 +59,7 @@ function submit() {
                     placeholder="nome@dominio.it"
                     autocomplete="username"
                     required
+                    @update:model-value="form.clearErrors('email')"
                 />
             </UiField>
 
@@ -52,6 +70,7 @@ function submit() {
                     placeholder="Almeno 8 caratteri"
                     autocomplete="new-password"
                     required
+                    @update:model-value="form.clearErrors('password')"
                 >
                     <template #suffix>
                         <button
@@ -82,6 +101,7 @@ function submit() {
                     placeholder="Ripeti la password"
                     autocomplete="new-password"
                     required
+                    @update:model-value="form.clearErrors('password_confirmation')"
                 />
             </UiField>
 

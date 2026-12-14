@@ -38,6 +38,17 @@ body:has(.auth-shell, .ui-splash) {
     gap: 12px;
     opacity: .66;
     filter: saturate(.62);
+    transition: opacity var(--ui-dur) var(--ui-ease), filter var(--ui-dur) var(--ui-ease);
+}
+
+.auth-card.is-fault .auth-gate-head {
+    opacity: 1;
+    filter: none;
+}
+
+.auth-card.is-fault .ui-telemetry-quiet {
+    opacity: .92;
+    filter: none;
 }
 
 .auth-gate-flag {

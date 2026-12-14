@@ -1,6 +1,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 const props = defineProps({
@@ -9,6 +9,8 @@ const props = defineProps({
 });
 
 const showPw = ref(false);
+const faultKey = ref(0);
+const formEl = ref(null);
 
 const form = useForm({
     token: props.token,
@@ -19,16 +21,30 @@ const form = useForm({
 
 function submit() {
     form.post(route('password.update'), {
+        onError: () => {
+            faultKey.value++;
+            nextTick(() => {
+                formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+            });
+        },
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 }
 </script>
 
 <template>
-    <GuestLayout title="Nuova password" code="AUTH // 03" telemetry-status="Nodo IT-01 · Token valido">
+    <GuestLayout
+        title="Nuova password"
+        code="AUTH // 03"
+        telemetry-status="Nodo IT-01 · Token valido"
+        :fault="form.hasErrors"
+        :fault-key="faultKey"
+        fault-code="AUTH // ERR"
+        fault-status="Aggiornamento negato · Verifica dati"
+    >
         <Head title="Nuova password" />
 
-        <form class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
             <p class="auth-note">Imposta una nuova password per <span class="ui-mono">{{ email }}</span>.</p>
 
             <UiAlert v-if="form.errors.email" variant="danger" role="alert">{{ form.errors.email }}</UiAlert>
@@ -36,11 +52,12 @@ function submit() {
             <UiField id="password" label="Nuova password" :error="form.errors.password">
                 <UiInput
                     v-model="form.password"
+                    v-focus-wake
                     :type="showPw ? 'text' : 'password'"
                     placeholder="Almeno 8 caratteri"
                     autocomplete="new-password"
-                    autofocus
                     required
+                    @update:model-value="form.clearErrors('password', 'email')"
                 >
                     <template #suffix>
                         <button
@@ -71,6 +88,7 @@ function submit() {
                     placeholder="Ripeti la password"
                     autocomplete="new-password"
                     required
+                    @update:model-value="form.clearErrors('password_confirmation')"
                 />
             </UiField>
 

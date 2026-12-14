@@ -1,25 +1,44 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { nextTick, ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 defineProps({
     status: { type: String, default: null },
 });
 
+const faultKey = ref(0);
+const formEl = ref(null);
+
 const form = useForm({
     email: '',
 });
 
 function submit() {
-    form.post(route('password.email'));
+    form.post(route('password.email'), {
+        onError: () => {
+            faultKey.value++;
+            nextTick(() => {
+                formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+            });
+        },
+    });
 }
 </script>
 
 <template>
-    <GuestLayout title="Recupero accesso" code="AUTH // 02" telemetry-status="Nodo IT-01 · Reset canale">
+    <GuestLayout
+        title="Recupero accesso"
+        code="AUTH // 02"
+        telemetry-status="Nodo IT-01 · Reset canale"
+        :fault="form.hasErrors"
+        :fault-key="faultKey"
+        fault-code="AUTH // ERR"
+        fault-status="Richiesta respinta · Verifica email"
+    >
         <Head title="Recupero accesso" />
 
-        <form class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
             <p class="auth-note">Inserisci la tua email per ricevere il link di ripristino.</p>
 
             <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
@@ -27,11 +46,12 @@ function submit() {
             <UiField id="email" label="Email" :error="form.errors.email">
                 <UiInput
                     v-model="form.email"
+                    v-focus-wake
                     type="email"
                     placeholder="nome@dominio.it"
                     autocomplete="username"
-                    autofocus
                     required
+                    @update:model-value="form.clearErrors('email')"
                 />
             </UiField>
 

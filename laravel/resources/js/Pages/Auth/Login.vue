@@ -1,6 +1,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { nextTick, ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 defineProps({
@@ -11,6 +11,8 @@ defineProps({
 });
 
 const showPw = ref(false);
+const faultKey = ref(0);
+const formEl = ref(null);
 
 const form = useForm({
     email: '',
@@ -18,28 +20,47 @@ const form = useForm({
     remember: true,
 });
 
+function focusFirstInvalid() {
+    nextTick(() => {
+        formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
+    });
+}
+
 function submit() {
     form.post(route('login'), {
+        onError: () => {
+            faultKey.value++;
+            focusFirstInvalid();
+        },
         onFinish: () => form.reset('password'),
     });
 }
 </script>
 
 <template>
-    <GuestLayout title="Area riservata" code="AUTH // 01" telemetry-status="Nodo IT-01 · Auth pronto">
+    <GuestLayout
+        title="Area riservata"
+        code="AUTH // 01"
+        telemetry-status="Nodo IT-01 · Auth pronto"
+        :fault="form.hasErrors"
+        :fault-key="faultKey"
+        fault-code="AUTH // ERR"
+        fault-status="Accesso negato · Verifica credenziali"
+    >
         <Head title="Area riservata" />
 
-        <form class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
             <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
 
             <UiField id="email" label="Email" :error="form.errors.email">
                 <UiInput
                     v-model="form.email"
+                    v-focus-wake
                     type="email"
                     placeholder="nome@dominio.it"
                     autocomplete="username webauthn"
-                    autofocus
                     required
+                    @update:model-value="form.clearErrors('email')"
                 />
             </UiField>
 
@@ -49,6 +70,7 @@ function submit() {
                     :type="showPw ? 'text' : 'password'"
                     autocomplete="current-password"
                     required
+                    @update:model-value="form.clearErrors('password')"
                 >
                     <template #suffix>
                         <button
