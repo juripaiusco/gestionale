@@ -39,13 +39,12 @@
 .ui-alert-info    { --a-c: var(--ui-info); }
 .ui-alert-success { --a-c: var(--ui-success); }
 .ui-alert-warning { --a-c: var(--ui-warning); }
-.ui-alert-danger  { --a-c: var(--ui-danger); overflow: hidden; }
-.ui-alert-danger::before { animation: ui-err-lamp .7s var(--ui-ease) 1; }
-.ui-alert-danger::after {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; pointer-events: none;
-  background: repeating-linear-gradient(-45deg, var(--ui-danger) 0 5px, transparent 5px 10px);
-  opacity: .72;
+.ui-alert-danger  {
+  --a-c: var(--ui-danger);
+  background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-danger) 32%, transparent), var(--ui-m-inset-sm);
 }
+.ui-alert-danger::before { animation: ui-err-lamp .7s var(--ui-ease) 1; }
 .ui-alert .ui-close { margin-left: auto; margin-top: -4px; }
 .ui-alert-solid { box-shadow: none; background: var(--a-bg, var(--ui-neutral-bg)); }
 .ui-alert-solid.ui-alert-info { --a-bg: var(--ui-info-bg); } .ui-alert-solid.ui-alert-success { --a-bg: var(--ui-success-bg); }
