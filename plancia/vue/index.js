@@ -63,7 +63,7 @@ import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, wake, watchWake } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, wake, watchWake } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -126,6 +126,7 @@ export {
     useToast,
     useField,
     vReveal,
+    releaseSplash,
     sleep,
     wake,
 };
@@ -139,16 +140,20 @@ export default {
         // si riparte dal piatto al primo frame dopo il render, così si vede tutto.
         // Se la pagina arriva già disegnata dal server (SSR), il risveglio è già partito
         // sul contenuto: ripartire lo farebbe ricadere piatto, quindi si lascia correre.
-        if (typeof document !== 'undefined' && !document.body?.querySelector('[class*="ui-"]')) {
-            holdInk(); // contatori e reveal montati adesso aspettano il dato di questo risveglio
-            requestAnimationFrame(wake);
-        } else if (typeof document !== 'undefined') {
-            // il risveglio in corso va comunque seguito: senza watchWake() :root non arriverebbe mai a .ui-woke
-            holdInk();
-            requestAnimationFrame(() => {
-                watchWake();
-                holdBelow();
-            });
+        if (typeof document !== 'undefined') {
+            if (document.documentElement.dataset.uiWake === 'manual') {
+                holdInk();
+            } else if (!document.body?.querySelector('[class*="ui-"]')) {
+                holdInk(); // contatori e reveal montati adesso aspettano il dato di questo risveglio
+                requestAnimationFrame(wake);
+            } else {
+                // il risveglio in corso va comunque seguito: senza watchWake() :root non arriverebbe mai a .ui-woke
+                holdInk();
+                requestAnimationFrame(() => {
+                    watchWake();
+                    holdBelow();
+                });
+            }
         }
         listenInertia();
         app.component('UiAccordion', UiAccordion);

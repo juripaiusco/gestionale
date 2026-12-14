@@ -1062,7 +1062,8 @@
   let sleptFor = null, firstPage = true; // il primo navigate è l'apertura: risveglio già partito
   document.addEventListener('inertia:start', (e) => {
     const v = e.detail?.visit || {};
-    if (v.prefetch || v.async || v.only?.length || v.except?.length) return;
+    const m = (v.method || 'get').toLowerCase();
+    if (m !== 'get' || v.prefetch || v.async || v.only?.length || v.except?.length) return;
     sleptFor = v; fallAsleep();
   });
   // anche avanti/indietro del browser, che non passa da inertia:start

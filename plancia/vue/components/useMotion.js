@@ -616,9 +616,46 @@ export function wake() {
 }
 
 /**
+ * Congeda lo splash iniziale (.ui-splash + .ui-drop-loader) appiattendolo a filo (.is-flat)
+ * prima di chiamare wake(). Attende minMs e document.fonts.ready; in prefers-reduced-motion
+ * rimuove lo splash e risveglia subito la pagina.
+ */
+export function releaseSplash(el, { minMs = 900 } = {}) {
+    if (typeof document === 'undefined') {
+        return;
+    }
+    const target = typeof el === 'string' ? document.querySelector(el) : el;
+    if (!target) {
+        if (document.documentElement.dataset.uiWake === 'manual') {
+            wake();
+        }
+        return;
+    }
+    if (target.dataset.uiSplashReleasing) {
+        return;
+    }
+    target.dataset.uiSplashReleasing = '1';
+    if (wakeStill()) {
+        target.remove();
+        wake();
+        return;
+    }
+    const wait = sleep(Math.max(0, minMs));
+    Promise.all([wait, document.fonts?.ready]).then(() => {
+        target.classList.add('is-flat');
+        setTimeout(() => {
+            wake();
+            setTimeout(() => target.remove(), 420);
+        }, 260);
+    });
+}
+
+/**
  * Navigazione Inertia (eventi inertia:start / navigate / finish su document): si addormenta
- * alla partenza, la nuova pagina si risveglia. Ricaricamenti parziali (only/except),
- * richieste asincrone e prefetch non toccano niente. Una sola volta anche con js/plancia.js.
+ * alla partenza delle navigazioni GET, la nuova pagina si risveglia. Submit di form
+ * (POST/PUT/PATCH/DELETE), ricaricamenti parziali (only/except), richieste asincrone e
+ * prefetch non addormentano la pagina corrente (mantengono visibili spinner e validazione).
+ * Una sola volta anche con js/plancia.js.
  */
 export function listenInertia() {
     if (typeof document === 'undefined' || globalThis.__uiPassaggi) {
@@ -633,7 +670,8 @@ export function listenInertia() {
     };
     document.addEventListener('inertia:start', (e) => {
         const visit = e.detail?.visit || {};
-        if (visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
+        const method = (visit.method || 'get').toLowerCase();
+        if (method !== 'get' || visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
             return;
         }
         sleptFor = visit;
