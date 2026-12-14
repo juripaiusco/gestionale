@@ -176,7 +176,7 @@ export const WAKE_MARGIN = wakeMargin();
 
 const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-close, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark';
 // contenitori del dato: i loro figli senza forma propria sfumano col dato
-const CONTAINERS = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
+const CONTAINERS = '[data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-accordion, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
 // forme: salgono e non sfumano
 const FORMS = `${WAKE_SCROLL}, .ui-tile, .ui-empty-mark`;
 let wakeRun = null;
@@ -447,8 +447,8 @@ function settleLater(el) {
     settleQueue.add(el);
 }
 
-// .ui-wake-in dura 650ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
-const WAKE_IN_MAX = 900;
+// .ui-wake-in dura 700ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
+const WAKE_IN_MAX = 1000;
 const wakeStill = () => reduced() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
 
 export function watchWake() {
@@ -629,8 +629,8 @@ export function holdBelow(container = document) {
     }
 }
 
-// Durata animazione :root.ui-asleep (ui-sleep-ink 100ms + ui-sleep 180ms con 80ms delay = 260ms) + breve margine di assestamento
-const SLEEP_MS = 280;
+// Durata animazione .ui-asleep (ui-sleep-ink 160ms + ui-sleep 260ms con 80ms delay = 340ms) + breve margine di assestamento
+const SLEEP_MS = 350;
 let sleepStartedAt = 0;
 let currentComponent = null;
 let currentPath = null;
@@ -668,6 +668,7 @@ export function fallAsleep(scope = null) {
         scopeWakeCleanup?.();
         activeSleepScope = scope;
         if (!scope.classList.contains('ui-asleep')) {
+            markHosts(scope);
             sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
             scope.classList.remove('ui-wake-in', 'ui-waking');
             scope.setAttribute('data-ui-asleep', '');
@@ -681,6 +682,7 @@ export function fallAsleep(scope = null) {
     }
     activeSleepScope = null;
     if (!root.classList.contains('ui-asleep')) {
+        markHosts();
         sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
         root.classList.remove('ui-waking');
         root.classList.remove('ui-woke');
