@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { useToast } from '@plancia/vue';
 import Icon from '@/Components/Icon.vue';
@@ -30,6 +30,52 @@ const currentNav = computed(() => {
 
 const { pull, refreshing, threshold: ptrThreshold } = usePullToRefresh();
 const toast = useToast();
+const loadingNav = ref(null);
+
+function navIdFromUrl(url) {
+    if (!url) {
+        return null;
+    }
+    try {
+        const path = new URL(String(url), window.location.origin).pathname;
+        if (path === '/' || path.startsWith('/dashboard')) {
+            return 'dashboard';
+        }
+        const seg = path.split('/').filter(Boolean)[0];
+        return NAV_LINKS.some((l) => l.id === seg) ? seg : null;
+    } catch {
+        return null;
+    }
+}
+
+function onInertiaStart(e) {
+    const visit = e.detail?.visit || {};
+    if (visit.prefetch || visit.async) {
+        return;
+    }
+    const targetId = navIdFromUrl(visit.url);
+    if (targetId && targetId !== currentNav.value) {
+        loadingNav.value = targetId;
+    }
+}
+
+function onInertiaFinish(e) {
+    const visit = e.detail?.visit || {};
+    if (visit.prefetch || visit.async) {
+        return;
+    }
+    loadingNav.value = null;
+}
+
+onMounted(() => {
+    document.addEventListener('inertia:start', onInertiaStart);
+    document.addEventListener('inertia:finish', onInertiaFinish);
+});
+
+onBeforeUnmount(() => {
+    document.removeEventListener('inertia:start', onInertiaStart);
+    document.removeEventListener('inertia:finish', onInertiaFinish);
+});
 
 watch(
     () => page.props.flash?.toast,
@@ -95,6 +141,7 @@ function logout() {
                         :as="Link"
                         :href="route(l.route)"
                         :active="currentNav === l.id"
+                        :loading="loadingNav === l.id"
                         :title="sidebarCollapsed ? l.label : undefined"
                         :aria-label="l.label"
                         @click="sidebarOpen = false"
