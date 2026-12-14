@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-ui-wake="manual">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +72,7 @@
     letter-spacing: .08em;
     color: color-mix(in srgb, var(--ui-fg-subtle) 36%, var(--ui-bg));
     text-align: center;
+    opacity: var(--ui-ink);
   }
 
   @media (max-width: 479px) {
@@ -83,6 +84,10 @@
 </style>
 </head>
 <body class="ui-root">
+<div class="ui-splash" id="login-splash" role="status" aria-label="Preparazione area riservata">
+  <span class="ui-drop-loader" aria-hidden="true"></span>
+</div>
+
 <main class="login ui-card ui-card-outline">
   <header class="login-gate">
     <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true"></div>
@@ -160,6 +165,24 @@ document.querySelectorAll("[data-pw]").forEach((b) => {
 document.querySelectorAll("form").forEach((f) => {
   f.addEventListener("submit", (e) => e.preventDefault());
 });
+
+(() => {
+  const splash = document.getElementById("login-splash");
+  if (!splash) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    splash.remove();
+    window.Plancia?.wake();
+    return;
+  }
+  const wait = new Promise((r) => setTimeout(r, 1500));
+  Promise.all([wait, document.fonts?.ready]).then(() => {
+    splash.classList.add("is-flat");
+    setTimeout(() => {
+      window.Plancia?.wake();
+      setTimeout(() => splash.remove(), 420);
+    }, 260);
+  });
+})();
 
 (() => {
   const el = document.getElementById("telem-clock");
