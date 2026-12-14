@@ -1,9 +1,7 @@
 <script setup>
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
-import Icon from '@/Components/Icon.vue';
-import FormField from '@/Components/UI/FormField.vue';
 
 const props = defineProps({
     email: { type: String, required: true },
@@ -27,57 +25,59 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Nuova password" />
+    <GuestLayout title="Nuova password" code="AUTH // 03" telemetry-status="Nodo IT-01 · Token valido">
+        <Head title="Nuova password" />
 
-    <GuestLayout>
-        <form class="auth-card" novalidate @submit.prevent="submit">
-            <div class="auth-card__head">
-                <h1 class="auth-card__title">Scegli una nuova password</h1>
-                <p class="auth-card__sub">Per {{ email }}</p>
+        <form class="ui-stack" novalidate @submit.prevent="submit">
+            <p class="auth-note">Imposta una nuova password per <span class="ui-mono">{{ email }}</span>.</p>
+
+            <UiAlert v-if="form.errors.email" variant="danger" role="alert">{{ form.errors.email }}</UiAlert>
+
+            <UiField id="password" label="Nuova password" :error="form.errors.password">
+                <UiInput
+                    v-model="form.password"
+                    :type="showPw ? 'text' : 'password'"
+                    placeholder="Almeno 8 caratteri"
+                    autocomplete="new-password"
+                    autofocus
+                    required
+                >
+                    <template #suffix>
+                        <button
+                            type="button"
+                            class="auth-pw-toggle"
+                            :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
+                            :aria-pressed="showPw"
+                            @click="showPw = !showPw"
+                        >
+                            <svg v-if="showPw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M2 2l12 12" />
+                                <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8" />
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5c1.2 0 2.3.4 3.2 1M14.5 8s-2.4 4.5-6.5 4.5c-1.2 0-2.3-.4-3.2-1" />
+                            </svg>
+                            <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" />
+                                <circle cx="8" cy="8" r="2" />
+                            </svg>
+                        </button>
+                    </template>
+                </UiInput>
+            </UiField>
+
+            <UiField id="password_confirmation" label="Conferma password" :error="form.errors.password_confirmation">
+                <UiInput
+                    v-model="form.password_confirmation"
+                    :type="showPw ? 'text' : 'password'"
+                    placeholder="Ripeti la password"
+                    autocomplete="new-password"
+                    required
+                />
+            </UiField>
+
+            <div class="auth-actions ui-mt-4">
+                <UiButton type="submit" variant="primary" :loading="form.processing">Salva password</UiButton>
+                <UiButton :as="Link" :href="route('login')" variant="ghost">Accedi</UiButton>
             </div>
-
-            <FormField
-                id="password"
-                v-model="form.password"
-                :type="showPw ? 'text' : 'password'"
-                label="Nuova password"
-                placeholder="Almeno 8 caratteri"
-                autocomplete="new-password"
-                required
-                :autofocus="true"
-                :error="form.errors.password"
-            >
-                <template #trailing>
-                    <button
-                        type="button"
-                        class="pw-toggle"
-                        :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
-                        @click="showPw = !showPw"
-                    >
-                        <Icon :name="showPw ? 'eyeOff' : 'eye'" :size="20" />
-                    </button>
-                </template>
-            </FormField>
-
-            <FormField
-                id="password_confirmation"
-                v-model="form.password_confirmation"
-                :type="showPw ? 'text' : 'password'"
-                label="Conferma password"
-                placeholder="Ripeti la password"
-                autocomplete="new-password"
-                required
-                :error="form.errors.password_confirmation"
-            />
-
-            <button type="submit" class="btn-submit acc-ink" :disabled="form.processing" style="margin-top: 22px">
-                <template v-if="form.processing">
-                    <span class="auth-spinner" aria-hidden="true"></span> Salvataggio…
-                </template>
-                <template v-else>Salva nuova password</template>
-            </button>
         </form>
     </GuestLayout>
 </template>
-
-<!-- Stili condivisi con le altre pagine Auth/*.vue in resources/css/pages/auth.css -->

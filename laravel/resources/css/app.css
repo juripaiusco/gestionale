@@ -1,3 +1,5 @@
+@layer theme, base, ui, components, utilities;
+
 @import 'tailwindcss';
 @import './pages/account-form.css';
 @import './pages/auth.css';

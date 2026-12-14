@@ -1,6 +1,8 @@
 import '../css/app.css';
+import '@plancia/css/plancia.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
+import Plancia from '@plancia/vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 
@@ -13,9 +15,10 @@ createInertiaApp({
         createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
+            .use(Plancia)
             .mount(el);
     },
     progress: {
-        color: '#0369a1', // sky-strong (brand)
+        color: '#e8541e', // --ui-signal (Plancia)
     },
 });

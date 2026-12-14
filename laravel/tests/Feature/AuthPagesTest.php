@@ -63,7 +63,28 @@ class AuthPagesTest extends TestCase
         User::factory()->create();
 
         $this->get(route('login'))
-            ->assertInertia(fn (Assert $page) => $page->where('canRegister', false));
+            ->assertOk()
+            ->assertSee('data-ui-wake="manual"', false)
+            ->assertSee('id="ui-app-splash"', false)
+            ->assertSee('class="ui-drop-loader"', false)
+            ->assertSee('/favicon.svg', false)
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('Auth/Login')
+                ->where('canRegister', false)
+                ->where('canResetPassword', true)
+                ->where('canPasskey', false)
+            );
+    }
+
+    public function test_authenticated_dashboard_does_not_render_auth_splash(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertDontSee('data-ui-wake="manual"', false)
+            ->assertDontSee('id="ui-app-splash"', false);
     }
 
     public function test_guest_can_view_forgot_password_page(): void

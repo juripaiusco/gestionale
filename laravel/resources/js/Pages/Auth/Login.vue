@@ -1,15 +1,13 @@
 <script setup>
-import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
-import Icon from '@/Components/Icon.vue';
-import FormField from '@/Components/UI/FormField.vue';
 
 defineProps({
-    // Messaggio di stato flashato in sessione (es. dopo logout). Opzionale.
     status: { type: String, default: null },
     canResetPassword: { type: Boolean, default: false },
     canRegister: { type: Boolean, default: false },
+    canPasskey: { type: Boolean, default: false },
 });
 
 const showPw = ref(false);
@@ -17,12 +15,10 @@ const showPw = ref(false);
 const form = useForm({
     email: '',
     password: '',
-    remember: false,
+    remember: true,
 });
 
 function submit() {
-    // useForm di Inertia 3 preserva i valori al fallimento: manteniamo l'email
-    // (e gli errori) visibili, ripulendo solo la password.
     form.post(route('login'), {
         onFinish: () => form.reset('password'),
     });
@@ -30,78 +26,71 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Accedi" />
+    <GuestLayout title="Area riservata" code="AUTH // 01" telemetry-status="Nodo IT-01 · Auth pronto">
+        <Head title="Area riservata" />
 
-    <GuestLayout>
-        <form class="auth-card" novalidate @submit.prevent="submit">
-            <div class="auth-card__head">
-                <h1 class="auth-card__title">Bentornato</h1>
-                <p class="auth-card__sub">
-                    Accedi al gestionale: clienti, contenitori e ore.
-                </p>
+        <form class="ui-stack" novalidate @submit.prevent="submit">
+            <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
+
+            <UiField id="email" label="Email" :error="form.errors.email">
+                <UiInput
+                    v-model="form.email"
+                    type="email"
+                    placeholder="nome@dominio.it"
+                    autocomplete="username webauthn"
+                    autofocus
+                    required
+                />
+            </UiField>
+
+            <UiField id="password" label="Password" :error="form.errors.password">
+                <UiInput
+                    v-model="form.password"
+                    :type="showPw ? 'text' : 'password'"
+                    autocomplete="current-password"
+                    required
+                >
+                    <template #suffix>
+                        <button
+                            type="button"
+                            class="auth-pw-toggle"
+                            :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
+                            :aria-pressed="showPw"
+                            @click="showPw = !showPw"
+                        >
+                            <svg v-if="showPw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M2 2l12 12" />
+                                <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8" />
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5c1.2 0 2.3.4 3.2 1M14.5 8s-2.4 4.5-6.5 4.5c-1.2 0-2.3-.4-3.2-1" />
+                            </svg>
+                            <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" />
+                                <circle cx="8" cy="8" r="2" />
+                            </svg>
+                        </button>
+                    </template>
+                </UiInput>
+            </UiField>
+
+            <div class="ui-split">
+                <UiCheckbox v-model="form.remember">Ricordami</UiCheckbox>
+                <Link v-if="canResetPassword" :href="route('password.request')" class="ui-link ui-small">Password dimenticata?</Link>
             </div>
 
-            <div v-if="status" class="status-banner" role="status">{{ status }}</div>
-
-            <!-- Nome utente (email) -->
-            <FormField
-                id="email"
-                v-model="form.email"
-                type="email"
-                label="Nome utente"
-                placeholder="name@example.com"
-                autocomplete="username"
-                required
-                :autofocus="true"
-                :error="form.errors.email"
-            />
-
-            <!-- Password -->
-            <FormField
-                id="password"
-                v-model="form.password"
-                :type="showPw ? 'text' : 'password'"
-                label="Password"
-                placeholder="Inserisci la password"
-                autocomplete="current-password"
-                required
-                :error="form.errors.password"
-            >
-                <template #trailing>
-                    <button
-                        type="button"
-                        class="pw-toggle"
-                        :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
-                        @click="showPw = !showPw"
-                    >
-                        <Icon :name="showPw ? 'eyeOff' : 'eye'" :size="20" />
-                    </button>
-                </template>
-            </FormField>
-
-            <!-- Ricordami + Password dimenticata -->
-            <div class="form-row">
-                <label class="remember">
-                    <input v-model="form.remember" type="checkbox" />
-                    <span>Ricordami</span>
-                </label>
-                <a v-if="canResetPassword" :href="route('password.request')" class="forgot">Password dimenticata?</a>
+            <div class="auth-actions ui-mt-4">
+                <UiButton type="submit" variant="primary" :loading="form.processing">Accedi</UiButton>
+                <UiButton v-if="canPasskey" variant="ghost" aria-label="Accedi con passkey">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="5.5" cy="8" r="3" />
+                        <path d="M8.5 8h6M12.5 8v2.5" />
+                    </svg>
+                    Passkey
+                </UiButton>
             </div>
 
-            <button type="submit" class="btn-submit acc-ink" :disabled="form.processing">
-                <template v-if="form.processing">
-                    <span class="auth-spinner" aria-hidden="true"></span> Accesso in corso…
-                </template>
-                <template v-else>Accedi</template>
-            </button>
-
-            <div class="auth-foot">
-                <div v-if="canRegister" class="signup">Non hai un account? <a :href="route('register')">Registrati</a></div>
-                <div class="ver">v.{{ usePage().props.app.version }}</div>
+            <div v-if="canRegister" class="auth-secondary">
+                <Link :href="route('register')" class="ui-link ui-small">Crea il primo account</Link>
             </div>
         </form>
     </GuestLayout>
 </template>
-
-<!-- Stili condivisi con le altre pagine Auth/*.vue in resources/css/pages/auth.css -->
-

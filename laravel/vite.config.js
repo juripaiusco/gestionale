@@ -18,6 +18,9 @@ export default defineConfig({
                 bunny('Figtree', {
                     weights: [300, 400, 500, 600, 700, 800, 900],
                 }),
+                bunny('JetBrains Mono', {
+                    weights: [400, 500, 600],
+                }),
             ],
         }),
         tailwindcss(),
@@ -27,10 +30,17 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
+            '@plancia': fileURLToPath(new URL('../plancia', import.meta.url)),
             'ziggy-js': fileURLToPath(new URL('./vendor/tightenco/ziggy', import.meta.url)),
         },
     },
     server: {
+        fs: {
+            allow: [
+                fileURLToPath(new URL('.', import.meta.url)),
+                fileURLToPath(new URL('../plancia', import.meta.url)),
+            ],
+        },
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },

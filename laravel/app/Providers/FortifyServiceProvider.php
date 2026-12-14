@@ -14,6 +14,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
+use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
@@ -33,8 +34,9 @@ class FortifyServiceProvider extends ServiceProvider
     {
         // Viste di autenticazione costruite a mano come pagine Inertia 3.
         Fortify::loginView(fn () => Inertia::render('Auth/Login', [
-            'canResetPassword' => true,
+            'canResetPassword' => Features::enabled(Features::resetPasswords()),
             'canRegister' => ! User::query()->exists(),
+            'canPasskey' => Features::enabled(Features::passkeys()),
             'status' => session('status'),
         ]));
 

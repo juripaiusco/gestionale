@@ -1,9 +1,7 @@
 <script setup>
-import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
-import Icon from '@/Components/Icon.vue';
-import FormField from '@/Components/UI/FormField.vue';
 
 const showPw = ref(false);
 
@@ -22,87 +20,75 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Crea account" />
+    <GuestLayout title="Primo accesso" code="AUTH // 00" telemetry-status="Nodo IT-01 · Inizializzazione">
+        <Head title="Primo accesso" />
 
-    <GuestLayout>
-        <form class="auth-card" novalidate @submit.prevent="submit">
-            <div class="auth-card__head">
-                <h1 class="auth-card__title">Crea il tuo account</h1>
-                <p class="auth-card__sub">
-                    Crea il primo utente amministratore del gestionale.
-                </p>
-            </div>
+        <form class="ui-stack" novalidate @submit.prevent="submit">
+            <UiField id="name" label="Nome" :error="form.errors.name">
+                <UiInput
+                    v-model="form.name"
+                    type="text"
+                    placeholder="Nome e cognome"
+                    autocomplete="name"
+                    autofocus
+                    required
+                />
+            </UiField>
 
-            <FormField
-                id="name"
-                v-model="form.name"
-                type="text"
-                label="Nome"
-                placeholder="Es. Trattoria da Marco"
-                autocomplete="name"
-                required
-                :autofocus="true"
-                :error="form.errors.name"
-            />
+            <UiField id="email" label="Email" :error="form.errors.email">
+                <UiInput
+                    v-model="form.email"
+                    type="email"
+                    placeholder="nome@dominio.it"
+                    autocomplete="username"
+                    required
+                />
+            </UiField>
 
-            <FormField
-                id="email"
-                v-model="form.email"
-                type="email"
-                label="Nome utente"
-                placeholder="name@example.com"
-                autocomplete="username"
-                required
-                :error="form.errors.email"
-            />
+            <UiField id="password" label="Password" :error="form.errors.password">
+                <UiInput
+                    v-model="form.password"
+                    :type="showPw ? 'text' : 'password'"
+                    placeholder="Almeno 8 caratteri"
+                    autocomplete="new-password"
+                    required
+                >
+                    <template #suffix>
+                        <button
+                            type="button"
+                            class="auth-pw-toggle"
+                            :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
+                            :aria-pressed="showPw"
+                            @click="showPw = !showPw"
+                        >
+                            <svg v-if="showPw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M2 2l12 12" />
+                                <path d="M6.6 6.6a2 2 0 0 0 2.8 2.8" />
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5c1.2 0 2.3.4 3.2 1M14.5 8s-2.4 4.5-6.5 4.5c-1.2 0-2.3-.4-3.2-1" />
+                            </svg>
+                            <svg v-else viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                                <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8Z" />
+                                <circle cx="8" cy="8" r="2" />
+                            </svg>
+                        </button>
+                    </template>
+                </UiInput>
+            </UiField>
 
-            <FormField
-                id="password"
-                v-model="form.password"
-                :type="showPw ? 'text' : 'password'"
-                label="Password"
-                placeholder="Almeno 8 caratteri"
-                autocomplete="new-password"
-                required
-                :error="form.errors.password"
-            >
-                <template #trailing>
-                    <button
-                        type="button"
-                        class="pw-toggle"
-                        :aria-label="showPw ? 'Nascondi password' : 'Mostra password'"
-                        @click="showPw = !showPw"
-                    >
-                        <Icon :name="showPw ? 'eyeOff' : 'eye'" :size="20" />
-                    </button>
-                </template>
-            </FormField>
+            <UiField id="password_confirmation" label="Conferma password" :error="form.errors.password_confirmation">
+                <UiInput
+                    v-model="form.password_confirmation"
+                    :type="showPw ? 'text' : 'password'"
+                    placeholder="Ripeti la password"
+                    autocomplete="new-password"
+                    required
+                />
+            </UiField>
 
-            <FormField
-                id="password_confirmation"
-                v-model="form.password_confirmation"
-                :type="showPw ? 'text' : 'password'"
-                label="Conferma password"
-                placeholder="Ripeti la password"
-                autocomplete="new-password"
-                required
-                :error="form.errors.password_confirmation"
-            />
-
-            <button type="submit" class="btn-submit acc-ink" :disabled="form.processing" style="margin-top: 22px">
-                <template v-if="form.processing">
-                    <span class="auth-spinner" aria-hidden="true"></span> Creazione in corso…
-                </template>
-                <template v-else>Crea account</template>
-            </button>
-
-            <div class="auth-foot">
-                <div class="signup">Hai già un account? <a :href="route('login')">Accedi</a></div>
-                <div class="ver">v.{{ usePage().props.app.version }}</div>
+            <div class="auth-actions ui-mt-4">
+                <UiButton type="submit" variant="primary" :loading="form.processing">Crea account</UiButton>
+                <UiButton :as="Link" :href="route('login')" variant="ghost">Accedi</UiButton>
             </div>
         </form>
     </GuestLayout>
 </template>
-
-<!-- Stili condivisi con le altre pagine Auth/*.vue in resources/css/pages/auth.css -->
-

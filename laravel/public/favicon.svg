@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    :root {
+      --bg: #eae6df;
+      --lo: rgba(114, 104, 88, .58);
+      --hi: rgba(255, 253, 248, .96);
+      --edge: rgba(45, 38, 28, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1b1a18;
+        --lo: rgba(0, 0, 0, .78);
+        --hi: rgba(255, 248, 236, .18);
+        --edge: rgba(255, 246, 232, .12);
+      }
+    }
+    .tile { fill: var(--bg); stroke: var(--edge); stroke-width: 1.5; }
+    .p-lo { fill: var(--lo); }
+    .p-hi { fill: var(--hi); }
+    .p-fg { fill: var(--bg); }
+  </style>
+  <defs>
+    <path id="p" fill-rule="evenodd" d="M20 15h15.5c5.8 0 10.5 4.7 10.5 10.5S41.3 36 35.5 36H27v13h-7V15Zm7 6.5v8h8.5a4 4 0 0 0 0-8H27Z"/>
+  </defs>
+  <rect class="tile" x="2" y="2" width="60" height="60" rx="14"/>
+  <use href="#p" class="p-lo" transform="translate(-1.4 -1.4)"/>
+  <use href="#p" class="p-hi" transform="translate(1.4 1.4)"/>
+  <use href="#p" class="p-fg"/>
+</svg>

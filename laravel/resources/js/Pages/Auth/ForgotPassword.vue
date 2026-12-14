@@ -1,7 +1,6 @@
 <script setup>
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
-import FormField from '@/Components/UI/FormField.vue';
 
 defineProps({
     status: { type: String, default: null },
@@ -17,43 +16,29 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Password dimenticata" />
+    <GuestLayout title="Recupero accesso" code="AUTH // 02" telemetry-status="Nodo IT-01 · Reset canale">
+        <Head title="Recupero accesso" />
 
-    <GuestLayout>
-        <form class="auth-card" novalidate @submit.prevent="submit">
-            <div class="auth-card__head">
-                <h1 class="auth-card__title">Password dimenticata?</h1>
-                <p class="auth-card__sub">
-                    Inserisci la tua email: ti mandiamo un link per sceglierne una nuova.
-                </p>
-            </div>
+        <form class="ui-stack" novalidate @submit.prevent="submit">
+            <p class="auth-note">Inserisci la tua email per ricevere il link di ripristino.</p>
 
-            <div v-if="status" class="status-banner" role="status">{{ status }}</div>
+            <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
 
-            <FormField
-                id="email"
-                v-model="form.email"
-                type="email"
-                label="Nome utente"
-                placeholder="name@example.com"
-                autocomplete="username"
-                required
-                :autofocus="true"
-                :error="form.errors.email"
-            />
+            <UiField id="email" label="Email" :error="form.errors.email">
+                <UiInput
+                    v-model="form.email"
+                    type="email"
+                    placeholder="nome@dominio.it"
+                    autocomplete="username"
+                    autofocus
+                    required
+                />
+            </UiField>
 
-            <button type="submit" class="btn-submit acc-ink" :disabled="form.processing" style="margin-top: 22px">
-                <template v-if="form.processing">
-                    <span class="auth-spinner" aria-hidden="true"></span> Invio in corso…
-                </template>
-                <template v-else>Invia link di reset</template>
-            </button>
-
-            <div class="auth-foot">
-                <div class="signup">Ti sei ricordato la password? <a :href="route('login')">Accedi</a></div>
+            <div class="auth-actions ui-mt-4">
+                <UiButton type="submit" variant="primary" :loading="form.processing">Invia link</UiButton>
+                <UiButton :as="Link" :href="route('login')" variant="ghost">Accedi</UiButton>
             </div>
         </form>
     </GuestLayout>
 </template>
-
-<!-- Stili condivisi con le altre pagine Auth/*.vue in resources/css/pages/auth.css -->
