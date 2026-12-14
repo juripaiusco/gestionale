@@ -166,17 +166,14 @@
     overflow: hidden;
 }
 
-.app-topbar-telemetry {
-    flex-shrink: 0;
+.app-topbar-screen {
+    flex: none;
 }
 
-.app-topbar-telemetry-label {
-    font-family: var(--ui-font);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0;
-    color: var(--ui-fg-muted);
-    white-space: nowrap;
+.app-topbar-sep {
+    height: 20px;
+    flex: none;
+    margin-inline: 2px;
 }
 
 .app-topbar-end {
@@ -185,14 +182,15 @@
     flex-shrink: 0;
 }
 
-@media (max-width: 1260px) {
-    .app-topbar-telemetry .ui-spark {
-        display: none;
+@media (max-width: 1280px) {
+    .app-topbar-screen .ui-spark {
+        --w: 44px;
     }
 }
 
 @media (max-width: 1120px) {
-    .app-topbar-telemetry {
+    .app-topbar-screen,
+    .app-topbar-sep {
         display: none;
     }
 }

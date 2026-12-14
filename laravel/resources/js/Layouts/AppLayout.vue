@@ -338,26 +338,29 @@ function logout() {
                     </UiButton>
 
                     <UiBreadcrumb :as="Link" :items="breadcrumbs" class="app-topbar-crumb" />
+                </div>
 
-                    <div
+                <div class="ui-topbar-end app-topbar-end">
+                    <Link
                         v-if="shell"
-                        class="ui-telemetry-inline app-topbar-telemetry"
+                        :href="route('ore')"
+                        class="ui-screen app-topbar-screen"
                         aria-label="Ore registrate negli ultimi 7 giorni"
-                        :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni)`"
+                        :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni) — clicca per aprire Ore`"
                     >
                         <span class="ui-dish" :class="telemetryDishClass" aria-hidden="true" />
-                        <span class="app-topbar-telemetry-label">Ore registrate (7gg)</span>
+                        <span class="ui-screen-label">Ore 7gg</span>
                         <UiSparkline
                             v-if="telemetry.ore14gg?.length >= 2"
                             :values="telemetry.ore14gg"
                             height="16px"
-                            :color="telemetry.critici > 0 ? 'var(--ui-signal)' : 'var(--ui-success)'"
+                            :color="telemetry.critici > 0 ? '#f2642a' : '#4fd18b'"
                         />
-                        <span class="ui-telemetry-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
-                    </div>
-                </div>
+                        <span class="ui-screen-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
+                    </Link>
 
-                <div class="ui-topbar-end app-topbar-end">
+                    <span v-if="shell" class="ui-vr app-topbar-sep" aria-hidden="true" />
+
                     <GlobalSearch />
 
                     <UiDropdown align="end">
