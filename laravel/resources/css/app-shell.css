@@ -5,70 +5,369 @@
 
 /* ---------- AppLayout Plancia ---------- */
 .app-plancia {
+    --app-topbar-h: 58px;
     background: var(--ui-bg);
     color: var(--ui-fg-2);
 }
 
-
-.app-sb-cta {
-    padding: 0;
-}
-
-.app-sb-cta-btn {
-    padding-inline: 14px;
-    justify-content: flex-start;
-    overflow: hidden;
+/* Pannello dati live EVA nella sidebar sinistra */
+.app-sb-telemetry {
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    transition: gap .28s cubic-bezier(.22, .8, .22, 1), background-color var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
+    padding: 12px 13px;
+    border-radius: var(--ui-radius-panel);
+    background: var(--ui-bg);
+    box-shadow: var(--ui-inset-sm);
+    transition: padding .28s cubic-bezier(.22, .8, .22, 1);
 }
 
-.app-sb-user {
+.app-sb-telemetry-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 14px 4px 6px 7px;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-sb-telemetry-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.app-sb-telemetry-status .ui-dish {
+    width: 10px;
+    height: 10px;
+    flex: none;
+}
+
+.app-sb-collapsed-count {
+    display: none;
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ui-fg);
+}
+
+.app-sb-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.app-sb-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 6px;
+    border-radius: var(--ui-radius-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: background-color var(--ui-dur-fast), box-shadow var(--ui-dur-fast);
+}
+
+.app-sb-stat:hover {
+    background: var(--ui-bg);
+    box-shadow: var(--ui-m-raise-xxs);
+}
+
+.app-sb-stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ui-fg-subtle);
+    white-space: nowrap;
+}
+
+.app-sb-stat-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+}
+
+.app-sb-foot-wrap {
+    padding-top: 12px;
     border-top: 1px solid var(--ui-line);
 }
 
-.app-sb-logout {
-    margin-left: auto;
-    padding-inline: 10px;
-    gap: 6px;
-    flex-shrink: 0;
+.app-sb-user-pop-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
-.app-sb-logout-ico {
-    display: none;
+.app-sb-user-pop-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+}
+
+.app-sb-user-pop-email {
+    font-size: 12px;
+    color: var(--ui-fg-subtle);
+    word-break: break-all;
 }
 
 @media (min-width: 1024px) {
-    .app-plancia.is-collapsed .app-sb-cta-btn {
+    .app-plancia.is-collapsed .app-sb-telemetry {
+        padding: 10px 6px;
+        align-items: center;
+    }
+    .app-plancia.is-collapsed .app-sb-telemetry-head {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .app-plancia.is-collapsed .app-sb-telemetry-status {
         gap: 0;
     }
-    .app-plancia.is-collapsed .app-sb-user {
-        padding: 14px 0 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 0;
+    .app-plancia.is-collapsed .app-sb-telemetry-grid {
+        display: none;
     }
-    .app-plancia.is-collapsed .app-sb-logout {
-        margin-left: 0;
-        padding: 0;
-        width: 36px;
-        gap: 0;
-    }
-    .app-plancia.is-collapsed .app-sb-logout-ico {
-        display: inline-block;
+    .app-plancia.is-collapsed .app-sb-collapsed-count {
+        display: inline;
     }
 }
 
-.app-sb-user-meta {
+.app-main-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-top: 0;
+}
+
+/* Topbar globale sticky (desktop + mobile) */
+.app-topbar {
+    margin: 0 calc(-1 * clamp(20px, 3vw, 44px)) 24px;
+    padding: 10px clamp(20px, 3vw, 44px);
+    min-height: var(--app-topbar-h);
+    gap: 10px 18px;
+    flex-wrap: nowrap;
+}
+
+.app-topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.app-topbar-crumb {
+    min-width: 0;
+}
+
+.app-topbar-crumb .ui-breadcrumb {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.app-topbar-telemetry {
+    flex-shrink: 0;
+}
+
+.app-topbar-end {
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1180px) {
+    .app-topbar-telemetry .ui-spark {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .app-topbar {
+        flex-wrap: wrap;
+        padding: 10px clamp(16px, 3vw, 24px);
+        margin-bottom: 18px;
+    }
+    .app-topbar-telemetry {
+        display: none;
+    }
+    .app-topbar-end {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+/* Ricerca generale topbar */
+.app-gsearch {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+}
+
+.app-gsearch-kbd {
+    font-size: 10.5px;
+    padding: 1px 5px;
+}
+
+.app-gsearch-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: var(--ui-z-popup);
+    width: min(390px, calc(100vw - 24px));
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: var(--ui-radius-pop);
+    background: var(--ui-bg);
+    box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
+}
+
+.app-gsearch-group + .app-gsearch-group {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.app-gsearch-head {
+    padding: 4px 10px 4px;
+}
+
+.app-gsearch-item {
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.app-gsearch-item.is-active {
+    background: linear-gradient(180deg, var(--ui-bg-raised-2), var(--ui-bg-raised));
+    box-shadow: var(--ui-raise-xs);
+}
+
+.app-gsearch-item-main {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     flex: 1;
 }
 
-.app-sb-user-name {
+.app-gsearch-item-title {
     font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-gsearch-item-sub {
+    font-size: 11.5px;
+    color: var(--ui-fg-subtle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-gsearch-badge {
+    flex-shrink: 0;
+}
+
+.app-gsearch-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+}
+
+@media (max-width: 900px) {
+    .app-gsearch {
+        flex: 1 1 auto;
+        width: auto;
+    }
+    .app-gsearch-panel {
+        left: 0;
+        right: auto;
+        width: calc(100vw - 32px);
+    }
+}
+
+/* Notifiche topbar */
+.app-notif-btn {
+    position: relative;
+}
+
+.app-notif-dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: var(--ui-radius-pill);
+    display: inline-grid;
+    place-items: center;
+    font-family: var(--ui-font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ui-on-primary);
+}
+
+.app-notif-dot.is-danger {
+    background: var(--ui-danger);
+}
+
+.app-notif-dot.is-signal {
+    background: var(--ui-signal);
+}
+
+.app-notif .ui-dropdown-menu {
+    width: min(340px, calc(100vw - 24px));
+    padding: 8px;
+}
+
+.app-notif-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px 8px;
+    border-bottom: 1px solid var(--ui-line);
+    margin-bottom: 4px;
+}
+
+.app-notif-list {
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.app-notif-item {
+    align-items: flex-start;
+    padding: 8px 10px;
+}
+
+.app-notif-dish {
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    flex: none;
+}
+
+.app-notif-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.app-notif-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-notif-item-title {
+    font-size: 13px;
     font-weight: 600;
     color: var(--ui-fg);
     white-space: nowrap;
@@ -76,28 +375,31 @@
     text-overflow: ellipsis;
 }
 
-.app-sb-user-role {
-    font-size: 11.5px;
+.app-notif-item-cat {
+    font-family: var(--ui-font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
     color: var(--ui-fg-subtle);
+    flex-shrink: 0;
 }
 
-.app-main-col {
+.app-notif-item-sub {
+    font-size: 11.5px;
+    color: var(--ui-fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-notif-empty {
     display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    padding-top: 26px;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 10px;
 }
 
-.app-mobile-bar {
-    display: none;
-    margin: -28px calc(-1 * clamp(20px, 3vw, 44px)) 20px;
-    padding: 10px clamp(16px, 3vw, 28px);
-}
-
-@media (max-width: 1023px) {
-    .app-mobile-bar {
-        display: flex;
-    }
+.ui-ml-auto {
+    margin-left: auto;
 }
 
 
@@ -132,12 +434,11 @@
 }
 
 
-/* Testata dei form: resta in vista con Annulla/Salva mentre si scorre (solo desktop:
-   su mobile in alto c'è già la topbar sticky). */
+/* Testata dei form: resta in vista con Annulla/Salva mentre si scorre sotto la topbar globale. */
 @media (min-width: 1024px) {
     .pl-page-head.is-sticky {
         position: sticky;
-        top: 0;
+        top: var(--app-topbar-h, 58px);
         z-index: 5;
         margin-top: -12px;
         padding-block: 12px;

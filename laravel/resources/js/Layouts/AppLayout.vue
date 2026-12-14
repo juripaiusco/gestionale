@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import { useToast } from '@plancia/vue';
 import Icon from '@/Components/Icon.vue';
+import GlobalSearch from '@/Components/Layout/GlobalSearch.vue';
+import NotificationsMenu from '@/Components/Layout/NotificationsMenu.vue';
 import { usePullToRefresh } from '@/Composables/usePullToRefresh';
 import { useSidebarCollapse } from '@/Composables/useSidebarCollapse';
 import { NAV_LINKS } from '@/lib/nav';
@@ -12,12 +14,35 @@ const props = defineProps({
     user: { type: String, default: null },
 });
 
+const SECTION_CODES = {
+    dashboard: 'DASH // 01',
+    clienti: 'CLI // 02',
+    contenitori: 'CNT // 03',
+    ore: 'ORE // 04',
+    preventivi: 'PRV // 05',
+    fatture: 'FAT // 06',
+    spese: 'SPE // 07',
+    scadenze: 'SCD // 08',
+    servizi: 'SRV // 09',
+};
+
 const page = usePage();
 const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
 const sidebarOpen = ref(false);
 const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useSidebarCollapse();
 const appVersion = computed(() => page.props.app?.version);
 const userName = computed(() => props.user || page.props.auth?.user?.name || '');
+const userEmail = computed(() => page.props.auth?.user?.email || '');
+
+const shell = computed(() => page.props.shell ?? null);
+const telemetry = computed(() => shell.value?.telemetry ?? { ore14gg: [], oreSettimana: 0, critici: 0 });
+const sidebarStats = computed(() => shell.value?.sidebarStats ?? {
+    preventiviDaFare: 0,
+    preventiviDaConfermare: 0,
+    progettiCritici: 0,
+    fattureInRitardo: 0,
+    oreSettimana: 0,
+});
 
 const currentNav = computed(() => {
     if (props.current) {
@@ -28,9 +53,78 @@ const currentNav = computed(() => {
     return NAV_LINKS.some((l) => l.id === prefix) ? prefix : 'dashboard';
 });
 
+const sectionCode = computed(() => SECTION_CODES[currentNav.value] ?? 'OPS // 00');
+
+const breadcrumbs = computed(() => {
+    const items = [{ label: appName, href: route('dashboard') }];
+    const nav = NAV_LINKS.find((l) => l.id === currentNav.value);
+
+    if (!nav || nav.id === 'dashboard') {
+        items.push({ label: 'Dashboard' });
+        return items;
+    }
+
+    const parts = String(page.component || '').split('/');
+    const view = parts[1] || '';
+
+    if (view === 'Index' || !view) {
+        items.push({ label: nav.label });
+        return items;
+    }
+
+    items.push({ label: nav.label, href: route(nav.route) });
+    if (view === 'Form') {
+        const isEdit = String(page.url || '').includes('/modifica');
+        items.push({ label: isEdit ? 'Modifica' : 'Nuovo' });
+    } else {
+        items.push({ label: view });
+    }
+    return items;
+});
+
+const telemetryDishClass = computed(() => {
+    if (telemetry.value.critici > 0) {
+        return 'is-danger';
+    }
+    if (sidebarStats.value.preventiviDaFare > 0) {
+        return 'is-warning';
+    }
+    return 'is-signal';
+});
+
+const sidebarAlertsTotal = computed(
+    () => (sidebarStats.value.preventiviDaFare || 0) + (sidebarStats.value.fattureInRitardo || 0) + (sidebarStats.value.progettiCritici || 0),
+);
+
+const sidebarDishClass = computed(() => {
+    if (sidebarStats.value.fattureInRitardo > 0 || sidebarStats.value.progettiCritici > 0) {
+        return 'is-danger';
+    }
+    if (sidebarStats.value.preventiviDaFare > 0) {
+        return 'is-warning';
+    }
+    return 'is-success';
+});
+
+const fmtHoursShort = (n) => `${(Math.round((Number(n) || 0) * 10) / 10).toLocaleString('it-IT')} h`;
+
+function navBadge(id) {
+    if (id === 'preventivi' && sidebarStats.value.preventiviDaFare > 0) {
+        return { text: String(sidebarStats.value.preventiviDaFare), variant: 'warning' };
+    }
+    if (id === 'fatture' && sidebarStats.value.fattureInRitardo > 0) {
+        return { text: String(sidebarStats.value.fattureInRitardo), variant: 'danger' };
+    }
+    if (id === 'contenitori' && sidebarStats.value.progettiCritici > 0) {
+        return { text: String(sidebarStats.value.progettiCritici), variant: 'danger' };
+    }
+    return null;
+}
+
 const { pull, refreshing, threshold: ptrThreshold } = usePullToRefresh();
 const toast = useToast();
 const loadingNav = ref(null);
+const reloadingPage = ref(false);
 
 function navIdFromUrl(url) {
     if (!url) {
@@ -96,6 +190,20 @@ watch(
     { immediate: true },
 );
 
+function refreshCurrent() {
+    if (reloadingPage.value) {
+        return;
+    }
+    reloadingPage.value = true;
+    router.reload({
+        preserveScroll: true,
+        onSuccess: () => toast.show('Dati aggiornati.', { variant: 'success', timeout: 2200 }),
+        onFinish: () => {
+            reloadingPage.value = false;
+        },
+    });
+}
+
 function logout() {
     sidebarOpen.value = false;
     router.post(route('logout'));
@@ -126,24 +234,53 @@ function logout() {
             </template>
 
             <div class="ui-sidebar-body">
-                <div class="app-sb-cta">
-                    <UiButton
-                        :as="Link"
-                        :href="route('ore.create')"
-                        variant="primary"
-                        size="sm"
-                        block
-                        class="app-sb-cta-btn"
-                        :title="sidebarCollapsed ? 'Registra ore' : undefined"
-                        :aria-label="sidebarCollapsed ? 'Registra ore' : undefined"
-                        @click="sidebarOpen = false"
-                    >
-                        <Icon name="plus" :size="15" />
-                        <span class="ui-sidebar-label">Registra ore</span>
-                    </UiButton>
-                </div>
+                <!-- Pannello dati live EVA sempre visibile (al posto del pulsante Registra ore) -->
+                <aside class="app-sb-telemetry" aria-label="Stato operativo live">
+                    <div class="app-sb-telemetry-head">
+                        <span class="app-sb-telemetry-status" :title="`${sidebarAlertsTotal} segnalazioni · ${fmtHoursShort(sidebarStats.oreSettimana)} ultimi 7gg`">
+                            <span class="ui-dish" :class="sidebarDishClass" aria-hidden="true" />
+                            <span class="ui-sidebar-label ui-sec-index">STATO // LIVE</span>
+                        </span>
+                        <span v-if="sidebarAlertsTotal > 0" class="app-sb-collapsed-count ui-num">
+                            {{ sidebarAlertsTotal }}
+                        </span>
+                    </div>
 
-                <UiNavGroup label="Moduli">
+                    <div class="app-sb-telemetry-grid">
+                        <Link
+                            :href="route('preventivi', { stato: 'bozza' })"
+                            class="app-sb-stat"
+                            @click="sidebarOpen = false"
+                        >
+                            <span class="app-sb-stat-label">Da fare</span>
+                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-warning': sidebarStats.preventiviDaFare > 0 }">
+                                {{ sidebarStats.preventiviDaFare }}
+                            </span>
+                        </Link>
+                        <Link
+                            :href="route('fatture', { stato: 'scaduta' })"
+                            class="app-sb-stat"
+                            @click="sidebarOpen = false"
+                        >
+                            <span class="app-sb-stat-label">Ritardi</span>
+                            <span class="app-sb-stat-val ui-num" :class="{ 'ui-text-danger': sidebarStats.fattureInRitardo > 0 }">
+                                {{ sidebarStats.fattureInRitardo }}
+                            </span>
+                        </Link>
+                        <Link
+                            :href="route('ore')"
+                            class="app-sb-stat"
+                            @click="sidebarOpen = false"
+                        >
+                            <span class="app-sb-stat-label">Ore 7gg</span>
+                            <span class="app-sb-stat-val ui-num">
+                                {{ fmtHoursShort(sidebarStats.oreSettimana) }}
+                            </span>
+                        </Link>
+                    </div>
+                </aside>
+
+                <UiNavGroup label="Sezioni">
                     <UiNavLink
                         v-for="l in NAV_LINKS"
                         :key="l.id"
@@ -151,6 +288,8 @@ function logout() {
                         :href="route(l.route)"
                         :active="currentNav === l.id"
                         :loading="loadingNav === l.id"
+                        :badge="navBadge(l.id)?.text"
+                        :badge-variant="navBadge(l.id)?.variant"
                         :title="sidebarCollapsed ? l.label : undefined"
                         :aria-label="l.label"
                         @click="sidebarOpen = false"
@@ -162,44 +301,116 @@ function logout() {
             </div>
 
             <template #foot>
-                <div class="app-sb-user">
-                    <UiAvatar :name="userName" size="sm" />
-                    <div class="app-sb-user-meta ui-sidebar-label">
-                        <div class="app-sb-user-name">{{ userName }}</div>
-                        <div class="app-sb-user-role">Amministratore</div>
-                    </div>
-                    <UiButton
-                        class="app-sb-logout"
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Esci"
-                        title="Esci"
-                        @click="logout"
-                    >
-                        <Icon name="logout" :size="16" class="app-sb-logout-ico" />
-                        <span class="ui-sidebar-label">Esci</span>
-                    </UiButton>
+                <div class="app-sb-foot-wrap">
+                    <UiDropdown up>
+                        <template #trigger="{ toggle }">
+                            <button
+                                type="button"
+                                class="ui-sidebar-user"
+                                :title="sidebarCollapsed ? `${userName} · Account` : undefined"
+                                @click="toggle"
+                            >
+                                <UiAvatar :name="userName" size="sm" />
+                                <span class="ui-sidebar-user-meta ui-sidebar-label">
+                                    <span class="ui-sidebar-user-name">{{ userName }}</span>
+                                    <span class="ui-sidebar-user-role">Amministratore</span>
+                                </span>
+                                <Icon name="chevron" :size="15" class="ui-sidebar-user-caret ui-sidebar-label" />
+                            </button>
+                        </template>
+
+                        <div class="ui-dropdown-header app-sb-user-pop-head">
+                            <div class="app-sb-user-pop-name">{{ userName }}</div>
+                            <div v-if="userEmail" class="app-sb-user-pop-email">{{ userEmail }}</div>
+                        </div>
+                        <UiDropdownDivider />
+                        <UiDropdownItem danger @click="logout">
+                            <Icon name="logout" :size="16" />
+                            Esci
+                        </UiDropdownItem>
+                    </UiDropdown>
                 </div>
             </template>
         </UiSidebar>
 
         <div class="ui-app-main app-main-col">
-            <header class="ui-topbar is-sticky app-mobile-bar">
-                <UiButton
-                    class="ui-app-menu"
-                    variant="soft"
-                    icon
-                    size="sm"
-                    aria-label="Apri il menu"
-                    @click="sidebarOpen = true"
-                >
-                    <Icon name="menu" :size="18" />
-                </UiButton>
-                <UiBrand :as="Link" :href="route('dashboard')" :name="appName" small />
-                <div class="ui-topbar-end">
-                    <UiButton :as="Link" :href="route('ore.create')" variant="ghost" size="sm">
-                        <Icon name="plus" :size="15" />
-                        Ore
+            <header class="ui-topbar is-sticky app-topbar">
+                <div class="app-topbar-start">
+                    <UiButton
+                        class="ui-app-menu"
+                        variant="soft"
+                        icon
+                        size="sm"
+                        aria-label="Apri il menu"
+                        @click="sidebarOpen = true"
+                    >
+                        <Icon name="menu" :size="18" />
+                    </UiButton>
+
+                    <UiBreadcrumb :as="Link" :items="breadcrumbs" class="app-topbar-crumb" />
+
+                    <div v-if="shell" class="ui-telemetry-inline app-topbar-telemetry" aria-label="Telemetria ore e stato">
+                        <span class="ui-dish" :class="telemetryDishClass" aria-hidden="true" />
+                        <span class="ui-sec-index">{{ sectionCode }}</span>
+                        <UiSparkline
+                            v-if="telemetry.ore14gg?.length >= 2"
+                            :values="telemetry.ore14gg"
+                            height="16px"
+                            :color="telemetry.critici > 0 ? 'var(--ui-signal)' : 'var(--ui-success)'"
+                        />
+                        <span class="ui-telemetry-val">{{ fmtHoursShort(telemetry.oreSettimana) }} · 7gg</span>
+                    </div>
+                </div>
+
+                <div class="ui-topbar-end app-topbar-end">
+                    <GlobalSearch />
+
+                    <UiDropdown align="end">
+                        <template #trigger="{ toggle }">
+                            <UiButton
+                                variant="ghost"
+                                icon
+                                size="sm"
+                                aria-label="Filtri rapidi"
+                                title="Filtri rapidi"
+                                @click="toggle"
+                            >
+                                <Icon name="funnel" :size="16" />
+                            </UiButton>
+                        </template>
+                        <span class="ui-dropdown-header ui-label">Filtri rapidi</span>
+                        <UiDropdownItem :as="Link" :href="route('preventivi', { stato: 'bozza' })">
+                            Preventivi da fare
+                            <UiBadge v-if="sidebarStats.preventiviDaFare" variant="warning" class="ui-ml-auto ui-num">{{ sidebarStats.preventiviDaFare }}</UiBadge>
+                        </UiDropdownItem>
+                        <UiDropdownItem :as="Link" :href="route('preventivi', { stato: 'inviato' })">
+                            Preventivi da confermare
+                            <UiBadge v-if="sidebarStats.preventiviDaConfermare" class="ui-ml-auto ui-num">{{ sidebarStats.preventiviDaConfermare }}</UiBadge>
+                        </UiDropdownItem>
+                        <UiDropdownItem :as="Link" :href="route('contenitori', { stato: 'aperto' })">
+                            Progetti aperti
+                        </UiDropdownItem>
+                        <UiDropdownItem :as="Link" :href="route('fatture', { stato: 'scaduta' })">
+                            Fatture scadute
+                            <UiBadge v-if="sidebarStats.fattureInRitardo" variant="danger" class="ui-ml-auto ui-num">{{ sidebarStats.fattureInRitardo }}</UiBadge>
+                        </UiDropdownItem>
+                        <UiDropdownItem :as="Link" :href="route('scadenze', { stato: 'attive' })">
+                            Scadenze attive
+                        </UiDropdownItem>
+                    </UiDropdown>
+
+                    <NotificationsMenu :notifiche="shell?.notifiche" />
+
+                    <UiButton
+                        variant="ghost"
+                        icon
+                        size="sm"
+                        :loading="reloadingPage"
+                        aria-label="Aggiorna vista"
+                        title="Aggiorna vista"
+                        @click="refreshCurrent"
+                    >
+                        <Icon name="refresh" :size="16" />
                     </UiButton>
                 </div>
             </header>
