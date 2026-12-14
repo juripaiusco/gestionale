@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
+import { useAuthEnterSubmit } from '../../Composables/useAuthEnterSubmit';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 const props = defineProps({
@@ -19,7 +20,7 @@ const form = useForm({
     password_confirmation: '',
 });
 
-function submit() {
+const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('password.update'), {
         onError: () => {
             faultKey.value++;
@@ -29,7 +30,7 @@ function submit() {
         },
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
-}
+}, ['password', 'password_confirmation']);
 </script>
 
 <template>
@@ -44,7 +45,7 @@ function submit() {
     >
         <Head title="Nuova password" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
             <p class="auth-note">Imposta una nuova password per <span class="ui-mono">{{ email }}</span>.</p>
 
             <UiAlert v-if="form.errors.email" variant="danger" role="alert">{{ form.errors.email }}</UiAlert>

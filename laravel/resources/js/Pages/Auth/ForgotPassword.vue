@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
+import { useAuthEnterSubmit } from '../../Composables/useAuthEnterSubmit';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 defineProps({
@@ -14,7 +15,7 @@ const form = useForm({
     email: '',
 });
 
-function submit() {
+const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('password.email'), {
         onError: () => {
             faultKey.value++;
@@ -23,7 +24,7 @@ function submit() {
             });
         },
     });
-}
+}, ['email']);
 </script>
 
 <template>
@@ -38,7 +39,7 @@ function submit() {
     >
         <Head title="Recupero accesso" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
             <p class="auth-note">Inserisci la tua email per ricevere il link di ripristino.</p>
 
             <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>

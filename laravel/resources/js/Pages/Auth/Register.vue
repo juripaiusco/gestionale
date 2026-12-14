@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
+import { useAuthEnterSubmit } from '../../Composables/useAuthEnterSubmit';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 const showPw = ref(false);
@@ -14,7 +15,7 @@ const form = useForm({
     password_confirmation: '',
 });
 
-function submit() {
+const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('register.store'), {
         onError: () => {
             faultKey.value++;
@@ -24,7 +25,7 @@ function submit() {
         },
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
-}
+}, ['name', 'email', 'password', 'password_confirmation']);
 </script>
 
 <template>
@@ -39,7 +40,7 @@ function submit() {
     >
         <Head title="Primo accesso" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
             <UiField id="name" label="Nome" :error="form.errors.name">
                 <UiInput
                     v-model="form.name"

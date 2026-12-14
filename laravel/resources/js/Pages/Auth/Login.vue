@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { nextTick, ref } from 'vue';
+import { useAuthEnterSubmit } from '../../Composables/useAuthEnterSubmit';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 defineProps({
@@ -27,7 +28,7 @@ function focusAfterError() {
     });
 }
 
-function submit() {
+const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('login'), {
         onError: () => {
             faultKey.value++;
@@ -35,7 +36,7 @@ function submit() {
         },
         onFinish: () => form.reset('password'),
     });
-}
+}, ['email', 'password']);
 </script>
 
 <template>
@@ -50,7 +51,7 @@ function submit() {
     >
         <Head title="Area riservata" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="submit">
+        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
             <span class="ui-sr-only" role="alert" aria-live="assertive">
                 {{ form.hasErrors ? 'Accesso negato. Verifica le credenziali.' : '' }}
             </span>
