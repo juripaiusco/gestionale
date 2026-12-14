@@ -62,8 +62,9 @@ import UiWater from './components/UiWater.vue';
 import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
+import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, wake, watchWake } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, wake, watchWake, whenWoke } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -125,10 +126,12 @@ export {
     UiWordFill,
     useToast,
     useField,
+    vFocusWake,
     vReveal,
     releaseSplash,
     sleep,
     wake,
+    whenWoke,
 };
 
 export const version = '0.6.0';
@@ -213,6 +216,7 @@ export default {
         app.component('UiVr', UiVr);
         app.component('UiWater', UiWater);
         app.component('UiWordFill', UiWordFill);
+        app.directive('focus-wake', vFocusWake);
         app.directive('reveal', vReveal);
     },
 };

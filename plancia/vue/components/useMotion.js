@@ -192,6 +192,7 @@ const syncTargets = new Set();
  */
 let inkHeld = false;
 const inkWaiters = new Set();
+const wokeWaiters = new Set();
 
 /** Trattiene contatori e reveal fino al dato del prossimo risveglio (watchWake lo rilascia). */
 export function holdInk() {
@@ -203,6 +204,39 @@ function releaseInk() {
     const fns = [...inkWaiters];
     inkWaiters.clear();
     fns.forEach((fn) => fn());
+}
+
+function releaseWoke() {
+    const fns = [...wokeWaiters];
+    wokeWaiters.clear();
+    fns.forEach((fn) => fn());
+}
+
+/** Esegue fn quando la pagina ha terminato il risveglio (.ui-woke); restituisce la funzione di annullamento. */
+export function whenWoke(fn) {
+    if (typeof document === 'undefined') {
+        return () => {};
+    }
+    const root = document.documentElement;
+    const ready = () => root.classList.contains('ui-woke')
+        && !inkHeld
+        && root.dataset.uiWake !== 'manual'
+        && !root.classList.contains('ui-asleep');
+    if (ready()) {
+        const raf = requestAnimationFrame(() => {
+            if (ready()) {
+                fn();
+            } else {
+                wokeWaiters.add(fn);
+            }
+        });
+        return () => {
+            cancelAnimationFrame(raf);
+            wokeWaiters.delete(fn);
+        };
+    }
+    wokeWaiters.add(fn);
+    return () => wokeWaiters.delete(fn);
 }
 
 /** Esegue fn quando compare il dato della pagina (subito se è già comparso); restituisce l'annullamento. */
@@ -431,6 +465,7 @@ export function watchWake() {
     if (!run) {
         settleClass(root, 'ui-waking', 'ui-woke'); // niente risveglio: contenuto libero
         releaseInk();
+        releaseWoke();
         return;
     }
     root.classList.remove('ui-woke');
@@ -442,6 +477,7 @@ export function watchWake() {
     const done = () => {
         if (wakeRun === run) {
             settleClass(root, 'ui-waking', 'ui-woke');
+            releaseWoke();
         }
     };
     run.finished.then(done, done);
@@ -685,6 +721,9 @@ export function listenInertia() {
             return;
         }
         firstPage = false;
+        if (!reduced()) {
+            document.documentElement.classList.remove('ui-woke');
+        }
         wakeLater();
     });
     // visita finita senza cambio pagina (errori di validazione, annullata): si risveglia la stessa

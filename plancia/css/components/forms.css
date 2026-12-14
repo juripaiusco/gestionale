@@ -5,7 +5,8 @@
    al focus: anello --ui-focus + alone azzurro.
    ========================================================================== */
 .ui-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ui-field > .ui-label, .ui-form-label { color: var(--ui-fg-subtle); }
+.ui-field > .ui-label, .ui-form-label { color: var(--ui-fg-subtle); transition: color var(--ui-dur-fast) var(--ui-ease); }
+.ui-field:has(.is-invalid, [aria-invalid="true"]) > .ui-form-label { color: var(--ui-danger); }
 .ui-form-label { font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: var(--ui-track-label); text-transform: uppercase; }
 .ui-help { font-size: var(--ui-text-xs); color: var(--ui-fg-muted); }
 
@@ -48,6 +49,7 @@
 /* validazione: aggiungi .is-invalid / .is-valid al campo, poi .ui-feedback */
 .ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,
 .ui-input[aria-invalid="true"], .ui-select[aria-invalid="true"], .ui-textarea[aria-invalid="true"] {
+  background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-bg));
   box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field);
 }
 .ui-input.is-invalid:focus, .ui-select.is-invalid:focus, .ui-textarea.is-invalid:focus,
@@ -55,8 +57,25 @@
   box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field), var(--ui-focus-halo);
 }
 .ui-input.is-valid, .ui-select.is-valid, .ui-textarea.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset-field); }
-.ui-feedback { font-size: var(--ui-text-xs); color: var(--ui-danger); }
+.ui-feedback {
+  display: flex; align-items: flex-start; gap: 7px;
+  font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-danger);
+  animation: ui-err-in .22s var(--ui-ease) both;
+}
+.ui-feedback::before {
+  content: ""; flex: none; width: 6px; height: 6px; margin-top: 5px; border-radius: 50%;
+  background: var(--ui-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 20%, transparent);
+  animation: ui-err-lamp .7s var(--ui-ease) 1;
+}
 .ui-feedback.is-valid { color: var(--ui-success); }
+.ui-feedback.is-valid::before { background: var(--ui-success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-success) 20%, transparent); animation: none; }
+@keyframes ui-err-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes ui-err-lamp {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  25%, 65% { opacity: .28; transform: scale(.85); }
+  45% { opacity: 1; transform: scale(1.18); }
+}
 /* asterisco dei campi obbligatori (decorativo: l'obbligo lo dice required / aria-required) */
 .ui-required { margin-left: 3px; color: var(--ui-danger); }
 
@@ -65,7 +84,7 @@
 .ui-input-group.ui-input-sm { height: var(--ui-control-h-sm); border-radius: var(--ui-radius-field-sm); }
 .ui-input-group.ui-input-lg { height: var(--ui-control-h-lg); border-radius: var(--ui-radius); }
 .ui-input-group.ui-input-pill { border-radius: var(--ui-radius-pill); }
-.ui-input-group.is-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
+.ui-input-group.is-invalid { background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-bg)); box-shadow: inset 0 0 0 1.5px var(--ui-danger), var(--ui-inset-field); }
 .ui-input-group.is-valid { box-shadow: inset 0 0 0 1.5px var(--ui-success), var(--ui-inset-field); }
 .ui-input-group.is-disabled { opacity: .55; cursor: not-allowed; }
 .ui-input-group:has(.ui-input:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: 2px; box-shadow: var(--ui-inset-field), var(--ui-focus-halo); }

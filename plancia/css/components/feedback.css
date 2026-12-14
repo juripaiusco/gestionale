@@ -39,7 +39,13 @@
 .ui-alert-info    { --a-c: var(--ui-info); }
 .ui-alert-success { --a-c: var(--ui-success); }
 .ui-alert-warning { --a-c: var(--ui-warning); }
-.ui-alert-danger  { --a-c: var(--ui-danger); }
+.ui-alert-danger  { --a-c: var(--ui-danger); overflow: hidden; }
+.ui-alert-danger::before { animation: ui-err-lamp .7s var(--ui-ease) 1; }
+.ui-alert-danger::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; pointer-events: none;
+  background: repeating-linear-gradient(-45deg, var(--ui-danger) 0 5px, transparent 5px 10px);
+  opacity: .72;
+}
 .ui-alert .ui-close { margin-left: auto; margin-top: -4px; }
 .ui-alert-solid { box-shadow: none; background: var(--a-bg, var(--ui-neutral-bg)); }
 .ui-alert-solid.ui-alert-info { --a-bg: var(--ui-info-bg); } .ui-alert-solid.ui-alert-success { --a-bg: var(--ui-success-bg); }
@@ -139,10 +145,17 @@
   background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--_hz) 64%, var(--ui-fg-subtle)) 0 4px, transparent 4px 8px);
   opacity: .52;
 }
-.ui-hazard.is-live::before {
+.ui-hazard.is-live::before,
+.is-fault .ui-hazard::before {
   background-image: linear-gradient(-45deg, transparent 25%, var(--_hz) 25% 50%, transparent 50% 75%, var(--_hz) 75%);
   background-size: 20px 20px; animation: ui-hazard-flow 2.4s linear infinite;
 }
+.is-fault .ui-hazard {
+  --_hz: var(--ui-danger);
+  filter: none;
+  background: color-mix(in srgb, var(--ui-danger) 12%, transparent);
+}
+.is-fault .ui-hazard::before { opacity: .88; }
 @keyframes ui-hazard-flow { from { background-position: 0 0; } to { background-position: 20px 0; } }
 
 /* anello di avanzamento: <div class="ui-ring" style="--v:64"><b>64%</b></div>

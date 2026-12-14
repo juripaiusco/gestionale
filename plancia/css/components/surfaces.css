@@ -57,6 +57,24 @@
 .ui-card-sm { padding: 20px 22px; border-radius: var(--ui-radius-panel); }
 .ui-card-outline { box-shadow: inset 0 0 0 1px var(--ui-line); }
 .ui-card-inset { box-shadow: var(--ui-inset-lg); }
+/* stato di rifiuto / errore strumentale EVA: perimetro cremisi discreto + spia + recoil meccanico */
+.ui-card.is-fault {
+  box-shadow: var(--ui-raise-sm);
+}
+.ui-card-outline.is-fault {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-danger) 42%, var(--ui-line)), var(--ui-raise-xs);
+}
+.is-fault-jolt {
+  animation: ui-fault-jolt .32s var(--ui-ease) 1;
+}
+.is-fault .ui-dish { --_lamp: var(--ui-danger); }
+.is-fault .ui-dish::before { animation: ui-err-lamp .7s var(--ui-ease) 1; }
+@keyframes ui-fault-jolt {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(3.5px); }
+  70% { transform: translateX(-2px); }
+}
 /* cliccabili: all'hover salgono di mezzo rilievo, senza spostarsi; quelle in allarme restano al massimo */
 a.ui-card, .ui-card.is-hoverable { transition-duration: var(--ui-dur), 0s; transition-delay: 0s, var(--ui-dur); }
 a.ui-card:hover, .ui-card.is-hoverable:hover { z-index: 1; transition-delay: 0s; box-shadow: var(--ui-m-lg-lift); }

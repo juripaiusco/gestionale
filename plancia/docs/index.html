@@ -369,10 +369,17 @@
             <p class="ui-card-caption">Scadenze, solleciti, backup attivi · report spento.</p>
           </article>
         </div>
-        <article class="ui-card ui-card-sm ui-card-outline ui-mt-5">
-          <header class="ui-card-head"><span class="ui-label">Cornice sottile · .ui-card-outline</span><span class="ui-sec-index">OUTLINE</span></header>
-          <p class="ui-card-text ui-mt-3">Delimita un pannello o un'area autonoma (come il login) con un bordo interno da 1 px in <code>--ui-line</code>, senza rilievo esterno.</p>
-        </article>
+        <div class="ui-grid-2 ui-mt-5">
+          <article class="ui-card ui-card-sm ui-card-outline">
+            <header class="ui-card-head"><span class="ui-label">Cornice sottile · .ui-card-outline</span><span class="ui-sec-index">OUTLINE</span></header>
+            <p class="ui-card-text ui-mt-3">Delimita un pannello o un'area autonoma (come il login) con un bordo interno da 1 px in <code>--ui-line</code>, senza rilievo esterno.</p>
+          </article>
+          <article class="ui-card ui-card-sm ui-card-outline is-fault">
+            <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true"></div>
+            <header class="ui-card-head ui-mt-3"><span class="ui-d-inline-flex ui-items-center ui-gap-2"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Stato errore · .is-fault</span></span><span class="ui-sec-index ui-text-danger">ERR</span></header>
+            <p class="ui-card-text ui-mt-3">Risveglia la barra <code>.ui-hazard</code> in <code>--ui-danger</code> scorrevole, accende la spia e aggiunge un micro-recoil meccanico con <code>.is-fault-jolt</code>.</p>
+          </article>
+        </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiCard label="Progetti aperti" index="01" caption="Due consegne entro venerdì." art&gt;
     &lt;UiDial :value="6" unit="aperti" label="2 in scadenza" :size="220" :alive="false" /&gt;
