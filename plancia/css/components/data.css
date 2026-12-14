@@ -245,13 +245,34 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
   font-size: 12px; font-weight: 700; color: var(--_screen-fg);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-/* dato critico: il valore si accende in negativo, come un segmento LCD invertito */
-.ui-screen.is-alert .ui-screen-val {
+/* dato critico: il valore si accende in negativo, come un segmento LCD invertito
+   (sullo schermo inline tutto il valore; sul pannello solo la spia, i valori scelgono da sé) */
+.ui-screen:not(.ui-screen-panel).is-alert .ui-screen-val,
+.ui-screen-val.is-alert {
   padding: 1px 4px; border-radius: 2px;
   background: var(--_screen-fg); color: var(--_screen-bg);
 }
 .ui-screen.is-alert .ui-dish { animation: ui-screen-blink 1.2s steps(2, jump-none) infinite; }
 @keyframes ui-screen-blink { 50% { opacity: .15; } }
+/* valore da tenere d'occhio: segmento bordato */
+.ui-screen-val.is-warn { padding: 1px 4px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--_screen-fg); }
+
+/* schermo a pannello: stesso vetro su più righe (es. riepilogo in sidebar) */
+.ui-screen.ui-screen-panel {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  height: auto; padding: 11px 14px 12px; border-radius: var(--ui-radius-panel);
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 4px var(--_screen-bezel),
+    inset 0 0 0 5px rgba(0, 0, 0, .28),
+    inset 0 2px 9px 4px rgba(90, 30, 0, .3);
+}
+.ui-screen-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.ui-screen-head > :first-child { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-screen-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
+.ui-screen-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.ui-screen-cell .ui-screen-label { font-size: 9.5px; }
+.ui-screen-cell .ui-screen-val { font-size: 15px; line-height: 1.15; }
 .ui-screen .ui-spark { --w: 60px; --h: 16px; --c: var(--_screen-fg); flex: none; }
 .ui-screen .ui-spark-dot { stroke-width: 3.5; }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,

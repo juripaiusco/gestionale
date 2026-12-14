@@ -301,6 +301,11 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ## Versioni
 
+### 0.6.4 · 14 dicembre 2026
+
+**Nuovo**
+- `.ui-screen.ui-screen-panel`: lo schermo LCD su più righe (riepiloghi, es. sidebar). Righe `.ui-screen-head` (spia ed etichetta a sinistra, dato a destra) e `.ui-screen-cells` (griglia, colonne da `--cols`, default 3) con celle `.ui-screen-cell`. Sul pannello `is-alert` fa solo lampeggiare la spia; i singoli valori scelgono `.ui-screen-val.is-alert` (segmento in negativo) o `.ui-screen-val.is-warn` (segmento bordato).
+
 ### 0.6.3 · 14 dicembre 2026
 
 **Nuovo**
