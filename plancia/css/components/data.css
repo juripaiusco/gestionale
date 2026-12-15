@@ -257,7 +257,7 @@
 .ui-telemetry-quiet .ui-telemetry-spark .ui-spark.is-in .ui-spark-area { opacity: .05; }
 .ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3; opacity: .75; }
 .ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: color-mix(in srgb, var(--ui-fg-subtle) 56%, var(--ui-bg)); }
-.ui-telemetry-quiet .ui-dish { width: 11px; height: 11px; opacity: .68; filter: saturate(.62); }
+.ui-telemetry-quiet .ui-dish { width: 12px; height: 12px; opacity: .82; filter: saturate(.78); }
 /* variante inline compatta (es. topbar accanto ai breadcrumb) */
 .ui-telemetry-inline {
   display: inline-flex; align-items: center; gap: 10px; min-width: 0;

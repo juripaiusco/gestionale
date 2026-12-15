@@ -17,9 +17,9 @@
 }
 .ui-dish-md { width: 23px; height: 23px; }
 .ui-dish-lg { width: 32px; height: 32px; font-size: 11px; }
-/* spia fisica accesa dentro l'incasso: is-signal | is-success | is-warning | is-danger | is-info */
-.ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info)::before {
-  content: ""; width: 46%; height: 46%; border-radius: 50%; background: var(--_lamp, var(--ui-signal));
+/* spia fisica accesa dentro l'incasso: is-signal | is-success | is-warning | is-danger | is-info | is-idle */
+.ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info, .is-idle)::before {
+  content: ""; width: 48%; height: 48%; border-radius: 50%; background: var(--_lamp, var(--ui-signal));
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--_lamp, var(--ui-signal)) 22%, transparent);
 }
 .ui-dish.is-signal  { --_lamp: var(--ui-signal); }
@@ -27,6 +27,7 @@
 .ui-dish.is-warning { --_lamp: var(--ui-warning); }
 .ui-dish.is-danger  { --_lamp: var(--ui-danger); }
 .ui-dish.is-info    { --_lamp: var(--ui-info); }
+.ui-dish.is-idle    { --_lamp: var(--ui-fg-subtle); }
 /* sfera in rilievo, lucida (pomello, pallina anomalia) */
 .ui-orb {
   display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%;

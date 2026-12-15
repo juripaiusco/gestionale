@@ -65,7 +65,12 @@
   border: 1px solid var(--ui-line);
 }
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dish {
-  border: 1px solid var(--ui-line);
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-screen .ui-dish {
+  background: var(--_screen-fg);
+  border: 0;
 }
 
 /* ---------- 2. Testate di sezione ---------- */

@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
         <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
             <header class="auth-gate">
                 <div class="ui-sec-head-eva">
-                    <span class="ui-dish" :class="{ 'is-danger': fault }" aria-hidden="true" />
+                    <span class="ui-dish" :class="fault ? 'is-danger' : 'is-idle'" aria-hidden="true" />
                     <h1 class="ui-label"><UiScramble :text="title" /></h1>
                     <span class="ui-sec-line" aria-hidden="true" />
                     <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
             <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
                 <div class="ui-telemetry-row">
                     <span class="ui-telemetry-id">
-                        <span class="ui-dish" :class="{ 'is-danger': fault }" aria-hidden="true" />
+                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-success'" aria-hidden="true" />
                         <UiScramble text="TLS 1.3 · Canale cifrato" />
                     </span>
                     <span class="ui-telemetry-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
