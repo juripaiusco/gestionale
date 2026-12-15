@@ -29,13 +29,19 @@ const hasProgetti = computed(() => rows.value.length > 0);
 const hasFatture = computed(() => (props.fatture?.totale ?? 0) > 0);
 const hasScadenze = computed(() => (props.scadenze?.totale ?? 0) > 0);
 const hasSpese = computed(() => (props.spese?.totale ?? 0) > 0);
-const hasOps = computed(() => hasScadenze.value || hasSpese.value);
+
+// Fasce gerarchiche (Livello 1 -> Livello 2 -> Livello 3)
+const hasAzioniOggi = computed(() => hasFatture.value || hasScadenze.value || hasPreventiviDaFare.value);
+const hasInArrivo = computed(() => hasSpese.value || hasPreventiviDaConfermare.value);
 const allClear = computed(
-    () => !hasPreventiviDaFare.value && !hasPreventiviDaConfermare.value && !hasProgetti.value && !hasFatture.value && !hasOps.value,
+    () => !hasAzioniOggi.value && !hasProgetti.value && !hasInArrivo.value,
 );
 
-const hasStaleQuotes = computed(() =>
-    (props.preventiviDaConfermare?.righe ?? []).some((p) => p.livello === 'attenzione'),
+const azioniCount = computed(
+    () => (props.fatture?.totale ?? 0) + (props.scadenze?.totale ?? 0) + (props.preventiviDaFare?.totale ?? 0),
+);
+const inArrivoCount = computed(
+    () => (props.spese?.totale ?? 0) + (props.preventiviDaConfermare?.totale ?? 0),
 );
 
 function parseIso(str) {
@@ -51,6 +57,15 @@ const todayDate = computed(() => parseIso(props.oggi) || new Date());
 const fmtShortDate = (isoStr) => {
     const d = parseIso(isoStr);
     return d ? d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : '–';
+};
+
+// Formatta una data 'dd/mm/yyyy' in forma breve 'dd/mm' per le colonne allineate
+const fmtCompactItDate = (itStr) => {
+    if (!itStr) {
+        return '–';
+    }
+    const parts = itStr.split('/');
+    return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : itStr;
 };
 
 const fmtHours = (n) => (n == null ? '–' : `${(Math.round(n * 10) / 10).toLocaleString('it-IT')} h`);
@@ -91,9 +106,9 @@ const attesaText = (giorni) => {
         return 'oggi';
     }
     if (giorni === 1) {
-        return 'da 1 giorno';
+        return 'da 1 gg';
     }
-    return `da ${giorni} giorni`;
+    return `da ${giorni} gg`;
 };
 
 const isRisk = (p) => p.stato?.chiave === 'risk' || p.stato?.chiave === 'late';
@@ -169,7 +184,7 @@ function opsBadgeVariant(livello) {
     return { urgente: 'danger', attenzione: 'warning', ok: 'success', neutro: null }[livello] ?? null;
 }
 
-/* ---------- KPI superiori ---------- */
+/* ---------- Riepiloghi (Livello 3) ---------- */
 const updatedStamp = computed(() => {
     const d = new Date(props.aggiornato);
     if (Number.isNaN(d.getTime())) {
@@ -182,8 +197,6 @@ const nextDelivery = computed(() => {
     const dated = rows.value.filter((p) => p.deadlineIso).slice().sort((a, b) => a.deadlineIso.localeCompare(b.deadlineIso));
     return dated[0] ?? null;
 });
-
-const nextUrgent = computed(() => Boolean(nextDelivery.value && nextDelivery.value.stato?.giorni <= 7));
 
 const nextWhenLabel = computed(() => {
     const n = nextDelivery.value?.stato?.giorni;
@@ -227,7 +240,6 @@ const monthRevenue = computed(() => monthProjects.value.reduce((s, p) => s + p.i
 const blockedProjects = computed(() => revenueProjects.value.filter(isRisk));
 const blockedRevenue = computed(() => blockedProjects.value.reduce((s, p) => s + p.importo, 0));
 
-/* ---------- Riepilogo 4 riquadri ---------- */
 const counts = computed(() => {
     const c = {
         all: rows.value.length,
@@ -260,17 +272,9 @@ const marginSummary = computed(() => {
     return { total, lossesCount: losses.length, lossSum };
 });
 
-// Sintesi operativa in ordine di priorità (preventivi da fare, progetti, fatture, scadenze, spese)
+// Sintesi operativa in ordine di priorità (fatture, scadenze, preventivi da fare, progetti, spese)
 const urgentSummary = computed(() => {
     const parts = [];
-    const nPrev = props.preventiviDaFare?.totale ?? 0;
-    if (nPrev) {
-        parts.push(pl(nPrev, 'preventivo da fare', 'preventivi da fare'));
-    }
-    const nPrj = (props.progetti?.righe ?? []).filter((r) => r.stato?.livello === 'urgente').length;
-    if (nPrj) {
-        parts.push(pl(nPrj, 'progetto scaduto o esaurito', 'progetti scaduti o esauriti'));
-    }
     const nFat = props.fatture?.scadute ?? (props.fatture?.righe ?? []).filter((r) => r.livello === 'urgente').length;
     if (nFat) {
         parts.push(pl(nFat, 'fattura in ritardo', 'fatture in ritardo'));
@@ -278,6 +282,14 @@ const urgentSummary = computed(() => {
     const nScd = (props.scadenze?.righe ?? []).filter((r) => r.livello === 'urgente').length;
     if (nScd) {
         parts.push(pl(nScd, 'scadenza passata', 'scadenze passate'));
+    }
+    const nPrev = props.preventiviDaFare?.totale ?? 0;
+    if (nPrev) {
+        parts.push(pl(nPrev, 'preventivo da fare', 'preventivi da fare'));
+    }
+    const nPrj = (props.progetti?.righe ?? []).filter((r) => r.stato?.livello === 'urgente').length;
+    if (nPrj) {
+        parts.push(pl(nPrj, 'progetto scaduto o esaurito', 'progetti scaduti o esauriti'));
     }
     const nSpe = (props.spese?.righe ?? []).filter((r) => r.livello === 'urgente').length;
     if (nSpe) {
@@ -298,14 +310,14 @@ const fattureAllHref = computed(() => {
     return route('fatture');
 });
 
-const heroDishClass = computed(() => {
+const heroStatus = computed(() => {
     if (lateCount.value > 0 || (props.fatture?.scadute ?? 0) > 0) {
-        return 'is-danger';
+        return { dish: 'is-danger', label: 'Azione richiesta' };
     }
     if (hasPreventiviDaFare.value || counts.value.risk > 0) {
-        return 'is-warning';
+        return { dish: 'is-warning', label: 'Attenzione' };
     }
-    return 'is-success';
+    return { dish: 'is-success', label: 'Operativo' };
 });
 
 /* ---------- Filtri e ordinamento tabella ---------- */
@@ -434,14 +446,13 @@ function sollecito(f) {
     <div class="page-view">
         <Head title="Dashboard" />
 
-        <!-- Fascia EVA superiore -->
-        <header class="dash-eva-header">
-            <div class="ui-hazard ui-hazard-xs is-muted dash-eva-hazard" aria-hidden="true" />
+        <!-- Testata operativa (nessun uso decorativo dell'arancio segnale) -->
+        <header class="dash-header">
             <div class="dash-top">
                 <div class="dash-top-meta">
-                    <div class="dash-eva-flag">
-                        <span class="ui-dish" :class="heroDishClass" aria-hidden="true" />
-                        <span class="ui-label">Plancia operativa</span>
+                    <div class="dash-status-line">
+                        <span class="ui-dish" :class="heroStatus.dish" aria-hidden="true" />
+                        <span class="ui-label">{{ heroStatus.label }}</span>
                         <span class="ui-sec-index"><UiScramble text="OPS // DASHBOARD" /></span>
                     </div>
                     <h1 class="ui-h2">Priorità di oggi</h1>
@@ -458,7 +469,7 @@ function sollecito(f) {
 
         <!-- Stato completamente pulito -->
         <section v-if="allClear" class="dash-section">
-            <article class="ui-card ui-card-outline">
+            <article class="ui-card ui-card-l2">
                 <UiEmpty
                     title="Tutto in ordine"
                     text="Nessun preventivo pendente, progetto aperto, fattura da incassare o scadenza nei prossimi 30 giorni."
@@ -468,503 +479,508 @@ function sollecito(f) {
             </article>
         </section>
 
-        <!-- ===================================================== 01. PREVENTIVI DA FARE -->
-        <section v-if="hasPreventiviDaFare" class="dash-section dash-priority-sec" aria-labelledby="h-prev-fare">
-            <div class="ui-sec-head dash-eva-sec-head">
-                <span class="dash-eva-sec-id">
-                    <span class="ui-dish is-warning" aria-hidden="true" />
-                    <span class="ui-sec-index">01</span>
-                    <span class="ui-label">Preventivi da fare</span>
-                </span>
-            </div>
+        <!-- ===================================================== 01 / AZIONI OGGI (LIVELLO 1) -->
+        <section v-if="hasAzioniOggi" class="dash-section" aria-labelledby="h-azioni">
+            <UiSecHead eva code="01" :end="pl(azioniCount, 'elemento', 'elementi')">
+                <template #start><span id="h-azioni">Azioni oggi</span></template>
+            </UiSecHead>
 
-            <article class="ui-card ui-card-sm is-alert dash-priority-card">
-                <div class="dash-ops-head">
-                    <div>
-                        <h2 id="h-prev-fare" class="ui-h3">
-                            {{ pl(preventiviDaFare.totale, 'preventivo da completare', 'preventivi da completare') }}
-                        </h2>
-                        <p class="ui-small ui-muted">
-                            In bozza · valore stimato <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaFare.totaleImporto) }}</strong>
-                        </p>
-                    </div>
-                    <div class="dash-ops-actions">
-                        <UiButton :as="Link" :href="route('preventivi.create')" variant="primary" size="sm">Nuovo</UiButton>
-                        <UiButton :as="Link" :href="route('preventivi', { stato: 'bozza' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
-                    </div>
-                </div>
-
-                <ul class="ui-list dash-ops-list">
-                    <li
-                        v-for="p in preventiviDaFare.righe"
-                        :key="p.id"
-                        class="ui-list-item is-action dash-ops-item"
-                        @click="router.get(p.href)"
-                    >
-                        <div class="dash-ops-item-main">
-                            <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
-                            <div class="dash-ops-item-sub">
-                                <UiBadge code class="dash-inline-code">{{ p.numero }}</UiBadge>
-                                <span v-if="p.oggetto">{{ p.oggetto }}</span>
+            <div class="ui-row dash-grid">
+                <!-- Fatture da incassare / sollecitare -->
+                <div v-if="hasFatture" class="ui-col-12">
+                    <article class="ui-card ui-card-sm ui-card-l1 dash-card">
+                        <div class="dash-card-head">
+                            <div>
+                                <h2 class="ui-h3">
+                                    {{ pl(fatture.totale, 'fattura da incassare', 'fatture da incassare') }}
+                                </h2>
+                                <p class="ui-small ui-muted">
+                                    Totale <strong class="ui-num ui-text-fg">{{ fmtEur(fatture.totaleImporto ?? 0) }}</strong>
+                                    <template v-if="fatture.scadute">
+                                        · <span class="ui-text-danger ui-fw-600">{{ pl(fatture.scadute, 'scaduta', 'scadute') }}</span>
+                                    </template>
+                                </p>
                             </div>
+                            <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" arrow>Tutte</UiButton>
                         </div>
-                        <div class="dash-ops-item-end is-stacked">
-                            <span class="dash-ops-amount ui-num">{{ fmtEur(p.importo) }}</span>
-                            <UiBadge :variant="opsBadgeVariant(p.livello)" dot :square="p.livello === 'urgente'">
-                                in bozza {{ attesaText(p.giorni) }}
-                            </UiBadge>
-                        </div>
-                    </li>
-                </ul>
-            </article>
-        </section>
 
-        <!-- ===================================================== 02. PREVENTIVI DA CONFERMARE -->
-        <section v-if="hasPreventiviDaConfermare" class="dash-section dash-priority-sec" aria-labelledby="h-prev-conf">
-            <div class="ui-sec-head dash-eva-sec-head">
-                <span class="dash-eva-sec-id">
-                    <span class="ui-dish" :class="hasStaleQuotes ? 'is-warning' : 'is-signal'" aria-hidden="true" />
-                    <span class="ui-sec-index">02</span>
-                    <span class="ui-label">Preventivi da confermare</span>
-                </span>
-            </div>
-
-            <article class="ui-card ui-card-sm ui-card-outline dash-priority-card">
-                <div class="dash-ops-head">
-                    <div>
-                        <h2 id="h-prev-conf" class="ui-h3">
-                            {{ pl(preventiviDaConfermare.totale, 'preventivo inviato in attesa', 'preventivi inviati in attesa') }}
-                        </h2>
-                        <p class="ui-small ui-muted">
-                            In attesa risposta cliente · totale <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaConfermare.totaleImporto) }}</strong>
-                        </p>
-                    </div>
-                    <UiButton :as="Link" :href="route('preventivi', { stato: 'inviato' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
-                </div>
-
-                <ul class="ui-list dash-ops-list">
-                    <li
-                        v-for="p in preventiviDaConfermare.righe"
-                        :key="p.id"
-                        class="ui-list-item is-action dash-ops-item"
-                        @click="router.get(p.href)"
-                    >
-                        <div class="dash-ops-item-main">
-                            <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
-                            <div class="dash-ops-item-sub">
-                                <UiBadge code class="dash-inline-code">{{ p.numero }}</UiBadge>
-                                <span v-if="p.oggetto">{{ p.oggetto }}</span>
-                            </div>
-                        </div>
-                        <div class="dash-ops-item-end is-stacked">
-                            <span class="dash-ops-amount ui-num">{{ fmtEur(p.importo) }}</span>
-                            <UiBadge :variant="opsBadgeVariant(p.livello)" dot>
-                                inviato {{ attesaText(p.giorniAttesa) }}
-                            </UiBadge>
-                        </div>
-                    </li>
-                </ul>
-            </article>
-        </section>
-
-        <!-- ===================================================== 03. PROGETTI APERTI -->
-        <section v-if="hasProgetti" id="progetti" class="dash-section dash-projects-wrap" aria-labelledby="h-progetti">
-            <div class="ui-sec-head dash-eva-sec-head">
-                <span class="dash-eva-sec-id">
-                    <span class="ui-dish" :class="counts.risk > 0 ? 'is-danger' : 'is-success'" aria-hidden="true" />
-                    <span class="ui-sec-index">03</span>
-                    <span id="h-progetti" class="ui-label">Progetti aperti</span>
-                </span>
-            </div>
-
-            <!-- 3.1 KPI superiori (piatte di default, rilievo .is-alert solo se critiche) -->
-            <section class="dash-hdr" aria-label="Prossima consegna e fatturato">
-                <article class="ui-card ui-card-sm dash-kpi-card dash-next-card" :class="{ 'is-alert': nextUrgent }">
-                    <div class="ui-kpi">
-                        <div class="dash-next-top">
-                            <span class="ui-label">Prossima consegna</span>
-                            <UiBadge
-                                v-if="nextDelivery"
-                                :variant="nextWhenVariant"
-                                dot
-                                :square="nextDelivery.stato.giorni < 0"
+                        <ul class="ui-list ui-list-aligned dash-ops-list">
+                            <li
+                                v-for="f in fatture.righe"
+                                :key="f.id"
+                                class="ui-list-item is-action dash-ops-item"
+                                @click="router.get(f.href)"
                             >
-                                {{ nextWhenLabel }}
-                            </UiBadge>
+                                <div class="ui-col-main">
+                                    <div class="dash-ops-item-title">{{ f.cliente }}</div>
+                                    <div class="dash-ops-item-sub">
+                                        <UiBadge code class="dash-inline-code">{{ f.numero }}</UiBadge>
+                                    </div>
+                                </div>
+                                <span class="ui-col-date">{{ fmtCompactItDate(f.data) }}</span>
+                                <span class="ui-col-amount">{{ fmtEur(f.importo) }}</span>
+                                <span class="ui-col-status">
+                                    <UiBadge :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
+                                        {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
+                                    </UiBadge>
+                                </span>
+                                <span class="ui-col-act">
+                                    <UiButton
+                                        v-if="f.ritardo"
+                                        variant="ghost"
+                                        icon
+                                        size="sm"
+                                        title="Sollecita via email"
+                                        :aria-label="`Sollecita ${f.cliente}, fattura ${f.numero}`"
+                                        @click.stop="sollecito(f)"
+                                    >
+                                        <Icon name="send" :size="15" />
+                                    </UiButton>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Scadenze vicine o passate -->
+                <div v-if="hasScadenze" :class="hasPreventiviDaFare ? 'ui-col-lg-6' : 'ui-col-12'">
+                    <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 dash-card">
+                        <div class="dash-card-head">
+                            <div>
+                                <h2 class="ui-h3">Scadenze</h2>
+                                <p class="ui-small ui-muted">Servizi e rinnovi entro 30 giorni</p>
+                            </div>
+                            <UiButton :as="Link" :href="route('scadenze', { stato: 'attive' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
                         </div>
-                        <b class="dash-next-client">{{ nextDelivery ? (nextDelivery.cliente || nextDelivery.codice) : 'Nessuna deadline' }}</b>
-                        <span class="ui-small ui-muted ui-num">
-                            <template v-if="nextDelivery">
-                                {{ fmtShortDate(nextDelivery.deadlineIso) }} · {{ fmtHours(nextDelivery.oreResidue) }} da fare
-                            </template>
-                            <template v-else>Inseriscile nella scheda Contenitori</template>
-                        </span>
-                        <div class="ui-kpi-scale" aria-hidden="true" />
-                    </div>
-                </article>
 
-                <article class="ui-card ui-card-sm dash-kpi-card dash-total-card">
-                    <div class="ui-kpi">
-                        <span class="ui-label">Fatturato da sbloccare</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num">
-                            <UiCountUp :value="Math.round(totalRevenue)" /><small>€</small>
-                        </span>
-                        <span class="ui-small ui-muted">chiudendo {{ pl(revenueProjects.length, 'progetto aperto', 'progetti aperti') }}</span>
-                        <div class="ui-kpi-scale" aria-hidden="true" />
-                    </div>
-                </article>
+                        <ul class="ui-list ui-list-aligned is-no-amount dash-ops-list">
+                            <li
+                                v-for="s in scadenze.righe"
+                                :key="s.id"
+                                class="ui-list-item is-action dash-ops-item"
+                                @click="router.get(s.href)"
+                            >
+                                <div class="ui-col-main">
+                                    <div class="dash-ops-item-title">{{ s.descrizione }}</div>
+                                    <div class="dash-ops-item-sub">{{ s.cliente }}</div>
+                                </div>
+                                <span class="ui-col-date">{{ fmtCompactItDate(s.data) }}</span>
+                                <span class="ui-col-status">
+                                    <UiBadge :variant="opsBadgeVariant(s.livello)" dot :square="s.giorni < 0">{{ quandoOps(s.giorni) }}</UiBadge>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
 
-                <article class="ui-card ui-card-sm dash-kpi-card">
-                    <div class="ui-kpi">
-                        <span class="ui-label">{{ monthLabel }}</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num">
-                            <UiCountUp :value="Math.round(monthRevenue)" /><small>€</small>
-                        </span>
-                        <span class="ui-small ui-muted">{{ pl(monthProjects.length, 'progetto', 'progetti') }} con deadline nel mese</span>
-                        <div class="ui-kpi-scale" aria-hidden="true" />
-                    </div>
-                </article>
+                <!-- Preventivi da fare (bozza) — unico elemento arancio pieno della vista -->
+                <div v-if="hasPreventiviDaFare" :class="hasScadenze ? 'ui-col-lg-6' : 'ui-col-12'">
+                    <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 dash-card">
+                        <div class="dash-card-head">
+                            <div>
+                                <h2 class="ui-h3">
+                                    {{ pl(preventiviDaFare.totale, 'preventivo da fare', 'preventivi da fare') }}
+                                </h2>
+                                <p class="ui-small ui-muted">
+                                    In bozza · stimato <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaFare.totaleImporto) }}</strong>
+                                </p>
+                            </div>
+                            <div class="dash-ops-actions">
+                                <UiButton :as="Link" :href="route('preventivi.create')" variant="primary" size="sm">Nuovo</UiButton>
+                                <UiButton :as="Link" :href="route('preventivi', { stato: 'bozza' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
+                            </div>
+                        </div>
 
-                <article class="ui-card ui-card-sm dash-kpi-card" :class="{ 'is-alert': blockedRevenue > 0 }">
-                    <div class="ui-kpi">
-                        <span class="ui-label">Bloccato</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num" :class="{ 'ui-text-danger': blockedRevenue > 0 }">
-                            <UiCountUp :value="Math.round(blockedRevenue)" /><small>€</small>
-                        </span>
-                        <span class="ui-small ui-muted">{{ pl(blockedProjects.length, 'progetto', 'progetti') }} a rischio o scaduti</span>
-                        <div class="ui-kpi-scale" aria-hidden="true" />
-                    </div>
-                </article>
-            </section>
+                        <ul class="ui-list ui-list-aligned is-no-act dash-ops-list">
+                            <li
+                                v-for="p in preventiviDaFare.righe"
+                                :key="p.id"
+                                class="ui-list-item is-action dash-ops-item"
+                                @click="router.get(p.href)"
+                            >
+                                <div class="ui-col-main">
+                                    <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
+                                    <div class="dash-ops-item-sub">
+                                        <UiBadge code class="dash-inline-code">{{ p.numero }}</UiBadge>
+                                        <span v-if="p.oggetto">{{ p.oggetto }}</span>
+                                    </div>
+                                </div>
+                                <span class="ui-col-date">{{ fmtCompactItDate(p.data) }}</span>
+                                <span class="ui-col-amount">{{ fmtEur(p.importo) }}</span>
+                                <span class="ui-col-status">
+                                    <UiBadge :variant="opsBadgeVariant(p.livello)" dot :square="p.livello === 'urgente'">
+                                        bozza {{ attesaText(p.giorni) }}
+                                    </UiBadge>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-            <!-- 3.2 Timeline ECharts -->
-            <section class="dash-subsec" aria-labelledby="h-tl">
-                <header class="dash-sec-bar">
-                    <h2 id="h-tl" class="ui-h3">Timeline</h2>
-                    <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
-                        <li><i class="dash-sw-ok" aria-hidden="true" />ore usate fino al 50%</li>
-                        <li><i class="dash-sw-warn" aria-hidden="true" />fino al 75%</li>
-                        <li><i class="dash-sw-over" aria-hidden="true" />oltre</li>
-                        <li><i class="dash-sw-rest" aria-hidden="true" />ore residue</li>
-                    </ul>
-                </header>
-                <DashboardTimeline :projects="rows" :today-iso="oggi" @select="jumpToProject" />
-            </section>
+        <!-- ===================================================== 02 / PROGETTI APERTI (LIVELLO 2) -->
+        <section v-if="hasProgetti" id="progetti" class="dash-section" aria-labelledby="h-progetti">
+            <UiSecHead eva code="02" :end="pl(rows.length, 'aperto', 'aperti')">
+                <template #start><span id="h-progetti">Progetti aperti</span></template>
+            </UiSecHead>
 
-            <!-- 3.3 Riepilogo (4 riquadri: incassati di default, rilievo .is-alert solo se critici) -->
-            <section class="dash-subsec dash-sum-grid" aria-label="Riepilogo">
-                <article class="ui-card ui-card-sm ui-card-inset dash-sum-tile">
-                    <div class="ui-kpi">
-                        <span class="ui-label">Progetti attivi</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num"><UiCountUp :value="rows.length" /></span>
-                        <span class="ui-small ui-muted">
-                            {{ counts.ok }} in linea, {{ counts.soon }} in scadenza{{ renewCount ? `, ${renewCount} da rinnovare` : '' }}
-                        </span>
-                    </div>
-                </article>
+            <div class="ui-row dash-grid">
+                <!-- Timeline ECharts -->
+                <div class="ui-col-12">
+                    <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-tl">
+                        <header class="dash-sec-bar">
+                            <h2 id="h-tl" class="ui-h3">Timeline</h2>
+                            <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
+                                <li><i class="dash-sw-ok" aria-hidden="true" />ore usate fino al 50%</li>
+                                <li><i class="dash-sw-warn" aria-hidden="true" />fino al 75%</li>
+                                <li><i class="dash-sw-over" aria-hidden="true" />oltre</li>
+                                <li><i class="dash-sw-rest" aria-hidden="true" />ore residue</li>
+                            </ul>
+                        </header>
+                        <DashboardTimeline :projects="rows" :today-iso="oggi" @select="jumpToProject" />
+                    </article>
+                </div>
 
-                <article
-                    class="ui-card ui-card-sm dash-sum-tile"
-                    :class="counts.risk > 0 ? 'is-alert' : 'ui-card-inset'"
-                >
-                    <div class="ui-kpi">
-                        <span class="ui-label">A rischio o scaduti</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num" :class="{ 'ui-text-danger': counts.risk > 0 }">
-                            <UiCountUp :value="counts.risk" />
-                        </span>
-                        <span class="ui-small ui-muted">
-                            {{ lateCount ? `di cui ${pl(lateCount, 'scaduto', 'scaduti')}` : 'nessuno scaduto' }}
-                        </span>
-                    </div>
-                </article>
-
-                <article class="ui-card ui-card-sm ui-card-inset dash-sum-tile">
-                    <div class="ui-kpi">
-                        <span class="ui-label">Ore residue</span>
-                        <span class="ui-stat-value ui-stat-value-sm dash-stat-num">
-                            <span>{{ fmtHoursNum(totalHoursLeft) }}</span><small>h</small>
-                        </span>
-                        <span class="ui-small ui-muted">su {{ fmtHours(totalHoursSold) }} vendute</span>
-                    </div>
-                </article>
-
-                <article
-                    class="ui-card ui-card-sm dash-sum-tile"
-                    :class="marginSummary.total < 0 ? 'is-alert' : 'ui-card-inset'"
-                >
-                    <div class="ui-kpi">
-                        <span class="ui-label">Margine disponibile</span>
-                        <span
-                            class="ui-stat-value ui-stat-value-sm dash-stat-num"
-                            :class="marginSummary.total < 0 ? 'ui-text-danger' : 'ui-text-success'"
-                        >
-                            <span>{{ fmtEurNum(marginSummary.total) }}</span><small>€</small>
-                        </span>
-                        <span class="ui-small ui-muted">
-                            {{ marginSummary.lossesCount ? `${marginSummary.lossesCount} in perdita (${fmtEur(marginSummary.lossSum)})` : 'nessun progetto in perdita' }}
-                        </span>
-                    </div>
-                </article>
-            </section>
-
-            <!-- 3.4 Elenco Progetti per priorità -->
-            <section class="dash-subsec" aria-labelledby="h-list">
-                <header class="dash-sec-bar">
-                    <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
-                    <div class="ui-segmented ui-segmented-sm dash-filters" role="group" aria-label="Filtra per stato">
-                        <button
-                            v-for="opt in FILTER_OPTIONS"
-                            :key="opt.key"
-                            type="button"
-                            :class="{ 'is-active': activeFilter === opt.key }"
-                            :aria-pressed="String(activeFilter === opt.key)"
-                            @click="setFilter(opt.key)"
-                        >
-                            {{ opt.label }}<span class="ui-badge">{{ counts[opt.key] }}</span>
-                        </button>
-                    </div>
-                </header>
-
-                <div class="dash-table-body">
-                    <div class="ui-table-wrap">
-                        <table class="ui-table ui-table-hover dash-tbl">
-                            <thead>
-                                <tr>
-                                    <th scope="col" :aria-sort="sortAria('prio')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'prio' && sortDir === 'asc', 'is-desc': sortKey === 'prio' && sortDir === 'desc' }" @click="toggleSort('prio')">Prio</button>
-                                    </th>
-                                    <th scope="col" :aria-sort="sortAria('client')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'client' && sortDir === 'asc', 'is-desc': sortKey === 'client' && sortDir === 'desc' }" @click="toggleSort('client')">Cliente</button>
-                                    </th>
-                                    <th scope="col" :aria-sort="sortAria('pct')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'pct' && sortDir === 'asc', 'is-desc': sortKey === 'pct' && sortDir === 'desc' }" @click="toggleSort('pct')">Ore usate</button>
-                                    </th>
-                                    <th scope="col" class="is-num" :aria-sort="sortAria('left')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'left' && sortDir === 'asc', 'is-desc': sortKey === 'left' && sortDir === 'desc' }" @click="toggleSort('left')">Residue / disp.</button>
-                                    </th>
-                                    <th scope="col" class="is-num" :aria-sort="sortAria('amount')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'amount' && sortDir === 'asc', 'is-desc': sortKey === 'amount' && sortDir === 'desc' }" @click="toggleSort('amount')">Importo</button>
-                                    </th>
-                                    <th scope="col" class="is-num" :aria-sort="sortAria('dl')">
-                                        <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'dl' && sortDir === 'asc', 'is-desc': sortKey === 'dl' && sortDir === 'desc' }" @click="toggleSort('dl')">Deadline</button>
-                                    </th>
-                                    <th scope="col">Stato</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr
-                                    v-for="p in filteredRows"
-                                    :key="p.id"
-                                    :data-project-code="p.codice"
-                                    :aria-selected="selectedCode === p.codice ? 'true' : undefined"
-                                    @click="router.get(p.href)"
+                <!-- Tabella Progetti per priorità -->
+                <div class="ui-col-12">
+                    <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-list">
+                        <header class="dash-sec-bar">
+                            <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
+                            <div class="ui-segmented ui-segmented-sm dash-filters" role="group" aria-label="Filtra per stato">
+                                <button
+                                    v-for="opt in FILTER_OPTIONS"
+                                    :key="opt.key"
+                                    type="button"
+                                    :class="{ 'is-active': activeFilter === opt.key }"
+                                    :aria-pressed="String(activeFilter === opt.key)"
+                                    @click="setFilter(opt.key)"
                                 >
-                                    <td class="c-prio">
-                                        <UiBadge v-if="p.priorita" class="ui-num">P{{ p.priorita }}</UiBadge>
-                                        <span v-else class="ui-subtle">—</span>
-                                    </td>
-                                    <td class="c-name">
-                                        <div class="is-strong">{{ p.cliente ?? '—' }}</div>
-                                        <div v-if="p.descrizione" class="ui-small ui-muted">{{ p.descrizione }}</div>
-                                        <div class="dash-meta">
-                                            <UiBadge code>{{ p.codice }}</UiBadge>
-                                            <span>{{ [p.tipo, p.padre ? `dentro ${p.padre}` : ''].filter(Boolean).join(' · ') }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="c-ore" data-l="Ore usate">
-                                        <div class="ui-num">
-                                            {{ fmtHours(p.oreUsate) }}
-                                            <span class="ui-small ui-muted">di {{ fmtHours(p.oreVendute) }} · {{ Math.round(pctOf(p)) }}%</span>
-                                        </div>
-                                        <UiProgress
-                                            class="dash-prog"
-                                            :class="{ 'is-zero': pctOf(p) <= 0 }"
-                                            size="sm"
-                                            :value="Math.min(100, Math.max(0, pctOf(p)))"
-                                            :variant="progressTone(bandOf(p))"
-                                            :aria-label="`Ore usate, ${p.cliente || p.codice}`"
-                                        />
-                                        <div v-if="rowNote(p).txt" class="dash-mg" :class="marginTextClass(rowNote(p).cls)">
-                                            {{ rowNote(p).txt }}
-                                        </div>
-                                    </td>
-                                    <td class="c-res is-num" data-l="Residue / disp.">
-                                        {{ fmtHours(p.oreResidue) }}
-                                        <span class="ui-small ui-muted">/ {{ p.oreDisponibili == null ? '–' : fmtHours(p.oreDisponibili) }}</span>
-                                    </td>
-                                    <td class="c-imp is-num" data-l="Importo">
-                                        {{ fmtEur(p.importo) }}
-                                        <div v-if="p.tipoCodice !== 'PRJ' && p.importo != null" class="ui-small ui-muted">non a consegna</div>
-                                    </td>
-                                    <td class="c-dl is-num" data-l="Deadline">
-                                        <template v-if="p.deadlineIso">
-                                            {{ fmtShortDate(p.deadlineIso) }}
-                                            <div class="ui-small" :class="p.stato.giorni < 0 ? 'ui-text-danger ui-fw-500' : 'ui-muted'">
-                                                {{ daysText(p.stato.giorni) }}
-                                            </div>
-                                        </template>
-                                        <span v-else class="ui-small ui-muted">{{ isPkg(p) ? 'a consumo' : 'da inserire' }}</span>
-                                    </td>
-                                    <td class="c-st">
-                                        <UiBadge :variant="badgeVariant(p.stato.chiave)" dot :square="badgeSquare(p.stato.chiave)">
-                                            {{ p.stato.etichetta }}
-                                        </UiBadge>
-                                    </td>
-                                </tr>
-                                <tr v-if="!filteredRows.length" class="dash-empty-row">
-                                    <td colspan="7">
-                                        <UiEmpty
-                                            title="Nulla da segnalare"
-                                            text="Nessun progetto con questo stato."
+                                    {{ opt.label }}<span class="ui-badge">{{ counts[opt.key] }}</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <div class="dash-table-body">
+                            <div class="ui-table-wrap">
+                                <table class="ui-table ui-table-hover dash-tbl">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" :aria-sort="sortAria('prio')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'prio' && sortDir === 'asc', 'is-desc': sortKey === 'prio' && sortDir === 'desc' }" @click="toggleSort('prio')">Prio</button>
+                                            </th>
+                                            <th scope="col" :aria-sort="sortAria('client')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'client' && sortDir === 'asc', 'is-desc': sortKey === 'client' && sortDir === 'desc' }" @click="toggleSort('client')">Cliente</button>
+                                            </th>
+                                            <th scope="col" :aria-sort="sortAria('pct')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'pct' && sortDir === 'asc', 'is-desc': sortKey === 'pct' && sortDir === 'desc' }" @click="toggleSort('pct')">Ore usate</button>
+                                            </th>
+                                            <th scope="col" class="is-num" :aria-sort="sortAria('left')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'left' && sortDir === 'asc', 'is-desc': sortKey === 'left' && sortDir === 'desc' }" @click="toggleSort('left')">Residue / disp.</button>
+                                            </th>
+                                            <th scope="col" class="is-num" :aria-sort="sortAria('amount')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'amount' && sortDir === 'asc', 'is-desc': sortKey === 'amount' && sortDir === 'desc' }" @click="toggleSort('amount')">Importo</button>
+                                            </th>
+                                            <th scope="col" class="is-num" :aria-sort="sortAria('dl')">
+                                                <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'dl' && sortDir === 'asc', 'is-desc': sortKey === 'dl' && sortDir === 'desc' }" @click="toggleSort('dl')">Deadline</button>
+                                            </th>
+                                            <th scope="col">Stato</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr
+                                            v-for="p in filteredRows"
+                                            :key="p.id"
+                                            :data-project-code="p.codice"
+                                            :aria-selected="selectedCode === p.codice ? 'true' : undefined"
+                                            @click="router.get(p.href)"
                                         >
-                                            <UiButton variant="soft" size="sm" @click="setFilter('all')">Mostra tutti</UiButton>
-                                        </UiEmpty>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                                            <td class="c-prio">
+                                                <UiBadge v-if="p.priorita" class="ui-num">P{{ p.priorita }}</UiBadge>
+                                                <span v-else class="ui-subtle">—</span>
+                                            </td>
+                                            <td class="c-name">
+                                                <div class="is-strong">{{ p.cliente ?? '—' }}</div>
+                                                <div v-if="p.descrizione" class="ui-small ui-muted">{{ p.descrizione }}</div>
+                                                <div class="dash-meta">
+                                                    <UiBadge code>{{ p.codice }}</UiBadge>
+                                                    <span>{{ [p.tipo, p.padre ? `dentro ${p.padre}` : ''].filter(Boolean).join(' · ') }}</span>
+                                                </div>
+                                            </td>
+                                            <td class="c-ore" data-l="Ore usate">
+                                                <div class="ui-num">
+                                                    {{ fmtHours(p.oreUsate) }}
+                                                    <span class="ui-small ui-muted">di {{ fmtHours(p.oreVendute) }} · {{ Math.round(pctOf(p)) }}%</span>
+                                                </div>
+                                                <UiProgress
+                                                    class="dash-prog"
+                                                    :class="{ 'is-zero': pctOf(p) <= 0 }"
+                                                    size="sm"
+                                                    :value="Math.min(100, Math.max(0, pctOf(p)))"
+                                                    :variant="progressTone(bandOf(p))"
+                                                    :aria-label="`Ore usate, ${p.cliente || p.codice}`"
+                                                />
+                                                <div v-if="rowNote(p).txt" class="dash-mg" :class="marginTextClass(rowNote(p).cls)">
+                                                    {{ rowNote(p).txt }}
+                                                </div>
+                                            </td>
+                                            <td class="c-res is-num" data-l="Residue / disp.">
+                                                {{ fmtHours(p.oreResidue) }}
+                                                <span class="ui-small ui-muted">/ {{ p.oreDisponibili == null ? '–' : fmtHours(p.oreDisponibili) }}</span>
+                                            </td>
+                                            <td class="c-imp is-num" data-l="Importo">
+                                                {{ fmtEur(p.importo) }}
+                                                <div v-if="p.tipoCodice !== 'PRJ' && p.importo != null" class="ui-small ui-muted">non a consegna</div>
+                                            </td>
+                                            <td class="c-dl is-num" data-l="Deadline">
+                                                <template v-if="p.deadlineIso">
+                                                    {{ fmtShortDate(p.deadlineIso) }}
+                                                    <div class="ui-small" :class="p.stato.giorni < 0 ? 'ui-text-danger ui-fw-500' : 'ui-muted'">
+                                                        {{ daysText(p.stato.giorni) }}
+                                                    </div>
+                                                </template>
+                                                <span v-else class="ui-small ui-muted">{{ isPkg(p) ? 'a consumo' : 'da inserire' }}</span>
+                                            </td>
+                                            <td class="c-st">
+                                                <UiBadge :variant="badgeVariant(p.stato.chiave)" dot :square="badgeSquare(p.stato.chiave)">
+                                                    {{ p.stato.etichetta }}
+                                                </UiBadge>
+                                            </td>
+                                        </tr>
+                                        <tr v-if="!filteredRows.length" class="dash-empty-row">
+                                            <td colspan="7">
+                                                <UiEmpty
+                                                    title="Nulla da segnalare"
+                                                    text="Nessun progetto con questo stato."
+                                                >
+                                                    <UiButton variant="soft" size="sm" @click="setFilter('all')">Mostra tutti</UiButton>
+                                                </UiEmpty>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-                <footer class="dash-foot">
-                    <span class="ui-small ui-muted">
-                        Priorità, deadline e importi si cambiano nella scheda Contenitori. Margine: pareggio al 75% delle ore vendute. Pacchetti ore senza deadline: da rinnovare dal 75% delle ore usate.
-                    </span>
-                    <span class="ui-small ui-fw-600 ui-text-fg ui-num ui-nowrap">
-                        Da sbloccare in questa vista: {{ fmtEur(visibleRevenue) }}
-                    </span>
-                </footer>
-            </section>
+                        <footer class="dash-foot">
+                            <span class="ui-small ui-muted">
+                                Priorità, deadline e importi si cambiano nella scheda Contenitori. Margine: pareggio al 75% delle ore vendute. Pacchetti ore senza deadline: da rinnovare dal 75% delle ore usate.
+                            </span>
+                            <span class="ui-small ui-fw-600 ui-text-fg ui-num ui-nowrap">
+                                Da sbloccare in questa vista: {{ fmtEur(visibleRevenue) }}
+                            </span>
+                        </footer>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <!-- ===================================================== 04. FATTURE DA INCASSARE -->
-        <section v-if="hasFatture" class="dash-section dash-priority-sec" aria-labelledby="h-fatture">
-            <div class="ui-sec-head dash-eva-sec-head">
-                <span class="dash-eva-sec-id">
-                    <span class="ui-dish" :class="(fatture.scadute ?? 0) > 0 ? 'is-danger' : 'is-warning'" aria-hidden="true" />
-                    <span class="ui-sec-index">04</span>
-                    <span class="ui-label">Fatture da incassare</span>
-                </span>
-            </div>
+        <!-- ===================================================== 03 / IN ARRIVO (LIVELLO 2) -->
+        <section v-if="hasInArrivo" class="dash-section" aria-labelledby="h-in-arrivo">
+            <UiSecHead eva code="03" :end="pl(inArrivoCount, 'voce', 'voci')">
+                <template #start><span id="h-in-arrivo">In arrivo</span></template>
+            </UiSecHead>
 
-            <article class="ui-card ui-card-sm dash-priority-card" :class="(fatture.scadute ?? 0) > 0 ? 'is-alert' : 'ui-card-outline'">
-                <div class="dash-ops-head">
-                    <div>
-                        <h2 id="h-fatture" class="ui-h3">
-                            {{ pl(fatture.totale, 'fattura da incassare', 'fatture da incassare') }}
-                        </h2>
-                        <p class="ui-small ui-muted">
-                            Totale <strong class="ui-num ui-text-fg">{{ fmtEur(fatture.totaleImporto ?? 0) }}</strong>
-                            <template v-if="fatture.scadute">
-                                · <span class="ui-text-danger ui-fw-600">{{ pl(fatture.scadute, 'scaduta', 'scadute') }}</span>
-                            </template>
-                        </p>
-                    </div>
-                    <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" arrow>Tutte</UiButton>
-                </div>
-
-                <ul class="ui-list dash-ops-list">
-                    <li
-                        v-for="f in fatture.righe"
-                        :key="f.id"
-                        class="ui-list-item is-action dash-ops-item"
-                        @click="router.get(f.href)"
-                    >
-                        <div class="dash-ops-item-main">
-                            <div class="dash-ops-item-title">{{ f.cliente }}</div>
-                            <div class="dash-ops-item-sub">
-                                <UiBadge code class="dash-inline-code">{{ f.numero }}</UiBadge>
-                                <span>scad. {{ f.data }}</span>
-                            </div>
-                        </div>
-                        <div class="dash-ops-item-end is-stacked">
-                            <span class="dash-ops-amount ui-num">{{ fmtEur(f.importo) }}</span>
-                            <UiBadge :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
-                                {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
-                            </UiBadge>
-                        </div>
-                        <UiButton
-                            v-if="f.ritardo"
-                            variant="ghost"
-                            icon
-                            size="sm"
-                            title="Sollecita via email"
-                            :aria-label="`Sollecita ${f.cliente}, fattura ${f.numero}`"
-                            @click.stop="sollecito(f)"
-                        >
-                            <Icon name="send" :size="15" />
-                        </UiButton>
-                        <span v-else class="dash-ops-slot" aria-hidden="true" />
-                    </li>
-                </ul>
-            </article>
-        </section>
-
-        <!-- ===================================================== 05. SCADENZE E SPESE (solo se presenti) -->
-        <section v-if="hasOps" class="dash-section" aria-labelledby="h-ops">
-            <div class="ui-sec-head dash-eva-sec-head">
-                <span class="dash-eva-sec-id">
-                    <span class="ui-dish is-signal" aria-hidden="true" />
-                    <span class="ui-sec-index">05</span>
-                    <span id="h-ops" class="ui-label">Scadenze e spese · prossimi 30 giorni</span>
-                </span>
-            </div>
-
-            <div class="dash-ops-grid" :class="{ 'is-single': !(hasScadenze && hasSpese) }">
-                <!-- Scadenze -->
-                <article v-if="hasScadenze" class="ui-card ui-card-sm ui-card-outline dash-ops-card">
-                    <div class="dash-ops-head">
-                        <div>
-                            <h3 class="ui-h4">Scadenze</h3>
-                            <p class="ui-small ui-muted">Servizi e rinnovi</p>
-                        </div>
-                        <UiButton :as="Link" :href="route('scadenze', { stato: 'attive' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
-                    </div>
-                    <ul class="ui-list dash-ops-list">
-                        <li
-                            v-for="s in scadenze.righe"
-                            :key="s.id"
-                            class="ui-list-item is-action dash-ops-item"
-                            @click="router.get(s.href)"
-                        >
-                            <div class="dash-ops-item-main">
-                                <div class="dash-ops-item-title">{{ s.descrizione }}</div>
-                                <div class="dash-ops-item-sub">{{ s.cliente }}</div>
-                            </div>
-                            <div class="dash-ops-item-end">
-                                <UiBadge :variant="opsBadgeVariant(s.livello)" dot :square="s.giorni < 0">{{ quandoOps(s.giorni) }}</UiBadge>
-                            </div>
-                        </li>
-                    </ul>
-                </article>
-
+            <div class="ui-row dash-grid">
                 <!-- Spese in arrivo -->
-                <article v-if="hasSpese" class="ui-card ui-card-sm ui-card-outline dash-ops-card">
-                    <div class="dash-ops-head">
-                        <div>
-                            <h3 class="ui-h4">Spese in arrivo</h3>
-                            <p class="ui-small ui-muted">Da pagare entro 30 giorni</p>
+                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-lg-6' : 'ui-col-12'">
+                    <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
+                        <div class="dash-card-head">
+                            <div>
+                                <h2 class="ui-h3">Spese in arrivo</h2>
+                                <p class="ui-small ui-muted">Da pagare entro 30 giorni</p>
+                            </div>
+                            <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
                         </div>
-                        <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
-                    </div>
-                    <ul class="ui-list dash-ops-list">
-                        <li
-                            v-for="s in spese.righe"
-                            :key="s.id"
-                            class="ui-list-item is-action dash-ops-item"
-                            @click="router.get(s.href)"
-                        >
-                            <div class="dash-ops-item-main">
-                                <div class="dash-ops-item-title">{{ s.descrizione }}</div>
-                                <div class="dash-ops-item-sub">{{ s.fornitore }}</div>
+
+                        <ul class="ui-list ui-list-aligned is-no-act dash-ops-list">
+                            <li
+                                v-for="s in spese.righe"
+                                :key="s.id"
+                                class="ui-list-item is-action dash-ops-item"
+                                @click="router.get(s.href)"
+                            >
+                                <div class="ui-col-main">
+                                    <div class="dash-ops-item-title">{{ s.descrizione }}</div>
+                                    <div class="dash-ops-item-sub">{{ s.fornitore }}</div>
+                                </div>
+                                <span class="ui-col-date">{{ fmtCompactItDate(s.data) }}</span>
+                                <span class="ui-col-amount">{{ fmtEur(s.importo) }}</span>
+                                <span class="ui-col-status">
+                                    <UiBadge :variant="opsBadgeVariant(s.livello)" dot :square="s.giorni < 0">{{ quandoOps(s.giorni) }}</UiBadge>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+
+                <!-- Preventivi da confermare (inviati) -->
+                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-lg-6' : 'ui-col-12'">
+                    <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
+                        <div class="dash-card-head">
+                            <div>
+                                <h2 class="ui-h3">
+                                    {{ pl(preventiviDaConfermare.totale, 'preventivo da confermare', 'preventivi da confermare') }}
+                                </h2>
+                                <p class="ui-small ui-muted">
+                                    In attesa risposta · totale <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaConfermare.totaleImporto) }}</strong>
+                                </p>
                             </div>
-                            <div class="dash-ops-item-end is-stacked">
-                                <span class="dash-ops-amount ui-num">{{ fmtEur(s.importo) }}</span>
-                                <UiBadge :variant="opsBadgeVariant(s.livello)" dot :square="s.giorni < 0">{{ quandoOps(s.giorni) }}</UiBadge>
+                            <UiButton :as="Link" :href="route('preventivi', { stato: 'inviato' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
+                        </div>
+
+                        <ul class="ui-list ui-list-aligned is-no-act dash-ops-list">
+                            <li
+                                v-for="p in preventiviDaConfermare.righe"
+                                :key="p.id"
+                                class="ui-list-item is-action dash-ops-item"
+                                @click="router.get(p.href)"
+                            >
+                                <div class="ui-col-main">
+                                    <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
+                                    <div class="dash-ops-item-sub">
+                                        <UiBadge code class="dash-inline-code">{{ p.numero }}</UiBadge>
+                                        <span v-if="p.oggetto">{{ p.oggetto }}</span>
+                                    </div>
+                                </div>
+                                <span class="ui-col-date">{{ fmtCompactItDate(p.data) }}</span>
+                                <span class="ui-col-amount">{{ fmtEur(p.importo) }}</span>
+                                <span class="ui-col-status">
+                                    <UiBadge :variant="opsBadgeVariant(p.livello)" dot>
+                                        inviato {{ attesaText(p.giorniAttesa) }}
+                                    </UiBadge>
+                                </span>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== 04 / RIEPILOGHI (LIVELLO 3) -->
+        <section v-if="hasProgetti" class="dash-section" aria-labelledby="h-riepiloghi">
+            <UiSecHead eva code="04" end="Dati di contesto">
+                <template #start><span id="h-riepiloghi">Riepiloghi</span></template>
+            </UiSecHead>
+
+            <div class="ui-row dash-grid" aria-label="Riepilogo consegne, fatturato, ore e margine">
+                <!-- Riga 1: Consegna e fatturato -->
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <div class="dash-next-top">
+                                <span class="ui-label">Prossima consegna</span>
+                                <UiBadge
+                                    v-if="nextDelivery"
+                                    :variant="nextWhenVariant"
+                                    dot
+                                    :square="nextDelivery.stato.giorni < 0"
+                                >
+                                    {{ nextWhenLabel }}
+                                </UiBadge>
                             </div>
-                        </li>
-                    </ul>
-                </article>
+                            <span class="dash-next-client">{{ nextDelivery ? (nextDelivery.cliente || nextDelivery.codice) : 'Nessuna deadline' }}</span>
+                            <span class="ui-metric-note ui-num">
+                                <template v-if="nextDelivery">
+                                    {{ fmtShortDate(nextDelivery.deadlineIso) }} · {{ fmtHours(nextDelivery.oreResidue) }} da fare
+                                </template>
+                                <template v-else>Inseriscile nella scheda Contenitori</template>
+                            </span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">Fatturato da sbloccare</span>
+                            <span class="ui-metric-val">
+                                <UiCountUp :value="Math.round(totalRevenue)" /><span class="ui-metric-unit">€</span>
+                            </span>
+                            <span class="ui-metric-note">chiudendo {{ pl(revenueProjects.length, 'progetto aperto', 'progetti aperti') }}</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">{{ monthLabel }}</span>
+                            <span class="ui-metric-val">
+                                <UiCountUp :value="Math.round(monthRevenue)" /><span class="ui-metric-unit">€</span>
+                            </span>
+                            <span class="ui-metric-note">{{ pl(monthProjects.length, 'progetto', 'progetti') }} con deadline nel mese</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">Bloccato</span>
+                            <span class="ui-metric-val" :class="{ 'ui-text-danger': blockedRevenue > 0 }">
+                                <UiCountUp :value="Math.round(blockedRevenue)" /><span class="ui-metric-unit">€</span>
+                            </span>
+                            <span class="ui-metric-note">{{ pl(blockedProjects.length, 'progetto', 'progetti') }} a rischio o scaduti</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Riga 2: Progetti, ore, margine -->
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">Progetti attivi</span>
+                            <span class="ui-metric-val"><UiCountUp :value="rows.length" /></span>
+                            <span class="ui-metric-note">
+                                {{ counts.ok }} in linea, {{ counts.soon }} in scadenza{{ renewCount ? `, ${renewCount} da rinnovare` : '' }}
+                            </span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">A rischio o scaduti</span>
+                            <span class="ui-metric-val" :class="{ 'ui-text-danger': counts.risk > 0 }">
+                                <UiCountUp :value="counts.risk" />
+                            </span>
+                            <span class="ui-metric-note">
+                                {{ lateCount ? `di cui ${pl(lateCount, 'scaduto', 'scaduti')}` : 'nessuno scaduto' }}
+                            </span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">Ore residue</span>
+                            <span class="ui-metric-val">
+                                <span>{{ fmtHoursNum(totalHoursLeft) }}</span><span class="ui-metric-unit">h</span>
+                            </span>
+                            <span class="ui-metric-note">su {{ fmtHours(totalHoursSold) }} vendute</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ui-col-sm-6 ui-col-lg-3">
+                    <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
+                        <div class="ui-metric">
+                            <span class="ui-label">Margine disponibile</span>
+                            <span
+                                class="ui-metric-val"
+                                :class="marginSummary.total < 0 ? 'ui-text-danger' : 'ui-text-success'"
+                            >
+                                <span>{{ fmtEurNum(marginSummary.total) }}</span><span class="ui-metric-unit">€</span>
+                            </span>
+                            <span class="ui-metric-note">
+                                {{ marginSummary.lossesCount ? `${marginSummary.lossesCount} in perdita (${fmtEur(marginSummary.lossSum)})` : 'nessun progetto in perdita' }}
+                            </span>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
     </div>

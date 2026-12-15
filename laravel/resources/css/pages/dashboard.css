@@ -1,69 +1,117 @@
 /* ============================================================
-   Dashboard Progetti aperti
-   Usa esclusivamente i token --ui-* di Plancia.
+   Dashboard — gerarchia EVA a 3 livelli (Plancia 0.6.5)
+   Spaziatura su scala fissa (4 / 8 / 16 / 24 / 32).
+   Superfici, bordi e gerarchia L1/L2/L3 vivono in Plancia.
    ============================================================ */
 
-/* ---------- Intestazione EVA ---------- */
-.dash-eva-header {
+/* ---------- Testata pagina ---------- */
+.dash-header {
+    margin-bottom: var(--ui-space-5);
+}
+
+.dash-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--ui-space-2) var(--ui-space-4);
+}
+
+.dash-top-meta {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: var(--ui-space-1);
 }
 
-.dash-eva-hazard {
-    width: 100%;
-}
-
-.dash-eva-flag {
+.dash-status-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 12px;
-    margin-bottom: 2px;
+    gap: var(--ui-space-2);
+    margin-bottom: var(--ui-space-1);
 }
 
-.dash-eva-flag .ui-dish {
+.dash-status-line .ui-dish {
     width: 10px;
     height: 10px;
 }
 
-.dash-eva-sec-head {
-    margin-bottom: 14px;
-}
-
-.dash-eva-sec-id {
-    display: inline-flex;
+.dash-top-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    min-width: 0;
+    gap: var(--ui-space-2);
 }
 
-/* indice di sezione (01, 02…) sempre su una riga, accanto al titolo */
-.dash-eva-sec-id .ui-sec-index {
-    flex: none;
+.dash-fresh {
+    font-size: var(--ui-text-xs);
+    color: var(--ui-fg-muted);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
-.dash-eva-sec-id .ui-dish {
-    width: 10px;
-    height: 10px;
+/* ---------- Sezioni e griglia (32px tra sezioni, 16px tra card) ---------- */
+.dash-section {
+    margin-top: var(--ui-space-6);
 }
 
-.dash-priority-card {
-    padding: 20px 22px;
-    gap: 14px;
+.dash-grid {
+    --ui-gap: var(--ui-space-4);
+    margin-top: var(--ui-space-4);
 }
 
-.dash-priority-card.is-alert {
-    box-shadow: var(--ui-raise-sm-alert);
+.dash-card {
+    gap: var(--ui-space-3);
+}
+
+.dash-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ui-space-3);
 }
 
 .dash-ops-actions {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ui-space-2);
     flex-shrink: 0;
+}
+
+.dash-sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-2) var(--ui-space-4);
+}
+
+/* ---------- Liste operative allineate (.ui-list-aligned) ---------- */
+.dash-ops-list {
+    margin: 0;
+}
+
+.dash-ops-item {
+    min-height: 48px;
+    padding: var(--ui-space-2) var(--ui-space-1);
+    cursor: pointer;
+}
+
+.dash-ops-item-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ui-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-ops-item-sub {
+    font-size: 12px;
+    color: var(--ui-fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .dash-inline-code {
@@ -74,129 +122,6 @@
     vertical-align: middle;
 }
 
-.dash-subsec {
-    margin-top: 26px;
-}
-
-/* ---------- Dashboard Progetti aperti ---------- */
-.dash-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 18px;
-}
-
-.dash-top-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.dash-top-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-}
-
-.dash-fresh {
-    font-size: var(--ui-text-xs);
-    color: var(--ui-fg-muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.dash-section {
-    margin-top: 30px;
-}
-
-.dash-sec-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 18px;
-}
-
-/* ---------- Griglia 4 KPI superiori ---------- */
-.dash-hdr {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr 1fr 1fr;
-    gap: 16px;
-}
-
-.dash-kpi-card {
-    padding: 18px 20px;
-    justify-content: center;
-}
-
-.dash-kpi-card.is-alert {
-    box-shadow: var(--ui-raise-sm-alert);
-}
-
-.dash-kpi-card .ui-kpi {
-    gap: 6px;
-    align-items: center;
-    text-align: center;
-}
-
-.dash-next-card .ui-kpi {
-    align-items: stretch;
-    text-align: left;
-}
-
-.dash-kpi-card .ui-label,
-.dash-sum-tile .ui-label {
-    white-space: normal;
-}
-
-.dash-next-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.dash-next-client {
-    display: block;
-    font-size: 1.35rem;
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -.025em;
-    color: var(--ui-fg);
-    margin-top: 2px;
-}
-
-.dash-stat-num {
-    font-size: 1.95rem;
-    line-height: 1.1;
-    letter-spacing: -.04em;
-}
-
-@media (max-width: 1180px) {
-    .dash-hdr {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 575px) {
-    .dash-hdr {
-        gap: 12px;
-    }
-    .dash-next-card,
-    .dash-total-card {
-        grid-column: 1 / -1;
-    }
-    .dash-kpi-card {
-        padding: 14px 16px;
-    }
-    .dash-stat-num {
-        font-size: 1.625rem;
-    }
-}
-
 /* ---------- Legenda e Timeline ECharts ---------- */
 .dash-legend {
     display: flex;
@@ -204,7 +129,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    gap: 6px 16px;
+    gap: 6px var(--ui-space-4);
     font-size: var(--ui-text-xs);
     color: var(--ui-fg-muted);
 }
@@ -228,7 +153,7 @@
 .dash-sw-rest { background: light-dark(#d6d0c6, #2f2c27); }
 
 .dash-tl-well {
-    margin-top: 14px;
+    margin-top: var(--ui-space-1);
 }
 
 .ui-echart {
@@ -241,8 +166,8 @@
 }
 
 .dash-tl-pkg.has-sep {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: var(--ui-space-3);
+    padding-top: var(--ui-space-3);
     border-top: 1px solid var(--ui-line);
 }
 
@@ -251,7 +176,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 12px;
+    gap: var(--ui-space-1) var(--ui-space-3);
     margin-bottom: 6px;
     padding-inline: 6px;
 }
@@ -284,13 +209,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: var(--ui-space-2);
 }
 
 .dash-tip-dl {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 4px 14px;
+    gap: var(--ui-space-1) 14px;
     margin: 10px 0 0;
     padding-top: 10px;
     border-top: 1px solid var(--ui-line);
@@ -305,42 +230,6 @@
     margin: 0;
     color: var(--ui-fg-2);
     text-align: right;
-}
-
-/* ---------- Riepilogo 4 riquadri ---------- */
-.dash-sum-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.dash-sum-tile {
-    padding: 16px 20px;
-    justify-content: center;
-}
-
-.dash-sum-tile.ui-card-inset {
-    box-shadow: var(--ui-inset-field);
-}
-
-.dash-sum-tile.is-alert {
-    box-shadow: var(--ui-raise-sm-alert);
-}
-
-.dash-sum-tile .ui-kpi {
-    gap: 5px;
-    align-items: center;
-    text-align: center;
-}
-
-@media (max-width: 767px) {
-    .dash-sum-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-    .dash-sum-tile {
-        padding: 14px 16px;
-    }
 }
 
 /* ---------- Filtri e Tabella Progetti per priorità ---------- */
@@ -360,7 +249,7 @@
 }
 
 .dash-table-body {
-    margin-top: 16px;
+    margin-top: var(--ui-space-1);
 }
 
 .dash-tbl th:first-child,
@@ -395,7 +284,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    margin-top: 4px;
+    margin-top: var(--ui-space-1);
     font-size: 12px;
     color: var(--ui-fg-subtle);
 }
@@ -416,7 +305,7 @@
 }
 
 .dash-mg {
-    margin-top: 4px;
+    margin-top: var(--ui-space-1);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
 }
@@ -431,10 +320,9 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 20px;
+    gap: var(--ui-space-2) var(--ui-space-4);
     border-top: 1px solid var(--ui-line);
-    margin-top: 8px;
-    padding-top: 14px;
+    padding-top: var(--ui-space-3);
 }
 
 @media (max-width: 900px) {
@@ -471,96 +359,31 @@
     .dash-prog { max-width: none; }
 }
 
-/* ---------- Blocchi operativi secondari (Scadenze, Spese) ---------- */
-.dash-ops-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 14px;
+/* ---------- Riepiloghi (Livello 3) ---------- */
+.dash-metric-card {
+    padding: var(--ui-space-4);
+    justify-content: center;
 }
 
-.dash-ops-grid.is-single {
-    grid-template-columns: 1fr;
-}
-
-@media (max-width: 1100px) {
-    .dash-ops-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.dash-ops-card {
-    padding: 20px 22px;
-    gap: 14px;
-}
-
-.dash-ops-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.dash-ops-list {
-    margin: 0;
-}
-
-.dash-ops-item {
-    min-height: 54px;
-    padding: 10px 4px;
-    cursor: pointer;
-    gap: 10px;
-}
-
-.dash-ops-item-main {
-    min-width: 0;
-    flex: 1;
-}
-
-.dash-ops-item-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ui-fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dash-ops-item-sub {
-    font-size: 12px;
-    color: var(--ui-fg-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dash-ops-item-end {
+.dash-next-top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
+    justify-content: space-between;
+    gap: var(--ui-space-2);
+    flex-wrap: wrap;
 }
 
-.dash-ops-item-end.is-stacked {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-}
-
-/* stesso ingombro del bottone «Sollecita»: importi in colonna anche senza bottone */
-.dash-ops-slot {
-    width: var(--ui-control-h-sm);
-    flex-shrink: 0;
-}
-
-.dash-ops-amount {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ui-fg);
-    white-space: nowrap;
+.dash-next-client {
+    display: block;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    color: var(--ui-fg-2);
+    margin-top: 2px;
 }
 
 /* Ancora dalla sidebar: la sezione non finisce sotto la topbar sticky */
 #progetti {
-    scroll-margin-top: calc(var(--app-topbar-h) + 16px);
+    scroll-margin-top: calc(var(--app-topbar-h) + var(--ui-space-4));
 }
