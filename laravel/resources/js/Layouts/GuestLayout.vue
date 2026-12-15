@@ -1,6 +1,7 @@
 <script setup>
+import { usePage } from '@inertiajs/vue3';
 import { releaseSplash } from '@plancia/vue';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const props = defineProps({
     title: { type: String, default: 'Area riservata' },
@@ -12,6 +13,8 @@ const props = defineProps({
     faultStatus: { type: String, default: 'Accesso negato · Verifica credenziali' },
 });
 
+const page = usePage();
+const appVersion = computed(() => page.props.app?.version);
 const utcClock = ref('--:--:-- UTC');
 const latencyMs = ref(12);
 const jolting = ref(false);
@@ -67,7 +70,11 @@ onBeforeUnmount(() => {
 <template>
     <div class="auth-shell ui-root" data-ui-style="eva" data-ui-wear="subtle">
         <div class="auth-stage">
-            <div class="ui-brand-eva ui-engraved" aria-hidden="true"><span>GESTIONALE</span></div>
+            <div class="ui-brand-eva is-split" aria-hidden="true">
+                <span class="ui-engraved">GESTIONALE</span>
+                <span class="ui-brand-eva-line" aria-hidden="true" />
+                <span v-if="appVersion" class="ui-brand-eva-meta ui-num">// v{{ appVersion }}</span>
+            </div>
 
             <main class="auth-card ui-card ui-card-l2 ui-bolts" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
                 <header class="auth-gate">

@@ -717,13 +717,20 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <h2>Topbar e sidebar</h2>
       <p class="ui-lead">Il marchio usa il testo inciso (<span class="ui-mono">.ui-brand</span>) per il nome esteso e la <span class="ui-mono">P</span> incisa nel quadrato (<span class="ui-mono">.ui-mark</span>) per icone quadrate e favicon. Sotto i 1024px la sidebar dell'app diventa un pannello laterale, aperto dal bottone <span class="ui-mono">.ui-app-menu</span>.</p>
       <h3 class="doc-sub ui-h4">Marchio e icona quadrata</h3>
-      <div class="doc-example ui-cluster" style="--ui-gap:28px">
-        <a class="ui-brand" href="#">Plancia</a>
-        <a class="ui-brand ui-brand-sm" href="#">Plancia</a>
-        <span class="ui-vr"></span>
-        <span class="ui-mark ui-mark-sm" aria-label="Plancia">P</span>
-        <span class="ui-mark" aria-label="Plancia">P</span>
-        <span class="ui-mark ui-mark-lg" aria-label="Plancia">P</span>
+      <div class="doc-example ui-stack" style="--ui-gap:20px">
+        <div class="ui-cluster" style="--ui-gap:28px">
+          <a class="ui-brand" href="#">Plancia</a>
+          <a class="ui-brand ui-brand-sm" href="#">Plancia</a>
+          <span class="ui-vr"></span>
+          <span class="ui-mark ui-mark-sm" aria-label="Plancia">P</span>
+          <span class="ui-mark" aria-label="Plancia">P</span>
+          <span class="ui-mark ui-mark-lg" aria-label="Plancia">P</span>
+        </div>
+        <div class="ui-brand-eva is-split" style="max-width:444px" aria-hidden="true">
+          <span class="ui-engraved">GESTIONALE</span>
+          <span class="ui-brand-eva-line" aria-hidden="true"></span>
+          <span class="ui-brand-eva-meta ui-num">// v0.1.0</span>
+        </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiBrand name="Plancia" :as="Link" href="/" /&gt;
 &lt;UiBrand name="Plancia" small /&gt;
