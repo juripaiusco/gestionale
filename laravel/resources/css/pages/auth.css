@@ -101,7 +101,7 @@ body:has(.ui-root, .ui-splash) {
     }
 
     .auth-card.ui-card {
-        padding: 24px 20px;
+        padding: 26px 24px;
         gap: 38px;
     }
 }

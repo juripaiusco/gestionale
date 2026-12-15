@@ -65,11 +65,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="auth-shell ui-root" data-ui-style="eva">
+    <div class="auth-shell ui-root" data-ui-style="eva" data-ui-wear="subtle">
         <div class="auth-stage">
             <div class="ui-brand-eva ui-engraved" aria-hidden="true"><span>GESTIONALE</span></div>
 
-            <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
+            <main class="auth-card ui-card ui-card-l2 ui-bolts" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
                 <header class="auth-gate">
                     <div class="ui-sec-head-eva">
                         <span class="ui-dish" :class="fault ? 'is-danger' : 'is-signal'" aria-hidden="true" />
