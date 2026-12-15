@@ -22,28 +22,16 @@ body:has(.ui-root, .ui-splash) {
 
 .auth-card {
     width: min(444px, 100%);
-    gap: 40px;
+    gap: 36px;
 }
 
-.auth-gate {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+.auth-gate .ui-sec-head-eva {
+    opacity: .78;
+    transition: opacity var(--ui-dur) var(--ui-ease);
 }
 
-.auth-gate-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    opacity: .66;
-    filter: saturate(.62);
-    transition: opacity var(--ui-dur) var(--ui-ease), filter var(--ui-dur) var(--ui-ease);
-}
-
-.auth-card.is-fault .auth-gate-head {
+.auth-card.is-fault .auth-gate .ui-sec-head-eva {
     opacity: 1;
-    filter: none;
 }
 
 .auth-card.is-fault .ui-telemetry-quiet {
@@ -51,13 +39,7 @@ body:has(.ui-root, .ui-splash) {
     filter: none;
 }
 
-.auth-gate-flag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.auth-gate-head h1 {
+.auth-gate h1 {
     margin: 0;
 }
 

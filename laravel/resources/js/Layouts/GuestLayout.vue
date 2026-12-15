@@ -67,16 +67,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="auth-shell ui-root">
-        <main class="auth-card ui-card ui-card-outline" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
+    <div class="auth-shell ui-root" data-ui-style="eva">
+        <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
             <header class="auth-gate">
-                <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true" />
-                <div class="auth-gate-head">
-                    <span class="auth-gate-flag">
-                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-signal'" aria-hidden="true" />
-                        <h1 class="ui-label"><UiScramble :text="title" /></h1>
-                    </span>
-                    <span class="ui-sec-index" :class="{ 'ui-text-danger': fault }">
+                <div class="ui-sec-head-eva">
+                    <span class="ui-dish" :class="{ 'is-danger': fault }" aria-hidden="true" />
+                    <h1 class="ui-label"><UiScramble :text="title" /></h1>
+                    <span class="ui-sec-line" aria-hidden="true" />
+                    <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
                         <UiScramble :text="fault ? faultCode : code" />
                     </span>
                 </div>
@@ -87,7 +85,7 @@ onBeforeUnmount(() => {
             <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
                 <div class="ui-telemetry-row">
                     <span class="ui-telemetry-id">
-                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-signal'" aria-hidden="true" />
+                        <span class="ui-dish" :class="{ 'is-danger': fault }" aria-hidden="true" />
                         <UiScramble text="TLS 1.3 · Canale cifrato" />
                     </span>
                     <span class="ui-telemetry-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>

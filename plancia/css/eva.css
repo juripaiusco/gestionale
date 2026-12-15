@@ -449,7 +449,7 @@
   border: 1px solid var(--ui-surface-border);
   padding: 0;
 }
-:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-telemetry {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-telemetry:not(.ui-telemetry-quiet) {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
 }
@@ -482,7 +482,7 @@
 }
 
 /* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ---------- */
-:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry, .ui-avatar) {
+:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
 :where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid) {
