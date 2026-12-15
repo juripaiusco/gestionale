@@ -108,11 +108,11 @@
 .ui-nav-group > .ui-label { padding: 0 13px 8px; max-height: 24px; opacity: 1; transition: opacity .16s var(--ui-ease), max-height .24s var(--ui-ease), padding .24s var(--ui-ease); }
 .ui-nav-link {
   display: flex; align-items: center; gap: 12px; min-height: var(--ui-item-h); padding: 6px 13px; border-radius: var(--ui-radius-field);
-  font-size: 14.5px; font-weight: 500; color: var(--ui-fg-muted); min-width: 0; width: 100%; overflow: hidden;
+  font-size: 14.5px; font-weight: 400; color: var(--ui-fg-muted); min-width: 0; width: 100%; overflow: hidden;
   background-color: transparent; box-shadow: var(--ui-m-flat);
-  transition: color var(--ui-dur), box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
+  transition: color var(--ui-dur), font-weight var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
 }
-.ui-nav-link svg { width: 18px; height: 18px; flex: none; }
+.ui-nav-link svg { width: 18px; height: 18px; flex: none; transition: color var(--ui-dur); }
 .ui-nav-spinner {
   width: 18px; height: 18px; flex: none; display: inline-block; border-radius: 50%;
   border: 2px solid transparent; border-top-color: var(--ui-signal); border-bottom-color: var(--ui-signal);

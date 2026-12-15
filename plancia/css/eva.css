@@ -389,7 +389,7 @@
   background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
   border: 1px solid transparent;
   box-shadow: var(--ui-m-flat);
-  transition: color var(--ui-dur-fast), box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
+  transition: color var(--ui-dur-fast), font-weight var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
 }
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:hover:not(.is-active, [aria-current="page"]) {
   --ui-g-top: var(--ui-surface-l1);
