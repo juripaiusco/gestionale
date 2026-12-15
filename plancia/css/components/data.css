@@ -282,6 +282,7 @@
   --_screen-fg: #2b1608;
   --_screen-muted: rgba(43, 22, 8, .62);
   --_screen-grid: rgba(43, 22, 8, .07);
+  position: relative;
   display: inline-flex; align-items: center; gap: 10px; min-width: 0;
   height: var(--ui-control-h-sm); padding: 0 12px; border-radius: var(--ui-radius-field-sm);
   background-color: var(--_screen-bg);

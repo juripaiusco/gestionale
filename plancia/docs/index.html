@@ -51,15 +51,16 @@
       <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle aria-pressed="false">Tema scuro</button>
       <button class="ui-btn ui-btn-soft ui-btn-sm" id="doc-density" aria-pressed="true">Densità compatta</button>
       <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle aria-pressed="false">Stile EVA</button>
+      <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-wear-toggle aria-pressed="false">Patina EVA</button>
     </div>
   </aside>
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.8.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.9.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
-    <p class="doc-note ui-mt-4">Tema, densità e stile (Minimale / EVA) si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
+    <p class="doc-note ui-mt-4">Tema, densità, stile (Minimale / EVA) e patina vissuta si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
 
     <!-- ===================================================== FONDAMENTA -->
     <section class="doc-sec doc-group" id="install" data-group="Fondamenta" data-title="Installazione" data-keys="uso css js vite tailwind layer">
@@ -238,6 +239,90 @@
 
 &lt;!-- toggle in JS --&gt;
 &lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle&gt;Stile EVA&lt;/button&gt;</script>
+    </section>
+
+    <section class="doc-sec" id="wear-mode" data-group="Fondamenta" data-title="Patina e usura EVA" data-keys="eva consumato vintage patina usura ruggine viti bolts seam plate stamp targhetta data-ui-wear worn">
+      <h2>Patina e usura EVA</h2>
+      <p class="ui-lead">Strato opt-in (<code class="ui-mono">data-ui-wear="subtle"</code> o <code class="ui-mono">"heavy"</code>) che porta il carattere <em>vissuto ma affidabile</em> della strumentazione industriale: micro-grana opaca, sbeccature di vernice e ruggine agli spigoli esterni, 4 viti incassate (<code class="ui-mono">.ui-bolts</code>), cornice/vetro LCD vissuti, solchi tra pannelli (<code class="ui-mono">.ui-seam</code>), targhette (<code class="ui-mono">.ui-plate</code>) e timbri (<code class="ui-mono">.ui-stamp</code>). I campi form restano sempre puliti nel loro incasso senza bordi né ruggine.</p>
+      <div class="doc-example ui-row" data-ui-style="eva">
+        <div class="ui-col-lg-4 ui-stack">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Pulito (senza patina)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-l2 ui-card-sm ui-stack" style="--ui-gap:12px">
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="wear-clean-in">Operatore</label>
+              <input class="ui-input ui-input-sm" id="wear-clean-in" value="admin@example.com">
+            </div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Accedi</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
+            </div>
+            <div class="ui-screen ui-screen-bar">
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-wear="subtle">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">Patina lieve (subtle)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-l2 ui-card-sm ui-bolts ui-stack" style="--ui-gap:12px">
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="wear-subtle-in">Operatore</label>
+              <input class="ui-input ui-input-sm" id="wear-subtle-in" value="admin@example.com">
+            </div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Accedi</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
+            </div>
+            <div class="ui-screen ui-screen-bar">
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-wear="heavy">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">03 /</span><span class="ui-label">Patina vissuta (heavy)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-l2 ui-card-sm ui-bolts ui-stack" style="--ui-gap:12px">
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="wear-heavy-in">Operatore</label>
+              <input class="ui-input ui-input-sm" id="wear-heavy-in" value="admin@example.com">
+            </div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Accedi</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
+            </div>
+            <div class="ui-screen ui-screen-bar">
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="doc-example ui-stack ui-mt-4" style="--ui-gap:16px">
+        <div class="ui-cluster" style="--ui-gap:12px">
+          <span class="ui-plate">SN // PS-090-IT</span>
+          <span class="ui-plate ui-plate-amber is-tilted">UNIT 5X65 · OK</span>
+          <span class="ui-plate ui-plate-oxide">REV 09 · CAMPO</span>
+          <span class="ui-stamp">COLLAUDO OK</span>
+        </div>
+        <hr class="ui-seam" aria-hidden="true">
+        <p class="doc-note">Primitive componibili anche singolarmente: <code class="ui-mono">.ui-bolts</code> (4 viti agli angoli, in Vue <code class="ui-mono">&lt;UiCard bolts&gt;</code>), <code class="ui-mono">.ui-worn</code> (<code class="ui-mono">&lt;UiCard worn&gt;</code>), <code class="ui-mono">.ui-seam</code> (solco tra pannelli), <code class="ui-mono">.ui-plate</code> (<code class="ui-mono">-amber</code>, <code class="ui-mono">-oxide</code>, <code class="ui-mono">.is-tilted</code>) e <code class="ui-mono">.ui-stamp</code>.</p>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;!-- patina su tutta una vista o sezione --&gt;
+&lt;div data-ui-style="eva" data-ui-wear="subtle"&gt;
+    &lt;UiCard :level="2" bolts&gt;…&lt;/UiCard&gt;
+&lt;/div&gt;
+
+&lt;!-- primitive hardware riutilizzabili --&gt;
+&lt;span class="ui-plate ui-plate-amber is-tilted"&gt;UNIT 5X65 · OK&lt;/span&gt;
+&lt;span class="ui-stamp"&gt;COLLAUDO OK&lt;/span&gt;
+&lt;hr class="ui-seam" aria-hidden="true"&gt;
+
+&lt;!-- toggle in JS (off → subtle → heavy) --&gt;
+&lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-wear-toggle&gt;Patina EVA&lt;/button&gt;</script>
     </section>
 
     <!-- ===================================================== AZIONI -->

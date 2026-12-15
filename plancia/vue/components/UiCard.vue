@@ -11,6 +11,8 @@ defineProps({
     alert: { type: Boolean, default: false }, // rilievo esterno: chiede attenzione
     art: { type: Boolean, default: false }, // centra il contenuto come illustrazione
     hoverable: { type: Boolean, default: false },
+    bolts: { type: Boolean, default: false }, // 4 viti incassate agli angoli (.ui-bolts)
+    worn: { type: Boolean, default: false }, // patina/sbeccature perimetrali (.ui-worn)
     as: { type: [String, Object], default: 'article' },
 });
 </script>
@@ -23,7 +25,7 @@ defineProps({
             size && `ui-card-${size}`,
             variant && `ui-card-${variant}`,
             level && `ui-card-l${level}`,
-            { 'is-hoverable': hoverable, 'is-alert': alert },
+            { 'is-hoverable': hoverable, 'is-alert': alert, 'ui-bolts': bolts, 'ui-worn': worn },
         ]"
     >
         <header v-if="label || index !== null || $slots.head" class="ui-card-head">

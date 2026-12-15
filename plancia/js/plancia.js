@@ -16,6 +16,7 @@
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
    data-ui-style-toggle                             alterna stile minimale/EVA (data-ui-style="eva")
+   data-ui-wear-toggle                              alterna patina/usura EVA (off → subtle → heavy)
    Plancia.wake()                                   accensione (a filo → rilievo, alert, poi il dato)
    Plancia.sleep()                                  spegnimento (dato spento, poi tutto a filo); ai cambi di pagina Inertia è automatico
    Plancia.version                                  versione del framework
@@ -584,6 +585,35 @@
     setStyle(document.documentElement.dataset.uiStyle === mode ? 'minimal' : mode);
   });
 
+  /* ---------------- patina e usura EVA (off / subtle / heavy) ---------------- */
+  function syncWearToggles() {
+    const cur = document.documentElement.dataset.uiWear || '';
+    const isOn = cur === 'subtle' || cur === 'heavy';
+    $$('[data-ui-wear-toggle]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(isOn));
+      if (b.dataset.uiWearLabel !== undefined || !b.dataset.uiWearStatic) {
+        const base = b.dataset.uiWearLabel || (b.dataset.uiWearLabel = b.textContent.trim());
+        b.textContent = cur === 'heavy' ? `${base} · forte` : cur === 'subtle' ? `${base} · lieve` : base;
+      }
+    });
+  }
+  function setWear(w) {
+    if (w === 'subtle' || w === 'heavy') document.documentElement.dataset.uiWear = w;
+    else delete document.documentElement.dataset.uiWear;
+    syncWearToggles();
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ui-wear-toggle]');
+    if (!btn) return;
+    const cur = document.documentElement.dataset.uiWear || '';
+    const fixed = btn.dataset.uiWearToggle;
+    if (fixed === 'subtle' || fixed === 'heavy') {
+      setWear(cur === fixed ? 'off' : fixed);
+      return;
+    }
+    setWear(cur === '' ? 'subtle' : cur === 'subtle' ? 'heavy' : 'off');
+  });
+
   /* ---------------- combobox ----------------
      <select data-ui-combobox [multiple] [data-ui-creatable] [data-ui-placeholder="…"]>
      Il <select> resta nel form (nascosto) e viene tenuto in sincronia. */
@@ -1095,8 +1125,8 @@
   document.addEventListener('inertia:finish', (e) => { if (sleptFor && e.detail?.visit === sleptFor) { sleptFor = null; requestAnimationFrame(wake); } });
   }
 
-  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); } }
+  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.8.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.9.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.8.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.9.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -16,6 +16,7 @@ plancia/
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
 │  ├─ eva.css                 modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
+│  ├─ wear.css                patina e usura industriale opt-in data-ui-wear="subtle|heavy" (layer ui.style)
 │  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion / forced-colors
 │  └─ components/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
@@ -316,6 +317,14 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
 ## Versioni
+
+### 0.9.0 · 15 dicembre 2026
+
+**Patina e usura industriale EVA (`data-ui-wear`)**
+- Nuovo `plancia/css/wear.css` importato in `layer(ui.style)` e token dedicati in `tokens.css` (`--ui-wear-rust`, `--ui-wear-rust-deep`, `--ui-wear-metal`, `--ui-wear-grime`, `--ui-wear-edge`, `--ui-plate-*`), 100% opt-in e compatibili con tema chiaro/scuro (`light-dark()`), accensione/spegnimento (`--ui-ink`), `forced-colors` e stampa.
+- Attributo ortogonale `data-ui-wear="subtle"` (uso quotidiano) e `"heavy"` (vissuto marcato): micro-grana opaca sulla scocca, sbeccature organiche di vernice/ruggine confinate sugli spigoli esterni delle card EVA (via `::after`, senza toccare `::before` né `overflow`), cornice e vetro LCD vissuti su `.ui-screen` e bordi lucidati sui tasti primari/soft; i campi form restano sempre puliti nel loro incasso senza bordi né ruggine.
+- Nuove primitive hardware riutilizzabili: `.ui-bolts` (4 viti incassate agli angoli, prop `bolts` su `UiCard`), `.ui-worn` (prop `worn` su `UiCard`), `.ui-seam` (solco di giunzione tra pannelli), `.ui-plate` (`-amber`, `-oxide`, `.is-tilted`) e `.ui-stamp` (timbro/serigrafia tecnica consumata).
+- Nuovo toggle `[data-ui-wear-toggle]` e `Plancia.setWear('subtle' | 'heavy' | 'off')` in `plancia.js`, pulsante «Patina EVA» nella sidebar e nuova sezione «Patina e usura EVA» in `docs/index.html`.
 
 ### 0.8.0 · 15 dicembre 2026
 

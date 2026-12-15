@@ -166,6 +166,19 @@
   --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11)) 4px 5.5px);
   --ui-hatch-signal: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) 34%, transparent) 4px 5.5px);
 
+  /* ---------- patina e usura industriale EVA (usati da wear.css su [data-ui-wear] e .ui-worn/.ui-plate) ---------- */
+  --ui-wear-rust:      light-dark(#8f4822, #9e532b);
+  --ui-wear-rust-deep: light-dark(#5c2c14, #592a14);
+  --ui-wear-metal:     light-dark(#4c453c, #c4bcb0);
+  --ui-wear-grime:     light-dark(rgba(68, 50, 32, .16), rgba(0, 0, 0, .44));
+  --ui-wear-edge:      light-dark(rgba(104, 62, 34, .22), rgba(235, 224, 208, .16));
+  --ui-plate-bg:       light-dark(#f2ede2, #2b2823);
+  --ui-plate-fg:       light-dark(#2a251f, #dfd8cc);
+  --ui-plate-amber-bg: light-dark(#e7be3f, #cfa32b);
+  --ui-plate-amber-fg: #211909;
+  --ui-plate-oxide-bg: light-dark(#dfd4c8, #2b211c);
+  --ui-plate-oxide-fg: light-dark(#8c361e, #d97a58);
+
   /* ---------- colori segnale e semantici (stessi nomi di Bootstrap 5) ----------
      Usati come TESTO su superfici calde: tutti ≥ 4.5:1.
      --ui-signal è il pigmento grafico EVA (barre, spie, hatch, focus);
