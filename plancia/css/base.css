@@ -78,3 +78,23 @@
     calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
     calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
 }
+/* wordmark inciso con guide di collimazione da plancia EVA */
+.ui-brand-eva {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  font-size: clamp(19px, 4.4vw, 23px); letter-spacing: .24em; text-transform: uppercase;
+  user-select: none;
+}
+.ui-brand-eva > span { padding-left: .24em; white-space: nowrap; }
+.ui-brand-eva::before, .ui-brand-eva::after {
+  content: ""; flex: 1; height: 7px; min-width: 16px;
+  background:
+    linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) left center / 1px 7px no-repeat;
+}
+.ui-brand-eva::after {
+  background:
+    linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) right center / 1px 7px no-repeat;
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva::after { opacity: var(--ui-ink); }

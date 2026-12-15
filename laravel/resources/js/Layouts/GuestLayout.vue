@@ -69,7 +69,7 @@ onBeforeUnmount(() => {
 <template>
     <div class="auth-shell ui-root" data-ui-style="eva">
         <div class="auth-stage">
-            <div class="auth-wordmark ui-engraved" aria-hidden="true">GESTIONALE</div>
+            <div class="ui-brand-eva ui-engraved" aria-hidden="true"><span>GESTIONALE</span></div>
 
             <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
                 <header class="auth-gate">
@@ -85,22 +85,20 @@ onBeforeUnmount(() => {
 
                 <slot />
 
-                <aside class="ui-screen ui-screen-panel ui-screen-sm" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
-                    <div class="ui-screen-head">
-                        <span>
+                <aside class="ui-screen ui-screen-bar" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
+                    <div class="ui-screen-stack">
+                        <span class="ui-screen-row">
                             <span class="ui-dish" aria-hidden="true" />
                             <span class="ui-screen-label"><UiScramble text="TLS 1.3 · Canale cifrato" /></span>
                         </span>
-                        <span class="ui-screen-val ui-num" :class="{ 'is-alert': fault }"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
+                        <span class="ui-screen-meta"><UiScramble :text="fault ? faultStatus : telemetryStatus" /></span>
                     </div>
 
-                    <div class="ui-screen-spark">
-                        <UiSparkline :values="SPARK_VALUES" :base="15" />
-                    </div>
+                    <UiSparkline :values="SPARK_VALUES" :base="15" />
 
-                    <div class="ui-screen-foot">
-                        <UiScramble :text="fault ? faultStatus : telemetryStatus" />
-                        <span class="ui-num">{{ utcClock }}</span>
+                    <div class="ui-screen-stack is-end">
+                        <span class="ui-screen-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
+                        <span class="ui-screen-meta ui-num">{{ utcClock }}</span>
                     </div>
                 </aside>
             </main>

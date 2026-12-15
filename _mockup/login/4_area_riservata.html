@@ -29,13 +29,6 @@
     gap: 20px;
   }
 
-  .login-wordmark {
-    font-size: clamp(28px, 6vw, 36px);
-    letter-spacing: .08em;
-    text-align: center;
-    user-select: none;
-  }
-
   .login {
     width: 100%;
     gap: 48px;
@@ -87,7 +80,7 @@
 </div>
 
 <div class="login-stage">
-<div class="login-wordmark ui-engraved" aria-hidden="true">GESTIONALE</div>
+<div class="ui-brand-eva ui-engraved" aria-hidden="true"><span>GESTIONALE</span></div>
 
 <main class="login ui-card ui-card-l2">
   <header class="login-gate">
@@ -129,20 +122,20 @@
     </div>
   </form>
 
-  <aside class="ui-screen ui-screen-panel ui-screen-sm" aria-label="Telemetria di connessione">
-    <div class="ui-screen-head">
-      <span>
+  <aside class="ui-screen ui-screen-bar" aria-label="Telemetria di connessione">
+    <div class="ui-screen-stack">
+      <span class="ui-screen-row">
         <span class="ui-dish" aria-hidden="true"></span>
         <span class="ui-screen-label" data-ui-scramble>TLS 1.3 · Canale cifrato</span>
       </span>
-      <span class="ui-screen-val ui-num"><span data-ui-count="12" data-ui-from="44">12</span> ms</span>
+      <span class="ui-screen-meta" data-ui-scramble>Nodo IT-01 · Auth pronto</span>
     </div>
 
-    <div class="ui-screen-spark" data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
+    <div data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
 
-    <div class="ui-screen-foot">
-      <span data-ui-scramble>Nodo IT-01 · Auth pronto</span>
-      <span class="ui-num" id="telem-clock">--:--:-- UTC</span>
+    <div class="ui-screen-stack is-end">
+      <span class="ui-screen-val ui-num"><span data-ui-count="12" data-ui-from="44">12</span> ms</span>
+      <span class="ui-screen-meta ui-num" id="telem-clock">--:--:-- UTC</span>
     </div>
   </aside>
 </main>
