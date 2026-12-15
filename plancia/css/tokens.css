@@ -2,7 +2,7 @@
    Plancia · tokens
    Stile da plancia di comando (strumentazione analogica EVA / retrofuturismo
    anni 70-80): superfici pietra/avorio caldo opaco, rilievi neumorfici netti,
-   geometria meccanica, Figtree + JetBrains Mono, arancio segnale per azioni
+   geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per azioni
    primarie e telemetria.
    Tutti i componenti usano SOLO queste variabili: per un tema nuovo
    basta ridefinirle.
@@ -199,7 +199,7 @@
   --ui-neutral-bg: light-dark(#dfd9d0, #292622);  --ui-neutral-fg: light-dark(#47413a, #c9c2b8);
 
   /* ---------- tipografia (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) ---------- */
-  --ui-font:       Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font:       "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui-font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ui-text-2xs:   0.6875rem;   /* 11px — etichette maiuscole */
   --ui-text-xs:    0.78125rem;  /* 12.5px */
@@ -210,9 +210,9 @@
   --ui-text-xl:    2.125rem;    /* 34px */
   --ui-text-2xl:   2.875rem;    /* 46px */
   --ui-text-3xl:   4.875rem;    /* 78px */
-  --ui-track-display: -.04em;  /* titoli grandi */
-  --ui-track-heading: -.035em;
-  --ui-track-label:    .12em;  /* etichette maiuscole */
+  --ui-track-display: -.03em;  /* titoli grandi */
+  --ui-track-heading: -.025em;
+  --ui-track-label:    .11em;  /* etichette maiuscole */
 
   /* ---------- forme (geometria tesa da strumento meccanico) ---------- */
   --ui-radius-xs:  4px;

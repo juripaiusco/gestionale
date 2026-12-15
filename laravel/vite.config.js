@@ -12,11 +12,9 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                // Figtree = font UI del prodotto.
-                // Montserrat (--font-brand) si aggiungerà quando una pagina
-                // userà davvero il display brand; sul login non è renderizzato.
-                bunny('Figtree', {
-                    weights: [300, 400, 500, 600, 700, 800, 900],
+                // IBM Plex Sans = font UI del prodotto (Plancia 0.8.0, stile EVA).
+                bunny('IBM Plex Sans', {
+                    weights: [300, 400, 500, 600, 700],
                 }),
                 bunny('JetBrains Mono', {
                     weights: [400, 500, 600],

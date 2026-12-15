@@ -159,7 +159,7 @@ function readPalette() {
             success: '#336348',
             warning: '#8a5710',
             danger: '#a82030',
-            font: 'Figtree, system-ui, sans-serif',
+            font: '"IBM Plex Sans", system-ui, sans-serif',
         };
     }
     const el = containerRef.value || document.body || document.documentElement;
@@ -179,7 +179,7 @@ function readPalette() {
         success: color('--ui-success', dark ? '#6eb58c' : '#336348'),
         warning: color('--ui-warning', dark ? '#e3a83b' : '#8a5710'),
         danger: color('--ui-danger', dark ? '#f06e7c' : '#a82030'),
-        font: cs.getPropertyValue('--ui-font').trim() || 'Figtree, system-ui, sans-serif',
+        font: cs.getPropertyValue('--ui-font').trim() || '"IBM Plex Sans", system-ui, sans-serif',
     };
 }
 

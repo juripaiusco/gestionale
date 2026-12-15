@@ -1098,5 +1098,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.7.1', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.8.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

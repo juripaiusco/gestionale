@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia 0.7.1 — punto d'ingresso unico
+   Plancia 0.8.0 — punto d'ingresso unico
    Tutto vive nel layer "ui" (sottolayer: tokens → base → layout →
    components → style → utilities), quindi:
    · le utility battono i componenti e gli stili senza !important;
