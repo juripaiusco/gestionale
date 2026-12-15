@@ -20,8 +20,23 @@ body:has(.ui-root, .ui-splash) {
     gap: 24px;
 }
 
-.auth-card {
+.auth-stage {
     width: min(444px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.auth-wordmark {
+    font-size: clamp(28px, 6vw, 36px);
+    letter-spacing: .08em;
+    text-align: center;
+    user-select: none;
+}
+
+.auth-card {
+    width: 100%;
     gap: 48px;
 }
 

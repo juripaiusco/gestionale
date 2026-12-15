@@ -68,39 +68,43 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="auth-shell ui-root" data-ui-style="eva">
-        <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
-            <header class="auth-gate">
-                <div class="ui-sec-head-eva">
-                    <span class="ui-dish" :class="fault ? 'is-danger' : 'is-idle'" aria-hidden="true" />
-                    <h1 class="ui-label"><UiScramble :text="title" /></h1>
-                    <span class="ui-sec-line" aria-hidden="true" />
-                    <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
-                        <UiScramble :text="fault ? faultCode : code" />
-                    </span>
-                </div>
-            </header>
+        <div class="auth-stage">
+            <div class="auth-wordmark ui-engraved" aria-hidden="true">GESTIONALE</div>
 
-            <slot />
+            <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
+                <header class="auth-gate">
+                    <div class="ui-sec-head-eva">
+                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-idle'" aria-hidden="true" />
+                        <h1 class="ui-label"><UiScramble :text="title" /></h1>
+                        <span class="ui-sec-line" aria-hidden="true" />
+                        <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
+                            <UiScramble :text="fault ? faultCode : code" />
+                        </span>
+                    </div>
+                </header>
 
-            <aside class="ui-screen ui-screen-panel" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
-                <div class="ui-screen-head">
-                    <span>
-                        <span class="ui-dish" aria-hidden="true" />
-                        <span class="ui-screen-label"><UiScramble text="TLS 1.3 · Canale cifrato" /></span>
-                    </span>
-                    <span class="ui-screen-val ui-num" :class="{ 'is-alert': fault }"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
-                </div>
+                <slot />
 
-                <div class="ui-screen-spark">
-                    <UiSparkline :values="SPARK_VALUES" :base="15" />
-                </div>
+                <aside class="ui-screen ui-screen-panel ui-screen-sm" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
+                    <div class="ui-screen-head">
+                        <span>
+                            <span class="ui-dish" aria-hidden="true" />
+                            <span class="ui-screen-label"><UiScramble text="TLS 1.3 · Canale cifrato" /></span>
+                        </span>
+                        <span class="ui-screen-val ui-num" :class="{ 'is-alert': fault }"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
+                    </div>
 
-                <div class="ui-screen-foot">
-                    <UiScramble :text="fault ? faultStatus : telemetryStatus" />
-                    <span class="ui-num">{{ utcClock }}</span>
-                </div>
-            </aside>
-        </main>
+                    <div class="ui-screen-spark">
+                        <UiSparkline :values="SPARK_VALUES" :base="15" />
+                    </div>
+
+                    <div class="ui-screen-foot">
+                        <UiScramble :text="fault ? faultStatus : telemetryStatus" />
+                        <span class="ui-num">{{ utcClock }}</span>
+                    </div>
+                </aside>
+            </main>
+        </div>
 
         <footer class="auth-credit">Paiusco Studio</footer>
         <UiPageLoader />
