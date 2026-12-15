@@ -16,6 +16,7 @@ const props = defineProps({
 
 const page = usePage();
 const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
+const appNameUpper = computed(() => String(appName || 'Gestionale').toUpperCase());
 const sidebarOpen = ref(false);
 const { collapsed: sidebarCollapsed, toggle: toggleSidebar } = useSidebarCollapse();
 const appVersion = computed(() => page.props.app?.version);
@@ -23,7 +24,15 @@ const userName = computed(() => props.user || page.props.auth?.user?.name || '')
 const userEmail = computed(() => page.props.auth?.user?.email || '');
 
 const shell = computed(() => page.props.shell ?? null);
-const telemetry = computed(() => shell.value?.telemetry ?? { ore14gg: [], oreSettimana: 0, critici: 0 });
+const telemetry = computed(() => shell.value?.telemetry ?? {
+    fatturatoBloccato: 0,
+    fattureScaduteCount: 0,
+    progettiARischio: 0,
+    prossimaScadenza: null,
+    ore14gg: [],
+    oreSettimana: 0,
+    critici: 0,
+});
 const sidebarStats = computed(() => shell.value?.sidebarStats ?? {
     preventiviDaFare: 0,
     preventiviDaConfermare: 0,
@@ -73,6 +82,55 @@ const sidebarAlertsTotal = computed(
 );
 
 const fmtHoursShort = (n) => `${(Math.round((Number(n) || 0) * 10) / 10).toLocaleString('it-IT')} h`;
+
+const fmtEurInt = (n) => {
+    const val = Math.round(Math.abs(Number(n) || 0));
+    const formatted = String(val).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `${(Number(n) || 0) < 0 ? '−' : ''}${formatted} €`;
+};
+
+const nextDeadlineLabel = computed(() => {
+    const sc = telemetry.value.prossimaScadenza;
+    if (!sc) {
+        return '—';
+    }
+    if (sc.giorni < 0) {
+        return `${sc.giorni} gg`;
+    }
+    if (sc.giorni === 0) {
+        return 'Oggi';
+    }
+    if (sc.giorni === 1) {
+        return 'Domani';
+    }
+    if (sc.dataIso) {
+        const [y, m, d] = sc.dataIso.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
+    }
+    return sc.data || '—';
+});
+
+const nextDeadlineTitle = computed(() => {
+    const sc = telemetry.value.prossimaScadenza;
+    if (!sc) {
+        return 'Nessuna scadenza attiva';
+    }
+    const chi = sc.cliente ? ` · ${sc.cliente}` : '';
+    const quando = sc.giorni < 0
+        ? `scaduta da ${-sc.giorni} gg`
+        : sc.giorni === 0
+            ? 'oggi'
+            : sc.giorni === 1
+                ? 'domani'
+                : `tra ${sc.giorni} gg (${sc.data})`;
+    return `Prossima scadenza: ${sc.nome}${chi} — ${quando}`;
+});
+
+const topbarHasAlert = computed(() => (
+    (telemetry.value.fatturatoBloccato || 0) > 0
+    || (telemetry.value.progettiARischio || 0) > 0
+    || Boolean(telemetry.value.prossimaScadenza && telemetry.value.prossimaScadenza.giorni < 0)
+));
 
 function navBadge(id) {
     if (id === 'preventivi' && sidebarStats.value.preventiviDaFare > 0) {
@@ -177,12 +235,18 @@ function logout() {
 </script>
 
 <template>
-    <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-density="compact">
+    <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-style="eva" data-ui-density="compact">
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
-                <UiBrand :as="Link" :href="route('dashboard')" small :aria-label="appName" :title="sidebarCollapsed ? appName : undefined">
-                    <span class="ui-brand-word" aria-hidden="true"><span>{{ appName.charAt(0) }}</span><span class="ui-sidebar-label">{{ appName.slice(1) }}</span></span>
-                </UiBrand>
+                <Link
+                    :href="route('dashboard')"
+                    class="ui-brand-eva is-split is-sidebar"
+                    :aria-label="appName"
+                    :title="sidebarCollapsed ? appName : undefined"
+                >
+                    <span class="ui-engraved ui-brand-word" aria-hidden="true"><span>{{ appNameUpper.charAt(0) }}</span><span class="ui-sidebar-label">{{ appNameUpper.slice(1) }}</span></span>
+                    <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num ui-sidebar-label" aria-hidden="true">// v{{ appVersion }}</span>
+                </Link>
                 <UiButton
                     class="ui-sidebar-toggle"
                     variant="ghost"
@@ -302,26 +366,67 @@ function logout() {
                     <UiBreadcrumb :as="Link" :items="breadcrumbs" scramble :erasing="crumbErasing" class="app-topbar-crumb" />
                 </div>
 
-                <div class="ui-topbar-end app-topbar-end">
-                    <Link
-                        v-if="shell"
-                        :href="route('ore')"
-                        class="ui-screen app-topbar-screen"
-                        aria-label="Ore registrate negli ultimi 7 giorni"
-                        :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni) — clicca per aprire Ore`"
+                <div v-if="shell" class="app-topbar-center">
+                    <div
+                        class="ui-screen ui-screen-segments app-topbar-screen"
+                        :class="{ 'is-alert': topbarHasAlert }"
+                        role="region"
+                        aria-label="Indicatori di performance"
                     >
                         <span class="ui-dish" aria-hidden="true" />
-                        <span class="ui-screen-label">Ore 7gg</span>
-                        <UiSparkline
-                            v-if="telemetry.ore14gg?.length >= 2"
-                            :values="telemetry.ore14gg"
-                            height="16px"
-                        />
-                        <span class="ui-screen-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
-                    </Link>
 
-                    <span v-if="shell" class="ui-vr app-topbar-sep" aria-hidden="true" />
+                        <Link
+                            :href="route('fatture', { stato: 'scaduta' })"
+                            class="ui-screen-seg"
+                            :title="telemetry.fattureScaduteCount > 0 ? `Fatturato bloccato: ${fmtEurInt(telemetry.fatturatoBloccato)} (${telemetry.fattureScaduteCount} fatture scadute)` : 'Nessuna fattura scaduta'"
+                        >
+                            <span class="ui-screen-label">Bloccato</span>
+                            <span class="ui-screen-val" :class="{ 'is-alert': telemetry.fatturatoBloccato > 0 }">{{ fmtEurInt(telemetry.fatturatoBloccato) }}</span>
+                        </Link>
 
+                        <Link
+                            :href="`${route('dashboard')}#progetti`"
+                            class="ui-screen-seg"
+                            :title="telemetry.progettiARischio > 0 ? `${telemetry.progettiARischio} progetti scaduti o a rischio sforamento ore` : 'Nessun progetto a rischio'"
+                        >
+                            <span class="ui-screen-label">A rischio</span>
+                            <span class="ui-screen-val" :class="{ 'is-alert': telemetry.progettiARischio > 0 }">{{ telemetry.progettiARischio }}</span>
+                        </Link>
+
+                        <Link
+                            :href="telemetry.prossimaScadenza?.href || route('scadenze')"
+                            class="ui-screen-seg"
+                            :title="nextDeadlineTitle"
+                        >
+                            <span class="ui-screen-label">Scadenza</span>
+                            <span
+                                class="ui-screen-val"
+                                :class="{
+                                    'is-alert': telemetry.prossimaScadenza && telemetry.prossimaScadenza.giorni < 0,
+                                    'is-warn': telemetry.prossimaScadenza && telemetry.prossimaScadenza.giorni >= 0 && telemetry.prossimaScadenza.giorni <= 7,
+                                }"
+                            >
+                                {{ nextDeadlineLabel }}
+                            </span>
+                        </Link>
+
+                        <Link
+                            :href="route('ore')"
+                            class="ui-screen-seg ui-screen-seg-extra"
+                            :title="`Ore registrate negli ultimi 7 giorni: ${fmtHoursShort(telemetry.oreSettimana)} (andamento ultimi 14 giorni) — clicca per aprire Ore`"
+                        >
+                            <span class="ui-screen-label">Ore 7gg</span>
+                            <UiSparkline
+                                v-if="telemetry.ore14gg?.length >= 2"
+                                :values="telemetry.ore14gg"
+                                height="16px"
+                            />
+                            <span class="ui-screen-val">{{ fmtHoursShort(telemetry.oreSettimana) }}</span>
+                        </Link>
+                    </div>
+                </div>
+
+                <div class="ui-topbar-end app-topbar-end">
                     <GlobalSearch />
 
                     <UiDropdown align="end">

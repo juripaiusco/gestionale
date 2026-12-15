@@ -37,7 +37,7 @@ function apri(item, close) {
                 <Icon name="bell" :size="17" />
                 <span
                     v-if="totale > 0"
-                    class="app-notif-dot"
+                    class="ui-btn-badge"
                     :class="urgenti > 0 ? 'is-danger' : 'is-signal'"
                     aria-hidden="true"
                 >

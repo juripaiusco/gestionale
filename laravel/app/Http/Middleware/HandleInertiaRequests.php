@@ -103,21 +103,48 @@ class HandleInertiaRequests extends Middleware
 
         // Fatture scadute non pagate (escluse bozze autorinnovo)
         $fattureScadute = Fattura::query()
-            ->select(['id', 'cliente_id', 'numero', 'data', 'scadenza', 'bozza', 'pagata_il'])
+            ->select(['id', 'cliente_id', 'numero', 'data', 'scadenza', 'importo', 'aliquota_iva', 'bozza', 'pagata_il'])
             ->scadute()
             ->with('cliente:id,nome')
             ->orderBy('scadenza')
             ->get();
 
-        // Progetti aperti (totale + quelli con stato urgente: scaduti o pacchetti esauriti)
+        $fatturatoBloccato = round((float) $fattureScadute->sum(fn (Fattura $f) => $f->totale()), 2);
+
+        // Progetti aperti (totale + urgenti + a rischio secondo la stessa formula della Dashboard)
         // avanzamento() calcolato una volta sola per contenitore
         $progettiAperti = Contenitore::query()
-            ->select(['id', 'cliente_id', 'codice', 'tipo', 'ore_vendute', 'data_fine'])
+            ->select(['id', 'cliente_id', 'codice', 'tipo', 'priorita', 'ore_vendute', 'data_fine'])
             ->where('stato', 'aperto')
             ->with('cliente:id,nome')
             ->withSum('ore', 'ore')
             ->get()
-            ->map(fn (Contenitore $c) => ['contenitore' => $c, 'avanzamento' => $c->avanzamento()]);
+            ->map(fn (Contenitore $c) => ['contenitore' => $c, 'avanzamento' => $c->avanzamento()])
+            ->sortBy([
+                fn ($a, $b) => Contenitore::LIVELLI[$a['avanzamento']['livello']] <=> Contenitore::LIVELLI[$b['avanzamento']['livello']],
+                fn ($a, $b) => ($a['contenitore']->priorita ?? 10) <=> ($b['contenitore']->priorita ?? 10),
+                fn ($a, $b) => ($a['contenitore']->data_fine?->toDateString() ?? '9999') <=> ($b['contenitore']->data_fine?->toDateString() ?? '9999'),
+            ])
+            ->values();
+
+        $cumulate = 0.0;
+        $progettiARischio = 0;
+
+        foreach ($progettiAperti as ['contenitore' => $c, 'avanzamento' => $av]) {
+            $oreVendute = $c->ore_vendute !== null ? (float) $c->ore_vendute : null;
+            $oreResidue = $oreVendute !== null ? round($oreVendute - $c->oreUsate(), 2) : null;
+            $residuePos = max($oreResidue ?? 0.0, 0.0);
+            $cumulate = round($cumulate + $residuePos, 2);
+            $disponibili = Contenitore::oreDisponibili($c->data_fine);
+            $giorni = $av['giorni'];
+
+            $isLate = $giorni !== null && $giorni < 0;
+            $isRisk = $giorni !== null && $giorni > 7 && $disponibili !== null && $residuePos > 0 && $cumulate > $disponibili;
+
+            if ($isLate || $isRisk) {
+                $progettiARischio++;
+            }
+        }
 
         $progettiUrgenti = $progettiAperti
             ->filter(fn (array $p) => $p['avanzamento']['livello'] === 'urgente')
@@ -133,6 +160,14 @@ class HandleInertiaRequests extends Middleware
             ->with('cliente:id,nome')
             ->orderBy('scadenza')
             ->get();
+
+        // Prossima scadenza attiva in assoluto (riusa $scadenzeVicine se presente, altrimenti 1 query costante)
+        $prossimaScadenza = $scadenzeVicine->first() ?? Scadenza::query()
+            ->select(['id', 'cliente_id', 'nome', 'scadenza'])
+            ->where('attivo', true)
+            ->with('cliente:id,nome')
+            ->orderBy('scadenza')
+            ->first();
 
         $notifiche = collect();
 
@@ -190,6 +225,18 @@ class HandleInertiaRequests extends Middleware
 
         return [
             'telemetry' => [
+                'fatturatoBloccato' => $fatturatoBloccato,
+                'fattureScaduteCount' => $fattureScadute->count(),
+                'progettiARischio' => $progettiARischio,
+                'prossimaScadenza' => $prossimaScadenza ? [
+                    'id' => $prossimaScadenza->id,
+                    'nome' => $prossimaScadenza->nome,
+                    'cliente' => $prossimaScadenza->cliente?->nome,
+                    'data' => $prossimaScadenza->scadenza->format('d/m'),
+                    'dataIso' => $prossimaScadenza->scadenza->toDateString(),
+                    'giorni' => (int) $oggi->diffInDays($prossimaScadenza->scadenza, false),
+                    'href' => route('scadenze.edit', $prossimaScadenza),
+                ] : null,
                 'ore14gg' => $serie14gg,
                 'oreSettimana' => $oreSettimana,
                 'critici' => $urgenti,

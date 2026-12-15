@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * Unità di lavoro a cui si registrano le ore: pacchetto, progetto,
@@ -122,5 +123,35 @@ class Contenitore extends Model
         }
 
         return (float) $this->ore()->sum('ore');
+    }
+
+    /**
+     * Ore lavorative disponibili da oggi alla deadline (lun–ven inclusi × $oreGiorno).
+     * Restituisce 0 se già scaduta, null se non c'è deadline.
+     */
+    public static function oreDisponibili(Carbon|string|null $deadline, float $oreGiorno = 6.0): ?float
+    {
+        if ($deadline === null) {
+            return null;
+        }
+
+        $oggi = today();
+        $fine = ($deadline instanceof Carbon ? $deadline->copy() : Carbon::parse($deadline))->startOfDay();
+
+        if ($fine->lt($oggi)) {
+            return 0.0;
+        }
+
+        $giorniLavorativi = 0;
+        $cursore = $oggi->copy();
+
+        while ($cursore->lte($fine)) {
+            if (! $cursore->isWeekend()) {
+                $giorniLavorativi++;
+            }
+            $cursore->addDay();
+        }
+
+        return round($giorniLavorativi * $oreGiorno, 1);
     }
 }

@@ -169,7 +169,7 @@ class DashboardController extends Controller
         $arricchite = $righe->map(function (array $r) use (&$cumulate): array {
             $residuePos = max($r['oreResidue'] ?? 0.0, 0.0);
             $cumulate = round($cumulate + $residuePos, 2);
-            $disponibili = $this->oreDisponibili($r['deadlineIso']);
+            $disponibili = Contenitore::oreDisponibili($r['deadlineIso'], self::ORE_GIORNO);
             $stato = $r['stato'];
             $giorni = $stato['giorni'];
 
@@ -202,36 +202,6 @@ class DashboardController extends Controller
         });
 
         return ['righe' => $arricchite->all(), 'totale' => $arricchite->count()];
-    }
-
-    /**
-     * Ore lavorative disponibili da oggi alla deadline (lun–ven inclusi × ORE_GIORNO).
-     * Restituisce 0 se già scaduta, null se non c'è deadline.
-     */
-    private function oreDisponibili(?string $deadlineIso): ?float
-    {
-        if ($deadlineIso === null) {
-            return null;
-        }
-
-        $oggi = today();
-        $fine = Carbon::parse($deadlineIso)->startOfDay();
-
-        if ($fine->lt($oggi)) {
-            return 0.0;
-        }
-
-        $giorniLavorativi = 0;
-        $cursore = $oggi->copy();
-
-        while ($cursore->lte($fine)) {
-            if (! $cursore->isWeekend()) {
-                $giorniLavorativi++;
-            }
-            $cursore->addDay();
-        }
-
-        return round($giorniLavorativi * self::ORE_GIORNO, 1);
     }
 
     /**

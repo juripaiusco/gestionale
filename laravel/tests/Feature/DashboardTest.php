@@ -284,4 +284,112 @@ class DashboardTest extends TestCase
                 ->where('preventiviDaFare.righe', [])
                 ->where('preventiviDaConfermare.totale', 2));
     }
+
+    public function test_shell_telemetry_exposes_blocked_revenue_at_risk_projects_and_next_deadline(): void
+    {
+        $cliente = Cliente::factory()->create(['nome' => 'Cantina Valbruna']);
+
+        // Fatture scadute non pagate e non bozza: 1000 + 22% (1220) e 500 + 0% (500) = 1720
+        Fattura::factory()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 1000,
+            'aliquota_iva' => 22,
+            'bozza' => false,
+            'pagata_il' => null,
+            'scadenza' => today()->subDays(5)->toDateString(),
+        ]);
+        Fattura::factory()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 500,
+            'aliquota_iva' => 0,
+            'bozza' => false,
+            'pagata_il' => null,
+            'scadenza' => today()->subDays(2)->toDateString(),
+        ]);
+        // Escluse: bozza, pagata, non ancora scaduta
+        Fattura::factory()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 999,
+            'aliquota_iva' => 22,
+            'bozza' => true,
+            'pagata_il' => null,
+            'scadenza' => today()->subDays(10)->toDateString(),
+        ]);
+        Fattura::factory()->pagata()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 888,
+            'aliquota_iva' => 22,
+            'scadenza' => today()->subDays(10)->toDateString(),
+        ]);
+        Fattura::factory()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 777,
+            'aliquota_iva' => 22,
+            'bozza' => false,
+            'pagata_il' => null,
+            'scadenza' => today()->addDays(15)->toDateString(),
+        ]);
+
+        // Progetti: 1 scaduto (late), 1 a rischio sforamento ore (risk), 1 in linea, 1 chiuso
+        Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'tipo' => 'PRJ',
+            'stato' => 'aperto',
+            'ore_vendute' => 10,
+            'data_fine' => today()->subDays(2)->toDateString(),
+        ]);
+        Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'tipo' => 'PRJ',
+            'stato' => 'aperto',
+            'priorita' => 1,
+            'ore_vendute' => 200,
+            'data_fine' => today()->addDays(12)->toDateString(),
+        ]);
+        Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'tipo' => 'PRJ',
+            'stato' => 'aperto',
+            'ore_vendute' => 4,
+            'data_fine' => today()->addDays(90)->toDateString(),
+        ]);
+        Contenitore::factory()->create([
+            'cliente_id' => $cliente->id,
+            'tipo' => 'PRJ',
+            'stato' => 'chiuso',
+            'data_fine' => today()->subDays(5)->toDateString(),
+        ]);
+
+        // Scadenze: una inattiva più vicina (va ignorata), una attiva tra 14gg, una attiva tra 40gg
+        Scadenza::factory()->create([
+            'cliente_id' => $cliente->id,
+            'nome' => 'Dominio disattivo',
+            'attivo' => false,
+            'scadenza' => today()->addDays(1)->toDateString(),
+        ]);
+        $prossima = Scadenza::factory()->create([
+            'cliente_id' => $cliente->id,
+            'nome' => 'Hosting Valbruna',
+            'attivo' => true,
+            'scadenza' => today()->addDays(14)->toDateString(),
+        ]);
+        Scadenza::factory()->create([
+            'cliente_id' => $cliente->id,
+            'nome' => 'Certificato lontano',
+            'attivo' => true,
+            'scadenza' => today()->addDays(40)->toDateString(),
+        ]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('clienti'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.telemetry.fatturatoBloccato', 1720)
+                ->where('shell.telemetry.fattureScaduteCount', 2)
+                ->where('shell.telemetry.progettiARischio', 2)
+                ->where('shell.telemetry.prossimaScadenza.id', $prossima->id)
+                ->where('shell.telemetry.prossimaScadenza.nome', 'Hosting Valbruna')
+                ->where('shell.telemetry.prossimaScadenza.cliente', 'Cantina Valbruna')
+                ->where('shell.telemetry.prossimaScadenza.giorni', 14));
+    }
 }
