@@ -51,6 +51,30 @@
 .ui-alert-solid { box-shadow: none; background: var(--a-bg, var(--ui-neutral-bg)); }
 .ui-alert-solid.ui-alert-info { --a-bg: var(--ui-info-bg); } .ui-alert-solid.ui-alert-success { --a-bg: var(--ui-success-bg); }
 .ui-alert-solid.ui-alert-warning { --a-bg: var(--ui-warning-bg); } .ui-alert-solid.ui-alert-danger { --a-bg: var(--ui-danger-bg); }
+/* visore incassato: ibrido tra schermo strumentale e alert minimale (vetro retro-tinto + micro-reticolo 8px + tacca 3px) */
+.ui-alert-visor {
+  --_v-bg: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 12%, var(--ui-surface-l3));
+  --_v-grid: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 6%, transparent);
+  --_v-edge: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 36%, var(--ui-line));
+  --_v-glow: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 14%, transparent);
+  overflow: hidden;
+  padding-left: calc(20px + var(--ui-card-accent-w));
+  background-color: var(--_v-bg);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 7%, transparent), transparent 68%),
+    linear-gradient(var(--_v-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_v-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 1px var(--_v-edge),
+    inset 0 2px 10px var(--_v-glow);
+}
+.ui-alert-visor::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--ui-card-accent-w); background: var(--a-c, var(--ui-fg-subtle)); pointer-events: none;
+}
+.ui-alert-visor .ui-alert-title { color: var(--ui-fg); letter-spacing: -.01em; }
 
 /* ---------- toast ---------- */
 .ui-toasts { position: fixed; z-index: var(--ui-z-toast); right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 12px; width: min(380px, calc(100vw - 48px)); pointer-events: none; font-family: var(--ui-font); }
@@ -86,6 +110,7 @@
 :is(.ui-chip, .ui-alert, .ui-toast).is-flat { opacity: 0; pointer-events: none; transition-duration: var(--ui-dur-fast); transition-timing-function: ease-in; }
 .ui-chip.is-flat, .ui-alert.is-flat { box-shadow: var(--ui-m-flat); }
 .ui-alert-solid.is-flat { box-shadow: none; }
+.ui-alert-visor.is-flat { box-shadow: var(--ui-m-flat); }
 .ui-toast.is-flat { scale: .98; box-shadow: 0 0 0 0 light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4)), inset 0 0 0 var(--ui-edge-hi); }
 
 /* ---------- progress ---------- */
@@ -275,6 +300,12 @@
 :where([data-ui-asleep], .ui-wake-in).ui-alert-solid {
   background: color-mix(in srgb, var(--a-bg, var(--ui-neutral-bg)) calc(var(--ui-ink) * 100%), transparent);
 }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-visor,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-visor {
+  background-color: color-mix(in srgb, var(--_v-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-visor::after,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-visor::after { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-bar,
 :where([data-ui-asleep], .ui-wake-in).ui-progress .ui-progress-bar,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-hatch::before,
