@@ -358,7 +358,7 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
     };
     if (syncWake) {
         syncTargets.add(entry);
-        const asleep = el.closest?.('[data-ui-asleep]');
+        const asleep = el.closest?.('[data-ui-asleep]:not([data-ui-page-scope])');
         if (asleep) {
             entry.link(asleep);
             return cleanup;
