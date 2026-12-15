@@ -76,7 +76,7 @@ function confirmDelete() {
 <template>
     <div class="pl-list">
         <div class="pl-toolbar">
-            <UiButton :as="Link" :href="route(`${routeName}.create`)" variant="primary" size="sm">
+            <UiButton :as="Link" :href="route(`${routeName}.create`)" variant="primary" size="sm" class="w-[200px]">
                 <Icon name="plus" :size="15" />
                 {{ createLabel }}
             </UiButton>
