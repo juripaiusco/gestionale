@@ -154,7 +154,7 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn.is-loading::after,
 :where([data-ui-asleep], .ui-wake-in).ui-btn.is-loading::after,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-badge,
-:where([data-ui-asleep], .ui-wake-in).ui-btn-badge { opacity: var(--ui-ink); }
+:where([data-ui-asleep], .ui-wake-in).ui-btn .ui-btn-badge { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-primary,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-primary {
   background: color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 100%), var(--ui-bg));

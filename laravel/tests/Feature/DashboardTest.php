@@ -392,4 +392,46 @@ class DashboardTest extends TestCase
                 ->where('shell.telemetry.prossimaScadenza.cliente', 'Cantina Valbruna')
                 ->where('shell.telemetry.prossimaScadenza.giorni', 14));
     }
+
+    public function test_shell_telemetry_handles_empty_state_and_overdue_deadline(): void
+    {
+        $user = User::factory()->create();
+
+        // Stato completamente vuoto
+        $this->actingAs($user)
+            ->get(route('clienti'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.telemetry.fatturatoBloccato', 0)
+                ->where('shell.telemetry.fattureScaduteCount', 0)
+                ->where('shell.telemetry.progettiARischio', 0)
+                ->where('shell.telemetry.prossimaScadenza', null));
+
+        // Scadenza già passata (riusa $scadenzeVicine->first()) e fattura scaduta senza data di scadenza
+        $cliente = Cliente::factory()->create(['nome' => 'Studio Ferri']);
+        Fattura::factory()->create([
+            'cliente_id' => $cliente->id,
+            'importo' => 250,
+            'aliquota_iva' => 22,
+            'bozza' => false,
+            'pagata_il' => null,
+            'data' => today()->subDays(4)->toDateString(),
+            'scadenza' => null,
+        ]);
+        $scaduta = Scadenza::factory()->create([
+            'cliente_id' => $cliente->id,
+            'nome' => 'Rinnovo PEC',
+            'attivo' => true,
+            'scadenza' => today()->subDays(3)->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('clienti'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.telemetry.fatturatoBloccato', 305)
+                ->where('shell.telemetry.fattureScaduteCount', 1)
+                ->where('shell.telemetry.prossimaScadenza.id', $scaduta->id)
+                ->where('shell.telemetry.prossimaScadenza.giorni', -3));
+    }
 }
