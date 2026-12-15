@@ -40,12 +40,12 @@ body:has(.ui-root, .ui-splash) {
     gap: 48px;
 }
 
-.auth-gate .ui-sec-head-eva {
+.auth-gate .ui-sec-head-eva > :not(.ui-dish) {
     opacity: .78;
     transition: opacity var(--ui-dur) var(--ui-ease);
 }
 
-.auth-card.is-fault .auth-gate .ui-sec-head-eva {
+.auth-card.is-fault .auth-gate .ui-sec-head-eva > :not(.ui-dish) {
     opacity: 1;
 }
 

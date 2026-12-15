@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
             <main class="auth-card ui-card ui-card-l2" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
                 <header class="auth-gate">
                     <div class="ui-sec-head-eva">
-                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-idle'" aria-hidden="true" />
+                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-signal'" aria-hidden="true" />
                         <h1 class="ui-label"><UiScramble :text="title" /></h1>
                         <span class="ui-sec-line" aria-hidden="true" />
                         <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
