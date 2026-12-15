@@ -1,8 +1,8 @@
 # Plancia
 
-Versione **0.7.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.8.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
-Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 
@@ -42,7 +42,7 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 ## Uso
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="plancia/css/plancia.css">
 
 <body class="ui-root">
@@ -317,11 +317,18 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 
 ## Versioni
 
+### 0.8.0 · 15 dicembre 2026
+
+**Tipografia EVA (`IBM Plex Sans` + `JetBrains Mono`)**
+- Sostituito `Figtree` con **`IBM Plex Sans`** (`300, 400, 500, 600, 700`) in `--ui-font` su tutto Plancia (sia Minimale che EVA), mantenendo **`JetBrains Mono`** (`400, 500, 600`) per codici, telemetria e schermi LCD.
+- Ritarato il tracking su `IBM Plex Sans`: `--ui-track-display: -.03em`, `--ui-track-heading: -.025em` (usato anche su `h1`/`h2`), `--ui-track-label: .11em`, `.ui-num` (`-.02em`) e `.ui-engraved` (`-.04em`).
+
 ### 0.7.1 · 15 dicembre 2026
 
 **Correzioni e bilanciamento EVA**
 - **`.ui-btn-ghost` in EVA**: invisibile a riposo, all'hover si rivela e clicca con lo stesso rilievo tattile del pulsante normale (`--ui-m-raise-soft` in hover, `--ui-m-inset` in `:active`, gradiente `--ui-surface-l1 → l2` + bordo `1px`).
-- **Form bilanciati**: `data-ui-style="eva"` lascia senza riquadro le card standard dei form, i filtri `.ui-segmented` e i campi di inserimento (`input`, `select`, `textarea`, `checkbox`, `switch`, `range`, `file`, `combobox`), tenendo EVA su bottoni, badge, alert (incasso minimale + barra sinistra `3px`), card `.is-alert`/`.ui-card-l1/l2/l3`, nav, tabelle e overlay. Aggiunto `data-ui-style="eva-full"` (e `data-ui-fields="eva"`) per rendere EVA anche riquadri, filtri e campi quando serve.
+- **Form bilanciati**: `data-ui-style="eva"` lascia senza riquadro le card standard dei form, i filtri `.ui-segmented` e i campi di inserimento (`input`, `select`, `textarea`, `checkbox`, `switch`, `range`, `file`, `combobox`), tenendo EVA su bottoni, badge, alert (stile **Visore incassato**), card `.is-alert`/`.ui-card-l1/l2/l3`, nav, tabelle e overlay. Aggiunto `data-ui-style="eva-full"` (e `data-ui-fields="eva"`) per rendere EVA anche riquadri, filtri e campi quando serve.
+- **Visore incassato (`.ui-alert-visor`, `<UiAlert visor>`)**: nuova variante per alert a metà tra lo schermo strumentale (`.ui-screen`, invariato) e l'alert minimale — vetro retro-tinto soffuso sul colore semantico, micro-reticolo da `8px`, incasso luminoso interno e tacca sinistra `3px`. Attiva di serie sugli alert in `data-ui-style="eva"` e usabile anche da sola in modalità minimale.
 - **Fix `.ui-switch` in `eva-full`**: il filo `1px` usa `box-shadow: inset 0 0 0 1px …` al posto di `border: 1px`, così il padding-box non si restringe e il pomello mantiene la posizione esatta (`0 px` di spostamento).
 - **Linee guida**: aggiunta la sezione «Come bilanciare Minimale ed EVA» nel README e nei docs.
 

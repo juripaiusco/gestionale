@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/plancia.css">
 <style>
   /* stili della sola documentazione */
@@ -56,7 +56,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.7.1</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.8.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema, densità e stile (Minimale / EVA) si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -66,7 +66,7 @@
       <div class="ui-sec-head"><span class="ui-label">Fondamenta</span><span class="ui-label">01</span></div>
       <h2>Installazione</h2>
       <p class="ui-lead">Un CSS, un JS per i comportamenti e, solo per le landing, un JS per l'acqua WebGL. Nessuna dipendenza, nessuna build.</p>
-      <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;
+      <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;
 &lt;link rel="stylesheet" href="plancia/css/plancia.css"&gt;
 
 &lt;body class="ui-root"&gt;  &lt;!-- oppure .ui-root su un singolo contenitore --&gt;
@@ -103,9 +103,9 @@
       </div></div>
     </section>
 
-    <section class="doc-sec" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font figtree">
+    <section class="doc-sec" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font ibm plex sans">
       <h2>Tipografia</h2>
-      <p class="ui-lead">Figtree leggero (300) con tracking stretto per i titoli, etichette maiuscole spaziate, numeri tabulari. Con la densità compatta i titoli passano alla scala da applicazione.</p>
+      <p class="ui-lead">IBM Plex Sans leggero (300) con tracking teso per i titoli, etichette maiuscole spaziate, numeri tabulari e JetBrains Mono per codici e telemetria. Con la densità compatta i titoli passano alla scala da applicazione.</p>
       <div class="doc-example ui-stack" style="--ui-gap:16px">
         <h1>Titolo h1 · Clienti</h1>
         <h2>Titolo h2 · Contenitori aperti</h2>
@@ -553,6 +553,7 @@
         <div class="ui-alert ui-alert-info"><div><span class="ui-alert-title">Pacchetto quasi esaurito</span>Bianchi Srl ha usato 18,5 ore su 20.</div><button class="ui-close" data-ui-dismiss="alert" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
         <div class="ui-alert ui-alert-success" role="status"><div><span class="ui-alert-title">Fattura inviata</span>La 14/2026 è partita allo SDI.</div></div>
         <div class="ui-alert ui-alert-warning"><div><span class="ui-alert-title">Da sollecitare</span>Tre fatture scadono questa settimana.</div></div>
+        <div class="ui-alert ui-alert-warning ui-alert-visor" role="status"><div><span class="ui-alert-title">Visore incassato · .ui-alert-visor</span>Vetro retro-tinto soffuso, micro-reticolo 8px e tacca sinistra 3px: risalta senza appesantire il form.</div></div>
         <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
         <div class="ui-btn-group">
           <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
@@ -565,6 +566,7 @@
       <script type="text/plain" class="doc-vue">&lt;UiAlert variant="info" title="Pacchetto quasi esaurito" dismissible&gt;
     Bianchi Srl ha usato 18,5 ore su 20.
 &lt;/UiAlert&gt;
+&lt;UiAlert variant="warning" visor role="status" title="Scadenza vicina"&gt;Rinnovo tra 4 giorni.&lt;/UiAlert&gt;
 &lt;UiAlert variant="danger" solid role="alert" title="Non posso eliminare il cliente"&gt;…&lt;/UiAlert&gt;
 
 &lt;!-- una volta nel layout --&gt;
