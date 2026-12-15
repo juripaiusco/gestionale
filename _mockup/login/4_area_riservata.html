@@ -23,7 +23,7 @@
 
   .login {
     width: min(444px, 100%);
-    gap: 36px;
+    gap: 48px;
   }
 
   .login-gate .ui-sec-head-eva {
@@ -61,7 +61,7 @@
   @media (max-width: 479px) {
     .login.ui-card {
       padding: 24px 20px;
-      gap: 34px;
+      gap: 38px;
     }
   }
 </style>
@@ -111,18 +111,18 @@
     </div>
   </form>
 
-  <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
-    <div class="ui-telemetry-row">
-      <span class="ui-telemetry-id">
-        <span class="ui-dish is-success" aria-hidden="true"></span>
-        <span data-ui-scramble>TLS 1.3 · Canale cifrato</span>
+  <aside class="ui-screen ui-screen-panel" aria-label="Telemetria di connessione">
+    <div class="ui-screen-head">
+      <span>
+        <span class="ui-dish" aria-hidden="true"></span>
+        <span class="ui-screen-label" data-ui-scramble>TLS 1.3 · Canale cifrato</span>
       </span>
-      <span class="ui-telemetry-val ui-num"><span data-ui-count="12" data-ui-from="44">12</span> ms</span>
+      <span class="ui-screen-val ui-num"><span data-ui-count="12" data-ui-from="44">12</span> ms</span>
     </div>
 
-    <div class="ui-telemetry-spark" data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
+    <div class="ui-screen-spark" data-ui-spark="19 16 18 15 21 14 16 13 15 12 14 11 13 12" data-ui-spark-base="15"></div>
 
-    <div class="ui-telemetry-row ui-telemetry-foot">
+    <div class="ui-screen-foot">
       <span data-ui-scramble>Nodo IT-01 · Auth pronto</span>
       <span class="ui-num" id="telem-clock">--:--:-- UTC</span>
     </div>

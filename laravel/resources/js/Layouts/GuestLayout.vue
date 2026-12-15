@@ -82,20 +82,20 @@ onBeforeUnmount(() => {
 
             <slot />
 
-            <aside class="ui-telemetry ui-telemetry-quiet" aria-label="Telemetria di connessione">
-                <div class="ui-telemetry-row">
-                    <span class="ui-telemetry-id">
-                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-success'" aria-hidden="true" />
-                        <UiScramble text="TLS 1.3 · Canale cifrato" />
+            <aside class="ui-screen ui-screen-panel" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
+                <div class="ui-screen-head">
+                    <span>
+                        <span class="ui-dish" aria-hidden="true" />
+                        <span class="ui-screen-label"><UiScramble text="TLS 1.3 · Canale cifrato" /></span>
                     </span>
-                    <span class="ui-telemetry-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
+                    <span class="ui-screen-val ui-num" :class="{ 'is-alert': fault }"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
                 </div>
 
-                <div class="ui-telemetry-spark">
-                    <UiSparkline :values="SPARK_VALUES" :base="15" :color="fault ? 'var(--ui-danger)' : null" />
+                <div class="ui-screen-spark">
+                    <UiSparkline :values="SPARK_VALUES" :base="15" />
                 </div>
 
-                <div class="ui-telemetry-row ui-telemetry-foot">
+                <div class="ui-screen-foot">
                     <UiScramble :text="fault ? faultStatus : telemetryStatus" />
                     <span class="ui-num">{{ utcClock }}</span>
                 </div>

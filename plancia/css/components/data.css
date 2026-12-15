@@ -346,6 +346,13 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
 .ui-screen-cell .ui-screen-val { font-size: 15px; line-height: 1.15; }
 .ui-screen .ui-spark { --w: 60px; --h: 16px; --c: var(--_screen-fg); flex: none; }
 .ui-screen .ui-spark-dot { stroke-width: 3.5; }
+.ui-screen-panel .ui-screen-spark { padding: 2px 0; }
+.ui-screen-panel .ui-screen-spark .ui-spark { --w: 100%; --h: 18px; width: 100%; }
+.ui-screen-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--_screen-fg) 18%, transparent);
+  font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--_screen-muted);
+}
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
 :where([data-ui-asleep], .ui-wake-in).ui-screen {
   background-color: color-mix(in srgb, var(--_screen-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
