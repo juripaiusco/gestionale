@@ -15,6 +15,7 @@
    data-ui-reveal                                   entra in dissolvenza
    data-ui-wordfill data-ui-dim="8"                 parole che si colorano scorrendo
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
+   data-ui-style-toggle                             alterna stile minimale/EVA (data-ui-style="eva")
    Plancia.wake()                                   accensione (a filo → rilievo, alert, poi il dato)
    Plancia.sleep()                                  spegnimento (dato spento, poi tutto a filo); ai cambi di pagina Inertia è automatico
    Plancia.version                                  versione del framework
@@ -565,6 +566,21 @@
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
 
+  /* ---------------- stile (minimale / EVA) ---------------- */
+  function syncStyleToggles() {
+    const eva = document.documentElement.dataset.uiStyle === 'eva';
+    $$('[data-ui-style-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(eva)));
+  }
+  function setStyle(s) {
+    if (s === 'eva') document.documentElement.dataset.uiStyle = 'eva';
+    else delete document.documentElement.dataset.uiStyle;
+    syncStyleToggles();
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-ui-style-toggle]')) return;
+    setStyle(document.documentElement.dataset.uiStyle === 'eva' ? 'minimal' : 'eva');
+  });
+
   /* ---------------- combobox ----------------
      <select data-ui-combobox [multiple] [data-ui-creatable] [data-ui-placeholder="…"]>
      Il <select> resta nel form (nascosto) e viene tenuto in sincronia. */
@@ -1076,8 +1092,8 @@
   document.addEventListener('inertia:finish', (e) => { if (sleptFor && e.detail?.visit === sleptFor) { sleptFor = null; requestAnimationFrame(wake); } });
   }
 
-  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); } }
+  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.6.5', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.7.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

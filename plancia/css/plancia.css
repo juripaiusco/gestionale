@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Plancia 0.6.4 — punto d'ingresso unico
+   Plancia 0.7.0 — punto d'ingresso unico
    Tutto vive nel layer "ui" (sottolayer: tokens → base → layout →
-   components → utilities), quindi:
-   · le utility battono i componenti senza !important;
+   components → style → utilities), quindi:
+   · le utility battono i componenti e gli stili senza !important;
    · qualsiasi CSS fuori dai layer (il tuo) batte il framework;
    · con Tailwind 4 dichiara l'ordine PRIMA degli import:
        @layer theme, base, ui, components, utilities;
      così il preflight di Tailwind sta sotto e le sue utility sopra.
    ========================================================================== */
-@layer ui.tokens, ui.base, ui.layout, ui.components, ui.utilities;
+@layer ui.tokens, ui.base, ui.layout, ui.components, ui.style, ui.utilities;
 
 @import url("./tokens.css") layer(ui.tokens);
 @import url("./base.css") layer(ui.base);
@@ -21,4 +21,5 @@
 @import url("./components/navigation.css") layer(ui.components);
 @import url("./components/data.css") layer(ui.components);
 @import url("./components/overlays.css") layer(ui.components);
+@import url("./eva.css") layer(ui.style);
 @import url("./utilities.css") layer(ui.utilities);

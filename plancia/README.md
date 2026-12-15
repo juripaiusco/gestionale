@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.6.5** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.7.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -15,6 +15,7 @@ plancia/
 │  ├─ tokens.css              variabili: colori chiaro/scuro, luce/ombra, tipografia, raggi, spazi, densità
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
+│  ├─ eva.css                 modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
 │  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion / forced-colors
 │  └─ components/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
@@ -300,6 +301,13 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.7.0 · 15 dicembre 2026
+
+**Nuovo (convivenza piena tra Minimale di default e modalità EVA opt-in)**
+- **Modalità `data-ui-style="eva"`** (`css/eva.css`, caricata nel nuovo sottolayer `ui.style` tra `ui.components` e `ui.utilities`): attivabile su `<html>` o su un singolo contenitore, estende la gerarchia a 3 livelli e la separazione superficie + bordo `1px` (leggibile anche a ombre disattivate) a tutti i componenti — card/superfici, bottoni (L1/L2/L3), input/select/textarea/checkbox/switch/range/file/segmented, combobox/datepicker, badge/chip/alert/toast/progress/popover, topbar/sidebar/nav attiva con tacca sinistra `3px`, tabs/pagination/dropdown/stepper, tabelle/telemetry/accordion/avatar e modal/offcanvas — senza alterare di un pixel il design minimale di default.
+- **Toggle stile in JS**: attributo `data-ui-style-toggle` e metodo `Plancia.setStyle('eva' | 'minimal')` in `plancia.js`.
+- **Documentazione (`docs/index.html`)**: pulsante «Stile EVA» nella barra laterale per commutare l'intera pagina docs dal vivo, più sezione «Stile: Minimale vs EVA» con confronto affiancato nella stessa vista.
 
 ### 0.6.5 · 15 dicembre 2026
 
