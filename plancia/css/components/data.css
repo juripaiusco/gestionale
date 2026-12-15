@@ -68,35 +68,61 @@
 .ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
 
 /* ---------- lista con colonne numeriche/date allineate verticalmente tra card ---------- */
+.ui-list-aligned { container-type: inline-size; }
 .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-amount-w, 88px) var(--ui-col-status-w, 124px) var(--ui-col-act-w, var(--ui-control-h-sm));
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px) var(--ui-col-act-w, var(--ui-control-h-sm));
   align-items: center;
-  gap: var(--ui-space-3);
+  gap: var(--ui-space-2);
 }
 .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item {
-  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-amount-w, 88px) var(--ui-col-status-w, 124px);
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px);
 }
 .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
-  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-status-w, 124px);
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-status-w, 118px);
 }
 .ui-col-main { min-width: 0; }
 .ui-col-date { font-size: var(--ui-text-xs); color: var(--ui-fg-muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .ui-col-amount { font-size: var(--ui-text-sm); font-weight: 600; color: var(--ui-fg); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .ui-col-status { display: flex; justify-content: flex-end; min-width: 0; }
 .ui-col-act { display: flex; justify-content: flex-end; width: var(--ui-control-h-sm); flex-shrink: 0; }
-@media (max-width: 639px) {
-  .ui-list-aligned > li, .ui-list-aligned .ui-list-item,
+@container (max-width: 440px) {
+  .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
   .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item,
   .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--ui-space-1) var(--ui-space-3);
+    gap: var(--ui-space-1) var(--ui-space-2);
   }
-  .ui-list-aligned .ui-col-main { grid-column: 1; }
-  .ui-list-aligned .ui-col-amount { grid-column: 2; grid-row: 1; }
-  .ui-list-aligned .ui-col-date { grid-column: 1; text-align: left; }
-  .ui-list-aligned .ui-col-status { grid-column: 2; justify-content: flex-end; }
-  .ui-list-aligned .ui-col-act { grid-column: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
+  .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
+  .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act:empty { display: none; }
+  .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
+}
+@media (max-width: 639px) {
+  .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item,
+  .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
+  .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
+  .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act:empty { display: none; }
+  .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
 }
 
 /* ---------- quadrante (6 min): anelli concentrici in CSS ---------- */

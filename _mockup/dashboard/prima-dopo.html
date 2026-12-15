@@ -276,7 +276,7 @@
         </div>
 
         <!-- Scadenze L1 -->
-        <div class="ui-col-lg-6">
+        <div class="ui-col-xl-6">
           <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 m-card">
             <div class="m-card-head">
               <div><h2 class="ui-h3">Scadenze</h2><p class="ui-small ui-muted">Servizi e rinnovi entro 30 giorni</p></div>
@@ -298,7 +298,7 @@
         </div>
 
         <!-- Preventivi da fare L1 (unico bottone arancio pieno nella vista) -->
-        <div class="ui-col-lg-6">
+        <div class="ui-col-xl-6">
           <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 m-card">
             <div class="m-card-head">
               <div><h2 class="ui-h3">2 preventivi da fare</h2><p class="ui-small ui-muted">In bozza · stimato <strong class="ui-num ui-text-fg">4.300 €</strong></p></div>
@@ -383,7 +383,7 @@
       </div>
 
       <div class="ui-row m-grid">
-        <div class="ui-col-lg-6">
+        <div class="ui-col-xl-6">
           <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 m-card">
             <div class="m-card-head">
               <div><h2 class="ui-h3">Spese in arrivo</h2><p class="ui-small ui-muted">Da pagare entro 30 giorni</p></div>
@@ -406,7 +406,7 @@
           </article>
         </div>
 
-        <div class="ui-col-lg-6">
+        <div class="ui-col-xl-6">
           <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 m-card">
             <div class="m-card-head">
               <div><h2 class="ui-h3">2 preventivi da confermare</h2><p class="ui-small ui-muted">In attesa risposta · <strong class="ui-num ui-text-fg">5.400 €</strong></p></div>
@@ -542,12 +542,16 @@
       document.body.classList.toggle('no-shadows', noShadow.checked);
     });
 
-    let dark = false;
+    let dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    function syncThemeBtn() {
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.textContent = dark ? 'Tema chiaro' : 'Tema scuro';
+    }
+    syncThemeBtn();
     themeBtn.addEventListener('click', () => {
       dark = !dark;
       document.documentElement.setAttribute('data-ui-theme', dark ? 'dark' : 'light');
-      themeBtn.setAttribute('aria-pressed', String(dark));
-      themeBtn.textContent = dark ? 'Tema chiaro' : 'Tema scuro';
+      syncThemeBtn();
     });
   })();
 </script>

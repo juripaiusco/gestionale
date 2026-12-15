@@ -109,6 +109,10 @@ a.ui-card.is-alert:hover, .ui-card.is-hoverable.is-alert:hover,
 a.ui-card.ui-card-l1:hover, .ui-card.is-hoverable.ui-card-l1:hover {
   box-shadow: var(--ui-raise-lg-alert);
 }
+/* livello 3: contesto/riepilogo, mai ombra in rilievo neppure se cliccabile */
+a.ui-card.ui-card-l3:hover, .ui-card.is-hoverable.ui-card-l3:hover {
+  z-index: auto; box-shadow: var(--ui-inset-field);
+}
 
 /* ---------- pannello pillola incassato (barra loghi, call-to-action) ---------- */
 .ui-pill-panel {

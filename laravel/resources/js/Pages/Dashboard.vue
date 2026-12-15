@@ -310,11 +310,14 @@ const fattureAllHref = computed(() => {
     return route('fatture');
 });
 
+const hasUrgentScadenze = computed(() => (props.scadenze?.righe ?? []).some((r) => r.livello === 'urgente'));
+const hasUrgentSpese = computed(() => (props.spese?.righe ?? []).some((r) => r.livello === 'urgente'));
+
 const heroStatus = computed(() => {
-    if (lateCount.value > 0 || (props.fatture?.scadute ?? 0) > 0) {
+    if (lateCount.value > 0 || (props.fatture?.scadute ?? 0) > 0 || hasUrgentScadenze.value || hasUrgentSpese.value) {
         return { dish: 'is-danger', label: 'Azione richiesta' };
     }
-    if (hasPreventiviDaFare.value || counts.value.risk > 0) {
+    if (hasAzioniOggi.value || counts.value.risk > 0) {
         return { dish: 'is-warning', label: 'Attenzione' };
     }
     return { dish: 'is-success', label: 'Operativo' };
@@ -543,7 +546,7 @@ function sollecito(f) {
                 </div>
 
                 <!-- Scadenze vicine o passate -->
-                <div v-if="hasScadenze" :class="hasPreventiviDaFare ? 'ui-col-lg-6' : 'ui-col-12'">
+                <div v-if="hasScadenze" :class="hasPreventiviDaFare ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
@@ -574,7 +577,7 @@ function sollecito(f) {
                 </div>
 
                 <!-- Preventivi da fare (bozza) — unico elemento arancio pieno della vista -->
-                <div v-if="hasPreventiviDaFare" :class="hasScadenze ? 'ui-col-lg-6' : 'ui-col-12'">
+                <div v-if="hasPreventiviDaFare" :class="hasScadenze ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
@@ -783,7 +786,7 @@ function sollecito(f) {
 
             <div class="ui-row dash-grid">
                 <!-- Spese in arrivo -->
-                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-lg-6' : 'ui-col-12'">
+                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
@@ -815,7 +818,7 @@ function sollecito(f) {
                 </div>
 
                 <!-- Preventivi da confermare (inviati) -->
-                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-lg-6' : 'ui-col-12'">
+                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
