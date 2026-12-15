@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it" data-ui-density="compact" data-ui-wake="off">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Prima / Dopo (Plancia 0.6.5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<style>
+  body { margin: 0; }
+
+  /* ---------- Barra di controllo confronto ---------- */
+  .cmp-bar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+    padding: 12px 24px;
+    background: color-mix(in srgb, var(--ui-bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ui-line-strong);
+  }
+  .cmp-brand { display: flex; align-items: center; gap: 10px; }
+  .cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .cmp-stage { max-width: 1480px; margin: 0 auto; padding: 24px; }
+  .cmp-stage.is-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 1120px) { .cmp-stage.is-split { grid-template-columns: 1fr; } }
+
+  .cmp-pane { min-width: 0; }
+  .cmp-pane-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 18px; padding: 10px 14px; border-radius: var(--ui-radius-field);
+    background: var(--ui-bg-sunken); border: 1px solid var(--ui-line);
+    font-size: var(--ui-text-xs); color: var(--ui-fg-muted);
+  }
+  .cmp-pane-banner strong { color: var(--ui-fg); font-weight: 600; }
+
+  /* Verifica Regola 2: disattiva le ombre sulle card */
+  body.no-shadows .ui-card,
+  body.no-shadows .ui-card::before { box-shadow: none !important; }
+
+  /* ---------- Stili condivisi mockup ---------- */
+  .m-section { margin-top: 32px; }
+  .m-grid { --ui-gap: 16px; margin-top: 16px; }
+  .m-card { gap: 12px; }
+  .m-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .m-ops-title { font-size: 13.5px; font-weight: 600; color: var(--ui-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-ops-sub { font-size: 12px; color: var(--ui-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-inline-code { height: 18px; padding: 0 6px; font-size: 10.5px; margin-right: 6px; vertical-align: middle; }
+  .m-list-item { min-height: 46px; padding: 8px 4px; }
+
+  /* ---------- Stili specifici PRIMA (vecchia Dashboard) ---------- */
+  .old-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .old-flag { display: flex; align-items: center; gap: 8px; }
+  .old-flag .ui-dish { width: 10px; height: 10px; }
+  .old-sec-head { margin-bottom: 14px; }
+  .old-sec-id { display: inline-flex; align-items: center; gap: 8px; }
+  .old-sec-id .ui-dish { width: 10px; height: 10px; }
+  .old-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .old-kpi-grid { grid-template-columns: 1fr 1fr; } }
+  .old-kpi-card { padding: 16px; text-align: center; }
+  .old-kpi-card .ui-kpi { align-items: center; gap: 6px; }
+  .old-kpi-card.is-alert { box-shadow: var(--ui-raise-sm-alert); }
+  .old-ops-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 50px; padding: 8px 4px; }
+  .old-ops-end { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .old-amount { font-size: 13.5px; font-weight: 600; color: var(--ui-fg); font-variant-numeric: tabular-nums; }
+  .old-tl-placeholder {
+    display: flex; flex-direction: column; gap: 8px; padding: 14px 16px;
+    border-radius: var(--ui-radius-panel); background: var(--ui-bg); box-shadow: var(--ui-inset-field);
+  }
+  .old-tl-row { display: grid; grid-template-columns: 140px 1fr 48px; align-items: center; gap: 12px; font-size: 12px; }
+  .old-tl-bar { height: 10px; border-radius: 999px; background: light-dark(#d6d0c6, #2f2c27); overflow: hidden; }
+  .old-tl-bar > i { display: block; height: 100%; border-radius: 999px; }
+
+  /* ---------- Stili specifici DOPO ---------- */
+  .new-header { margin-bottom: 24px; }
+  .new-status-line { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .new-status-line .ui-dish { width: 10px; height: 10px; }
+  .new-metric-card { padding: 16px; justify-content: center; }
+  .new-next-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .new-next-client { display: block; font-size: 1.1rem; font-weight: 500; color: var(--ui-fg-2); margin-top: 2px; }
+</style>
+</head>
+<body class="ui-root">
+
+<!-- ====================================================== BARRA CONFRONTO -->
+<header class="cmp-bar">
+  <div class="cmp-brand">
+    <span class="ui-sec-index">PLANCIA 0.6.5</span>
+    <span class="ui-label">Dashboard · Prima / Dopo</span>
+  </div>
+  <div class="cmp-controls">
+    <div class="ui-segmented ui-segmented-sm" role="radiogroup" aria-label="Modalità di confronto">
+      <input type="radio" name="cmp-mode" id="mode-before" value="before">
+      <label for="mode-before">Prima</label>
+      <input type="radio" name="cmp-mode" id="mode-after" value="after" checked>
+      <label for="mode-after">Dopo</label>
+      <input type="radio" name="cmp-mode" id="mode-split" value="split">
+      <label for="mode-split">Affiancati</label>
+    </div>
+
+    <label class="ui-switch" style="font-size:12.5px">
+      <input type="checkbox" role="switch" id="toggle-noshadow">
+      <span class="ui-switch-track"></span>
+      Senza ombre
+    </label>
+
+    <button type="button" class="ui-btn ui-btn-soft ui-btn-sm" id="toggle-theme" aria-pressed="false">Tema scuro</button>
+  </div>
+</header>
+
+<main class="cmp-stage" id="cmp-stage">
+
+  <!-- ====================================================== PRIMA -->
+  <section class="cmp-pane" id="pane-before" hidden>
+    <div class="cmp-pane-banner">
+      <span><strong>PRIMA</strong> · Superfici piatte indistinte, ordine misto, hazard decorativo, KPI con rilievo in mezzo alla pagina</span>
+      <span class="ui-badge ui-badge-warning">Vecchio layout</span>
+    </div>
+
+    <header class="old-header">
+      <div class="ui-hazard ui-hazard-xs is-muted" aria-hidden="true"></div>
+      <div class="ui-split">
+        <div>
+          <div class="old-flag">
+            <span class="ui-dish is-danger" aria-hidden="true"></span>
+            <span class="ui-label">Plancia operativa</span>
+            <span class="ui-sec-index">OPS // DASHBOARD</span>
+          </div>
+          <h1 class="ui-h2">Priorità di oggi</h1>
+          <p class="ui-small ui-muted">Da guardare subito: 2 preventivi da fare · 2 progetti scaduti · 2 fatture in ritardo</p>
+        </div>
+        <span class="ui-small ui-muted ui-num">Aggiornato 15 dic, 09:30</span>
+      </div>
+    </header>
+
+    <!-- Vecchio 01: Preventivi da fare -->
+    <section class="m-section">
+      <div class="ui-sec-head old-sec-head"><span class="old-sec-id"><span class="ui-dish is-warning"></span><span class="ui-sec-index">01</span><span class="ui-label">Preventivi da fare</span></span></div>
+      <article class="ui-card ui-card-sm is-alert m-card">
+        <div class="m-card-head">
+          <div><h2 class="ui-h3">2 preventivi da completare</h2><p class="ui-small ui-muted">In bozza · valore stimato <strong class="ui-num">4.300 €</strong></p></div>
+          <div class="ui-cluster" style="--ui-gap:8px"><button class="ui-btn ui-btn-primary ui-btn-sm">Nuovo</button><button class="ui-btn ui-btn-ghost ui-btn-sm">Tutti →</button></div>
+        </div>
+        <ul class="ui-list">
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Cantina Valbruna</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-014</span>Restyling e-commerce vini</div></div><div class="old-ops-end"><span class="old-amount">2.800 €</span><span class="ui-badge ui-badge-danger ui-badge-dot is-square">in bozza da 9 giorni</span></div></li>
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Ferramenta Bassi</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-015</span>Catalogo B2B ricambi</div></div><div class="old-ops-end"><span class="old-amount">1.500 €</span><span class="ui-badge ui-badge-warning ui-badge-dot">in bozza da 3 giorni</span></div></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Vecchio 02: Preventivi da confermare -->
+    <section class="m-section">
+      <div class="ui-sec-head old-sec-head"><span class="old-sec-id"><span class="ui-dish is-signal"></span><span class="ui-sec-index">02</span><span class="ui-label">Preventivi da confermare</span></span></div>
+      <article class="ui-card ui-card-sm ui-card-outline m-card">
+        <div class="m-card-head">
+          <div><h2 class="ui-h3">2 preventivi inviati in attesa</h2><p class="ui-small ui-muted">Totale <strong class="ui-num">5.400 €</strong></p></div>
+          <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutti →</button>
+        </div>
+        <ul class="ui-list">
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Studio Legale Ferri</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-011</span>Area riservata clienti</div></div><div class="old-ops-end"><span class="old-amount">3.600 €</span><span class="ui-badge ui-badge-warning ui-badge-dot">inviato da 16 giorni</span></div></li>
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Palestra Kinetic</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-013</span>Landing campagne Q1</div></div><div class="old-ops-end"><span class="old-amount">1.800 €</span><span class="ui-badge ui-badge-success ui-badge-dot">inviato da 5 giorni</span></div></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Vecchio 03: Progetti aperti (KPI piatti senza bordo, mescolati con alert) -->
+    <section class="m-section">
+      <div class="ui-sec-head old-sec-head"><span class="old-sec-id"><span class="ui-dish is-danger"></span><span class="ui-sec-index">03</span><span class="ui-label">Progetti aperti</span></span></div>
+      <div class="old-kpi-grid">
+        <article class="ui-card ui-card-sm old-kpi-card is-alert"><div class="ui-kpi"><span class="ui-label">Prossima consegna</span><b style="font-size:1.1rem">Osteria del Ponte</b><span class="ui-small ui-muted">12 dic · 14 h</span><div class="ui-kpi-scale"></div></div></article>
+        <article class="ui-card ui-card-sm old-kpi-card"><div class="ui-kpi"><span class="ui-label">Fatturato</span><span class="ui-stat-value ui-stat-value-sm">18.400<small>€</small></span><span class="ui-small ui-muted">6 progetti</span><div class="ui-kpi-scale"></div></div></article>
+        <article class="ui-card ui-card-sm old-kpi-card"><div class="ui-kpi"><span class="ui-label">Fine dicembre</span><span class="ui-stat-value ui-stat-value-sm">9.200<small>€</small></span><span class="ui-small ui-muted">3 progetti</span><div class="ui-kpi-scale"></div></div></article>
+        <article class="ui-card ui-card-sm old-kpi-card is-alert"><div class="ui-kpi"><span class="ui-label">Bloccato</span><span class="ui-stat-value ui-stat-value-sm ui-text-danger">6.100<small>€</small></span><span class="ui-small ui-muted">2 a rischio</span><div class="ui-kpi-scale"></div></div></article>
+      </div>
+      <div class="old-tl-placeholder ui-mt-4">
+        <div class="old-tl-row"><span>Osteria del Ponte</span><div class="old-tl-bar"><i style="width:88%;background:var(--ui-danger)"></i></div><span class="ui-num ui-text-end">88%</span></div>
+        <div class="old-tl-row"><span>Farmacia Centrale</span><div class="old-tl-bar"><i style="width:68%;background:var(--ui-warning)"></i></div><span class="ui-num ui-text-end">68%</span></div>
+        <div class="old-tl-row"><span>Agriturismo Le Querce</span><div class="old-tl-bar"><i style="width:42%;background:var(--ui-success)"></i></div><span class="ui-num ui-text-end">42%</span></div>
+      </div>
+    </section>
+
+    <!-- Vecchio 04: Fatture in fondo -->
+    <section class="m-section">
+      <div class="ui-sec-head old-sec-head"><span class="old-sec-id"><span class="ui-dish is-danger"></span><span class="ui-sec-index">04</span><span class="ui-label">Fatture da incassare</span></span></div>
+      <article class="ui-card ui-card-sm is-alert m-card">
+        <div class="m-card-head">
+          <div><h2 class="ui-h3">3 fatture da incassare</h2><p class="ui-small ui-muted">Totale <strong class="ui-num">3.950 €</strong> · <span class="ui-text-danger ui-fw-600">2 scadute</span></p></div>
+          <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutte →</button>
+        </div>
+        <ul class="ui-list">
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Osteria del Ponte</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-081</span>scad. 02/12/2026</div></div><div class="old-ops-end"><span class="old-amount">1.450 €</span><span class="ui-badge ui-badge-danger ui-badge-dot is-square">13 gg ritardo</span></div></li>
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Cooperativa Il Faro</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-084</span>scad. 08/12/2026</div></div><div class="old-ops-end"><span class="old-amount">1.680 €</span><span class="ui-badge ui-badge-danger ui-badge-dot is-square">7 gg ritardo</span></div></li>
+          <li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Farmacia Centrale</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-089</span>scad. 18/12/2026</div></div><div class="old-ops-end"><span class="old-amount">820 €</span><span class="ui-badge ui-badge-warning ui-badge-dot">tra 3 gg</span></div></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Vecchio 05: Scadenze e spese -->
+    <section class="m-section">
+      <div class="ui-sec-head old-sec-head"><span class="old-sec-id"><span class="ui-dish is-signal"></span><span class="ui-sec-index">05</span><span class="ui-label">Scadenze e spese</span></span></div>
+      <div class="ui-row" style="--ui-gap:16px">
+        <div class="ui-col-md-6"><article class="ui-card ui-card-sm ui-card-outline m-card"><h3 class="ui-h4">Scadenze</h3><ul class="ui-list"><li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Dominio osteriadelponte.it</div><div class="m-ops-sub">Osteria del Ponte</div></div><span class="ui-badge ui-badge-danger ui-badge-dot is-square">scaduto da 2 gg</span></li></ul></article></div>
+        <div class="ui-col-md-6"><article class="ui-card ui-card-sm ui-card-outline m-card"><h3 class="ui-h4">Spese in arrivo</h3><ul class="ui-list"><li class="ui-list-item old-ops-item"><div><div class="m-ops-title">Server Hetzner Cloud</div><div class="m-ops-sub">Hetzner Online</div></div><div class="old-ops-end"><span class="old-amount">148 €</span><span class="ui-badge ui-badge-warning ui-badge-dot">tra 5 gg</span></div></li></ul></article></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ====================================================== DOPO -->
+  <section class="cmp-pane" id="pane-after">
+    <div class="cmp-pane-banner">
+      <span><strong>DOPO</strong> · Gerarchia EVA 3 livelli (L1 urgente → L2 operativo → L3 contesto), bordi 1px + superfici distinte, zero arancio decorativo</span>
+      <span class="ui-badge ui-badge-success ui-badge-dot">Plancia 0.6.5</span>
+    </div>
+
+    <!-- Testata pulita (nessun hazard decorativo) -->
+    <header class="new-header">
+      <div class="ui-split">
+        <div>
+          <div class="new-status-line">
+            <span class="ui-dish is-danger" aria-hidden="true"></span>
+            <span class="ui-label">Azione richiesta</span>
+            <span class="ui-sec-index">OPS // DASHBOARD</span>
+          </div>
+          <h1 class="ui-h2">Priorità di oggi</h1>
+          <p class="ui-small ui-muted">Da guardare subito: 2 fatture in ritardo · 1 scadenza passata · 2 preventivi da fare</p>
+        </div>
+        <span class="ui-small ui-muted ui-num">Aggiornato 15 dic, 09:30</span>
+      </div>
+    </header>
+
+    <!-- 01 / AZIONI OGGI (Livello 1) -->
+    <section class="m-section" aria-labelledby="new-h-01">
+      <div class="ui-sec-head-eva">
+        <span class="ui-sec-code">01 /</span>
+        <span class="ui-label" id="new-h-01">Azioni oggi</span>
+        <span class="ui-sec-line" aria-hidden="true"></span>
+        <span class="ui-sec-meta">7 elementi</span>
+      </div>
+
+      <div class="ui-row m-grid">
+        <!-- Fatture L1 -->
+        <div class="ui-col-12">
+          <article class="ui-card ui-card-sm ui-card-l1 m-card">
+            <div class="m-card-head">
+              <div>
+                <h2 class="ui-h3">3 fatture da incassare</h2>
+                <p class="ui-small ui-muted">Totale <strong class="ui-num ui-text-fg">3.950 €</strong> · <span class="ui-text-danger ui-fw-600">2 scadute</span></p>
+              </div>
+              <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutte →</button>
+            </div>
+            <ul class="ui-list ui-list-aligned">
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Osteria del Ponte</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-081</span></div></div>
+                <span class="ui-col-date">02/12</span>
+                <span class="ui-col-amount">1.450 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-danger ui-badge-dot is-square">13 gg ritardo</span></span>
+                <span class="ui-col-act"><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" title="Sollecita via email" aria-label="Sollecita Osteria del Ponte"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7 9M14 2l-4 12-3-5-5-3 12-4z"/></svg></button></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Cooperativa Il Faro</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-084</span></div></div>
+                <span class="ui-col-date">08/12</span>
+                <span class="ui-col-amount">1.680 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-danger ui-badge-dot is-square">7 gg ritardo</span></span>
+                <span class="ui-col-act"><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" title="Sollecita via email" aria-label="Sollecita Cooperativa Il Faro"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7 9M14 2l-4 12-3-5-5-3 12-4z"/></svg></button></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Farmacia Centrale</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">FT-2026-089</span></div></div>
+                <span class="ui-col-date">18/12</span>
+                <span class="ui-col-amount">820 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">tra 3 gg</span></span>
+                <span class="ui-col-act"></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Scadenze L1 -->
+        <div class="ui-col-lg-6">
+          <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 m-card">
+            <div class="m-card-head">
+              <div><h2 class="ui-h3">Scadenze</h2><p class="ui-small ui-muted">Servizi e rinnovi entro 30 giorni</p></div>
+              <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutte →</button>
+            </div>
+            <ul class="ui-list ui-list-aligned is-no-amount">
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Dominio osteriadelponte.it</div><div class="m-ops-sub">Osteria del Ponte</div></div>
+                <span class="ui-col-date">13/12</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-danger ui-badge-dot is-square">scaduto da 2 gg</span></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Certificato SSL wildcard</div><div class="m-ops-sub">Farmacia Centrale</div></div>
+                <span class="ui-col-date">20/12</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">tra 5 gg</span></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Preventivi da fare L1 (unico bottone arancio pieno nella vista) -->
+        <div class="ui-col-lg-6">
+          <article class="ui-card ui-card-sm ui-card-l1 ui-h-100 m-card">
+            <div class="m-card-head">
+              <div><h2 class="ui-h3">2 preventivi da fare</h2><p class="ui-small ui-muted">In bozza · stimato <strong class="ui-num ui-text-fg">4.300 €</strong></p></div>
+              <div class="ui-cluster" style="--ui-gap:8px">
+                <button class="ui-btn ui-btn-primary ui-btn-sm">Nuovo</button>
+                <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutti →</button>
+              </div>
+            </div>
+            <ul class="ui-list ui-list-aligned is-no-act">
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Cantina Valbruna</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-014</span>Restyling e-commerce</div></div>
+                <span class="ui-col-date">06/12</span>
+                <span class="ui-col-amount">2.800 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-danger ui-badge-dot is-square">bozza da 9 gg</span></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Ferramenta Bassi</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-015</span>Catalogo B2B</div></div>
+                <span class="ui-col-date">12/12</span>
+                <span class="ui-col-amount">1.500 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">bozza da 3 gg</span></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROGETTI APERTI (Livello 2) -->
+    <section class="m-section" aria-labelledby="new-h-02">
+      <div class="ui-sec-head-eva">
+        <span class="ui-sec-code">02 /</span>
+        <span class="ui-label" id="new-h-02">Progetti aperti</span>
+        <span class="ui-sec-line" aria-hidden="true"></span>
+        <span class="ui-sec-meta">6 aperti</span>
+      </div>
+
+      <div class="ui-row m-grid">
+        <div class="ui-col-12">
+          <article class="ui-card ui-card-sm ui-card-l2 m-card">
+            <div class="m-card-head">
+              <h2 class="ui-h3">Timeline</h2>
+              <span class="ui-small ui-muted">Consumo ore e scadenze</span>
+            </div>
+            <div class="old-tl-placeholder">
+              <div class="old-tl-row"><span>Osteria del Ponte</span><div class="old-tl-bar"><i style="width:88%;background:var(--ui-danger)"></i></div><span class="ui-num ui-text-end">88%</span></div>
+              <div class="old-tl-row"><span>Farmacia Centrale</span><div class="old-tl-bar"><i style="width:68%;background:var(--ui-warning)"></i></div><span class="ui-num ui-text-end">68%</span></div>
+              <div class="old-tl-row"><span>Agriturismo Le Querce</span><div class="old-tl-bar"><i style="width:42%;background:var(--ui-success)"></i></div><span class="ui-num ui-text-end">42%</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="ui-col-12">
+          <article class="ui-card ui-card-sm ui-card-l2 m-card">
+            <div class="m-card-head">
+              <h2 class="ui-h3">Progetti per priorità</h2>
+              <span class="ui-small ui-muted ui-num">Da sbloccare: 18.400 €</span>
+            </div>
+            <div class="ui-table-wrap">
+              <table class="ui-table ui-table-hover ui-table-sm">
+                <thead>
+                  <tr><th>Prio</th><th>Cliente</th><th class="is-num">Residue</th><th class="is-num">Importo</th><th class="is-num">Deadline</th><th>Stato</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="ui-badge ui-num">P1</span></td><td class="is-strong">Osteria del Ponte</td><td class="is-num">14 h</td><td class="is-num">4.200 €</td><td class="is-num">12 dic</td><td><span class="ui-badge ui-badge-danger ui-badge-dot is-square">Scaduto</span></td></tr>
+                  <tr><td><span class="ui-badge ui-num">P2</span></td><td class="is-strong">Farmacia Centrale</td><td class="is-num">22 h</td><td class="is-num">5.000 €</td><td class="is-num">19 dic</td><td><span class="ui-badge ui-badge-warning ui-badge-dot">In scadenza</span></td></tr>
+                  <tr><td><span class="ui-badge ui-num">P3</span></td><td class="is-strong">Agriturismo Le Querce</td><td class="is-num">34 h</td><td class="is-num">9.200 €</td><td class="is-num">15 gen</td><td><span class="ui-badge ui-badge-success ui-badge-dot">In linea</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / IN ARRIVO (Livello 2) -->
+    <section class="m-section" aria-labelledby="new-h-03">
+      <div class="ui-sec-head-eva">
+        <span class="ui-sec-code">03 /</span>
+        <span class="ui-label" id="new-h-03">In arrivo</span>
+        <span class="ui-sec-line" aria-hidden="true"></span>
+        <span class="ui-sec-meta">4 voci</span>
+      </div>
+
+      <div class="ui-row m-grid">
+        <div class="ui-col-lg-6">
+          <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 m-card">
+            <div class="m-card-head">
+              <div><h2 class="ui-h3">Spese in arrivo</h2><p class="ui-small ui-muted">Da pagare entro 30 giorni</p></div>
+              <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutte →</button>
+            </div>
+            <ul class="ui-list ui-list-aligned is-no-act">
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Server Hetzner Cloud</div><div class="m-ops-sub">Hetzner Online</div></div>
+                <span class="ui-col-date">20/12</span>
+                <span class="ui-col-amount">148 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">tra 5 gg</span></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Licenza Figma Pro</div><div class="m-ops-sub">Figma Inc.</div></div>
+                <span class="ui-col-date">28/12</span>
+                <span class="ui-col-amount">180 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-success ui-badge-dot">tra 13 gg</span></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ui-col-lg-6">
+          <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 m-card">
+            <div class="m-card-head">
+              <div><h2 class="ui-h3">2 preventivi da confermare</h2><p class="ui-small ui-muted">In attesa risposta · <strong class="ui-num ui-text-fg">5.400 €</strong></p></div>
+              <button class="ui-btn ui-btn-ghost ui-btn-sm">Tutti →</button>
+            </div>
+            <ul class="ui-list ui-list-aligned is-no-act">
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Studio Legale Ferri</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-011</span>Area clienti</div></div>
+                <span class="ui-col-date">29/11</span>
+                <span class="ui-col-amount">3.600 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">inviato da 16 gg</span></span>
+              </li>
+              <li class="ui-list-item is-action m-list-item">
+                <div class="ui-col-main"><div class="m-ops-title">Palestra Kinetic</div><div class="m-ops-sub"><span class="ui-badge ui-badge-code m-inline-code">PRV-2026-013</span>Landing Q1</div></div>
+                <span class="ui-col-date">10/12</span>
+                <span class="ui-col-amount">1.800 €</span>
+                <span class="ui-col-status"><span class="ui-badge ui-badge-success ui-badge-dot">inviato da 5 gg</span></span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / RIEPILOGHI (Livello 3 — sempre incassati, mai ombre in rilievo) -->
+    <section class="m-section" aria-labelledby="new-h-04">
+      <div class="ui-sec-head-eva">
+        <span class="ui-sec-code">04 /</span>
+        <span class="ui-label" id="new-h-04">Riepiloghi</span>
+        <span class="ui-sec-line" aria-hidden="true"></span>
+        <span class="ui-sec-meta">Dati di contesto</span>
+      </div>
+
+      <div class="ui-row m-grid">
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <div class="new-next-top"><span class="ui-label">Prossima consegna</span><span class="ui-badge ui-badge-danger ui-badge-dot is-square">scaduta da 3 gg</span></div>
+              <span class="new-next-client">Osteria del Ponte</span>
+              <span class="ui-metric-note ui-num">12 dic · 14 h da fare</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Fatturato da sbloccare</span>
+              <span class="ui-metric-val">18.400<span class="ui-metric-unit">€</span></span>
+              <span class="ui-metric-note">chiudendo 6 progetti aperti</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Entro fine dicembre</span>
+              <span class="ui-metric-val">9.200<span class="ui-metric-unit">€</span></span>
+              <span class="ui-metric-note">3 progetti con deadline nel mese</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Bloccato</span>
+              <span class="ui-metric-val ui-text-danger">6.100<span class="ui-metric-unit">€</span></span>
+              <span class="ui-metric-note">2 progetti a rischio o scaduti</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Progetti attivi</span>
+              <span class="ui-metric-val">6</span>
+              <span class="ui-metric-note">3 in linea, 1 in scadenza, 1 da rinnovare</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">A rischio o scaduti</span>
+              <span class="ui-metric-val ui-text-danger">2</span>
+              <span class="ui-metric-note">di cui 1 scaduto</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Ore residue</span>
+              <span class="ui-metric-val">112,5<span class="ui-metric-unit">h</span></span>
+              <span class="ui-metric-note">su 260 h vendute</span>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-sm-6 ui-col-lg-3">
+          <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 new-metric-card">
+            <div class="ui-metric">
+              <span class="ui-label">Margine disponibile</span>
+              <span class="ui-metric-val ui-text-success">4.920<span class="ui-metric-unit">€</span></span>
+              <span class="ui-metric-note">1 in perdita (−380 €)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<script src="../../plancia/js/plancia.js"></script>
+<script>
+  (function () {
+    const stage = document.getElementById('cmp-stage');
+    const before = document.getElementById('pane-before');
+    const after = document.getElementById('pane-after');
+    const radios = document.querySelectorAll('input[name="cmp-mode"]');
+    const noShadow = document.getElementById('toggle-noshadow');
+    const themeBtn = document.getElementById('toggle-theme');
+
+    function applyMode(mode) {
+      stage.classList.toggle('is-split', mode === 'split');
+      before.hidden = mode === 'after';
+      after.hidden = mode === 'before';
+    }
+    radios.forEach((r) => r.addEventListener('change', () => applyMode(r.value)));
+    applyMode('after');
+
+    noShadow.addEventListener('change', () => {
+      document.body.classList.toggle('no-shadows', noShadow.checked);
+    });
+
+    let dark = false;
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      document.documentElement.setAttribute('data-ui-theme', dark ? 'dark' : 'light');
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.textContent = dark ? 'Tema chiaro' : 'Tema scuro';
+    });
+  })();
+</script>
+</body>
+</html>
