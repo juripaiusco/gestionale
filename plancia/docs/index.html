@@ -56,7 +56,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.7.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.7.1</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema, densità e stile (Minimale / EVA) si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -151,11 +151,11 @@
 &lt;/div&gt;</script>
     </section>
 
-    <section class="doc-sec" id="style-mode" data-group="Fondamenta" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style">
+    <section class="doc-sec" id="style-mode" data-group="Fondamenta" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style eva-full bilanciamento">
       <h2>Stile: Minimale vs EVA</h2>
-      <p class="ui-lead">Plancia mantiene il <strong>design minimale</strong> di default (superfici a filo, campi senza bordo, rilievi puri) e offre la modalità opt-in <code class="ui-mono">data-ui-style="eva"</code> che estende la gerarchia a 3 livelli e la separazione superficie + bordo <code class="ui-mono">1px</code> a tutti i componenti (card, bottoni, form, picker, alert, badge, nav, tabelle, modal). I due stili convivono nella stessa pagina; dalla barra laterale puoi commutare l'intera documentazione con «Stile EVA».</p>
+      <p class="ui-lead">Plancia mantiene il <strong>design minimale</strong> di default e offre <code class="ui-mono">data-ui-style="eva"</code> (<strong>bilanciato</strong>: card, bottoni, alert, nav, tabelle e overlay in EVA, campi di inserimento leggeri nel loro incasso minimale) più <code class="ui-mono">data-ui-style="eva-full"</code> quando si vuole bordare anche gli input. <strong>Regola di bilanciamento</strong>: usa EVA dove serve accompagnare visivamente l'occhio (priorità, azioni, separazioni di zona); rendere tutto EVA appiattisce tutto sullo stesso piano.</p>
       <div class="doc-example ui-row">
-        <div class="ui-col-lg-6 ui-stack">
+        <div class="ui-col-lg-4 ui-stack">
           <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Minimale (default)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
           <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
             <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
@@ -164,15 +164,14 @@
               <input class="ui-input ui-input-sm" id="cmp-min-in" value="Osteria del Ponte Srl">
             </div>
             <div class="ui-cluster" style="--ui-gap:16px">
-              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura elettronica</label>
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
               <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
             </div>
             <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista minimale">
               <button type="button" class="is-active">Aperti</button>
               <button type="button">Chiusi</button>
-              <button type="button">Tutti</button>
             </div>
-            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo dominio tra 4 giorni.</div></div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
             <div class="ui-cluster">
               <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
               <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
@@ -180,8 +179,8 @@
             </div>
           </article>
         </div>
-        <div class="ui-col-lg-6 ui-stack" data-ui-style="eva">
-          <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">EVA (data-ui-style="eva")</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">EVA bilanciato</span><span class="ui-sec-line" aria-hidden="true"></span></div>
           <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
             <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
             <div class="ui-field">
@@ -189,15 +188,38 @@
               <input class="ui-input ui-input-sm" id="cmp-eva-in" value="Osteria del Ponte Srl">
             </div>
             <div class="ui-cluster" style="--ui-gap:16px">
-              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura elettronica</label>
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
               <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
             </div>
-            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA">
+            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA bilanciata">
               <button type="button" class="is-active">Aperti</button>
               <button type="button">Chiusi</button>
-              <button type="button">Tutti</button>
             </div>
-            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo dominio tra 4 giorni.</div></div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
+              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva-full">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">03 /</span><span class="ui-label">EVA completo</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
+            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="cmp-full-in">Ragione sociale</label>
+              <input class="ui-input ui-input-sm" id="cmp-full-in" value="Osteria del Ponte Srl">
+            </div>
+            <div class="ui-cluster" style="--ui-gap:16px">
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
+              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
+            </div>
+            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA completa">
+              <button type="button" class="is-active">Aperti</button>
+              <button type="button">Chiusi</button>
+            </div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
             <div class="ui-cluster">
               <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
               <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
@@ -206,13 +228,13 @@
           </article>
         </div>
       </div>
-      <script type="text/plain" class="doc-vue">&lt;!-- su tutta la pagina --&gt;
-&lt;html data-ui-style="eva"&gt;
-
-&lt;!-- oppure solo su una sezione, convivendo col design minimale --&gt;
+      <script type="text/plain" class="doc-vue">&lt;!-- bilanciato (consigliato): card/bottoni/alert EVA, campi leggeri minimali --&gt;
 &lt;section data-ui-style="eva"&gt;
     &lt;UiCard size="sm"&gt;…&lt;/UiCard&gt;
 &lt;/section&gt;
+
+&lt;!-- tutto EVA, inclusi i campi di inserimento --&gt;
+&lt;section data-ui-style="eva-full"&gt;…&lt;/section&gt;
 
 &lt;!-- toggle in JS --&gt;
 &lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle&gt;Stile EVA&lt;/button&gt;</script>

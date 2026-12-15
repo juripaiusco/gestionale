@@ -1,451 +1,472 @@
 /* ==========================================================================
-   Plancia · modalità EVA ([data-ui-style="eva"])
+   Plancia · modalità EVA ([data-ui-style="eva"] · [data-ui-style="eva-full"])
    Estende la gerarchia a 3 livelli, la separazione superficie + bordo 1px
    (leggibile anche con ombre disattivate) e la disciplina dell'arancio
-   segnale a tutti i componenti di Plancia, mantenendo intatto il design
-   minimale di default.
+   segnale ai componenti di Plancia, mantenendo intatto il design minimale
+   di default.
 
-   Attivazione:
-   · su tutta la pagina: <html data-ui-style="eva">
-   · su una singola sezione: <section data-ui-style="eva">
+   Due gradi di intensità:
+   · data-ui-style="eva" (bilanciato, consigliato): applica EVA a card,
+     superfici, bottoni, segmented, feedback, navigazione, tabelle e overlay,
+     lasciando i campi di inserimento leggeri nel loro incasso minimale.
+   · data-ui-style="eva-full" (tutto EVA): estende superficie + bordo 1px
+     anche ai campi form (o solo sui campi con data-ui-fields="eva").
+
+   Attivabile su <html> o su un singolo contenitore (<section>).
    Vive nel layer ui.style (sopra ui.components, sotto ui.utilities).
    ========================================================================== */
 
 /* ---------- 1. Superfici e card (L1 azione · L2 operativo · L3 contesto) ---------- */
-[data-ui-style="eva"] .ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3, .ui-card-inset, .is-alert) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3, .ui-card-inset, .is-alert) {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
   box-shadow: var(--ui-raise-xs);
 }
-[data-ui-style="eva"] .ui-card.ui-card-outline:not(.ui-card-l1, .ui-card-l2, .ui-card-l3) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.ui-card-outline:not(.ui-card-l1, .ui-card-l2, .ui-card-l3) {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
   box-shadow: none;
 }
-[data-ui-style="eva"] .ui-card.is-alert:not(.ui-card-l1) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert:not(.ui-card-l1) {
   overflow: hidden;
   background: var(--ui-surface-l1);
   border: 1px solid var(--ui-surface-border-l1);
   box-shadow: var(--ui-raise-lg-alert);
   padding-left: calc(var(--ui-card-pad) + var(--ui-card-accent-w));
 }
-[data-ui-style="eva"] .ui-card-sm.is-alert:not(.ui-card-l1) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-sm.is-alert:not(.ui-card-l1) {
   padding-left: calc(22px + var(--ui-card-accent-w));
 }
-[data-ui-style="eva"] .ui-card.is-alert:not(.ui-card-l1)::before {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert:not(.ui-card-l1)::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: var(--ui-card-accent-w); background: var(--ui-signal); pointer-events: none;
 }
-[data-ui-style="eva"] .ui-card-inset:not(.ui-card-l3) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-inset:not(.ui-card-l3) {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-line);
   box-shadow: var(--ui-inset-field);
   color: var(--ui-fg-muted);
 }
-[data-ui-style="eva"] .ui-card-inset:not(.ui-card-l3) .ui-card-title { color: var(--ui-fg-muted); }
-[data-ui-style="eva"] a.ui-card.ui-card-inset:hover,
-[data-ui-style="eva"] .ui-card.is-hoverable.ui-card-inset:hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-inset:not(.ui-card-l3) .ui-card-title { color: var(--ui-fg-muted); }
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) a.ui-card.ui-card-inset:hover,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-hoverable.ui-card-inset:hover {
   z-index: auto;
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] :is(.ui-raised, .ui-raised-sm) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-raised, .ui-raised-sm) {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] :is(.ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset) {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-line);
 }
-[data-ui-style="eva"] .ui-dish {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dish {
   border: 1px solid var(--ui-line);
 }
 
 /* ---------- 2. Testate di sezione ---------- */
-[data-ui-style="eva"] .ui-sec-head {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sec-head {
   border-top-color: var(--ui-surface-border-l1);
 }
 
-/* ---------- 3. Bottoni (L1 primario · L2 operativi · L3 ghost/outline) ---------- */
-[data-ui-style="eva"] .ui-btn-primary {
+/* ---------- 3. Bottoni (L1 primario · L2 operativi · L3 ghost tattile su hover) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-primary {
   border: 1px solid color-mix(in srgb, var(--ui-primary) 72%, var(--ui-fg));
 }
-[data-ui-style="eva"] .ui-btn-dark {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-dark {
   border: 1px solid color-mix(in srgb, var(--ui-surface-ink) 80%, var(--ui-fg));
 }
-[data-ui-style="eva"] .ui-btn-danger.is-solid {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-danger.is-solid {
   border: 1px solid color-mix(in srgb, var(--ui-danger-solid) 75%, #000);
 }
-[data-ui-style="eva"] .ui-btn-success.is-solid {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-success.is-solid {
   border: 1px solid color-mix(in srgb, var(--ui-success-solid) 75%, #000);
 }
-[data-ui-style="eva"] :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info) {
   --ui-g-top: var(--ui-surface-l1);
   --ui-g-bot: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):hover {
   border-color: var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):active,
-[data-ui-style="eva"] .ui-btn-soft.is-active {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-soft.is-active {
   --ui-g-top: var(--ui-surface-l3);
   --ui-g-bot: var(--ui-surface-l3);
   border-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-btn-ghost {
+/* ghost in EVA: invisibile a riposo, all'hover si rivela e clicca come il pulsante normale */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost {
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
   border: 1px solid transparent;
-}
-[data-ui-style="eva"] .ui-btn-ghost:hover {
-  background-color: var(--ui-surface-l2);
-  border-color: var(--ui-surface-border);
   box-shadow: var(--ui-m-flat);
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast), -webkit-text-fill-color var(--ui-dur-fast);
 }
-[data-ui-style="eva"] .ui-btn-ghost:active {
-  background-color: var(--ui-surface-l3);
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost:hover {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
   border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-soft);
+  transition-duration: var(--ui-dur);
 }
-[data-ui-style="eva"] .ui-btn-outline {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost:active {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset);
+  transition-duration: var(--ui-dur-press);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline {
   border: 1px solid var(--ui-surface-border-l1);
   box-shadow: none;
 }
-[data-ui-style="eva"] .ui-btn-outline:hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline:hover {
   background-color: var(--ui-surface-l2);
   border-color: var(--ui-fg-subtle);
   box-shadow: none;
 }
-[data-ui-style="eva"] .ui-btn-outline:active {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline:active {
   background-color: var(--ui-surface-l3);
   border-color: var(--ui-fg-subtle);
   box-shadow: var(--ui-inset-sm);
 }
-[data-ui-style="eva"] .ui-close {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-close {
   border: 1px solid var(--ui-surface-border);
   background: var(--ui-surface-l2);
 }
-[data-ui-style="eva"] .ui-close:hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-close:hover {
   border-color: var(--ui-surface-border-l1);
 }
 
-/* ---------- 4. Form e controlli (L3 incassato + bordo 1px, solo in modalità EVA) ---------- */
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea) {
+/* ---------- 4. Segmented control e popup picker (sempre attivi in eva ed eva-full) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented > button,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented > a,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented label {
+  border: 1px solid transparent;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented > .is-active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented input:checked + label,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented > [aria-selected="true"],
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-segmented > [aria-checked="true"] {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l1);
+  border-color: var(--ui-surface-border-l1);
+  box-shadow: var(--ui-m-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-popup {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-datepicker-toggle,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-calendar-nav {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+
+/* ---------- 5. Campi form (solo in data-ui-style="eva-full" o data-ui-fields="eva") ----------
+   In data-ui-style="eva" (bilanciato) i campi di inserimento restano nel loro incasso
+   minimale senza bordo, così i form restano leggeri e i pulsanti/card EVA guidano l'occhio. */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea) {
   background-color: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
   transition: box-shadow var(--ui-dur) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea):hover:not(:disabled, [readonly], .is-invalid, [aria-invalid="true"], .is-valid) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):hover:not(:disabled, [readonly], .is-invalid, [aria-invalid="true"], .is-valid) {
   border-color: var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea):focus:not(.is-invalid, [aria-invalid="true"]) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):focus:not(.is-invalid, [aria-invalid="true"]) {
   border-color: var(--ui-focus);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]) {
   background-color: color-mix(in srgb, var(--ui-danger) 6%, var(--ui-surface-l3));
   border-color: var(--ui-danger);
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]):focus {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]):focus {
   box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-select, .ui-textarea).is-valid {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea).is-valid {
   border-color: var(--ui-success);
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] :is(.ui-input, .ui-textarea)[readonly] {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-textarea)[readonly] {
   background-color: transparent;
   border: 1px dashed var(--ui-surface-border-l1);
   box-shadow: none;
 }
 
 /* input-group: bordo sul gruppo, mai doppio bordo sull'input interno */
-[data-ui-style="eva"] .ui-input-group {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group {
   background-color: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
   transition: box-shadow var(--ui-dur), border-color var(--ui-dur-fast) var(--ui-ease);
 }
-[data-ui-style="eva"] .ui-input-group:hover:not(.is-disabled, .is-invalid, .is-valid) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group:hover:not(.is-disabled, .is-invalid, .is-valid) {
   border-color: var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-input-group:has(.ui-input:focus):not(.is-invalid) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group:has(.ui-input:focus):not(.is-invalid) {
   border-color: var(--ui-focus);
 }
-[data-ui-style="eva"] .ui-input-group.is-invalid {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-invalid {
   background-color: color-mix(in srgb, var(--ui-danger) 6%, var(--ui-surface-l3));
   border-color: var(--ui-danger);
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] .ui-input-group.is-invalid:has(.ui-input:focus) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-invalid:has(.ui-input:focus) {
   box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
 }
-[data-ui-style="eva"] .ui-input-group.is-valid {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-valid {
   border-color: var(--ui-success);
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] .ui-input-group .ui-input,
-[data-ui-style="eva"] .ui-input-group .ui-input:focus,
-[data-ui-style="eva"] .ui-input-group .ui-input:focus-visible {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input:focus,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input:focus-visible {
   border: 0;
   background-color: transparent;
   box-shadow: none;
 }
 
 /* checkbox e radio */
-[data-ui-style="eva"] .ui-check-box {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-check-box {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-check input:checked + .ui-check-box {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-check input:checked + .ui-check-box {
   background: var(--ui-surface-l2);
   border-color: var(--ui-fg);
 }
 
-/* switch */
-[data-ui-style="eva"] .ui-switch-track {
+/* switch: filo interno via box-shadow (mai border, che riduce il padding-box e sposta il pomello) */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-switch-track {
   background: var(--ui-surface-l3);
-  border: 1px solid var(--ui-surface-border);
+  box-shadow: inset 0 0 0 1px var(--ui-surface-border), var(--ui-inset-field-sm);
 }
-[data-ui-style="eva"] .ui-switch-track::after {
-  border: 1px solid var(--ui-surface-border-l1);
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-switch-lg .ui-switch-track {
+  box-shadow: inset 0 0 0 1px var(--ui-surface-border), var(--ui-inset-field);
 }
 
 /* range */
-[data-ui-style="eva"] .ui-range {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-line);
 }
-[data-ui-style="eva"] .ui-range::-webkit-slider-thumb {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range::-webkit-slider-thumb {
   border: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-range::-moz-range-thumb {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range::-moz-range-thumb {
   border: 1px solid var(--ui-surface-border-l1);
 }
 
 /* file drop */
-[data-ui-style="eva"] .ui-drop {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop {
   background: var(--ui-surface-l3);
   border: 1px dashed var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-drop.is-over,
-[data-ui-style="eva"] .ui-drop:hover:not(.is-disabled) {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop.is-over,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop:hover:not(.is-disabled) {
   border-color: var(--ui-signal);
 }
-[data-ui-style="eva"] .ui-drop.is-invalid {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop.is-invalid {
   border-color: var(--ui-danger);
   border-style: solid;
   box-shadow: var(--ui-inset-field);
 }
 
-/* segmented control: pista L3, voce attiva L2 con bordo netto */
-[data-ui-style="eva"] .ui-segmented {
-  background: var(--ui-surface-l3);
-  border: 1px solid var(--ui-line);
-}
-[data-ui-style="eva"] .ui-segmented > button,
-[data-ui-style="eva"] .ui-segmented > a,
-[data-ui-style="eva"] .ui-segmented label {
-  border: 1px solid transparent;
-}
-[data-ui-style="eva"] .ui-segmented > .is-active,
-[data-ui-style="eva"] .ui-segmented input:checked + label,
-[data-ui-style="eva"] .ui-segmented > [aria-selected="true"],
-[data-ui-style="eva"] .ui-segmented > [aria-checked="true"] {
-  --ui-g-top: var(--ui-surface-l1);
-  --ui-g-bot: var(--ui-surface-l1);
-  border-color: var(--ui-surface-border-l1);
-  box-shadow: var(--ui-m-raise-xs);
-}
-
-/* ---------- 5. Picker (combobox e datepicker) ---------- */
-[data-ui-style="eva"] .ui-combobox-control {
+/* combobox control */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox-control {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-combobox:has(.ui-combobox-input:focus) .ui-combobox-control {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox:has(.ui-combobox-input:focus) .ui-combobox-control {
   border-color: var(--ui-focus);
 }
-[data-ui-style="eva"] .ui-combobox.is-invalid .ui-combobox-control {
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox.is-invalid .ui-combobox-control {
   border-color: var(--ui-danger);
   box-shadow: var(--ui-inset-field);
 }
-[data-ui-style="eva"] .ui-popup {
-  background: var(--ui-surface-l1);
-  border: 1px solid var(--ui-surface-border-l1);
-}
-[data-ui-style="eva"] .ui-datepicker-toggle,
-[data-ui-style="eva"] .ui-calendar-nav {
-  background: var(--ui-surface-l2);
-  border: 1px solid var(--ui-surface-border);
-}
 
 /* ---------- 6. Feedback (badge, chip, alert, toast, progress, popover) ---------- */
-[data-ui-style="eva"] .ui-badge {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-badge {
   border: 1px solid color-mix(in srgb, var(--_badge-fg) 26%, transparent);
 }
-[data-ui-style="eva"] .ui-badge-code {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-badge-code {
   background: var(--ui-surface-l3);
   border-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-chip {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-chip {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-chip button {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-chip button {
   border: 1px solid var(--ui-line);
 }
-[data-ui-style="eva"] .ui-alert {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-alert {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
   border-left: var(--ui-card-accent-w) solid var(--a-c, var(--ui-surface-border-l1));
   box-shadow: var(--ui-raise-xs);
 }
-[data-ui-style="eva"] .ui-alert-danger {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-alert-danger {
   background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-surface-l1));
   border-color: color-mix(in srgb, var(--ui-danger) 30%, var(--ui-surface-border));
   border-left-color: var(--ui-danger);
   box-shadow: var(--ui-raise-xs);
 }
-[data-ui-style="eva"] .ui-alert-solid {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-alert-solid {
   background: var(--a-bg, var(--ui-neutral-bg));
   box-shadow: none;
 }
-[data-ui-style="eva"] .ui-toast:not(.ui-toast-dark) {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-toast:not(.ui-toast-dark) {
   background: var(--ui-surface-l1);
   border: 1px solid var(--ui-surface-border-l1);
   border-left: var(--ui-card-accent-w) solid var(--_t-c, var(--ui-surface-border-l1));
 }
-[data-ui-style="eva"] .ui-progress {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-progress {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-line);
 }
-[data-ui-style="eva"] .ui-popover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-popover {
   background: var(--ui-surface-l1);
   border: 1px solid var(--ui-surface-border-l1);
 }
 
 /* ---------- 7. Navigazione (topbar, sidebar, nav attiva, tabs, pagination, dropdown, stepper) ---------- */
-[data-ui-style="eva"] .ui-topbar {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-topbar {
   border-bottom-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-sidebar {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar {
   border-right-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-nav-link {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link {
   position: relative;
   border: 1px solid transparent;
 }
-[data-ui-style="eva"] .ui-nav-link:hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:hover {
   background-color: var(--ui-surface-l2);
   border-color: var(--ui-surface-border);
   box-shadow: var(--ui-m-flat);
 }
-[data-ui-style="eva"] .ui-nav-link.is-active,
-[data-ui-style="eva"] .ui-nav-link[aria-current="page"] {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"] {
   background: var(--ui-surface-l1);
   border-color: var(--ui-surface-border-l1);
   box-shadow: var(--ui-raise-xs);
   overflow: hidden;
 }
-[data-ui-style="eva"] .ui-nav-link.is-active::before,
-[data-ui-style="eva"] .ui-nav-link[aria-current="page"]::before {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active::before,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"]::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: var(--ui-card-accent-w); background: var(--ui-signal); pointer-events: none;
 }
-[data-ui-style="eva"] .ui-tabs {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-tabs {
   border-bottom-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-page {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-page:hover {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page:hover {
   border-color: var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-page.is-active,
-[data-ui-style="eva"] .ui-page[aria-current="page"] {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page.is-active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page[aria-current="page"] {
   background: var(--ui-surface-l1);
   border-color: var(--ui-signal);
   box-shadow: var(--ui-raise-xs);
 }
-[data-ui-style="eva"] .ui-dropdown-menu {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dropdown-menu {
   background: var(--ui-surface-l1);
   border: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-step::before {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step::before {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-step.is-done::before {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step.is-done::before {
   background: var(--ui-surface-l2);
   border-color: var(--ui-fg);
 }
-[data-ui-style="eva"] .ui-step.is-current::before {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step.is-current::before {
   background: var(--ui-surface-l1);
   border-color: var(--ui-signal);
 }
 
 /* ---------- 8. Dati (tabelle, telemetry, accordion, avatar) ---------- */
-[data-ui-style="eva"] .ui-table-wrap {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table-wrap {
   background: var(--ui-surface-l2);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-table thead th {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table thead th {
   background: var(--ui-surface-l3);
   padding-top: var(--ui-cell-py);
   padding-bottom: var(--ui-cell-py);
   border-bottom: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-table tbody tr:last-child td {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table tbody tr:last-child td {
   border-bottom: 0;
 }
-[data-ui-style="eva"] .ui-table-inset {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table-inset {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
   padding: 0;
 }
-[data-ui-style="eva"] .ui-telemetry {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-telemetry {
   background: var(--ui-surface-l3);
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-accordion {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion {
   border-top-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-accordion-item {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion-item {
   border-bottom-color: var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-accordion-head::after {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion-head::after {
   border: 1px solid var(--ui-surface-border);
 }
-[data-ui-style="eva"] .ui-avatar {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-avatar {
   border: 1px solid var(--ui-surface-border-l1);
 }
 
 /* ---------- 9. Overlay (modal e offcanvas) ---------- */
-[data-ui-style="eva"] .ui-modal,
-[data-ui-style="eva"] .ui-offcanvas {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-offcanvas {
   background: var(--ui-surface-l1);
   border: 1px solid var(--ui-surface-border-l1);
 }
-[data-ui-style="eva"] .ui-modal-head {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal-head {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--ui-line);
 }
-[data-ui-style="eva"] .ui-modal-foot {
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal-foot {
   padding-top: 16px;
   border-top: 1px solid var(--ui-line);
 }
 
 /* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ---------- */
-:where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) :is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-switch-track, .ui-drop, .ui-segmented, .ui-combobox-control, .ui-badge, .ui-chip, .ui-alert, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry, .ui-avatar) {
+:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-segmented, .ui-badge, .ui-chip, .ui-alert, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry, .ui-avatar) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) :is(.ui-card.is-alert::before, .ui-nav-link.is-active::before, .ui-nav-link[aria-current="page"]::before) {
+:where(:root:is([data-ui-style="eva-full"], [data-ui-fields="eva"]):not(.ui-woke), :is([data-ui-style="eva-full"], [data-ui-fields="eva"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), [data-ui-asleep] :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), .ui-wake-in :is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control) {
+  border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-card.is-alert::before, .ui-nav-link.is-active::before, .ui-nav-link[aria-current="page"]::before) {
   opacity: var(--ui-ink);
 }
 
 /* ---------- 11. Contrasto elevato di sistema (forced-colors) ---------- */
 @media (forced-colors: active) {
-  [data-ui-style="eva"] .ui-card.is-alert::before,
-  [data-ui-style="eva"] .ui-nav-link.is-active::before,
-  [data-ui-style="eva"] .ui-nav-link[aria-current="page"]::before {
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert::before,
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active::before,
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"]::before {
     forced-color-adjust: none;
     background: Highlight;
   }

@@ -566,19 +566,22 @@
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
 
-  /* ---------------- stile (minimale / EVA) ---------------- */
+  /* ---------------- stile (minimale / EVA / EVA completo) ---------------- */
   function syncStyleToggles() {
-    const eva = document.documentElement.dataset.uiStyle === 'eva';
-    $$('[data-ui-style-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(eva)));
+    const cur = document.documentElement.dataset.uiStyle || '';
+    const isEva = cur === 'eva' || cur === 'eva-full';
+    $$('[data-ui-style-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(isEva)));
   }
   function setStyle(s) {
-    if (s === 'eva') document.documentElement.dataset.uiStyle = 'eva';
+    if (s === 'eva' || s === 'eva-full') document.documentElement.dataset.uiStyle = s;
     else delete document.documentElement.dataset.uiStyle;
     syncStyleToggles();
   }
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-ui-style-toggle]')) return;
-    setStyle(document.documentElement.dataset.uiStyle === 'eva' ? 'minimal' : 'eva');
+    const btn = e.target.closest('[data-ui-style-toggle]');
+    if (!btn) return;
+    const mode = btn.dataset.uiStyleToggle === 'full' ? 'eva-full' : 'eva';
+    setStyle(document.documentElement.dataset.uiStyle === mode ? 'minimal' : mode);
   });
 
   /* ---------------- combobox ----------------
@@ -1095,5 +1098,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.7.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.7.1', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

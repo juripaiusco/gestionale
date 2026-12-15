@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.7.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.7.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -300,7 +300,30 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Grafici: tracce sottili in tinta unita (`.ui-spark`), un solo colore per serie, riferimento tratteggiato per obiettivi e budget; niente assi, griglie o legende dove basta un numero accanto.
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
+## Come bilanciare Minimale ed EVA
+
+Plancia contiene insieme il **design minimale** (default) e la **modalità EVA** (`data-ui-style="eva"` e `data-ui-style="eva-full"`). Non sono due temi alternativi da applicare a tappeto: **EVA serve per accompagnare visivamente l'occhio** verso gerarchie, separazioni di zona e azioni. Se tutta la pagina è in EVA, ogni elemento torna sullo stesso piano e l'effetto guida si perde.
+
+**Regole pratiche quando si crea una pagina:**
+1. **Parti dal Minimale come base calma**, poi porta in EVA solo i blocchi che devono guidare lo sguardo (fasce di priorità, card operative/allerta, barre d'azione, tabelle dense, overlay).
+2. **Form leggeri (`data-ui-style="eva"` bilanciato)**: nei form EVA funziona bene su card, testate, alert e pulsanti; i **campi di inserimento** (`input`, `select`, `textarea`, `checkbox`, `switch`, `file`) restano nel loro incasso minimale senza bordo così il form non si appesantisce. Usa `data-ui-style="eva-full"` (o `data-ui-fields="eva"`) solo in pannelli tecnici molto compatti o sfondi senza ombre.
+3. **Gerarchia a 3 livelli solo dove serve separare urgenze da contesto**: nelle dashboard e nei cruscotti usa `.ui-card-l1` (azione richiesta: rilievo + barra sinistra `3px` arancio segnale), `.ui-card-l2` (stato operativo: superficie + bordo `1px`, rilievo leggero) e `.ui-card-l3` (riepiloghi/totali: incassati, mai ombra in rilievo), organizzati con `.ui-sec-head-eva`.
+4. **Arancio segnale con parsimonia**: massimo un elemento arancio pieno per vista (l'azione principale); negli altri casi lascia parlare superficie, bordo e rilievo.
+5. **Matrice rapida per tipo di schermata**:
+   - *Dashboard / cruscotti*: gerarchia EVA a 3 livelli (`L1 → L2 → L3`) + `.ui-sec-head-eva`.
+   - *Form di creazione/modifica*: `data-ui-style="eva"` bilanciato (bottoni e contenitori EVA, campi incassati minimali).
+   - *Liste / tabelle CRUD*: base minimale con azioni e filtri nitidi; EVA solo se la densità richiede separazione netta tra barra strumenti e tabella.
+   - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
+
 ## Versioni
+
+### 0.7.1 · 15 dicembre 2026
+
+**Correzioni e bilanciamento EVA**
+- **`.ui-btn-ghost` in EVA**: invisibile a riposo, all'hover si rivela e clicca con lo stesso rilievo tattile del pulsante normale (`--ui-m-raise-soft` in hover, `--ui-m-inset` in `:active`, gradiente `--ui-surface-l1 → l2` + bordo `1px`).
+- **Form bilanciati**: `data-ui-style="eva"` ora lascia i campi di inserimento (`input`, `select`, `textarea`, `checkbox`, `switch`, `range`, `file`, `combobox`) nel loro incasso minimale leggero, mantenendo EVA su card, bottoni, segmented, alert, nav, tabelle e overlay. Aggiunto `data-ui-style="eva-full"` (e `data-ui-fields="eva"`) per rendere EVA anche i campi quando serve.
+- **Fix `.ui-switch` in `eva-full`**: il filo `1px` usa `box-shadow: inset 0 0 0 1px …` al posto di `border: 1px`, così il padding-box non si restringe e il pomello mantiene la posizione esatta (`0 px` di spostamento).
+- **Linee guida**: aggiunta la sezione «Come bilanciare Minimale ed EVA» nel README e nei docs.
 
 ### 0.7.0 · 15 dicembre 2026
 
