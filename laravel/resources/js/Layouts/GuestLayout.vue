@@ -12,8 +12,6 @@ const props = defineProps({
     faultStatus: { type: String, default: 'Accesso negato · Verifica credenziali' },
 });
 
-const SPARK_VALUES = [19, 16, 18, 15, 21, 14, 16, 13, 15, 12, 14, 11, 13, 12];
-
 const utcClock = ref('--:--:-- UTC');
 const latencyMs = ref(12);
 const jolting = ref(false);
@@ -93,8 +91,6 @@ onBeforeUnmount(() => {
                         </span>
                         <span class="ui-screen-meta"><UiScramble :text="fault ? faultStatus : telemetryStatus" /></span>
                     </div>
-
-                    <UiSparkline :values="SPARK_VALUES" :base="15" />
 
                     <div class="ui-screen-stack is-end">
                         <span class="ui-screen-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
