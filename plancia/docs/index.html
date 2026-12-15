@@ -55,7 +55,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.6.4</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · v0.6.5</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema e densità si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -121,6 +121,7 @@
       <p class="ui-lead">Griglia a 12 colonne come Bootstrap (<span class="ui-mono">ui-row</span>, <span class="ui-mono">ui-col-md-6</span>…), più stack, cluster, bento e testata di sezione.</p>
       <div class="doc-example ui-stack">
         <div class="ui-sec-head"><span class="ui-label">Riepilogo</span><span class="ui-label">dicembre 2026</span></div>
+        <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Azioni oggi</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-meta">4 elementi</span></div>
         <div class="ui-row">
           <div class="ui-col-md-4"><div class="ui-sunken" style="height:56px;border-radius:var(--ui-radius)"></div></div>
           <div class="ui-col-md-4"><div class="ui-sunken" style="height:56px;border-radius:var(--ui-radius)"></div></div>
@@ -129,6 +130,8 @@
           <div class="ui-col-md-4"><div class="ui-sunken" style="height:56px;border-radius:var(--ui-radius)"></div></div>
         </div>
       </div>
+      <script type="text/plain" class="doc-vue">&lt;UiSecHead start="Riepilogo" end="dicembre 2026" /&gt;
+&lt;UiSecHead eva code="01" start="Azioni oggi" end="4 elementi" /&gt;</script>
     </section>
 
     <section class="doc-sec" id="density" data-group="Fondamenta" data-title="Densità" data-keys="compatta compact altezza controlli">
@@ -397,10 +400,43 @@
 &lt;UiCard size="sm" alert&gt;
     &lt;UiKpi label="Da incassare" :value="4820" prefix="€ " delta="3 fatture scadute" trend="down" /&gt;
 &lt;/UiCard&gt;</script>
-      <h3 class="doc-sub ui-h4">Liste</h3>
-      <div class="doc-example ui-row">
-        <div class="ui-col-md-6"><ul class="ui-list"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
-        <div class="ui-col-md-6"><ul class="ui-list ui-list-inset"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
+      <h3 class="doc-sub ui-h4">Gerarchia EVA a 3 livelli (opzionale)</h3>
+      <p class="doc-note ui-mb-4">Ogni livello separa il blocco anche a ombre disattivate (superficie distinta + bordo sottile <code>1px</code>). Livello 1 porta l'accento arancio segnale da <code>3px</code> sul bordo sinistro; Livello 3 è sempre incassato, mai in rilievo.</p>
+      <div class="doc-example">
+        <div class="ui-row" style="--ui-gap:16px">
+          <div class="ui-col-md-4">
+            <article class="ui-card ui-card-sm ui-card-l1 ui-h-100">
+              <header class="ui-card-head"><span class="ui-label">Livello 1 · .ui-card-l1</span><span class="ui-badge ui-badge-danger ui-badge-dot is-square">Urgente</span></header>
+              <p class="ui-card-text ui-mt-3">Azione richiesta oggi (fatture scadute, scadenze vicine): rilievo pronunciato + barra sinistra <code>--ui-signal</code>.</p>
+            </article>
+          </div>
+          <div class="ui-col-md-4">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-h-100">
+              <header class="ui-card-head"><span class="ui-label">Livello 2 · .ui-card-l2</span><span class="ui-badge ui-badge-info ui-badge-dot">Operativo</span></header>
+              <p class="ui-card-text ui-mt-3">Stato operativo (progetti aperti, spese in arrivo): rilievo leggero <code>--ui-raise-xs</code>, nessun accento colore.</p>
+            </article>
+          </div>
+          <div class="ui-col-md-4">
+            <article class="ui-card ui-card-sm ui-card-l3 ui-h-100">
+              <header class="ui-card-head"><span class="ui-label">Livello 3 · .ui-card-l3</span><span class="ui-badge">Contesto</span></header>
+              <p class="ui-card-text ui-mt-3">Riepiloghi, totali e storico: superficie ribassata e incassata, testo attenuato, mai ombre in rilievo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiCard size="sm" :level="1" label="Fatture scadute"&gt;…&lt;/UiCard&gt;
+&lt;UiCard size="sm" :level="2" label="Progetti aperti"&gt;…&lt;/UiCard&gt;
+&lt;UiCard size="sm" :level="3" label="Riepilogo mese"&gt;…&lt;/UiCard&gt;</script>
+      <h3 class="doc-sub ui-h4">Liste e colonne allineate</h3>
+      <div class="doc-example ui-stack">
+        <div class="ui-row">
+          <div class="ui-col-md-6"><ul class="ui-list"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
+          <div class="ui-col-md-6"><ul class="ui-list ui-list-inset"><li>Bianchi Srl<span class="ui-list-meta">18,5 h</span></li><li>Forno Verdi<span class="ui-list-meta">6 h</span></li><li>Bottega Neri<span class="ui-list-meta">scaduto</span></li></ul></div>
+        </div>
+        <ul class="ui-list ui-list-aligned is-no-act">
+          <li class="ui-list-item"><div class="ui-col-main"><strong>Osteria del Ponte</strong></div><span class="ui-col-date">02/12</span><span class="ui-col-amount">1.450 €</span><span class="ui-col-status"><span class="ui-badge ui-badge-danger ui-badge-dot is-square">12 gg ritardo</span></span></li>
+          <li class="ui-list-item"><div class="ui-col-main"><strong>Farmacia Centrale</strong></div><span class="ui-col-date">18/12</span><span class="ui-col-amount">820 €</span><span class="ui-col-status"><span class="ui-badge ui-badge-warning ui-badge-dot">tra 3 gg</span></span></li>
+        </ul>
       </div>
     </section>
 
@@ -697,6 +733,11 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <li class="ui-stat-row"><span class="ui-dish ui-dish-md">2</span><span class="ui-stat-value"><span data-ui-count="1380">1.380</span></span><p>ore registrate quest'anno</p></li>
           <li class="ui-stat-row"><span class="ui-dish ui-dish-md">3</span><span class="ui-stat-value is-accent"><span data-ui-count="0" data-ui-from="24">0</span></span><p>fatture con numerazione da correggere</p></li>
         </ul>
+        <div class="ui-row ui-mt-5" style="--ui-gap:16px">
+          <div class="ui-col-sm-6 ui-col-md-4"><article class="ui-card ui-card-sm ui-card-l3"><div class="ui-metric"><span class="ui-label">Fatturato da sbloccare</span><span class="ui-metric-val">18.400<span class="ui-metric-unit">€</span></span><span class="ui-metric-note">chiudendo 6 progetti aperti</span></div></article></div>
+          <div class="ui-col-sm-6 ui-col-md-4"><article class="ui-card ui-card-sm ui-card-l3"><div class="ui-metric"><span class="ui-label">Ore residue</span><span class="ui-metric-val">112,5<span class="ui-metric-unit">h</span></span><span class="ui-metric-note">su 260 h vendute</span></div></article></div>
+          <div class="ui-col-sm-6 ui-col-md-4"><article class="ui-card ui-card-sm ui-card-l3"><div class="ui-metric"><span class="ui-label">Margine disponibile</span><span class="ui-metric-val ui-text-success">4.920<span class="ui-metric-unit">€</span></span><span class="ui-metric-note">nessun progetto in perdita</span></div></article></div>
+        </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiStats :items="[
     { value: 94, suffix: '%', text: 'scadenze gestite prima del sollecito del cliente' },

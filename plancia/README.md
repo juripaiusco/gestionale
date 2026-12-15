@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.6.2** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.6.5** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, Figtree + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -300,6 +300,14 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Versioni
+
+### 0.6.5 · 15 dicembre 2026
+
+**Nuovo (strettamente additivo: nessun default esistente modificato)**
+- **Token superfici e bordi gerarchici**: `--ui-surface-l1`, `--ui-surface-l2`, `--ui-surface-l3` (sfondi leggermente distinti dal fondo pagina `--ui-bg`, legati a `--ui-depth` durante l'accensione), `--ui-surface-border`, `--ui-surface-border-l1` (bordi sottili `1px` leggibili anche senza ombre) e `--ui-card-accent-w` (`3px`).
+- **Gerarchia card a 3 livelli** (`surfaces.css`, `<UiCard :level="1|2|3">`): `.ui-card-l1` (azione richiesta: rilievo pronunciato + bordo sinistro `3px` in arancio segnale `--ui-signal`), `.ui-card-l2` (stato operativo: rilievo leggero `--ui-raise-xs`, superficie distinta e bordo `1px`, nessun accento colore), `.ui-card-l3` (contesto/riepiloghi: sfondo ribassato + incasso leggero, mai ombra in rilievo, testo attenuato), più `.ui-card-surface` (superficie + bordo `1px` senza rilievo).
+- **Testata di sezione EVA** (`layout.css`, `<UiSecHead eva code="01">`): `.ui-sec-head-eva` con `.ui-sec-code`, `.ui-label`, linea continua inline `.ui-sec-line` ed eventuale `.ui-sec-meta` a destra.
+- **Dati numerici e liste allineate** (`data.css`): `.ui-metric` (etichetta sopra, valore grande tabellare `.ui-metric-val`, unità attenuata `.ui-metric-unit`, nota `.ui-metric-note`) e `.ui-list-aligned` (colonne verticalmente allineate `.ui-col-date`, `.ui-col-amount`, `.ui-col-status`, `.ui-col-act`, varianti `.is-no-act`/`.is-no-amount`).
 
 ### 0.6.4 · 14 dicembre 2026
 

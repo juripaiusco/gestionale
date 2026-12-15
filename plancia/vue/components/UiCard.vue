@@ -6,7 +6,8 @@ defineProps({
     index: { type: [String, Number], default: null },
     caption: { type: String, default: null },
     size: { type: String, default: null }, // sm
-    variant: { type: String, default: null }, // outline | inset
+    variant: { type: String, default: null }, // outline | inset | surface
+    level: { type: [Number, String], default: null }, // 1 | 2 | 3 (gerarchia EVA opzionale)
     alert: { type: Boolean, default: false }, // rilievo esterno: chiede attenzione
     art: { type: Boolean, default: false }, // centra il contenuto come illustrazione
     hoverable: { type: Boolean, default: false },
@@ -18,7 +19,12 @@ defineProps({
     <component
         :is="as"
         class="ui-card"
-        :class="[size && `ui-card-${size}`, variant && `ui-card-${variant}`, { 'is-hoverable': hoverable, 'is-alert': alert }]"
+        :class="[
+            size && `ui-card-${size}`,
+            variant && `ui-card-${variant}`,
+            level && `ui-card-l${level}`,
+            { 'is-hoverable': hoverable, 'is-alert': alert },
+        ]"
     >
         <header v-if="label || index !== null || $slots.head" class="ui-card-head">
             <slot name="head">

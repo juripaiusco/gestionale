@@ -100,6 +100,13 @@
   --ui-bg-raised-2-full: light-dark(#f7f4ef, #2b2824);
   --ui-bg-sunken:       light-dark(#e2ddd5, #151412);   /* fondo di campi e tracce incassate */
   --ui-surface-ink:     light-dark(#1e1d1b, #f1ece3);   /* variante scura/grafite, tooltip, toast dark */
+  /* superfici gerarchiche opzionali (L1 azione richiesta · L2 stato operativo · L3 contesto/riepilogo) */
+  --ui-surface-l1-full: light-dark(#f3f0ea, #252320);
+  --ui-surface-l2-full: light-dark(#efece6, #201e1b);
+  --ui-surface-l3-full: light-dark(#e4dfd7, #171614);
+  --ui-surface-border:    light-dark(rgba(45, 38, 28, .15), rgba(255, 246, 232, .12));
+  --ui-surface-border-l1: light-dark(rgba(45, 38, 28, .21), rgba(255, 246, 232, .18));
+  --ui-card-accent-w:     3px;
 
   /* ---------- testo (contrasto AA ≥ 4.5:1 su tutte le superfici) ---------- */
   --ui-fg:            light-dark(#171513, #f3efe8);   /* titoli, numeri */
@@ -276,6 +283,9 @@
 :root {
   --ui-bg-raised:   var(--ui-bg-raised-full);
   --ui-bg-raised-2: var(--ui-bg-raised-2-full);
+  --ui-surface-l1:  var(--ui-surface-l1-full);
+  --ui-surface-l2:  var(--ui-surface-l2-full);
+  --ui-surface-l3:  var(--ui-surface-l3-full);
   --ui-orb-1:       var(--ui-orb-1-full);
   --ui-orb-2:       var(--ui-orb-2-full);
   --ui-orb-3:       var(--ui-orb-3-full);
@@ -284,6 +294,9 @@
 :root:not(.ui-woke), [data-ui-asleep], .ui-wake-in, .ui-splash {
   --ui-bg-raised:   color-mix(in srgb, var(--ui-bg-raised-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-bg-raised-2: color-mix(in srgb, var(--ui-bg-raised-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-surface-l1:  color-mix(in srgb, var(--ui-surface-l1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-surface-l2:  color-mix(in srgb, var(--ui-surface-l2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --ui-surface-l3:  color-mix(in srgb, var(--ui-surface-l3-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-orb-1:       color-mix(in srgb, var(--ui-orb-1-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-orb-2:       color-mix(in srgb, var(--ui-orb-2-full) calc(var(--ui-depth) * 100%), var(--ui-bg));
   --ui-orb-3:       color-mix(in srgb, var(--ui-orb-3-full) calc(var(--ui-depth) * 100%), var(--ui-bg));

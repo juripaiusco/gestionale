@@ -55,6 +55,50 @@
   background: repeating-linear-gradient(90deg, var(--ui-line-strong) 0 1px, transparent 1px 8px);
 }
 
+/* ---------- blocco metrico tabellare (etichetta sopra, valore grande, unità attenuata) ---------- */
+.ui-metric { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+.ui-metric .ui-label { white-space: normal; }
+.ui-metric-val {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-size: 1.875rem; line-height: 1.1; font-weight: 400; letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums; color: var(--ui-fg); white-space: nowrap;
+}
+.ui-metric-unit { font-size: .56em; font-weight: 400; letter-spacing: 0; color: var(--ui-fg-subtle); }
+.ui-metric-note { font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-fg-muted); }
+.ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
+
+/* ---------- lista con colonne numeriche/date allineate verticalmente tra card ---------- */
+.ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-amount-w, 88px) var(--ui-col-status-w, 124px) var(--ui-col-act-w, var(--ui-control-h-sm));
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+.ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item {
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-amount-w, 88px) var(--ui-col-status-w, 124px);
+}
+.ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 72px) var(--ui-col-status-w, 124px);
+}
+.ui-col-main { min-width: 0; }
+.ui-col-date { font-size: var(--ui-text-xs); color: var(--ui-fg-muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ui-col-amount { font-size: var(--ui-text-sm); font-weight: 600; color: var(--ui-fg); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ui-col-status { display: flex; justify-content: flex-end; min-width: 0; }
+.ui-col-act { display: flex; justify-content: flex-end; width: var(--ui-control-h-sm); flex-shrink: 0; }
+@media (max-width: 639px) {
+  .ui-list-aligned > li, .ui-list-aligned .ui-list-item,
+  .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item,
+  .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-1) var(--ui-space-3);
+  }
+  .ui-list-aligned .ui-col-main { grid-column: 1; }
+  .ui-list-aligned .ui-col-amount { grid-column: 2; grid-row: 1; }
+  .ui-list-aligned .ui-col-date { grid-column: 1; text-align: left; }
+  .ui-list-aligned .ui-col-status { grid-column: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 2; justify-content: flex-end; }
+}
+
 /* ---------- quadrante (6 min): anelli concentrici in CSS ---------- */
 .ui-dial { --size: 320px; position: relative; width: min(var(--size), 100%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
 .ui-dial::before, .ui-dial::after, .ui-dial > i {

@@ -133,8 +133,8 @@
   .ui-switch-track::after, .ui-tile::after { forced-color-adjust: none; background: CanvasText; }
   .ui-switch input:checked + .ui-switch-track { forced-color-adjust: none; background: Highlight; }
   .ui-switch input:checked + .ui-switch-track::after { background: HighlightText; }
-  .ui-progress-bar, .ui-bar:not(.is-track), .ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info)::before, .ui-toast:is(.ui-toast-info, .ui-toast-success, .ui-toast-warning, .ui-toast-danger)::before { forced-color-adjust: none; background: Highlight; }
-  .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after, .ui-menu a.is-active::after, .ui-step.is-done::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-progress-bar, .ui-bar:not(.is-track), .ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info)::before, .ui-toast:is(.ui-toast-info, .ui-toast-success, .ui-toast-warning, .ui-toast-danger)::before, .ui-card-l1::before { forced-color-adjust: none; background: Highlight; }
+  .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after, .ui-menu a.is-active::after, .ui-step.is-done::after, .ui-sec-line { forced-color-adjust: none; background: CanvasText; }
   .ui-ring::after { forced-color-adjust: none; }
   .ui-hazard::before { forced-color-adjust: none; background: repeating-linear-gradient(-45deg, Highlight 0 7px, transparent 7px 14px); }
   .ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { forced-color-adjust: none; background: Highlight; color: HighlightText; }
