@@ -79,6 +79,9 @@
   /* padding-inline 16px costante (76 - 32 = 44px): le icone restano ferme sull'asse X sia in apertura che in chiusura */
   .ui-app.is-collapsed .ui-sidebar-label { opacity: 0; max-width: 0; pointer-events: none; }
   .ui-app.is-collapsed .ui-brand-word > .ui-sidebar-label { padding-right: 0; margin-right: 0; }
+  .ui-app.is-collapsed .ui-brand-eva.is-sidebar { justify-content: center; gap: 0; padding: 0; width: 44px; }
+  .ui-app.is-collapsed .ui-brand-eva.is-sidebar > .ui-engraved:first-child { letter-spacing: 0; font-size: 20px; }
+  .ui-app.is-collapsed .ui-brand-eva.is-sidebar .ui-brand-eva-meta { display: none; }
   .ui-app.is-collapsed .ui-nav-group > .ui-label { opacity: 0; max-height: 0; padding-bottom: 0; margin: 0; overflow: hidden; pointer-events: none; }
   .ui-app.is-collapsed .ui-nav-link .ui-badge { display: none; }
   .ui-app.is-collapsed .ui-sidebar-toggle svg { transform: rotate(180deg); }

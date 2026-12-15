@@ -383,12 +383,26 @@
 }
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link {
   position: relative;
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
   border: 1px solid transparent;
-}
-:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:hover {
-  background-color: var(--ui-surface-l2);
-  border-color: var(--ui-surface-border);
   box-shadow: var(--ui-m-flat);
+  transition: color var(--ui-dur-fast), box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:hover:not(.is-active, [aria-current="page"]) {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xxs);
+  transition-duration: var(--ui-dur);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:active:not(.is-active, [aria-current="page"]) {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
+  transition-duration: var(--ui-dur-press);
 }
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active,
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"] {
@@ -401,6 +415,45 @@
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"]::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0;
   width: var(--ui-card-accent-w); background: var(--ui-signal); pointer-events: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user {
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid transparent;
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user:hover {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xxs);
+  transition-duration: var(--ui-dur);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user:active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dropdown.is-open > .ui-sidebar-user {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
+  transition-duration: var(--ui-dur-press);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle:hover {
+  border-color: var(--ui-surface-border-l1);
+  box-shadow: var(--ui-m-raise-soft);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle:active {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
 }
 :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-tabs {
   border-bottom-color: var(--ui-surface-border);
@@ -487,7 +540,7 @@
 }
 
 /* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ---------- */
-:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar) {
+:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
 :where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid) {

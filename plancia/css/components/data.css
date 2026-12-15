@@ -317,8 +317,8 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 /* dato critico: il valore si accende in negativo, come un segmento LCD invertito
-   (sullo schermo inline tutto il valore; sul pannello solo la spia, i valori scelgono da sé) */
-.ui-screen:not(.ui-screen-panel).is-alert .ui-screen-val,
+   (sullo schermo inline tutto il valore; sul pannello e sugli schermi multi-segmento solo la spia, i valori scelgono da sé) */
+.ui-screen:not(.ui-screen-panel, .ui-screen-segments).is-alert .ui-screen-val,
 .ui-screen-val.is-alert {
   padding: 1px 4px; border-radius: 2px;
   background: var(--_screen-fg); color: var(--_screen-bg);
@@ -387,6 +387,24 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
   .ui-screen.ui-screen-bar { gap: 10px; padding: 0 11px; }
   .ui-screen-bar .ui-spark { --w: 44px; --h: 18px; }
 }
+/* schermo LCD multi-segmento (es. topbar performance con 3–4 KPI cliccabili affiancati) */
+.ui-screen.ui-screen-segments { gap: 0; padding: 0 6px 0 10px; }
+.ui-screen.ui-screen-segments > .ui-dish { margin-right: 4px; }
+.ui-screen-seg {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: 100%; padding: 0 10px; color: inherit; text-decoration: none;
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is(a, button).ui-screen-seg { cursor: pointer; }
+:is(a, button).ui-screen-seg:hover { background: color-mix(in srgb, var(--_screen-fg) 9%, transparent); }
+:is(a, button).ui-screen-seg:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -2px; border-radius: 2px; }
+.ui-screen-seg + .ui-screen-seg::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 16px;
+  background: color-mix(in srgb, var(--_screen-fg) 22%, transparent);
+  pointer-events: none;
+}
+.ui-screen-seg-extra { display: none; }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
 :where([data-ui-asleep], .ui-wake-in).ui-screen {
   background-color: color-mix(in srgb, var(--_screen-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));

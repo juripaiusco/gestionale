@@ -102,6 +102,19 @@
 .ui-btn-icon.ui-btn-xl { --b-h: 95px; } /* solo landing */
 .ui-btn-icon.ui-btn-xl svg { width: 26px; height: 26px; }
 
+/* badge e contatore su bottoni (es. campanella notifiche): resetta -webkit-text-fill-color ereditato da .ui-btn */
+.ui-btn .ui-badge, .ui-btn-badge { -webkit-text-fill-color: currentColor; }
+.ui-btn:has(> .ui-btn-badge) { position: relative; }
+.ui-btn-badge {
+  position: absolute; top: 2px; right: 2px;
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--ui-radius-pill);
+  display: inline-grid; place-items: center;
+  font: 700 9.5px/1 var(--ui-font-mono); letter-spacing: 0; pointer-events: none;
+  background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); -webkit-text-fill-color: var(--ui-fg-on-ink);
+}
+.ui-btn-badge.is-danger { background: var(--ui-danger-solid); color: var(--ui-on-solid); -webkit-text-fill-color: var(--ui-on-solid); }
+.ui-btn-badge.is-signal { background: var(--ui-primary); color: var(--ui-on-primary); -webkit-text-fill-color: var(--ui-on-primary); }
+
 /* pallino incassato a sinistra del testo */
 .ui-btn .ui-dish { width: 30px; height: 30px; margin-left: -10px; }
 .ui-btn-sm .ui-dish { width: 22px; height: 22px; margin-left: -8px; }
@@ -139,7 +152,9 @@
   --_btn-ink: color-mix(in srgb, var(--_btn-fg) calc(var(--ui-ink) * 100%), transparent);
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn.is-loading::after,
-:where([data-ui-asleep], .ui-wake-in).ui-btn.is-loading::after { opacity: var(--ui-ink); }
+:where([data-ui-asleep], .ui-wake-in).ui-btn.is-loading::after,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-badge,
+:where([data-ui-asleep], .ui-wake-in).ui-btn-badge { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-primary,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-primary {
   background: color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 100%), var(--ui-bg));

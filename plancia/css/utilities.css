@@ -100,7 +100,7 @@
   .ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-combobox-control, .ui-drop, .ui-segmented,
   .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-hazard, .ui-ring, .ui-tile,
   .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
-  .ui-list-inset, .ui-table-inset, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-chart-well, .ui-chip, .ui-badge, .ui-kbd, .ui-avatar, .ui-mark, .ui-pill-panel,
+  .ui-list-inset, .ui-table-inset, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-chart-well, .ui-chip, .ui-badge, .ui-btn-badge, .ui-kbd, .ui-avatar, .ui-mark, .ui-pill-panel,
   [data-ui-tip]::after, .ui-step::before, .ui-timeline > li::before { border: 1px solid CanvasText; }
   .ui-engraved, .ui-brand, .ui-mark { color: CanvasText; text-shadow: none; }
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
@@ -134,7 +134,7 @@
   .ui-switch input:checked + .ui-switch-track { forced-color-adjust: none; background: Highlight; }
   .ui-switch input:checked + .ui-switch-track::after { background: HighlightText; }
   .ui-progress-bar, .ui-bar:not(.is-track), .ui-dish:is(.is-signal, .is-success, .is-warning, .is-danger, .is-info)::before, .ui-toast:is(.ui-toast-info, .ui-toast-success, .ui-toast-warning, .ui-toast-danger)::before, .ui-card-l1::before, .ui-alert-visor::after { forced-color-adjust: none; background: Highlight; }
-  .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after, .ui-menu a.is-active::after, .ui-step.is-done::after, .ui-sec-line, .ui-brand-eva-line { forced-color-adjust: none; background: CanvasText; }
+  .ui-tab.is-active::after, .ui-tab[aria-selected="true"]::after, .ui-menu a.is-active::after, .ui-step.is-done::after, .ui-sec-line, .ui-brand-eva-line, .ui-screen-seg + .ui-screen-seg::before { forced-color-adjust: none; background: CanvasText; }
   .ui-ring::after { forced-color-adjust: none; }
   .ui-hazard::before { forced-color-adjust: none; background: repeating-linear-gradient(-45deg, Highlight 0 7px, transparent 7px 14px); }
   .ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { forced-color-adjust: none; background: Highlight; color: HighlightText; }

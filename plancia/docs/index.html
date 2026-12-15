@@ -391,6 +391,8 @@
           <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm" aria-label="Aggiungi (piccolo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           <button class="ui-btn ui-btn-soft ui-btn-icon" aria-label="Aggiungi (normale)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-lg" aria-label="Aggiungi (grande)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" aria-label="Notifiche (4 urgenti)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="ui-btn-badge is-danger" aria-hidden="true">4</span></button>
+          <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" aria-label="Notifiche (2 avvisi)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="ui-btn-badge is-signal" aria-hidden="true">2</span></button>
           <button class="ui-close" aria-label="Chiudi"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
         </div>
       </div>
@@ -730,6 +732,10 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <span class="ui-engraved">GESTIONALE</span>
           <span class="ui-brand-eva-meta ui-engraved ui-num">// v0.1.0</span>
         </div>
+        <div class="ui-brand-eva is-split is-sidebar" style="max-width:232px" aria-hidden="true">
+          <span class="ui-engraved">GESTIONALE</span>
+          <span class="ui-brand-eva-meta ui-engraved ui-num">// v0.1.0</span>
+        </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiBrand name="Plancia" :as="Link" href="/" /&gt;
 &lt;UiBrand name="Plancia" small /&gt;
@@ -960,6 +966,12 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
             <span class="ui-screen-label">Ritardi</span>
             <span class="ui-screen-val">3</span>
           </div>
+        </div>
+        <div class="ui-screen ui-screen-segments is-alert ui-mt-4" aria-label="Schermo strumento multi-segmento">
+          <span class="ui-dish" aria-hidden="true"></span>
+          <a class="ui-screen-seg" href="#"><span class="ui-screen-label">Bloccato</span><span class="ui-screen-val is-alert">2.850 €</span></a>
+          <a class="ui-screen-seg" href="#"><span class="ui-screen-label">A rischio</span><span class="ui-screen-val is-alert">2</span></a>
+          <a class="ui-screen-seg" href="#"><span class="ui-screen-label">Scadenza</span><span class="ui-screen-val is-warn">Domani</span></a>
         </div>
         <div class="ui-screen ui-screen-panel is-alert ui-mt-4" style="max-width:240px" aria-label="Schermo a pannello: stato progetti">
           <div class="ui-screen-head">
