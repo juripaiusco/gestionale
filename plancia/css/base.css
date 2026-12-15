@@ -96,7 +96,8 @@
     linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) center / 100% 1px no-repeat,
     linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) right center / 1px 7px no-repeat;
 }
-/* variante allineata a sinistra con versione/codice a destra (es. GESTIONALE ──── // v0.1.0) */
+/* variante allineata a sinistra con versione/codice a destra (es. GESTIONALE      // v0.1.0) */
+.ui-brand-eva.is-split { justify-content: space-between; }
 .ui-brand-eva.is-split::before,
 .ui-brand-eva.is-split::after { display: none; }
 .ui-brand-eva.is-split > .ui-engraved:first-child { padding-left: 0; letter-spacing: .38em; }

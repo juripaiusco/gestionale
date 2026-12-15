@@ -72,7 +72,6 @@ onBeforeUnmount(() => {
         <div class="auth-stage">
             <div class="ui-brand-eva is-split" aria-hidden="true">
                 <span class="ui-engraved">GESTIONALE</span>
-                <span class="ui-brand-eva-line" aria-hidden="true" />
                 <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num">// v{{ appVersion }}</span>
             </div>
 
