@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
             <div class="ui-brand-eva is-split" aria-hidden="true">
                 <span class="ui-engraved">GESTIONALE</span>
                 <span class="ui-brand-eva-line" aria-hidden="true" />
-                <span v-if="appVersion" class="ui-brand-eva-meta ui-num">// v{{ appVersion }}</span>
+                <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num">// v{{ appVersion }}</span>
             </div>
 
             <main class="auth-card ui-card ui-card-l2 ui-bolts" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">

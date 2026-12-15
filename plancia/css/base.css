@@ -99,7 +99,7 @@
 /* variante allineata a sinistra con versione/codice a destra (es. GESTIONALE ──── // v0.1.0) */
 .ui-brand-eva.is-split::before,
 .ui-brand-eva.is-split::after { display: none; }
-.ui-brand-eva.is-split > .ui-engraved { padding-left: 0; letter-spacing: .22em; }
+.ui-brand-eva.is-split > .ui-engraved:first-child { padding-left: 0; letter-spacing: .38em; }
 .ui-brand-eva-line {
   flex: 1; height: 1px; min-width: 16px;
   background: var(--ui-line-strong);
@@ -109,7 +109,14 @@
   letter-spacing: .08em; line-height: 1; text-transform: none;
   color: var(--ui-fg-subtle); white-space: nowrap;
 }
+.ui-brand-eva-meta.ui-engraved {
+  font-size: var(--ui-text-xs); font-weight: 700; letter-spacing: .12em;
+  color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  text-shadow:
+    calc(-.75px * var(--ui-depth)) calc(-.75px * var(--ui-depth)) calc(.5px * var(--ui-depth)) var(--ui-engraved-lo),
+    calc(.75px * var(--ui-depth)) calc(.75px * var(--ui-depth)) calc(.5px * var(--ui-depth)) var(--ui-engraved-hi);
+}
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva::before,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva::after,
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva-line,
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva-meta { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-brand-eva-meta:not(.ui-engraved) { opacity: var(--ui-ink); }
