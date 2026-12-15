@@ -57,12 +57,16 @@
 
 /* ---------- blocco metrico tabellare (etichetta sopra, valore grande, unità attenuata) ---------- */
 .ui-metric { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+.ui-metric.ui-text-center, .ui-metric.text-center { align-items: center; text-align: center; }
+.ui-metric.ui-text-end, .ui-metric.text-right { align-items: flex-end; text-align: right; }
 .ui-metric .ui-label { white-space: normal; }
 .ui-metric-val {
   display: inline-flex; align-items: baseline; gap: 4px;
   font-size: 1.875rem; line-height: 1.1; font-weight: 400; letter-spacing: -.035em;
   font-variant-numeric: tabular-nums; color: var(--ui-fg); white-space: nowrap;
 }
+.ui-metric-val.ui-text-center, .ui-metric-val.text-center { justify-content: center; }
+.ui-metric-val.ui-text-end, .ui-metric-val.text-right { justify-content: flex-end; }
 .ui-metric-unit { font-size: .56em; font-weight: 400; letter-spacing: 0; color: var(--ui-fg-subtle); }
 .ui-metric-note { font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-fg-muted); }
 .ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
