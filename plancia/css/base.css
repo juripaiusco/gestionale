@@ -84,6 +84,8 @@
     calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(-1 * clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-lo),
     calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.85px, .024em, 1.5px) * var(--ui-depth)) calc(clamp(.6px, .014em, 1px) * var(--ui-depth)) var(--ui-engraved-hi);
 }
+/* titolo inciso: display maiuscolo, lettere spaziate (da combinare con .ui-engraved) */
+.ui-title-engraved { font-family: var(--ui-font-display); text-transform: uppercase; font-size: max(14px, 1em); font-weight: 600; letter-spacing: .18em; }
 /* wordmark inciso con guide di collimazione da plancia EVA */
 .ui-brand-eva {
   display: flex; align-items: center; gap: 14px; width: 100%;

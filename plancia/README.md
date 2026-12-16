@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.9.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.10.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -295,6 +295,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Colori semantici nel testo, in spie incassate (`.ui-dish.is-signal/-success/-warning/-danger/-info`) o in tinte chiare, mai pieni salvo il primario e le conferme distruttive (`.is-solid`).
 - **Ruoli colore distinti**: il giallo hazard (`--ui-hazard-yellow`, `.ui-label-hazard`) è *attenzione* e non si confonde con l'arancio segnale delle azioni; il cremisi è riservato al pericolo; le strisce hazard stanno solo sul bordo, mai dietro al testo.
 - Il **carattere display** (Oxanium, `--ui-font-display`, utility `.ui-display`) è un timbro: solo maiuscolo, almeno 14px, massimo 2–3 parole; mai testo corrente, etichette di form o tabelle.
+- **Titoli incisi**: sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`); mai tracking negativo, `ui-brand-word` solo per il wordmark della sidebar.
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
@@ -319,6 +320,10 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
 ## Versioni
+
+### 0.10.1 · 16 dicembre 2026
+
+- Nuova classe `.ui-title-engraved` per titoli incisi con font display maiuscolo e lettere spaziate (`.18em`), da combinare con `.ui-engraved`. Regola nei «Regole di stile»: sempre `.ui-engraved.ui-title-engraved`; `ui-brand-word` solo per il wordmark della sidebar.
 
 ### 0.10.0 · 16 dicembre 2026
 
