@@ -116,16 +116,6 @@ const isRisk = (p) => p.stato?.chiave === 'risk' || p.stato?.chiave === 'late';
 const isPkg = (p) => ['pkg', 'renew', 'renew-x'].includes(p.stato?.chiave);
 const isRenew = (p) => ['renew', 'renew-x'].includes(p.stato?.chiave);
 const pctOf = (p) => (p.oreVendute ? (p.oreUsate / p.oreVendute) * 100 : 0);
-const criticalProject = computed(() => {
-    const withHours = rows.value.filter((p) => p.oreVendute > 0);
-    if (!withHours.length) {
-        return null;
-    }
-    return withHours.slice().sort((a, b) => {
-        const riskDiff = Number(isRisk(b)) - Number(isRisk(a));
-        return riskDiff || pctOf(b) - pctOf(a);
-    })[0];
-});
 const bandOf = (p) => {
     const r = pctOf(p) / 100;
     return r <= 0.5 ? 'ok' : r <= 0.75 ? 'warn' : 'over';
@@ -543,18 +533,6 @@ function sollecito(f) {
                                 <li><i class="dash-sw-rest" aria-hidden="true" />ore residue</li>
                             </ul>
                         </header>
-                        <div v-if="criticalProject" class="ui-cluster dash-critical">
-                            <UiGauge
-                                :value="Math.round(criticalProject.oreUsate ?? 0)"
-                                :max="Math.round(criticalProject.oreVendute ?? 0)"
-                                :label="`Ore usate, ${criticalProject.cliente || criticalProject.codice}`"
-                                unit="h"
-                            />
-                            <span class="ui-module-id">
-                                {{ criticalProject.cliente || criticalProject.codice }}
-                                <small>{{ criticalProject.codice }}</small>
-                            </span>
-                        </div>
                         <DashboardTimeline :projects="rows" :today-iso="oggi" @select="jumpToProject" />
                     </article>
                 </div>

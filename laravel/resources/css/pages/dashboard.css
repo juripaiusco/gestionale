@@ -312,12 +312,6 @@
     font-size: 11px;
 }
 
-.dash-critical {
-    --ui-gap: 16px;
-    align-items: center;
-    margin-bottom: var(--ui-space-3);
-}
-
 .dash-mg {
     margin-top: var(--ui-space-1);
     font-size: 12px;
