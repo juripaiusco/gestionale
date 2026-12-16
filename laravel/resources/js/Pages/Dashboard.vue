@@ -30,7 +30,6 @@ const hasFatture = computed(() => (props.fatture?.totale ?? 0) > 0);
 const hasScadenze = computed(() => (props.scadenze?.totale ?? 0) > 0);
 const hasSpese = computed(() => (props.spese?.totale ?? 0) > 0);
 const firstExpiredInvoice = computed(() => (props.fatture?.righe ?? []).find((f) => f.ritardo) ?? null);
-const expiredCount = computed(() => (props.fatture?.righe ?? []).filter((f) => f.ritardo).length);
 
 // Fasce gerarchiche (Livello 1 -> Livello 2 -> Livello 3)
 const hasAzioniOggi = computed(() => hasFatture.value || hasScadenze.value || hasPreventiviDaFare.value);
@@ -710,10 +709,7 @@ function sollecito(f) {
             <div class="ui-row dash-grid">
                 <!-- Fatture da incassare / sollecitare -->
                 <div v-if="hasFatture" class="ui-col-12">
-                    <article class="ui-module ui-card ui-card-sm ui-card-l1 dash-card">
-                        <span v-if="expiredCount > 0" class="ui-satellite is-tr">
-                            {{ expiredCount }} {{ expiredCount === 1 ? 'scaduta' : 'scadute' }}
-                        </span>
+                    <article class="ui-card ui-card-sm ui-card-l1 dash-card">
                         <div class="dash-card-head">
                             <div>
                                 <h2 class="ui-h3">
