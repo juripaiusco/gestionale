@@ -3,6 +3,12 @@
    Si applica solo dentro .ui-root (o a tutta la pagina se la classe è su
    <html>/<body>), così non tocca le parti dell'app che non lo usano.
    ========================================================================== */
+@font-face {
+  font-family: "Oxanium";
+  src: url("../fonts/oxanium-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+}
 .ui-root {
   background: var(--ui-bg);
   color: var(--ui-fg-2);
@@ -36,7 +42,7 @@
 .ui-root :where(h1, .ui-h1, h2, .ui-h2, h3, .ui-h3, h4, .ui-h4, h5, .ui-h5, h6, .ui-h6) {
   color: var(--ui-fg); font-weight: 300; text-wrap: balance;
 }
-.ui-display { font-size: clamp(2.75rem, 5.4vw, var(--ui-text-3xl)); line-height: 1; font-weight: 300; letter-spacing: var(--ui-track-display); color: var(--ui-fg); }
+.ui-display { font-family: var(--ui-font-display); text-transform: uppercase; font-size: max(14px, 1em); letter-spacing: .06em; font-weight: 600; line-height: 1; color: var(--ui-fg); }
 .ui-root :where(h1), .ui-h1 { font-size: var(--ui-h1-size); line-height: 1.2; letter-spacing: var(--ui-track-heading); }
 .ui-root :where(h2), .ui-h2 { font-size: var(--ui-h2-size); line-height: 1.18; letter-spacing: var(--ui-track-heading); }
 .ui-root :where(h3), .ui-h3 { font-size: var(--ui-h3-size); line-height: 1.25; letter-spacing: var(--ui-track-heading); }
