@@ -207,3 +207,31 @@
 :where([data-ui-asleep], .ui-wake-in).ui-close {
   color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
 }
+
+/* comandi asimmetrici: l'azione decisiva ha proporzione e nicchia proprie,
+   i comandi di servizio restano compatti e uniformi nel loro gruppo */
+/* nicchia incassata attorno al comando principale */
+.ui-btn-niche {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: calc(var(--ui-radius-btn) + 6px);
+  background: var(--ui-bg);
+  box-shadow: var(--ui-inset);
+}
+.ui-btn-niche > .ui-btn { width: 100%; }
+/* REC: il comando che decide, più grande e più pesante dei vicini */
+.ui-btn-rec {
+  --b-h: calc(var(--ui-control-h) * 1.35);
+  min-width: 160px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+/* cluster: tasti di servizio tutti uguali (usare .ui-btn-sm), fondo incassato comune */
+.ui-btn-cluster {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px;
+  border-radius: calc(var(--ui-radius-btn) + 3px);
+  background: var(--ui-bg);
+  box-shadow: var(--ui-inset-sm);
+}
+.ui-btn-cluster > .ui-btn { flex: 1 1 auto; }
