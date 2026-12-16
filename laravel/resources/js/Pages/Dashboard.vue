@@ -522,7 +522,7 @@ function sollecito(f) {
 
             <div class="ui-row dash-grid">
                 <!-- Timeline ECharts -->
-                <div class="ui-col-12 ui-col-lg-7">
+                <div class="ui-col-12">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-tl">
                         <header class="dash-sec-bar">
                             <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
@@ -538,7 +538,7 @@ function sollecito(f) {
                 </div>
 
                 <!-- Tabella Progetti per priorità -->
-                <div class="ui-col-12 ui-col-lg-5">
+                <div class="ui-col-12">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-list">
                         <header class="dash-sec-bar">
                             <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
