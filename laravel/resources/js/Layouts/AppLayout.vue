@@ -245,7 +245,7 @@ function logout() {
                     :title="sidebarCollapsed ? appName : undefined"
                 >
                     <span class="ui-engraved ui-brand-word" aria-hidden="true"><span>{{ appNameUpper.charAt(0) }}</span><span class="ui-sidebar-label">{{ appNameUpper.slice(1) }}</span></span>
-                    <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num ui-sidebar-label" aria-hidden="true">// V.{{ appVersion }}</span>
+                    <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num ui-sidebar-label" aria-hidden="true">V.{{ appVersion }}</span>
                 </Link>
                 <UiButton
                     class="ui-sidebar-toggle"
