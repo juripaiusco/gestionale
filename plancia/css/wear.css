@@ -340,7 +340,47 @@
   letter-spacing: .08em; text-transform: none; color: var(--ui-fg-subtle);
 }
 
+/* tagli su lamiera: decorativi (aria-hidden nell'uso), incisi con luce e ombra
+   della scocca. Solo dettaglio strutturale: mai dietro a dati o testo. */
+.ui-vents {
+  display: block;
+  height: 18px;
+  background: repeating-linear-gradient(-45deg,
+    var(--ui-engraved-lo) 0 2px,
+    var(--ui-engraved-hi) 2px 3px,
+    transparent 3px 9px);
+  opacity: .5;
+  pointer-events: none;
+}
+/* gruppo corto di feritoie (3–5 barre) per testate e fasce tecniche */
+.ui-vents.is-short {
+  width: 56px;
+  height: 14px;
+  background: repeating-linear-gradient(-45deg,
+    var(--ui-engraved-lo) 0 2px,
+    var(--ui-engraved-hi) 2px 3px,
+    transparent 3px 7px);
+}
+/* fila di fori puntiformi */
+.ui-holes {
+  display: block;
+  height: 6px;
+  background-image: radial-gradient(circle at 3px 50%, var(--ui-engraved-lo) 1.6px, transparent 2.2px);
+  background-size: 10px 100%;
+  background-repeat: repeat-x;
+  opacity: .6;
+  pointer-events: none;
+}
+/* micro-griglia forata: sfondo discreto delle aree L3 */
+.ui-grille {
+  background-image: radial-gradient(circle at 2px 2px, var(--ui-engraved-lo) 1px, transparent 1.6px);
+  background-size: 6px 6px;
+  opacity: .35;
+  pointer-events: none;
+}
+
 /* ---------- 8. Accensione e spegnimento (--ui-ink): nessun lampo di patina al frame 0 ---------- */
+
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is([data-ui-wear] :is(.ui-card-l1, .ui-card-l2, .ui-card.is-alert), .ui-card.ui-worn, .ui-card.ui-bolts)::after,
 :where([data-ui-asleep], .ui-wake-in):is(.ui-card.ui-worn, .ui-card.ui-bolts)::after {
   opacity: calc(var(--_w-after-op, .65) * var(--ui-ink));
@@ -366,6 +406,8 @@
   }
   [data-ui-wear] .ui-btn-soft { background-image: none; }
   .ui-plate, .ui-stamp { background-image: none; transform: none; opacity: 1; }
+  /* feritoie e griglie sono solo decorazione: spariscono */
+  .ui-vents, .ui-vents.is-short, .ui-holes, .ui-grille { display: none; }
 }
 @media (forced-colors: active) {
   .ui-plate, .ui-stamp { border: 1px solid CanvasText; color: CanvasText; background: Canvas; }
