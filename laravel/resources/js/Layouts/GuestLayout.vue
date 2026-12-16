@@ -70,9 +70,13 @@ onBeforeUnmount(() => {
 <template>
     <div class="auth-shell ui-root" data-ui-style="eva" data-ui-wear="subtle">
         <div class="auth-stage">
-            <div class="ui-brand-eva is-split" aria-hidden="true">
-                <span class="ui-engraved">GESTIONALE</span>
-                <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num">// v{{ appVersion }}</span>
+            <div class="ui-brand-eva is-split">
+                <span class="ui-engraved" aria-hidden="true">GESTIONALE</span>
+                <span class="ui-cluster">
+                    <span class="ui-vents is-short" aria-hidden="true" />
+                    <UiLed :state="fault ? 'danger' : 'ok'" label="Sistema operativo" />
+                    <span v-if="appVersion" class="ui-brand-eva-meta ui-engraved ui-num" aria-hidden="true">// v{{ appVersion }}</span>
+                </span>
             </div>
 
             <main class="auth-card ui-card ui-card-l2 ui-bolts" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
