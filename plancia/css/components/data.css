@@ -308,6 +308,52 @@
 a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
 :is(a, button).ui-screen:hover { --_screen-bg: light-dark(#f7a85e, #e8904a); }
 :is(a, button).ui-screen:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+/* ---------- fosfori: stessa famiglia .ui-screen, altra luce ----------
+   Verde fosforo (grafici e andamenti): reticolo più marcato e passo largo.
+   Ciano CRT (una sola traccia in evidenza). Un solo fosforo per area.
+   Contrasto testo/fondo ≥ 4.5:1 in chiaro e in scuro. */
+.ui-screen-green {
+  --_screen-bg: light-dark(#a6dca8, #86c98a);
+  --_screen-glow: light-dark(#ccf5cd, #a6e6aa);
+  --_screen-fg: #0b2a10;
+  --_screen-muted: rgba(11, 42, 16, .62);
+  --_screen-grid: rgba(11, 42, 16, .14);
+  background-size: 100% 100%, 12px 12px, 12px 12px;
+}
+.ui-screen-cyan {
+  --_screen-bg: light-dark(#94dce2, #70c8d1);
+  --_screen-glow: light-dark(#c4f2f7, #9fe4ec);
+  --_screen-fg: #05292d;
+  --_screen-muted: rgba(5, 41, 45, .62);
+  --_screen-grid: rgba(5, 41, 45, .14);
+}
+
+/* riga di stato monospace in fondo al visore: >>> MESSAGGIO <<< */
+.ui-screen-status {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: auto; padding-top: 5px;
+  border-top: 1px solid var(--_screen-grid);
+  font-family: var(--ui-font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  color: var(--_screen-muted);
+}
+.ui-screen-status::before { content: ">>>"; }
+.ui-screen-status::after { content: "<<<"; }
+
+/* soft-key sotto il visore: tasti scuri compatti ed etichettati */
+.ui-screen-keys { display: flex; gap: 4px; margin-top: 6px; }
+.ui-screen-keys > * {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 8px; border-radius: var(--ui-radius-xs);
+  background: light-dark(#2a2723, #0f0e0d);
+  box-shadow: var(--ui-raise-xs);
+  color: light-dark(#e7dccb, #cfc5b6);
+  font-family: var(--ui-font-mono); font-size: 10px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .ui-screen .ui-dish {
   width: 7px; height: 7px; flex: none; box-shadow: none;
   background: var(--_screen-fg); opacity: .75;
@@ -371,6 +417,18 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
 .ui-screen-panel.ui-screen-sm .ui-screen-spark { padding: 0; }
 .ui-screen-panel.ui-screen-sm .ui-screen-spark .ui-spark { --h: 11px; }
 .ui-screen-panel.ui-screen-sm .ui-screen-foot { padding-top: 4px; font-size: 9px; }
+/* cornice a gradini: due gradini in più verso il vetro (inline, pannello, pannello compatto) */
+.ui-screen.is-stepped {
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 3px var(--_screen-bezel),
+    inset 0 0 0 5px rgba(0, 0, 0, .22),
+    inset 0 0 0 6px var(--_screen-bezel),
+    inset 0 0 0 8px rgba(0, 0, 0, .28),
+    inset 0 2px 7px 3px rgba(90, 30, 0, .3);
+}
+.ui-screen.ui-screen-panel.is-stepped { padding: 13px 16px 14px; }
+.ui-screen.ui-screen-panel.ui-screen-sm.is-stepped { padding: 9px 14px 10px; }
 /* barra schermo compatta a tutta larghezza (50px): 2 micro-righe ai lati (e sparkline opzionale al centro) */
 .ui-screen.ui-screen-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
