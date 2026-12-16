@@ -770,13 +770,12 @@ function sollecito(f) {
                                 <span class="ui-col-date">{{ fmtCompactItDate(f.data) }}</span>
                                 <span class="ui-col-amount">{{ fmtEur(f.importo) }}</span>
                                 <span class="ui-col-status">
-                                    <span v-if="firstExpiredInvoice && f.id === firstExpiredInvoice.id" class="ui-label-hazard" role="status">
+                                    <span v-if="firstExpiredInvoice && f.id === firstExpiredInvoice.id" class="ui-label-hazard is-compact">
                                         <span class="ui-label-hazard-title">
                                             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M8 2 1.5 13.5h13z" /><path d="M8 6.5v3.4" /></svg>
                                             Scaduta
                                         </span>
-                                        <span class="ui-label-hazard-sub">{{ pl(f.ritardo, 'giorno di ritardo', 'giorni di ritardo') }}</span>
-                                        <span class="ui-label-hazard-code">{{ f.numero }}</span>
+                                        <span class="ui-label-hazard-sub">{{ f.ritardo }} gg</span>
                                     </span>
                                     <UiBadge v-else :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
                                         {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
