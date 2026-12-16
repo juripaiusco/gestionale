@@ -891,11 +891,11 @@ function sollecito(f) {
 
             <div class="ui-row dash-grid">
                 <!-- Spese in arrivo -->
-                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-xl-6' : 'ui-col-12'">
+                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-12 ui-col-lg-5' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h2 class="ui-h3">Spese in arrivo</h2>
+                                <h2 class="ui-module-id">Spese in arrivo <small>03</small></h2>
                                 <p class="ui-small ui-muted">Da pagare entro 30 giorni</p>
                             </div>
                             <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
@@ -910,7 +910,10 @@ function sollecito(f) {
                             >
                                 <div class="ui-col-main">
                                     <div class="dash-ops-item-title">{{ s.descrizione }}</div>
-                                    <div class="dash-ops-item-sub">{{ s.fornitore }}</div>
+                                    <dl class="ui-dataplate">
+                                        <dt>Fornitore</dt><dd>{{ s.fornitore }}</dd>
+                                        <dt>Data</dt><dd>{{ fmtCompactItDate(s.data) }}</dd>
+                                    </dl>
                                 </div>
                                 <span class="ui-col-date">{{ fmtCompactItDate(s.data) }}</span>
                                 <span class="ui-col-amount">{{ fmtEur(s.importo) }}</span>
@@ -923,12 +926,12 @@ function sollecito(f) {
                 </div>
 
                 <!-- Preventivi da confermare (inviati) -->
-                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-xl-6' : 'ui-col-12'">
+                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-12 ui-col-lg-7' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h2 class="ui-h3">
-                                    {{ pl(preventiviDaConfermare.totale, 'preventivo da confermare', 'preventivi da confermare') }}
+                                <h2 class="ui-module-id">
+                                    Preventivi da confermare <small>{{ preventiviDaConfermare.totale }}</small>
                                 </h2>
                                 <p class="ui-small ui-muted">
                                     In attesa risposta · totale <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaConfermare.totaleImporto) }}</strong>
@@ -946,10 +949,11 @@ function sollecito(f) {
                             >
                                 <div class="ui-col-main">
                                     <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
-                                    <div class="dash-ops-item-sub">
-                                        <UiBadge code class="dash-inline-code">{{ p.numero }}</UiBadge>
-                                        <span v-if="p.oggetto">{{ p.oggetto }}</span>
-                                    </div>
+                                    <dl class="ui-dataplate">
+                                        <dt>Codice</dt><dd>{{ p.numero }}</dd>
+                                        <dt>Data</dt><dd>{{ fmtCompactItDate(p.data) }}</dd>
+                                    </dl>
+                                    <div v-if="p.oggetto" class="dash-ops-item-sub">{{ p.oggetto }}</div>
                                 </div>
                                 <span class="ui-col-date">{{ fmtCompactItDate(p.data) }}</span>
                                 <span class="ui-col-amount">{{ fmtEur(p.importo) }}</span>
