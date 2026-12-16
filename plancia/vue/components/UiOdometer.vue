@@ -17,10 +17,21 @@ const cells = computed(() => {
     return chars;
 });
 const ariaMax = computed(() => 10 ** Math.max(1, props.digits) - 1);
+const clamped = computed(() => Math.max(0, Math.min(ariaMax.value, props.value)));
+const outOfScale = computed(() => props.value < 0 || props.value > ariaMax.value);
+const realValueText = computed(() => Number(props.value).toLocaleString('it-IT', { maximumFractionDigits: 1 }));
 </script>
 
 <template>
-    <div class="ui-odometer" role="meter" :aria-label="label" :aria-valuenow="value" aria-valuemin="0" :aria-valuemax="ariaMax">
+    <div
+        class="ui-odometer"
+        role="meter"
+        :aria-label="label"
+        :aria-valuenow="clamped"
+        :aria-valuetext="outOfScale ? realValueText : undefined"
+        aria-valuemin="0"
+        :aria-valuemax="ariaMax"
+    >
         <span v-for="(cifra, i) in cells" :key="i">{{ cifra }}</span>
     </div>
 </template>

@@ -12,6 +12,10 @@ const props = defineProps({
 
 const ratio = computed(() => (props.max > 0 ? Math.max(0, Math.min(1, props.value / props.max)) : 0));
 const style = computed(() => ({ '--value': ratio.value, '--segments': Math.max(1, props.segments) }));
+const clamped = computed(() => Math.max(0, Math.min(props.max, props.value)));
+const outOfScale = computed(() => props.value < 0 || props.value > props.max);
+const fmt = (n) => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+const realValueText = computed(() => `${fmt(props.value)} / ${fmt(props.max)}`);
 </script>
 
 <template>
@@ -22,10 +26,11 @@ const style = computed(() => ({ '--value': ratio.value, '--segments': Math.max(1
             :style="style"
             role="meter"
             :aria-label="label"
-            :aria-valuenow="value"
+            :aria-valuenow="clamped"
+            :aria-valuetext="outOfScale ? realValueText : undefined"
             aria-valuemin="0"
             :aria-valuemax="max"
         />
-        <span class="ui-segbar-val">{{ value }} / {{ max }}</span>
+        <span class="ui-segbar-val">{{ fmt(value) }} / {{ fmt(max) }}</span>
     </div>
 </template>

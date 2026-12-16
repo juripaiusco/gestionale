@@ -13,11 +13,24 @@ const props = defineProps({
 
 const ratio = computed(() => (props.max > 0 ? Math.max(0, Math.min(1, props.value / props.max)) : 0));
 const style = computed(() => ({ '--value': ratio.value, '--redzone': props.redzone }));
+const clamped = computed(() => Math.max(0, Math.min(props.max, props.value)));
+const outOfScale = computed(() => props.value < 0 || props.value > props.max);
+const fmt = (n) => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+const realValueText = computed(() => `${fmt(props.value)}${props.unit ? ` ${props.unit}` : ''}`);
 </script>
 
 <template>
-    <div class="ui-gauge" :style="style" role="meter" :aria-label="label" :aria-valuenow="value" aria-valuemin="0" :aria-valuemax="max">
+    <div
+        class="ui-gauge"
+        :style="style"
+        role="meter"
+        :aria-label="label"
+        :aria-valuenow="clamped"
+        :aria-valuetext="outOfScale ? realValueText : undefined"
+        aria-valuemin="0"
+        :aria-valuemax="max"
+    >
         <i aria-hidden="true" />
-        <span class="ui-gauge-val">{{ value }}<template v-if="unit"> {{ unit }}</template></span>
+        <span class="ui-gauge-val">{{ fmt(value) }}<template v-if="unit"> {{ unit }}</template></span>
     </div>
 </template>
