@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Strumenti: quadrante, contatore a rulli, barra a segmenti, spia di stato
+   Indicatori fisici compatti: il valore esatto resta sempre leggibile
+   accanto allo strumento, che serve solo alla lettura rapida.
+   Si pilotano con --value (0–1); un solo strumento grande per area.
+   ========================================================================== */
+
+/* ---------- quadrante: semicerchio con scala, zona rossa e ago ---------- */
+.ui-gauge {
+  --value: 0;
+  --redzone: .8;
+  --_gauge-w: 148px;
+  --_gauge-track: color-mix(in srgb, var(--ui-fg) 14%, transparent);
+  position: relative;
+  width: var(--_gauge-w);
+  aspect-ratio: 2 / 1;
+  border-radius: 999px 999px 0 0;
+}
+/* la scala: traccia incisa fino alla zona rossa di fondo scala, poi cremisi */
+.ui-gauge::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 180deg at 50% 100%,
+    var(--_gauge-track) 0deg clamp(0deg, calc(var(--redzone) * 180deg), 180deg),
+    var(--ui-danger) clamp(0deg, calc(var(--redzone) * 180deg), 180deg) 180deg,
+    transparent 180deg);
+  -webkit-mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
+  mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
+}
+/* l'ago: ruota sul perno in basso, da -90deg (zero) a +90deg (fondo scala) */
+.ui-gauge > i {
+  position: absolute; left: 50%; bottom: 0;
+  width: 2px; height: calc(100% - 13px); margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ui-fg);
+  transform-origin: 50% 100%;
+  transform: rotate(calc(-90deg + var(--value) * 180deg));
+  transition: transform var(--ui-dur) var(--ui-ease);
+}
+/* perno */
+.ui-gauge > i::after {
+  content: "";
+  position: absolute; left: 50%; bottom: 0;
+  width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px;
+  border-radius: 50%;
+  background: var(--ui-fg);
+}
+.ui-gauge-val {
+  display: block; margin-top: -2px; text-align: center;
+  font-family: var(--ui-font-mono); font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.2;
+  font-variant-numeric: tabular-nums; color: var(--ui-fg);
+}
+
+/* ---------- contatore a rulli: una cella incassata per cifra ---------- */
+.ui-odometer { display: inline-flex; gap: 3px; }
+.ui-odometer > span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5em; padding: 4px 0 3px;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-bg);
+  box-shadow: var(--ui-inset-sm);
+  font-family: var(--ui-font-mono); font-size: var(--ui-text-lg); font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--ui-fg);
+}
+
+/* ---------- barra a segmenti: riempimento discreto ---------- */
+.ui-segbar {
+  --value: 0;
+  --seg: 12px;
+  --_segbar-h: 10px;
+  --_segbar-on: var(--ui-signal);
+  --_segbar-off: color-mix(in srgb, var(--ui-fg) 14%, transparent);
+  display: block; height: var(--_segbar-h);
+  border-radius: var(--ui-radius-xs);
+  box-shadow: var(--ui-inset-sm);
+  background:
+    repeating-linear-gradient(90deg, var(--_segbar-on) 0 calc(var(--seg) - 2px), transparent 0 var(--seg))
+      0 0 / calc(clamp(0, var(--value), 1) * 100%) 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--_segbar-off) 0 calc(var(--seg) - 2px), transparent 0 var(--seg));
+}
+.ui-segbar.is-warn { --_segbar-on: var(--ui-warning); }
+.ui-segbar.is-danger { --_segbar-on: var(--ui-danger); }
+
+/* ---------- spia: spenta incisa, accesa con alone ---------- */
+.ui-led {
+  --_led: var(--ui-fg-subtle);
+  display: inline-block; flex: none;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--ui-bg);
+  box-shadow: var(--ui-inset-sm);
+}
+.ui-led.is-ok { --_led: var(--ui-success); }
+.ui-led.is-warn { --_led: var(--ui-warning); }
+.ui-led.is-danger { --_led: var(--ui-danger); }
+.ui-led.is-signal { --_led: var(--ui-signal); }
+.ui-led.is-on {
+  background: var(--_led);
+  box-shadow: 0 0 6px var(--_led);
+}
+.ui-led.is-blink { animation: ui-led-blink 1.4s steps(2, jump-none) infinite; }
+@keyframes ui-led-blink { 50% { opacity: .25; } }

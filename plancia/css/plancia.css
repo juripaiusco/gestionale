@@ -20,6 +20,7 @@
 @import url("./components/feedback.css") layer(ui.components);
 @import url("./components/navigation.css") layer(ui.components);
 @import url("./components/data.css") layer(ui.components);
+@import url("./components/instruments.css") layer(ui.components);
 @import url("./components/overlays.css") layer(ui.components);
 @import url("./eva.css") layer(ui.style);
 @import url("./wear.css") layer(ui.style);
