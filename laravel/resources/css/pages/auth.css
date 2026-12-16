@@ -33,6 +33,22 @@ body:has(.ui-root, .ui-splash) {
     gap: 48px;
 }
 
+.auth-brand {
+    align-items: flex-end;
+}
+
+.auth-brand-version {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--ui-space-1);
+    padding-left: 0;
+}
+
+.auth-brand-version > .ui-engraved {
+    letter-spacing: .24em;
+}
+
 .auth-gate .ui-sec-head-eva > :not(.ui-dish) {
     opacity: .78;
     transition: opacity var(--ui-dur) var(--ui-ease);
