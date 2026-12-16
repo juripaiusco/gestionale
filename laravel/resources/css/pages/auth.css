@@ -56,11 +56,8 @@ body:has(.ui-root, .ui-splash) {
 .auth-actions {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-}
-
-.auth-actions .ui-btn-primary {
-    flex: 1;
 }
 
 .auth-actions .ui-btn-ghost {
@@ -103,5 +100,10 @@ body:has(.ui-root, .ui-splash) {
     .auth-card.ui-card {
         padding: 26px 24px;
         gap: 38px;
+    }
+
+    .auth-actions {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
