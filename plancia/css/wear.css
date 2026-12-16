@@ -391,10 +391,8 @@
 }
 /* micro-griglia forata: sfondo discreto delle aree L3 */
 .ui-grille {
-  background-image: radial-gradient(circle at 2px 2px, var(--ui-engraved-lo) 1px, transparent 1.6px);
+  background-image: radial-gradient(circle at 2px 2px, color-mix(in srgb, var(--ui-engraved-lo) 35%, transparent) 1px, transparent 1.6px);
   background-size: 6px 6px;
-  opacity: .35;
-  pointer-events: none;
 }
 
 /* ---------- 8. Accensione e spegnimento (--ui-ink): nessun lampo di patina al frame 0 ---------- */
