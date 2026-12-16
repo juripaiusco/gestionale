@@ -40,6 +40,7 @@ npm install && npm run dev                         # Vite
 - **Bilanciamento Minimale / EVA**: partire sempre dal design minimale come base calma e introdurre lo stile EVA (`data-ui-style="eva"`, `.ui-card-l1/l2/l3`, `.ui-sec-head-eva`) solo dove serve accompagnare visivamente l'occhio verso priorità, azioni o separazioni di zona — rendere tutto EVA appiattisce tutto sullo stesso piano. Nei form preferire `data-ui-style="eva"` bilanciato (bottoni/card/alert EVA, campi di inserimento leggeri nel loro incasso minimale) e riservare `data-ui-style="eva-full"` ai soli pannelli che richiedono campi bordati (vedi `plancia/README.md` › «Come bilanciare Minimale ed EVA»).
 - Ogni modulo ha il suo test Feature Pest in `tests/Feature/<Modulo>Test.php`; ogni modifica di comportamento arriva con test.
 - Messaggi di validazione e testi in italiano (`lang/it`).
+- **Versione app**: scriverla sempre `V.0.1.0` (V maiuscola, punto, poi i numeri: es. `V.{{ appVersion }}`), mai `v0.1.0` né `// v0.1.0`.
 
 ## Git
 
