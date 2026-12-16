@@ -117,10 +117,11 @@ const isPkg = (p) => ['pkg', 'renew', 'renew-x'].includes(p.stato?.chiave);
 const isRenew = (p) => ['renew', 'renew-x'].includes(p.stato?.chiave);
 const pctOf = (p) => (p.oreVendute ? (p.oreUsate / p.oreVendute) * 100 : 0);
 const criticalProject = computed(() => {
-    if (!rows.value.length) {
+    const withHours = rows.value.filter((p) => p.oreVendute > 0);
+    if (!withHours.length) {
         return null;
     }
-    return rows.value.slice().sort((a, b) => {
+    return withHours.slice().sort((a, b) => {
         const riskDiff = Number(isRisk(b)) - Number(isRisk(a));
         return riskDiff || pctOf(b) - pctOf(a);
     })[0];
@@ -533,7 +534,16 @@ function sollecito(f) {
                 <!-- Timeline ECharts -->
                 <div class="ui-col-12 ui-col-lg-7">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-tl">
-                        <div v-if="criticalProject" class="ui-cluster" style="--ui-gap: 16px; align-items: center">
+                        <header class="dash-sec-bar">
+                            <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
+                            <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
+                                <li><i class="dash-sw-ok" aria-hidden="true" />ore usate fino al 50%</li>
+                                <li><i class="dash-sw-warn" aria-hidden="true" />fino al 75%</li>
+                                <li><i class="dash-sw-over" aria-hidden="true" />oltre</li>
+                                <li><i class="dash-sw-rest" aria-hidden="true" />ore residue</li>
+                            </ul>
+                        </header>
+                        <div v-if="criticalProject" class="ui-cluster dash-critical">
                             <UiGauge
                                 :value="Math.round(criticalProject.oreUsate ?? 0)"
                                 :max="Math.round(criticalProject.oreVendute ?? 0)"
@@ -545,15 +555,6 @@ function sollecito(f) {
                                 <small>{{ criticalProject.codice }}</small>
                             </span>
                         </div>
-                        <header class="dash-sec-bar">
-                            <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
-                            <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
-                                <li><i class="dash-sw-ok" aria-hidden="true" />ore usate fino al 50%</li>
-                                <li><i class="dash-sw-warn" aria-hidden="true" />fino al 75%</li>
-                                <li><i class="dash-sw-over" aria-hidden="true" />oltre</li>
-                                <li><i class="dash-sw-rest" aria-hidden="true" />ore residue</li>
-                            </ul>
-                        </header>
                         <DashboardTimeline :projects="rows" :today-iso="oggi" @select="jumpToProject" />
                     </article>
                 </div>

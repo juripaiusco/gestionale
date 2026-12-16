@@ -312,13 +312,10 @@
     font-size: 11px;
 }
 
-.dash-prog {
-    max-width: 176px;
-    margin-top: 6px;
-}
-
-.dash-prog.is-zero .ui-progress-bar {
-    display: none;
+.dash-critical {
+    --ui-gap: 16px;
+    align-items: center;
+    margin-bottom: var(--ui-space-3);
 }
 
 .dash-mg {
@@ -373,7 +370,6 @@
         text-transform: uppercase;
         color: var(--ui-fg-subtle);
     }
-    .dash-prog { max-width: none; }
 }
 
 /* ---------- Riepiloghi (Livello 3) ---------- */
