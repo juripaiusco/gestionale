@@ -891,7 +891,7 @@ function sollecito(f) {
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h2 class="ui-module-id">Spese in arrivo <small>03</small></h2>
+                                <h2 class="ui-module-id">Spese in arrivo <small>{{ spese.totale }}</small></h2>
                                 <p class="ui-small ui-muted">Da pagare entro 30 giorni</p>
                             </div>
                             <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
@@ -906,9 +906,8 @@ function sollecito(f) {
                             >
                                 <div class="ui-col-main">
                                     <div class="dash-ops-item-title">{{ s.descrizione }}</div>
-                                    <dl class="ui-dataplate">
+                                    <dl v-if="s.fornitore" class="ui-dataplate">
                                         <dt>Fornitore</dt><dd>{{ s.fornitore }}</dd>
-                                        <dt>Data</dt><dd>{{ fmtCompactItDate(s.data) }}</dd>
                                     </dl>
                                 </div>
                                 <span class="ui-col-date">{{ fmtCompactItDate(s.data) }}</span>
@@ -947,7 +946,6 @@ function sollecito(f) {
                                     <div class="dash-ops-item-title">{{ p.cliente || p.numero }}</div>
                                     <dl class="ui-dataplate">
                                         <dt>Codice</dt><dd>{{ p.numero }}</dd>
-                                        <dt>Data</dt><dd>{{ fmtCompactItDate(p.data) }}</dd>
                                     </dl>
                                     <div v-if="p.oggetto" class="dash-ops-item-sub">{{ p.oggetto }}</div>
                                 </div>
