@@ -1066,7 +1066,10 @@ function sollecito(f) {
                         <div class="ui-metric">
                             <span class="ui-label">Ore residue</span>
                             <span class="ui-metric-val">
-                                <UiOdometer :value="Math.round(totalHoursLeft)" :digits="4" label="Ore residue" /><span class="ui-metric-unit">h</span>
+                                <template v-if="totalHoursLeft >= 0">
+                                    <UiOdometer :value="Math.round(totalHoursLeft)" :digits="4" label="Ore residue" /><span class="ui-metric-unit">h</span>
+                                </template>
+                                <span v-else class="ui-text-danger">{{ fmtHours(totalHoursLeft) }}</span>
                             </span>
                             <span class="ui-metric-note">su {{ fmtHours(totalHoursSold) }} vendute</span>
                         </div>
