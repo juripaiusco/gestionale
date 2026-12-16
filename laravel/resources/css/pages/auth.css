@@ -30,7 +30,7 @@ body:has(.ui-root, .ui-splash) {
 
 .auth-card {
     width: 100%;
-    gap: 48px;
+    gap: 24px;
 }
 
 .auth-brand {
@@ -121,7 +121,7 @@ body:has(.ui-root, .ui-splash) {
 
     .auth-card.ui-card {
         padding: 26px 24px;
-        gap: 38px;
+        gap: 19px;
     }
 
     .auth-actions {
