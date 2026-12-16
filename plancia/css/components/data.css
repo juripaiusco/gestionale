@@ -434,6 +434,14 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
   width: 100%; height: 50px; padding: 0 14px; border-radius: var(--ui-radius-field-sm);
 }
+/* con riga di stato in coda la barra cresce e la riga occupa tutto il fondo */
+.ui-screen.ui-screen-bar:has(> .ui-screen-status) {
+  flex-wrap: wrap;
+  height: auto; min-height: 68px;
+  padding: 10px 14px 9px;
+  row-gap: 6px;
+}
+.ui-screen.ui-screen-bar > .ui-screen-status { flex: 0 0 100%; }
 .ui-screen-bar .ui-screen-stack { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .ui-screen-bar .ui-screen-stack.is-end { flex: none; align-items: flex-end; text-align: right; }
 .ui-screen-bar .ui-screen-row { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
