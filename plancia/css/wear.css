@@ -379,6 +379,15 @@
     var(--ui-engraved-hi) 2px 3px,
     transparent 3px 7px);
 }
+/* feritoie passanti: asole buie con il taglio illuminato su un lato e in ombra sull'altro */
+.ui-vents.is-cut {
+  opacity: 1;
+  background: repeating-linear-gradient(-45deg,
+    var(--ui-engraved-lo) 0 1px,
+    var(--ui-engraved-hi) 1px 2px,
+    light-dark(#2a251f, #050505) 2px 5px,
+    transparent 5px 10px);
+}
 /* fila di fori puntiformi */
 .ui-holes {
   display: block;
