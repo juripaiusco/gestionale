@@ -23,8 +23,8 @@ class ClientiTest extends TestCase
 
     public function test_index_lists_and_searches_clienti(): void
     {
-        Cliente::factory()->create(['nome' => 'Bianchi Srl', 'codice' => 'BIANCHI']);
-        Cliente::factory()->create(['nome' => 'Cantina Rossi', 'codice' => 'ROSSI']);
+        Cliente::factory()->create(['nome' => 'Bianchi Srl', 'codice' => 'BIANCHI', 'email' => 'info@bianchi.test']);
+        Cliente::factory()->create(['nome' => 'Cantina Rossi', 'codice' => 'ROSSI', 'email' => 'info@rossi.test']);
 
         $this->actingAs(User::factory()->create())
             ->get(route('clienti', ['search' => 'bianchi']))
