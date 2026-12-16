@@ -293,6 +293,8 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Niente sfumature su barre e tracce: tinta unita, con tratteggio diagonale tecnico (`.ui-progress-hatch`) e tacche analogiche (`.ui-progress-ticks`, `.ui-range-ticks`, `.ui-kpi-scale`) per residui e misure.
 - Un'azione principale per area: il bottone primario in arancio segnale (`.ui-btn-primary`, variante grafite `.ui-btn-dark`). Checkbox spuntate e passi completati restano incassati, con il segno scuro.
 - Colori semantici nel testo, in spie incassate (`.ui-dish.is-signal/-success/-warning/-danger/-info`) o in tinte chiare, mai pieni salvo il primario e le conferme distruttive (`.is-solid`).
+- **Ruoli colore distinti**: il giallo hazard (`--ui-hazard-yellow`, `.ui-label-hazard`) è *attenzione* e non si confonde con l'arancio segnale delle azioni; il cremisi è riservato al pericolo; le strisce hazard stanno solo sul bordo, mai dietro al testo.
+- Il **carattere display** (Oxanium, `--ui-font-display`, utility `.ui-display`) è un timbro: solo maiuscolo, almeno 14px, massimo 2–3 parole; mai testo corrente, etichette di form o tabelle.
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
@@ -317,6 +319,18 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
 ## Versioni
+
+### 0.10.0 · 16 dicembre 2026
+
+**Retrofuturismo analogico: font display, visori, strumenti, segnaletica e hardware**
+- **Font display Oxanium** self-hosted in `plancia/fonts/` (`oxanium-latin-wght-normal.woff2` + `OFL.txt`, licenza SIL OFL 1.1), `@font-face` in `base.css`, token `--ui-font-display` (fallback `Eurostile`, `Bank Gothic`) e alias `--ui-font-eva`, utility `.ui-display`. Applicato ai timbri: `.ui-brand`, `.ui-brand-eva`, `.ui-sec-code`, `.ui-sec-index`.
+- **Visori a fosfori** (`components/data.css`): `.ui-screen-green` (reticolo 12px), `.ui-screen-cyan`, cornice a gradini `.ui-screen.is-stepped`, riga di stato `.ui-screen-status` (`>>> … <<<`) e soft-key `.ui-screen-keys`.
+- **Strumenti** (nuovo `components/instruments.css`): `.ui-gauge` (semicerchio con zona rossa `--redzone` e ago pilotato da `--value`), `.ui-odometer`, `.ui-segbar` (`is-warn` / `is-danger`), `.ui-led` (`is-on`, `is-ok/-warn/-danger/-signal`, `is-blink`). Componenti Vue `UiGauge`, `UiOdometer`, `UiSegBar`, `UiLed` con `role="meter"`/`role="img"`, `aria-valuenow/min/max` e valore numerico sempre visibile.
+- **Segnaletica**: token `--ui-hazard-yellow` e `--ui-hazard-ink`, `.ui-label-hazard` (angoli tagliati a 45°, strisce sul solo bordo sinistro, `-title`, `-sub`, `-code`, variante `.is-danger`), `.ui-tag` e `.ui-badge-round`.
+- **Hardware**: `.ui-chamfer`, `.ui-dataplate` (targhetta S/N), `.ui-group-frame` + `-title`, `.ui-module-id`, feritoie `.ui-vents` (`is-short`), `.ui-holes`, `.ui-grille`; viti codificate `.ui-bolts` (esagonale di default = fisso, `.is-slot` = sportello, `.is-cross` = servizio).
+- **Comandi asimmetrici**: `.ui-btn-niche`, `.ui-btn-rec`, `.ui-btn-cluster`.
+- **Moduli**: `.ui-module` + `.ui-satellite` (`is-tr` / `is-br`), giunzione sagomata `.ui-junction` (`is-flip`).
+- Nuove sezioni «Strumenti analogici», «Segnaletica hazard» e «Hardware e raggruppamenti» in `docs/index.html`.
 
 ### 0.9.0 · 15 dicembre 2026
 
