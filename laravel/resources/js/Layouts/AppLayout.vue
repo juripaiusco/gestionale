@@ -277,7 +277,6 @@ function logout() {
                             <span class="ui-dish" aria-hidden="true" />
                             <span class="ui-screen-label ui-sidebar-label">Progetti</span>
                         </span>
-                        <UiLed :state="sidebarAlertsTotal > 0 ? 'warn' : 'ok'" label="Stato progetti" />
                         <span v-if="sidebarAlertsTotal > 0" class="ui-screen-val app-sb-screen-count">{{ sidebarAlertsTotal }}</span>
                     </span>
 
@@ -295,7 +294,7 @@ function logout() {
                             <span class="ui-screen-val" :class="{ 'is-warn': sidebarStats.pacchettiDaRinnovare > 0 }">{{ sidebarStats.pacchettiDaRinnovare }}</span>
                         </span>
                     </span>
-                    <span class="ui-screen-status">{{ sidebarAlertsTotal > 0 ? 'Attenzione' : 'Operativo' }}</span>
+                    <span class="ui-screen-status ui-sidebar-label">{{ sidebarAlertsTotal > 0 ? 'Attenzione' : 'Operativo' }}</span>
                 </Link>
 
                 <UiNavGroup label="Sezioni">
