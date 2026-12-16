@@ -106,18 +106,22 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 
             <div class="ui-split">
                 <UiCheckbox v-model="form.remember">Ricordami</UiCheckbox>
-                <Link v-if="canResetPassword" :href="route('password.request')" class="ui-link ui-small">Password dimenticata?</Link>
             </div>
 
             <div class="auth-actions ui-mt-4">
-                <UiButton type="submit" variant="primary" :loading="form.processing">Accedi</UiButton>
-                <UiButton v-if="canPasskey" variant="ghost" aria-label="Accedi con passkey">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="5.5" cy="8" r="3" />
-                        <path d="M8.5 8h6M12.5 8v2.5" />
-                    </svg>
-                    Passkey
-                </UiButton>
+                <div class="ui-btn-niche">
+                    <UiButton type="submit" variant="primary" class="ui-btn-rec" :loading="form.processing">Accedi</UiButton>
+                </div>
+                <div class="ui-btn-cluster">
+                    <UiButton v-if="canPasskey" variant="ghost" aria-label="Accedi con passkey" class="ui-btn-sm">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="5.5" cy="8" r="3" />
+                            <path d="M8.5 8h6M12.5 8v2.5" />
+                        </svg>
+                        Passkey
+                    </UiButton>
+                    <Link v-if="canResetPassword" :href="route('password.request')" class="ui-link ui-small">Password dimenticata?</Link>
+                </div>
             </div>
 
             <div v-if="canRegister" class="auth-secondary">
