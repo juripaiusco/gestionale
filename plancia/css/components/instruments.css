@@ -13,14 +13,14 @@
   --_gauge-track: color-mix(in srgb, var(--ui-fg) 14%, transparent);
   position: relative;
   width: var(--_gauge-w);
-  aspect-ratio: 2 / 1;
-  border-radius: 999px 999px 0 0;
+  height: calc(var(--_gauge-w) / 2 + 1.5em);
 }
 /* la scala: traccia incisa fino alla zona rossa di fondo scala, poi cremisi */
 .ui-gauge::before {
   content: "";
-  position: absolute; inset: 0;
-  border-radius: inherit;
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: calc(var(--_gauge-w) / 2);
+  border-radius: 999px 999px 0 0;
   background: conic-gradient(from 180deg at 50% 100%,
     var(--_gauge-track) 0deg clamp(0deg, calc(var(--redzone) * 180deg), 180deg),
     var(--ui-danger) clamp(0deg, calc(var(--redzone) * 180deg), 180deg) 180deg,
@@ -28,10 +28,10 @@
   -webkit-mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
   mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
 }
-/* l'ago: ruota sul perno in basso, da -90deg (zero) a +90deg (fondo scala) */
+/* l'ago: ruota sul perno in basso al centro della scala, da -90deg (zero) a +90deg (fondo scala) */
 .ui-gauge > i {
-  position: absolute; left: 50%; bottom: 0;
-  width: 2px; height: calc(100% - 13px); margin-left: -1px;
+  position: absolute; left: 50%; top: 13px;
+  width: 2px; height: calc(var(--_gauge-w) / 2 - 13px); margin-left: -1px;
   border-radius: 1px;
   background: var(--ui-fg);
   transform-origin: 50% 100%;
@@ -47,7 +47,8 @@
   background: var(--ui-fg);
 }
 .ui-gauge-val {
-  display: block; margin-top: -2px; text-align: center;
+  position: absolute; left: 0; right: 0; bottom: 0;
+  text-align: center;
   font-family: var(--ui-font-mono); font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.2;
   font-variant-numeric: tabular-nums; color: var(--ui-fg);
 }
@@ -67,20 +68,36 @@
 /* ---------- barra a segmenti: riempimento discreto ---------- */
 .ui-segbar {
   --value: 0;
-  --seg: 12px;
+  --segments: 10;
   --_segbar-h: 10px;
   --_segbar-on: var(--ui-signal);
   --_segbar-off: color-mix(in srgb, var(--ui-fg) 14%, transparent);
-  display: block; height: var(--_segbar-h);
+  --_seg: calc(100% / var(--segments));
+  position: relative;
+  display: block;
+  height: var(--_segbar-h);
   border-radius: var(--ui-radius-xs);
   box-shadow: var(--ui-inset-sm);
-  background:
-    repeating-linear-gradient(90deg, var(--_segbar-on) 0 calc(var(--seg) - 2px), transparent 0 var(--seg))
-      0 0 / calc(clamp(0, var(--value), 1) * 100%) 100% no-repeat,
-    repeating-linear-gradient(90deg, var(--_segbar-off) 0 calc(var(--seg) - 2px), transparent 0 var(--seg));
+  background: repeating-linear-gradient(90deg, var(--_segbar-off) 0 calc(var(--_seg) - 2px), transparent 0 var(--_seg));
+}
+/* i segmenti accesi sono gli stessi del fondo, scoperti fino al valore */
+.ui-segbar::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, var(--_segbar-on) 0 calc(var(--_seg) - 2px), transparent 0 var(--_seg));
+  -webkit-mask-image: linear-gradient(90deg, #000 clamp(0%, calc(var(--value) * 100%), 100%), transparent 0);
+  mask-image: linear-gradient(90deg, #000 clamp(0%, calc(var(--value) * 100%), 100%), transparent 0);
 }
 .ui-segbar.is-warn { --_segbar-on: var(--ui-warning); }
 .ui-segbar.is-danger { --_segbar-on: var(--ui-danger); }
+/* barra con il valore esatto accanto */
+.ui-segbar-box { display: flex; align-items: center; gap: 8px; }
+.ui-segbar-box > .ui-segbar { flex: 1 1 auto; min-width: 24px; }
+.ui-segbar-val {
+  flex: none; white-space: nowrap;
+  font-family: var(--ui-font-mono); font-size: var(--ui-text-2xs); font-weight: 600;
+  font-variant-numeric: tabular-nums; color: var(--ui-fg-muted);
+}
 
 /* ---------- spia: spenta incisa, accesa con alone ---------- */
 .ui-led {

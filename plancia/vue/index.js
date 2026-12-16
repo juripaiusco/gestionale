@@ -28,12 +28,15 @@ import UiDropdownItem from './components/UiDropdownItem.vue';
 import UiEmpty from './components/UiEmpty.vue';
 import UiField from './components/UiField.vue';
 import UiFileDrop from './components/UiFileDrop.vue';
+import UiGauge from './components/UiGauge.vue';
 import UiInput from './components/UiInput.vue';
 import UiKpi from './components/UiKpi.vue';
+import UiLed from './components/UiLed.vue';
 import UiMenu from './components/UiMenu.vue';
 import UiModal from './components/UiModal.vue';
 import UiNavGroup from './components/UiNavGroup.vue';
 import UiNavLink from './components/UiNavLink.vue';
+import UiOdometer from './components/UiOdometer.vue';
 import UiOffcanvas from './components/UiOffcanvas.vue';
 import UiPageLoader from './components/UiPageLoader.vue';
 import UiPagination from './components/UiPagination.vue';
@@ -41,6 +44,7 @@ import UiProgress from './components/UiProgress.vue';
 import UiRange from './components/UiRange.vue';
 import UiRing from './components/UiRing.vue';
 import UiSecHead from './components/UiSecHead.vue';
+import UiSegBar from './components/UiSegBar.vue';
 import UiSegmented from './components/UiSegmented.vue';
 import UiSelect from './components/UiSelect.vue';
 import UiSidebar from './components/UiSidebar.vue';
@@ -93,12 +97,15 @@ export {
     UiEmpty,
     UiField,
     UiFileDrop,
+    UiGauge,
     UiInput,
     UiKpi,
+    UiLed,
     UiMenu,
     UiModal,
     UiNavGroup,
     UiNavLink,
+    UiOdometer,
     UiOffcanvas,
     UiPageLoader,
     UiPagination,
@@ -106,6 +113,7 @@ export {
     UiRange,
     UiRing,
     UiSecHead,
+    UiSegBar,
     UiSegmented,
     UiSelect,
     UiSidebar,
@@ -188,12 +196,15 @@ export default {
         app.component('UiEmpty', UiEmpty);
         app.component('UiField', UiField);
         app.component('UiFileDrop', UiFileDrop);
+        app.component('UiGauge', UiGauge);
         app.component('UiInput', UiInput);
         app.component('UiKpi', UiKpi);
+        app.component('UiLed', UiLed);
         app.component('UiMenu', UiMenu);
         app.component('UiModal', UiModal);
         app.component('UiNavGroup', UiNavGroup);
         app.component('UiNavLink', UiNavLink);
+        app.component('UiOdometer', UiOdometer);
         app.component('UiOffcanvas', UiOffcanvas);
         app.component('UiPageLoader', UiPageLoader);
         app.component('UiPagination', UiPagination);
@@ -201,6 +212,7 @@ export default {
         app.component('UiRange', UiRange);
         app.component('UiRing', UiRing);
         app.component('UiSecHead', UiSecHead);
+        app.component('UiSegBar', UiSegBar);
         app.component('UiSegmented', UiSegmented);
         app.component('UiSelect', UiSelect);
         app.component('UiSidebar', UiSidebar);
