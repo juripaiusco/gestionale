@@ -116,6 +116,15 @@ const isRisk = (p) => p.stato?.chiave === 'risk' || p.stato?.chiave === 'late';
 const isPkg = (p) => ['pkg', 'renew', 'renew-x'].includes(p.stato?.chiave);
 const isRenew = (p) => ['renew', 'renew-x'].includes(p.stato?.chiave);
 const pctOf = (p) => (p.oreVendute ? (p.oreUsate / p.oreVendute) * 100 : 0);
+const criticalProject = computed(() => {
+    if (!rows.value.length) {
+        return null;
+    }
+    return rows.value.slice().sort((a, b) => {
+        const riskDiff = Number(isRisk(b)) - Number(isRisk(a));
+        return riskDiff || pctOf(b) - pctOf(a);
+    })[0];
+});
 const bandOf = (p) => {
     const r = pctOf(p) / 100;
     return r <= 0.5 ? 'ok' : r <= 0.75 ? 'warn' : 'over';
@@ -175,10 +184,6 @@ function badgeVariant(chiave) {
 
 function badgeSquare(chiave) {
     return chiave === 'late' || chiave === 'renew-x';
-}
-
-function progressTone(b) {
-    return b === 'ok' ? 'success' : b === 'warn' ? 'warning' : 'danger';
 }
 
 function opsBadgeVariant(livello) {
@@ -526,8 +531,20 @@ function sollecito(f) {
 
             <div class="ui-row dash-grid">
                 <!-- Timeline ECharts -->
-                <div class="ui-col-12">
+                <div class="ui-col-12 ui-col-lg-7">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-tl">
+                        <div v-if="criticalProject" class="ui-cluster" style="--ui-gap: 16px; align-items: center">
+                            <UiGauge
+                                :value="Math.round(criticalProject.oreUsate ?? 0)"
+                                :max="Math.round(criticalProject.oreVendute ?? 0)"
+                                :label="`Ore usate, ${criticalProject.cliente || criticalProject.codice}`"
+                                unit="h"
+                            />
+                            <span class="ui-module-id">
+                                {{ criticalProject.cliente || criticalProject.codice }}
+                                <small>{{ criticalProject.codice }}</small>
+                            </span>
+                        </div>
                         <header class="dash-sec-bar">
                             <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
                             <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
@@ -542,7 +559,7 @@ function sollecito(f) {
                 </div>
 
                 <!-- Tabella Progetti per priorità -->
-                <div class="ui-col-12">
+                <div class="ui-col-12 ui-col-lg-5">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-list">
                         <header class="dash-sec-bar">
                             <h2 id="h-list" class="ui-h3">Progetti per priorità</h2>
@@ -611,13 +628,12 @@ function sollecito(f) {
                                                     {{ fmtHours(p.oreUsate) }}
                                                     <span class="ui-small ui-muted">di {{ fmtHours(p.oreVendute) }} · {{ Math.round(pctOf(p)) }}%</span>
                                                 </div>
-                                                <UiProgress
-                                                    class="dash-prog"
-                                                    :class="{ 'is-zero': pctOf(p) <= 0 }"
-                                                    size="sm"
-                                                    :value="Math.min(100, Math.max(0, pctOf(p)))"
-                                                    :variant="progressTone(bandOf(p))"
-                                                    :aria-label="`Ore usate, ${p.cliente || p.codice}`"
+                                                <UiSegBar
+                                                    v-if="p.oreVendute"
+                                                    :value="p.oreUsate ?? 0"
+                                                    :max="p.oreVendute"
+                                                    :tone="bandOf(p) === 'over' ? 'danger' : bandOf(p) === 'warn' ? 'warn' : ''"
+                                                    :label="`Ore usate, ${p.cliente || p.codice}`"
                                                 />
                                                 <div v-if="rowNote(p).txt" class="dash-mg" :class="marginTextClass(rowNote(p).cls)">
                                                     {{ rowNote(p).txt }}
