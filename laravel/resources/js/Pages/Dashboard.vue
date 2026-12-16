@@ -518,9 +518,9 @@ function sollecito(f) {
             <div class="ui-row dash-grid">
                 <!-- Timeline ECharts -->
                 <div class="ui-col-12">
-                    <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-label="Timeline progetti aperti">
+                    <div class="dash-timeline" role="group" aria-label="Timeline progetti aperti">
                         <header class="dash-sec-bar">
-                            <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
+                            <span class="ui-engraved ui-title-engraved" aria-hidden="true">PROGETTI APERTI</span>
                             <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
                                 <li><i class="dash-sw-ok" aria-hidden="true" />ore usate fino al 50%</li>
                                 <li><i class="dash-sw-warn" aria-hidden="true" />fino al 75%</li>
@@ -529,7 +529,7 @@ function sollecito(f) {
                             </ul>
                         </header>
                         <DashboardTimeline :projects="rows" :today-iso="oggi" @select="jumpToProject" />
-                    </article>
+                    </div>
                 </div>
 
                 <!-- Tabella Progetti per priorità -->

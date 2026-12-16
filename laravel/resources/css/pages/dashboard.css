@@ -103,6 +103,8 @@
     gap: var(--ui-space-2) var(--ui-space-4);
 }
 
+.dash-timeline { display: flex; flex-direction: column; gap: var(--ui-space-3); }
+
 /* ---------- Liste operative allineate (.ui-list-aligned) ---------- */
 .dash-ops-list {
     margin: 0;
