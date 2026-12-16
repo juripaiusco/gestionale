@@ -184,6 +184,66 @@
 .is-fault .ui-hazard::before { opacity: .88; }
 @keyframes ui-hazard-flow { from { background-position: 0 0; } to { background-position: 20px 0; } }
 
+/* ---------- segnaletica: etichetta hazard, tag, badge circolare ----------
+   Solo per avvisi veri (scadenza superata, ore esaurite, errore bloccante).
+   Angoli tagliati a 45°, fascia a strisce sul solo bordo sinistro, mai
+   dietro al testo. Giallo attenzione ≠ arancio azione; cremisi solo pericolo.
+   Sempre icona + testo: mai il solo colore. */
+.ui-label-hazard {
+  --chamfer: 8px;
+  --_hzl: var(--ui-hazard-yellow);
+  --_hzl-ink: var(--ui-hazard-ink);
+  position: relative;
+  display: inline-flex; flex-direction: column; gap: 1px;
+  padding: 7px 12px 8px 21px;
+  background: var(--_hzl);
+  color: var(--_hzl-ink);
+  clip-path: polygon(
+    var(--chamfer) 0, 100% 0,
+    100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%,
+    0 100%, 0 var(--chamfer));
+}
+/* fascia a strisce diagonali: vive solo sul bordo sinistro */
+.ui-label-hazard::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+  background: repeating-linear-gradient(-45deg, currentColor 0 4px, transparent 4px 8px);
+  opacity: .85;
+  pointer-events: none;
+}
+.ui-label-hazard-title {
+  font-size: var(--ui-text-xs); font-weight: 700; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.ui-label-hazard-sub { font-size: 12px; line-height: 1.3; }
+.ui-label-hazard-code {
+  font-family: var(--ui-font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .06em; opacity: .85;
+}
+.ui-label-hazard.is-danger { --_hzl: var(--ui-danger-solid); --_hzl-ink: var(--ui-on-solid); }
+
+/* tag sagomato con punta a sinistra */
+.ui-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px 3px 14px;
+  background: var(--ui-neutral-bg);
+  color: var(--ui-neutral-fg);
+  font-size: var(--ui-text-2xs); font-weight: 600; line-height: 1.4;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+}
+
+/* badge circolare per stati compatti (accompagnato da testo o aria-label) */
+.ui-badge-round {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; flex: none;
+  border-radius: 50%;
+  background: var(--ui-bg-raised-full);
+  box-shadow: var(--ui-raise-xs);
+  font-family: var(--ui-font-mono); font-size: 11px; font-weight: 600; line-height: 1;
+  color: var(--ui-fg);
+}
+
 /* anello di avanzamento: <div class="ui-ring" style="--v:64"><b>64%</b></div>
    ::before disegna la scanalatura incassata sotto; ::after l'arco a tinta piena nitida sopra (zero sfumatura sul colore) */
 .ui-ring {

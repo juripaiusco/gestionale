@@ -101,8 +101,10 @@
   .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-hazard, .ui-ring, .ui-tile,
   .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
   .ui-list-inset, .ui-table-inset, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-screen-status, .ui-chart-well, .ui-chip, .ui-badge, .ui-btn-badge, .ui-kbd, .ui-avatar, .ui-mark, .ui-pill-panel,
-  .ui-gauge, .ui-odometer, .ui-segbar, .ui-led,
+  .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-label-hazard, .ui-tag, .ui-badge-round,
   [data-ui-tip]::after, .ui-step::before, .ui-timeline > li::before { border: 1px solid CanvasText; }
+  /* gli angoli tagliati nasconderebbero il bordo di sistema */
+  .ui-label-hazard, .ui-tag { clip-path: none; }
   .ui-engraved, .ui-brand, .ui-mark { color: CanvasText; text-shadow: none; }
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
   .ui-btn-primary, .ui-btn-dark, .ui-btn.is-solid { border: 2px solid ButtonText; }
