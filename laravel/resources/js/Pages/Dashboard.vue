@@ -515,15 +515,11 @@ function sollecito(f) {
         </div>
 
         <!-- ===================================================== 02 / PROGETTI APERTI (LIVELLO 2) -->
-        <section v-if="hasProgetti" id="progetti" class="dash-section" aria-labelledby="h-progetti">
-            <!-- <UiSecHead eva code="02" :end="pl(rows.length, 'aperto', 'aperti')">
-                <template #start><span id="h-progetti">Progetti aperti</span></template>
-            </UiSecHead> -->
-
+        <section v-if="hasProgetti" id="progetti" class="dash-section" aria-label="Progetti aperti">
             <div class="ui-row dash-grid">
                 <!-- Timeline ECharts -->
                 <div class="ui-col-12">
-                    <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-tl">
+                    <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-label="Timeline progetti aperti">
                         <header class="dash-sec-bar">
                             <span class="ui-engraved ui-brand-word" aria-hidden="true">PROGETTI APERTI</span>
                             <ul class="dash-legend" aria-label="Legenda consumo ore" data-ui-wake-scroll>
