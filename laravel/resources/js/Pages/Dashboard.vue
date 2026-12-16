@@ -29,6 +29,7 @@ const hasProgetti = computed(() => rows.value.length > 0);
 const hasFatture = computed(() => (props.fatture?.totale ?? 0) > 0);
 const hasScadenze = computed(() => (props.scadenze?.totale ?? 0) > 0);
 const hasSpese = computed(() => (props.spese?.totale ?? 0) > 0);
+const firstExpiredInvoice = computed(() => (props.fatture?.righe ?? []).find((f) => f.ritardo) ?? null);
 
 // Fasce gerarchiche (Livello 1 -> Livello 2 -> Livello 3)
 const hasAzioniOggi = computed(() => hasFatture.value || hasScadenze.value || hasPreventiviDaFare.value);
@@ -718,7 +719,10 @@ function sollecito(f) {
             <div class="ui-row dash-grid">
                 <!-- Fatture da incassare / sollecitare -->
                 <div v-if="hasFatture" class="ui-col-12">
-                    <article class="ui-card ui-card-sm ui-card-l1 dash-card">
+                    <article class="ui-module ui-card ui-card-sm ui-card-l1 dash-card">
+                        <span v-if="firstExpiredInvoice || fatture.righe?.[0]" class="ui-satellite is-tr">
+                            {{ (firstExpiredInvoice || fatture.righe[0]).numero }}
+                        </span>
                         <div class="dash-card-head">
                             <div>
                                 <h2 class="ui-h3">
@@ -731,7 +735,7 @@ function sollecito(f) {
                                     </template>
                                 </p>
                             </div>
-                            <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" arrow>Tutte</UiButton>
+                            <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" class="ui-btn-rec" arrow>Tutte</UiButton>
                         </div>
 
                         <ul class="ui-list ui-list-aligned dash-ops-list">
@@ -750,25 +754,37 @@ function sollecito(f) {
                                 <span class="ui-col-date">{{ fmtCompactItDate(f.data) }}</span>
                                 <span class="ui-col-amount">{{ fmtEur(f.importo) }}</span>
                                 <span class="ui-col-status">
-                                    <UiBadge :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
+                                    <span v-if="firstExpiredInvoice && f.id === firstExpiredInvoice.id" class="ui-label-hazard" role="status">
+                                        <span class="ui-label-hazard-title">
+                                            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M8 2 1.5 13.5h13z" /><path d="M8 6.5v3.4" /></svg>
+                                            Scaduta
+                                        </span>
+                                        <span class="ui-label-hazard-sub">{{ pl(f.ritardo, 'giorno di ritardo', 'giorni di ritardo') }}</span>
+                                        <span class="ui-label-hazard-code">{{ f.numero }}</span>
+                                    </span>
+                                    <UiBadge v-else :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
                                         {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
                                     </UiBadge>
                                 </span>
                                 <span class="ui-col-act">
-                                    <UiButton
-                                        v-if="f.ritardo"
-                                        variant="ghost"
-                                        icon
-                                        size="sm"
-                                        title="Sollecita via email"
-                                        :aria-label="`Sollecita ${f.cliente}, fattura ${f.numero}`"
-                                        @click.stop="sollecito(f)"
-                                    >
-                                        <Icon name="send" :size="15" />
-                                    </UiButton>
+                                    <span v-if="f.ritardo" class="ui-btn-cluster">
+                                        <UiButton
+                                            variant="ghost"
+                                            icon
+                                            size="sm"
+                                            title="Sollecita via email"
+                                            :aria-label="`Sollecita ${f.cliente}, fattura ${f.numero}`"
+                                            @click.stop="sollecito(f)"
+                                        >
+                                            <Icon name="send" :size="15" />
+                                        </UiButton>
+                                    </span>
                                 </span>
                             </li>
                         </ul>
+                        <span class="ui-module-id">
+                            Fatture <small>{{ pl(fatture.totale, 'voce', 'voci') }}</small>
+                        </span>
                     </article>
                 </div>
 
