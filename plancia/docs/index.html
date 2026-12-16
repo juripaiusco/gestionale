@@ -76,6 +76,7 @@
 &lt;/body&gt;</pre>
       <div class="doc-code-bar"><button class="ui-btn ui-btn-soft ui-btn-sm doc-copy" id="doc-copy-install">Copia</button></div>
       <p class="doc-note ui-mt-4">Il tema usa <span class="ui-mono">light-dark()</span>: servono Chrome/Edge 123, Safari 17.5 o Firefox 120.</p>
+      <p class="doc-note ui-mt-4">Il carattere display è <span class="ui-mono">Oxanium</span>, self-hosted (licenza OFL) in <span class="ui-mono">plancia/fonts/</span> e incluso dal CSS: nessuna CDN, nessuna richiesta di rete.</p>
     </section>
 
     <section class="doc-sec" id="colors" data-group="Fondamenta" data-title="Colori e token" data-keys="token tema scuro primary success danger warning info rilievo incasso">
@@ -104,14 +105,15 @@
       </div></div>
     </section>
 
-    <section class="doc-sec" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font ibm plex sans">
+    <section class="doc-sec" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font ibm plex sans display oxanium timbro">
       <h2>Tipografia</h2>
-      <p class="ui-lead">IBM Plex Sans leggero (300) con tracking teso per i titoli, etichette maiuscole spaziate, numeri tabulari e JetBrains Mono per codici e telemetria. Con la densità compatta i titoli passano alla scala da applicazione.</p>
+      <p class="ui-lead">IBM Plex Sans leggero (300) con tracking teso per i titoli, etichette maiuscole spaziate, numeri tabulari e JetBrains Mono per codici e telemetria. Il timbro display è Oxanium (<code class="ui-mono">.ui-display</code>): solo maiuscolo, almeno 14px, massimo 2–3 parole. Con la densità compatta i titoli passano alla scala da applicazione.</p>
       <div class="doc-example ui-stack" style="--ui-gap:16px">
         <h1>Titolo h1 · Clienti</h1>
         <h2>Titolo h2 · Contenitori aperti</h2>
         <h3>Titolo h3</h3><h4>Titolo h4</h4><h5>Titolo h5</h5><h6>Titolo h6</h6>
         <p class="ui-big">Paragrafo grande: 18,5 ore usate su 20 del pacchetto.</p>
+        <p class="ui-display">AUTH // 01</p>
         <p class="ui-lead">Lead: il riepilogo del mese, prima dei dettagli.</p>
         <p>Testo corrente, 15px. <a class="ui-link" href="#">Link con freccia <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
         <div class="ui-cluster"><span class="ui-label">Etichetta</span><span class="ui-num ui-text-lg">1.380<span class="ui-num-dec">,50</span></span><span class="ui-mono">PKG-2026-ACME-01</span><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></div>
@@ -328,6 +330,160 @@
 
 &lt;!-- toggle in JS (off → subtle → heavy) --&gt;
 &lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-wear-toggle&gt;Patina EVA&lt;/button&gt;</script>
+    </section>
+
+    <!-- ===================================================== STRUMENTI, SEGNALETICA, HARDWARE -->
+
+    <section class="doc-sec" id="instruments" data-group="Fondamenta" data-title="Strumenti analogici" data-keys="quadrante gauge contatore odometer barra segmenti segbar spia led visore fosfori verde ciano riga di stato soft-key">
+      <h2>Strumenti analogici</h2>
+      <p class="ui-lead">Indicatori fisici compatti per livello, avanzamento e stato: quadrante con zona rossa, contatore a rulli, barra a segmenti e spia. Il valore esatto resta sempre scritto accanto allo strumento, che è un supporto alla lettura rapida e non una decorazione. Un solo strumento grande per area.</p>
+      <div class="doc-example ui-stack" style="--ui-gap:28px">
+        <div class="ui-cluster" style="--ui-gap:32px;align-items:flex-end">
+          <div class="ui-gauge" style="--value:.72;--redzone:.8" role="meter" aria-label="Ore del pacchetto, Bianchi Srl" aria-valuenow="14.4" aria-valuemin="0" aria-valuemax="20">
+            <i aria-hidden="true"></i>
+            <span class="ui-gauge-val">14,4 / 20 h</span>
+          </div>
+          <div class="ui-stack" style="--ui-gap:8px">
+            <span class="ui-label">Ore del mese</span>
+            <div class="ui-odometer" role="meter" aria-label="Ore del mese" aria-valuenow="126" aria-valuemin="0" aria-valuemax="99999"><span>0</span><span>0</span><span>1</span><span>2</span><span>6</span></div>
+          </div>
+          <div class="ui-stack" style="--ui-gap:8px;min-width:200px">
+            <span class="ui-label">Pacchetto ACME · 12 / 20 h</span>
+            <span class="ui-segbar" style="--value:.6" role="meter" aria-label="Ore usate, ACME" aria-valuenow="12" aria-valuemin="0" aria-valuemax="20"></span>
+            <span class="ui-segbar is-warn" style="--value:.85" role="meter" aria-label="Ore usate, Rossi" aria-valuenow="17" aria-valuemin="0" aria-valuemax="20"></span>
+            <span class="ui-segbar is-danger" style="--value:1" role="meter" aria-label="Ore esaurite, Verdi" aria-valuenow="20" aria-valuemin="0" aria-valuemax="20"></span>
+          </div>
+          <div class="ui-cluster" style="--ui-gap:10px">
+            <span class="ui-led is-on is-ok" role="img" aria-label="Sistema operativo"></span>
+            <span class="ui-led is-on is-warn is-blink" role="img" aria-label="Scadenze da controllare"></span>
+            <span class="ui-led is-on is-danger" role="img" aria-label="Errore di sincronizzazione"></span>
+            <span class="ui-led is-on is-signal" role="img" aria-label="Sincronizzazione in corso"></span>
+            <span class="ui-led" role="img" aria-label="Spia spenta"></span>
+          </div>
+        </div>
+        <div class="ui-cluster" style="--ui-gap:20px;align-items:flex-start">
+          <div class="ui-stack" style="--ui-gap:8px">
+            <div class="ui-screen ui-screen-green" style="height:44px"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Trend 7 gg</span><span class="ui-screen-val ui-num">+12,4%</span></div>
+            <div class="ui-screen ui-screen-cyan is-stepped" style="height:44px"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Serie</span><span class="ui-screen-val ui-num">92,1</span></div>
+          </div>
+          <div class="ui-screen ui-screen-panel is-stepped" style="max-width:320px">
+            <div class="ui-screen-head"><span><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Nodo IT-01</span></span><span class="ui-screen-val ui-num">12 ms</span></div>
+            <p class="ui-screen-meta">Canale cifrato TLS 1.3 · ultimo controllo 09:42</p>
+            <span class="ui-screen-status">Pronto</span>
+          </div>
+          <div class="ui-stack" style="--ui-gap:6px">
+            <div class="ui-screen" style="height:44px"><span class="ui-screen-label">Modo</span><span class="ui-screen-val">Data</span></div>
+            <div class="ui-screen-keys"><span>Data</span><span>Mode</span><span>Ready</span></div>
+          </div>
+        </div>
+        <p class="doc-note">Un solo fosforo per area: ambra di default, verde per grafici e andamenti, ciano per una sola traccia in evidenza. Il valore esatto è sempre visibile e ridondante in <code class="ui-mono">aria-valuenow</code>.</p>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiGauge :value="14.4" :max="20" :redzone=".8" label="Ore del pacchetto, Bianchi Srl" unit="h" /&gt;
+&lt;UiOdometer :value="126" label="Ore del mese" /&gt;
+&lt;UiSegBar :value="12" :max="20" label="Ore usate, ACME" /&gt;
+&lt;UiLed state="ok" label="Sistema operativo" /&gt;
+&lt;UiLed state="warn" label="Scadenze da controllare" blink /&gt;</script>
+    </section>
+
+    <section class="doc-sec" id="signage" data-group="Fondamenta" data-title="Segnaletica hazard" data-keys="hazard warning pericolo scadenza etichetta tag badge circolare angoli tagliati strisce giallo attenzione">
+      <h2>Segnaletica hazard</h2>
+      <p class="ui-lead">Solo per avvisi veri: scadenza superata, ore del pacchetto esaurite, errore bloccante. Angoli tagliati a 45°, strisce diagonali sul solo bordo sinistro, titolo + sottotitolo + codice. Il giallo è attenzione e non arancio azione, il cremisi è riservato al pericolo. Sempre icona + testo, massimo un'etichetta per area.</p>
+      <div class="doc-example ui-cluster" style="--ui-gap:24px;align-items:flex-start">
+        <span class="ui-label-hazard" role="status">
+          <span class="ui-label-hazard-title"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M8 2 1.5 13.5h13z"/><path d="M8 6.5v3.4"/></svg> Scaduta</span>
+          <span class="ui-label-hazard-sub">14 giorni di ritardo</span>
+          <span class="ui-label-hazard-code">FT-2026-018</span>
+        </span>
+        <span class="ui-label-hazard is-danger" role="alert">
+          <span class="ui-label-hazard-title"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M8 2 1.5 13.5h13z"/><path d="M8 6.5v3.4"/></svg> Ore esaurite</span>
+          <span class="ui-label-hazard-sub">Pacchetto chiuso il 12/12</span>
+          <span class="ui-label-hazard-code">PKG-ACME-01</span>
+        </span>
+        <div class="ui-stack" style="--ui-gap:12px">
+          <span class="ui-tag"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h7l5 5-5 5H2z"/></svg> PKG · aperto</span>
+          <div class="ui-cluster" style="--ui-gap:12px">
+            <span class="ui-badge-round" role="img" aria-label="3 fatture da emettere">3</span>
+            <span class="ui-badge-round" role="img" aria-label="Sincronizzazione in errore"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 12.5 8 3.5l4.5 9"/><path d="M6.2 9h3.6"/></svg></span>
+          </div>
+        </div>
+        <p class="doc-note" style="max-width:260px">Il tag sagomato e il badge circolare stanno accanto al testo che spiegano: nessuno stato è affidato al solo colore.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="hardware" data-group="Fondamenta" data-title="Hardware e raggruppamenti" data-keys="smusso chamfer targhetta dataplate cornice group-frame module-id feritoie vents fori holes griglia grille viti bolts slot cross nicchia rec cluster satellite giunzione">
+      <h2>Hardware e raggruppamenti</h2>
+      <p class="ui-lead">Targhette, smussi e raggruppamenti raccontano la materia senza aggiungere un'altra card: la targhetta dati per i metadati tecnici, la cornice con titolo per i controlli correlati, la targhetta di identità in piede. Feritoie e griglie sono solo incisioni decorative (<code class="ui-mono">aria-hidden</code>), mai dietro al testo.</p>
+      <div class="doc-example ui-stack" style="--ui-gap:28px">
+        <div class="ui-cluster" style="--ui-gap:24px;align-items:center">
+          <div class="ui-chamfer ui-raised-sm" style="width:88px;height:64px"></div>
+          <div class="ui-chamfer ui-sunken" style="--chamfer:14px;width:88px;height:64px"></div>
+          <dl class="ui-dataplate" style="min-width:220px">
+            <dt>S/N</dt><dd>PS-090-IT</dd>
+            <dt>Rev</dt><dd>09</dd>
+            <dt>Creato</dt><dd>01/12/2026</dd>
+          </dl>
+          <span class="ui-module-id">AUTH // 01 <small>UNIT-07</small></span>
+        </div>
+
+        <div class="ui-cluster" style="--ui-gap:24px;align-items:flex-start">
+          <div class="ui-group-frame" style="min-width:250px">
+            <span class="ui-group-frame-title">Triggering</span>
+            <div class="ui-cluster" style="--ui-gap:8px">
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Auto</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Manuale</button>
+            </div>
+          </div>
+          <div class="ui-stack" style="--ui-gap:14px;min-width:220px">
+            <div class="ui-vents" aria-hidden="true"></div>
+            <div class="ui-vents is-short" aria-hidden="true"></div>
+            <div class="ui-holes" aria-hidden="true"></div>
+            <div class="ui-grille" style="height:64px" aria-hidden="true"></div>
+          </div>
+          <div class="ui-cluster" style="--ui-gap:16px">
+            <article class="ui-card ui-card-l2 ui-card-sm ui-bolts" style="min-width:120px"><span class="ui-label">Fisso</span></article>
+            <article class="ui-card ui-card-l2 ui-card-sm ui-bolts is-slot" style="min-width:120px"><span class="ui-label">Sportello</span></article>
+            <article class="ui-card ui-card-l2 ui-card-sm ui-bolts is-cross" style="min-width:120px"><span class="ui-label">Servizio</span></article>
+          </div>
+        </div>
+
+        <div class="ui-cluster" style="--ui-gap:28px;align-items:center">
+          <div class="ui-btn-niche"><button type="button" class="ui-btn ui-btn-primary ui-btn-rec">Emetti</button></div>
+          <div class="ui-btn-cluster">
+            <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
+            <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Password</button>
+          </div>
+          <div class="ui-module ui-card ui-card-l1" style="max-width:260px">
+            <span class="ui-satellite is-tr">FT-2026-018</span>
+            <span class="ui-label">In scadenza</span>
+            <p class="ui-card-text">Saldo 1.240,00 € · 12 dicembre</p>
+          </div>
+        </div>
+
+        <div class="ui-stack" style="--ui-gap:10px">
+          <div class="ui-junction" aria-hidden="true"></div>
+          <div class="ui-junction is-flip" aria-hidden="true"></div>
+        </div>
+        <p class="doc-note">Le viti sono un codice: esagonale = comparto fisso, a taglio (<code class="ui-mono">.is-slot</code>) = sportello ispezionabile, a croce (<code class="ui-mono">.is-cross</code>) = accesso di servizio. Solo su pannelli L1 e sul telaio, mai su righe o campi.</p>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;div class="ui-chamfer ui-raised-sm"&gt;…&lt;/div&gt;
+
+&lt;dl class="ui-dataplate"&gt;
+    &lt;dt&gt;S/N&lt;/dt&gt;&lt;dd&gt;PS-090-IT&lt;/dd&gt;
+    &lt;dt&gt;Rev&lt;/dt&gt;&lt;dd&gt;09&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;div class="ui-group-frame"&gt;
+    &lt;span class="ui-group-frame-title"&gt;Triggering&lt;/span&gt;
+    …
+&lt;/div&gt;
+
+&lt;div class="ui-btn-niche"&gt;
+    &lt;UiButton variant="primary" class="ui-btn-rec"&gt;Emetti&lt;/UiButton&gt;
+&lt;/div&gt;
+&lt;div class="ui-btn-cluster"&gt;
+    &lt;UiButton variant="soft" size="sm"&gt;Passkey&lt;/UiButton&gt;
+    &lt;UiButton variant="ghost" size="sm"&gt;Password&lt;/UiButton&gt;
+&lt;/div&gt;</script>
     </section>
 
     <!-- ===================================================== AZIONI -->
