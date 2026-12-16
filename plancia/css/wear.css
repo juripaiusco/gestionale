@@ -287,6 +287,59 @@
   user-select: none;
 }
 
+/* smusso a 45° su tutti e quattro gli angoli (pannelli e targhette strutturali) */
+.ui-chamfer {
+  --chamfer: 6px;
+  clip-path: polygon(
+    var(--chamfer) 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+    100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%, 0 calc(100% - var(--chamfer)), 0 var(--chamfer));
+}
+
+/* targhetta dati S/N: elenco di metadati tecnici in un riquadro incassato */
+.ui-dataplate {
+  display: grid; grid-template-columns: auto 1fr; gap: 3px 10px;
+  margin: 0; padding: 8px 10px;
+  border-radius: var(--ui-radius-xs);
+  background: var(--ui-bg-sunken);
+  box-shadow: var(--ui-inset-sm);
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.35;
+  color: var(--ui-fg-2);
+}
+.ui-dataplate dt {
+  color: var(--ui-fg-subtle); text-transform: uppercase; letter-spacing: .06em;
+}
+.ui-dataplate dd {
+  margin: 0; color: var(--ui-fg); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+
+/* cornice aperta con titolo inciso: raggruppa controlli senza un'altra card */
+.ui-group-frame {
+  --_frame-bg: var(--ui-bg);
+  position: relative;
+  padding: 16px 14px 14px;
+  border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-radius-xs);
+}
+.ui-group-frame-title {
+  position: absolute; left: 12px; top: 0; transform: translateY(-50%);
+  padding: 0 6px;
+  background: var(--_frame-bg);
+  font-family: var(--ui-font-display); font-size: 14px; font-weight: 600; line-height: 1;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ui-fg-subtle);
+}
+
+/* targhetta di identità in piede al modulo: nome display + codice mono */
+.ui-module-id {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  font-family: var(--ui-font-display); font-size: 14px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ui-fg);
+}
+.ui-module-id > small {
+  font-family: var(--ui-font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .08em; text-transform: none; color: var(--ui-fg-subtle);
+}
+
 /* ---------- 8. Accensione e spegnimento (--ui-ink): nessun lampo di patina al frame 0 ---------- */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is([data-ui-wear] :is(.ui-card-l1, .ui-card-l2, .ui-card.is-alert), .ui-card.ui-worn, .ui-card.ui-bolts)::after,
 :where([data-ui-asleep], .ui-wake-in):is(.ui-card.ui-worn, .ui-card.ui-bolts)::after {
