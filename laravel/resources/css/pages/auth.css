@@ -45,6 +45,10 @@ body:has(.ui-root, .ui-splash) {
     padding-left: 0;
 }
 
+.auth-brand-version > .ui-vents {
+    width: 100%;
+}
+
 .auth-brand-version > .ui-engraved {
     letter-spacing: .24em;
 }
