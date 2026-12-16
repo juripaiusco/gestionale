@@ -7,6 +7,7 @@
 /* wordmark inciso nella superficie; .ui-brand:has(img) mantiene il testo pieno per loghi esterni */
 .ui-brand {
   display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--ui-font-display);
   font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.055em;
   color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg));
   text-shadow:
@@ -16,7 +17,7 @@
 .ui-brand-sm { font-size: 22px; gap: 10px; }
 .ui-brand-word { display: inline-flex; align-items: baseline; }
 .ui-brand-word > .ui-sidebar-label { padding: 2px 3px 2px 0; margin: -2px -3px -2px 0; }
-.ui-brand:has(img) { color: var(--ui-fg); font-size: 20px; font-weight: 500; letter-spacing: -.015em; text-shadow: none; }
+.ui-brand:has(img) { color: var(--ui-fg); font-family: var(--ui-font); font-size: 20px; font-weight: 500; letter-spacing: -.015em; text-shadow: none; }
 
 /* logo quadrato / icona quadrata con P incisa (mostra "P" di default se vuoto) */
 .ui-mark {

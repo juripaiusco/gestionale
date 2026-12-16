@@ -87,6 +87,7 @@
 /* wordmark inciso con guide di collimazione da plancia EVA */
 .ui-brand-eva {
   display: flex; align-items: center; gap: 14px; width: 100%;
+  font-family: var(--ui-font-display);
   font-size: clamp(19px, 4.4vw, 23px); letter-spacing: .24em; text-transform: uppercase;
   user-select: none;
 }

@@ -45,11 +45,11 @@
 .ui-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--ui-line); padding-top: 17.5px; }
 /* testata di sezione stile plancia EVA: codice + etichetta maiuscola + linea inline continua + meta opzionale */
 .ui-sec-head-eva { display: flex; align-items: center; gap: var(--ui-space-3); min-width: 0; }
-.ui-sec-code { flex: none; font-family: var(--ui-font-mono); font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: .08em; color: var(--ui-fg-subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-sec-code { flex: none; font-family: var(--ui-font-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; color: var(--ui-fg-subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-sec-line { flex: 1 1 24px; min-width: 16px; height: 1px; background: var(--ui-line-strong); }
 .ui-sec-meta { flex: none; font-size: var(--ui-text-xs); color: var(--ui-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* indice tecnico in monospazio (es. "01", "SYS-02") nella testata di sezione */
-.ui-sec-index { font-family: var(--ui-font-mono); font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: .06em; color: var(--ui-fg-subtle); }
+.ui-sec-index { font-family: var(--ui-font-display); font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--ui-fg-subtle); }
 .ui-section { padding-block: var(--ui-space-9); }
 .ui-section-sm { padding-block: var(--ui-space-7); }
 
