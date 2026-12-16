@@ -91,9 +91,11 @@ onBeforeUnmount(() => {
                     </div>
                 </header>
 
+                <div class="ui-junction" aria-hidden="true"></div>
+
                 <slot />
 
-                <aside class="ui-screen ui-screen-bar" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
+                <aside class="ui-screen ui-screen-bar is-stepped" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
                     <div class="ui-screen-stack">
                         <span class="ui-screen-row">
                             <span class="ui-dish" aria-hidden="true" />
@@ -106,6 +108,7 @@ onBeforeUnmount(() => {
                         <span class="ui-screen-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
                         <span class="ui-screen-meta ui-num">{{ utcClock }}</span>
                     </div>
+                    <span class="ui-screen-status">{{ fault ? 'FAULT' : 'READY' }}</span>
                 </aside>
             </main>
         </div>
