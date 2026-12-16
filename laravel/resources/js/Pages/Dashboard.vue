@@ -73,7 +73,6 @@ const fmtHours = (n) => (n == null ? '–' : `${(Math.round(n * 10) / 10).toLoca
 const intFmt = (n) => String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const fmtEur = (n) => (n == null ? '–' : `${n < 0 ? '−' : ''}${intFmt(n)} €`);
 const fmtEurNum = (n) => `${n < 0 ? '−' : ''}${intFmt(n)}`;
-const fmtHoursNum = (n) => (Math.round(n * 10) / 10).toLocaleString('it-IT');
 const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 const daysText = (n) => {
@@ -970,7 +969,7 @@ function sollecito(f) {
         </section>
 
         <!-- ===================================================== 04 / RIEPILOGHI (LIVELLO 3) -->
-        <section v-if="hasProgetti" class="dash-section" aria-labelledby="h-riepiloghi">
+        <section v-if="hasProgetti" class="dash-section ui-grille" aria-labelledby="h-riepiloghi">
             <UiSecHead eva code="04" end="Dati di contesto">
                 <template #start><span id="h-riepiloghi">Riepiloghi</span></template>
             </UiSecHead>
@@ -1043,7 +1042,9 @@ function sollecito(f) {
                     <article class="ui-card ui-card-sm ui-card-l3 ui-h-100 dash-metric-card">
                         <div class="ui-metric">
                             <span class="ui-label">Progetti attivi</span>
-                            <span class="ui-metric-val"><UiCountUp :value="rows.length" /></span>
+                            <span class="ui-metric-val">
+                                <UiOdometer :value="rows.length" :digits="3" label="Progetti attivi" />
+                            </span>
                             <span class="ui-metric-note">
                                 {{ counts.ok }} in linea, {{ counts.soon }} in scadenza{{ renewCount ? `, ${renewCount} da rinnovare` : '' }}
                             </span>
@@ -1070,7 +1071,7 @@ function sollecito(f) {
                         <div class="ui-metric">
                             <span class="ui-label">Ore residue</span>
                             <span class="ui-metric-val">
-                                <span>{{ fmtHoursNum(totalHoursLeft) }}</span><span class="ui-metric-unit">h</span>
+                                <UiOdometer :value="Math.round(totalHoursLeft)" :digits="4" label="Ore residue" /><span class="ui-metric-unit">h</span>
                             </span>
                             <span class="ui-metric-note">su {{ fmtHours(totalHoursSold) }} vendute</span>
                         </div>
