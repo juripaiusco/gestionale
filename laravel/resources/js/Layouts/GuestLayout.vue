@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
             <div class="ui-brand-eva is-split auth-brand">
                 <span class="ui-engraved" aria-hidden="true">GESTIONALE</span>
                 <span class="auth-brand-version">
-                    <span class="ui-vents is-short is-cut" aria-hidden="true" />
+                    <span class="ui-vents is-short" aria-hidden="true" />
                     <span v-if="appVersion" class="ui-engraved ui-num" aria-hidden="true">V.{{ appVersion }}</span>
                 </span>
             </div>
