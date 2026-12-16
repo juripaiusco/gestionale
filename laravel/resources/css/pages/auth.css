@@ -87,6 +87,13 @@ body:has(.ui-root, .ui-splash) {
     white-space: nowrap;
 }
 
+/* con il solo ghost nel cluster il fondo incassato sparisce: si rivela all'hover */
+.auth-actions .ui-btn-cluster:has(> .ui-btn-ghost:only-child) {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
 .auth-pw-toggle {
     display: inline-flex;
     align-items: center;
