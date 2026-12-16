@@ -120,7 +120,7 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                         </svg>
                         Passkey
                     </UiButton>
-                    <Link v-if="canResetPassword" :href="route('password.request')" class="ui-link ui-small">Password dimenticata?</Link>
+                    <UiButton v-if="canResetPassword" :as="Link" :href="route('password.request')" variant="ghost" size="sm">Password dimenticata?</UiButton>
                 </div>
             </div>
 
