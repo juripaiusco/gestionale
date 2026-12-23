@@ -221,12 +221,15 @@
   letter-spacing: .06em; opacity: .85;
 }
 .ui-label-hazard.is-danger { --_hzl: var(--ui-danger-solid); --_hzl-ink: var(--ui-on-solid); }
+/* compatta: una riga sola, per tabelle ed elenchi */
 .ui-label-hazard.is-compact {
   --chamfer: 6px;
-  padding: 4px 8px 5px 15px;
+  flex-direction: row; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 5px 8px 5px 15px;
 }
 .ui-label-hazard.is-compact::before { width: 5px; }
-.ui-label-hazard.is-compact .ui-label-hazard-title { font-size: 11px; }
+.ui-label-hazard.is-compact .ui-label-hazard-title { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+.ui-label-hazard.is-compact .ui-label-hazard-title svg { flex: none; }
 .ui-label-hazard.is-compact .ui-label-hazard-sub { font-size: 11px; }
 
 /* tag sagomato con punta a sinistra */

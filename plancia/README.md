@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.11.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.11.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -332,6 +332,13 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.11.1 · 23 dicembre 2026
+
+**Bordi comuni negli elenchi**
+- **Cambia**: in `.ui-list-aligned` la colonna azione sta prima della data (`main`, `act`, `date`, `amount`, `status`, in quest'ordine anche nel markup). Data, importo e stato hanno gli stessi bordi negli elenchi con e senza azione.
+- **`.ui-label-hazard.is-compact`** sta su una riga sola, con l'icona accanto al testo.
+- **Nuovo `.ui-btn-flush-end`** per i ghost in testa alle card: testo e freccia arrivano sul margine del contenuto.
 
 ### 0.11.0 · 23 dicembre 2026
 

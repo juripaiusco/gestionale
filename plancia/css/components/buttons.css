@@ -30,6 +30,10 @@
 .ui-btn.is-loading:disabled { opacity: 1; }
 
 .ui-btn-sm { --b-h: var(--ui-control-h-sm); padding: 0 16px; font-size: 13px; gap: 8px; }
+/* a filo: in testa a una card il testo (o la freccia) del ghost arriva sul margine del contenuto,
+   il fondo dell'hover resta attorno */
+.ui-btn-ghost.ui-btn-flush-end { margin-inline-end: -20px; }
+.ui-btn-ghost.ui-btn-flush-end.ui-btn-sm { margin-inline-end: -16px; }
 .ui-btn-lg { --b-h: var(--ui-control-h-lg); padding: 0 26px; font-size: 14.5px; }
 .ui-btn-block { display: flex; width: 100%; }
 

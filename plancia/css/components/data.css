@@ -71,11 +71,13 @@
 .ui-metric-note { font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-fg-muted); }
 .ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
 
-/* ---------- lista con colonne numeriche/date allineate verticalmente tra card ---------- */
+/* ---------- lista con colonne numeriche/date allineate verticalmente tra card ----------
+   Ordine nel markup: main, act, date, amount, status. L'azione sta prima della data:
+   data, importo e stato hanno così gli stessi bordi con e senza azione. */
 .ui-list-aligned { container-type: inline-size; }
 .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px) var(--ui-col-act-w, var(--ui-control-h-sm));
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-act-w, var(--ui-control-h-sm)) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px);
   align-items: center;
   gap: var(--ui-space-2);
 }
@@ -102,10 +104,13 @@
   }
   .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
   .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-main { grid-column: 1 / 3; }
   .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-amount { grid-column: 3; }
   .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
   .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
-  .ui-list-aligned .ui-col-act { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act ~ .ui-col-status { grid-column: 3; }
   .ui-list-aligned .ui-col-act:empty { display: none; }
   .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
 }
@@ -121,10 +126,13 @@
   }
   .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
   .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-main { grid-column: 1 / 3; }
   .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-amount { grid-column: 3; }
   .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
   .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
-  .ui-list-aligned .ui-col-act { grid-column: 3; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act ~ .ui-col-status { grid-column: 3; }
   .ui-list-aligned .ui-col-act:empty { display: none; }
   .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
 }
