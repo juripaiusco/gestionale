@@ -42,13 +42,13 @@ body { margin: 0; }
 .dv-corpo::after {
   content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
   border: 60px solid transparent;
-  border-image: url("usura/scocca.webp") 120 / 60px / 0 round;
+  border-image: var(--dv-usura, url("usura/scocca.webp")) 120 / 60px / 0 round;
 }
 
 /* ---------- zona grafite: marchio e visore ---------- */
 .dv-alto { position: relative; padding: 20px 34px 58px; color: var(--dv-serig); }
 .dv-marca { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 12px; margin-bottom: 14px; }
-.dv-nome { font: 800 21px/1 var(--ui-font-display); letter-spacing: .16em; text-transform: uppercase; }
+.dv-nome { font: var(--dv-marchio, 800 21px/1 var(--ui-font-display)); letter-spacing: .16em; text-transform: uppercase; }
 .dv-ver { font: 600 12px/1 var(--ui-font-mono); letter-spacing: .06em; color: var(--dv-serig-2); }
 
 /* cornice a gradini: bisello, gola, guarnizione, vetro */
@@ -127,13 +127,24 @@ body { margin: 0; }
   .dv-zona { left: 32px; } .dv-tasto { padding-inline: 4px; } .dv-comandi { gap: 10px; }
   .con-passkey .dv-comandi { grid-template-columns: 1fr 1fr; } .con-passkey .dv-nicchia:has(.is-ptt) { grid-column: 1 / -1; order: -1; }
   .dv-pannello { padding-bottom: 46px; } .vite.v3 { left: 32px; bottom: 15px; } .vite.v4 { right: 32px; bottom: 15px; } .dv-vetro { height: 116px; } .dv-esito strong { font-size: 25px; } .is-errore .dv-esito strong { font-size: 19px; }
-  .dv-marca { padding: 0 18px; } .dv-nome { font-size: 18px; }
+  .dv-marca { padding: 0 18px; } 
 }
 @media (max-height: 719px) { .dv-vetro { height: 108px; } .dv-form { gap: 11px; } .palco { padding-block: 10px; } }
 @media (forced-colors: active), print { .dv-corpo::after, .graffi { display: none; } .dv-tasto { border: 2px solid ButtonText; } }
 
 /* ---------- strumenti del mockup e campioni ---------- */
-.mk { opacity: .92; position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 60vw; }
+.mk { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 352px; box-sizing: border-box; padding: 14px; display: grid; gap: 12px; border-radius: 12px; background: var(--ui-surface, var(--dv-scocca)); color: var(--ui-fg); box-shadow: 0 0 0 1px light-dark(rgba(70,58,40,.2), rgba(255,255,255,.12)), 0 6px 16px rgba(0,0,0,.22); }
+.mk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mk legend { padding: 0; margin-bottom: 6px; font: 600 13px/1.2 var(--ui-font); }
+.mk-riga { display: flex; gap: 4px; }
+.mk .ui-segmented { display: flex; }
+.mk .ui-segmented label { flex: 1; justify-content: center; padding: 0 8px; }
+.mk-riga .ui-btn { flex: 1; }
+/* card di prova accanto al login: segue lo stesso comando */
+.prova { width: min(330px, 100%); }
+.prova .pc { --u: url("usura/card-media.webp"); }
+@media (min-width: 1240px) { .palco { position: relative; } .prova { position: absolute; left: calc((50% - 230px) / 2); top: 50%; transform: translate(-50%, -50%); width: min(330px, calc(50% - 270px)); } }
+@media (max-width: 1239px) { .palco { gap: 26px; } .mk { position: static; width: auto; max-width: 460px; margin: 0 auto 20px; } }
 .campioni { max-width: 1080px; margin: 0 auto; padding: 40px 24px 110px; display: grid; gap: 44px; }
 .campioni h2 { font: 600 20px/1.3 var(--ui-font); margin: 0 0 6px; color: var(--ui-fg); }
 .campioni p { margin: 0 0 20px; max-width: 66ch; color: var(--ui-fg-2); }
@@ -182,6 +193,17 @@ body { margin: 0; }
     </section>
   </div>
 </main>
+<div class="prova"><article class="pc" id="prova"><span class="vite a"></span><span class="vite b"></span><span class="vite c"></span><span class="vite d"></span><small>Prossima consegna</small><b>Osteria del Ponte</b><i>11 dic · 2,5 h da fare · <em>scaduta da 12 gg</em></i></article></div>
+</div>
+
+<div class="mk" aria-label="Comandi del mockup" role="group">
+  <fieldset><legend>Usura (login e card)</legend><div class="ui-segmented ui-segmented-sm"><input type="radio" id="k-nessuna" name="usura" value="nessuna"><label for="k-nessuna">Nessuna</label><input type="radio" id="k-leggera" name="usura" value="leggera"><label for="k-leggera">Leggera</label><input type="radio" id="k-media" name="usura" value="media" checked><label for="k-media">Media</label><input type="radio" id="k-forte" name="usura" value="forte"><label for="k-forte">Forte</label></div></fieldset>
+  <fieldset><legend>Carattere del marchio</legend><div class="ui-segmented ui-segmented-sm"><input type="radio" id="k-oxanium" name="marchio" value="oxanium" checked><label for="k-oxanium">Oxanium</label><input type="radio" id="k-goldman" name="marchio" value="goldman"><label for="k-goldman">Goldman</label><input type="radio" id="k-chakra" name="marchio" value="chakra"><label for="k-chakra">Chakra Petch</label></div></fieldset>
+  <div class="mk-riga">
+    <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle>Chiaro / scuro</button>
+    <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-err">Errore</button>
+    <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-pk">Passkey</button>
+  </div>
 </div>
 
 <section class="campioni" id="campioni">
@@ -202,12 +224,6 @@ body { margin: 0; }
   </div>
 </section>
 
-<div class="mk">
-  <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle>Chiaro / scuro</button>
-  <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-err">Errore</button>
-  <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-pk">Con passkey</button>
-</div>
-
 <script src="../../plancia/js/plancia.js"></script>
 <script>
 const $ = (i) => document.getElementById(i);
@@ -223,6 +239,17 @@ const errore = (si) => {
 };
 $('b-err').onclick = () => errore(!$('dv').classList.contains('is-errore'));
 $('b-pk').onclick = () => $('dv').classList.toggle('con-passkey');
+const USURE = { nessuna: ['none', 'none'], leggera: ['scocca-leggera', 'card-leggera'], media: ['scocca', 'card-media'], forte: ['scocca-forte', 'card-forte'] };
+const MARCHI = { oxanium: '800 21px/1 Oxanium', goldman: '700 19px/1 Goldman', chakra: '700 22px/1 "Chakra Petch"' };
+const img = (n) => n === 'none' ? 'none' : `url("usura/${n}.webp")`;
+const applica = () => {
+  const [scocca, card] = USURE[document.querySelector('[name=usura]:checked').value];
+  $('dv').style.setProperty('--dv-usura', img(scocca));
+  $('prova').style.setProperty('--u', img(card));
+  $('dv').style.setProperty('--dv-marchio', MARCHI[document.querySelector('[name=marchio]:checked').value]);
+};
+document.querySelectorAll('.mk input').forEach((e) => { e.onchange = applica; });
+applica();
 document.querySelector('form').onsubmit = (e) => { e.preventDefault(); errore(true); };
 [['em', 'Email'], ['pw', 'Password']].forEach(([i, t]) => {
   $(i).onfocus = () => { $('campo').textContent = 'Campo: ' + t; };
