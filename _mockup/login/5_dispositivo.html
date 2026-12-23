@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<title>Login · dispositivo</title>
+<style>
+@font-face { font-family: "Goldman"; src: url("usura/goldman-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Chakra Petch"; src: url("usura/chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+:root {
+  --dv-grafite: light-dark(#474c4d, #33393b);
+  --dv-grafite-2: light-dark(#3a3f40, #282d2f);
+  --dv-grafite-hi: light-dark(#666c6c, #4b5355);
+  --dv-scocca: light-dark(#e9e4da, #2a2825);
+  --dv-scocca-2: light-dark(#ddd7cb, #22201e);
+  --dv-serig: #ece7db;                       /* serigrafia avorio sulla grafite, in entrambi i temi */
+  --dv-serig-2: #c3c0b6;
+}
+body { margin: 0; }
+.palco { min-height: 100dvh; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 28px 20px; }
+
+/* ---------- scocca ---------- */
+.dv {
+  min-width: 0;
+  width: min(460px, 100%);
+  filter: drop-shadow(0 1px 0 light-dark(rgba(255,255,255,.7), rgba(255,255,255,.05)))
+          drop-shadow(0 14px 18px light-dark(rgba(70,58,40,.26), rgba(0,0,0,.5)))
+          drop-shadow(0 3px 4px light-dark(rgba(70,58,40,.24), rgba(0,0,0,.45)));
+}
+.dv-corpo {
+  --s: 26px;
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, var(--dv-grafite), var(--dv-grafite-2));
+  clip-path: polygon(var(--s) 0, calc(100% - var(--s)) 0, 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) 100%, var(--s) 100%, 0 calc(100% - var(--s)), 0 var(--s));
+}
+/* usura: 9 sezioni, segue tutto il bordo */
+.dv-corpo::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border: 60px solid transparent;
+  border-image: url("usura/scocca.webp") 120 / 60px / 0 round;
+}
+
+/* ---------- zona grafite: marchio e visore ---------- */
+.dv-alto { position: relative; padding: 20px 34px 58px; color: var(--dv-serig); }
+.dv-marca { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 12px; margin-bottom: 14px; }
+.dv-nome { font: 800 21px/1 var(--ui-font-display); letter-spacing: .16em; text-transform: uppercase; }
+.dv-ver { font: 600 12px/1 var(--ui-font-mono); letter-spacing: .06em; color: var(--dv-serig-2); }
+
+/* cornice a gradini: bisello, gola, guarnizione, vetro */
+.dv-cornice {
+  padding: 9px; border-radius: 13px;
+  background: linear-gradient(145deg, var(--dv-grafite-hi), var(--dv-grafite-2) 60%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22), inset -1px -1px 0 rgba(0,0,0,.35), 0 2px 5px rgba(0,0,0,.35);
+}
+.dv-gola { padding: 7px; border-radius: 8px; background: #141210; box-shadow: inset 0 3px 7px #000, 0 1px 0 rgba(255,255,255,.16); }
+.dv-vetro {
+  --_fg: #2b1608;
+  position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 4px;
+  height: 132px; box-sizing: border-box; padding: 11px 14px 10px; border-radius: 4px; overflow: hidden;
+  color: var(--_fg); font-family: var(--ui-font-mono); font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .02em;
+  background:
+    linear-gradient(rgba(43,22,8,.055) 1px, transparent 1px) 0 0 / 3px 3px,
+    linear-gradient(90deg, rgba(43,22,8,.055) 1px, transparent 1px) 0 0 / 3px 3px,
+    radial-gradient(110% 130% at 50% 40%, #ffb65c, #f59b36 62%, #dc7f22);
+  box-shadow: inset 0 0 14px rgba(120,48,0,.5), inset 0 2px 5px rgba(70,24,0,.5);
+}
+.dv-riga { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.dv-esito { align-self: center; }
+.dv-esito strong { display: block; font: 800 30px/1 var(--ui-font-display); letter-spacing: .05em; text-transform: uppercase; }
+.dv-esito span { display: block; margin-top: 7px; font-size: 13px; }
+.dv-riga.is-piede { border-top: 1px solid rgba(43,22,8,.4); padding-top: 7px; }
+.is-errore .dv-esito { background: var(--_fg, #2b1608); color: #ffb04f; margin: 0 -6px; padding: 7px 10px; border-radius: 2px; }
+.is-errore .dv-esito strong { font-size: 23px; }
+.is-errore .dv-esito span { margin-top: 5px; }
+
+/* ---------- zona scocca con giunzione sagomata ---------- */
+.dv-basso {
+  --g: 40px;                                 /* dislivello della giunzione */
+  position: relative; margin-top: calc(var(--g) * -1);
+  filter: drop-shadow(0 -1.5px 0 light-dark(rgba(255,253,246,.9), rgba(255,248,236,.2))) drop-shadow(0 -2px 1px rgba(0,0,0,.65));
+}
+.dv-pannello {
+  padding: calc(var(--g) + 20px) 42px 26px;
+  background: linear-gradient(180deg, var(--dv-scocca), var(--dv-scocca-2));
+  clip-path: polygon(0 var(--g), 45% var(--g), calc(45% + 40px) 0, 100% 0, 100% 100%, 0 100%);
+}
+/* titolo del comparto: sta sulla linguetta grafite a sinistra */
+.dv-zona { position: absolute; left: 44px; bottom: 15px; z-index: 2; margin: 0; font: 600 13px/1 var(--ui-font); letter-spacing: .02em; color: var(--dv-serig); }
+
+.dv-form { display: grid; gap: 15px; }
+.dv-pannello .ui-input:not([aria-invalid="true"]) { background: light-dark(rgba(90,72,44,.055), rgba(0,0,0,.24)); }
+.dv-comandi { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: stretch; margin-top: 5px; }
+.con-passkey .dv-comandi { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); }
+.dv:not(.con-passkey) .dv-passkey { display: none; }
+.dv-nicchia { padding: 5px; border-radius: 13px; background: light-dark(#a8a091, #100f0e); box-shadow: inset 0 3px 6px rgba(0,0,0,.5), inset 0 -1px 0 rgba(0,0,0,.2), 0 1px 0 light-dark(rgba(255,255,255,.85), rgba(255,248,236,.12)); display: grid; }
+.dv-tasto {
+  appearance: none; border: 0; cursor: pointer; min-height: 56px; padding: 6px 12px; border-radius: 9px;
+  display: grid; place-items: center; text-align: center; text-decoration: none; box-sizing: border-box;
+  font: 600 12.5px/1.25 var(--ui-font); color: #f0ece2; min-width: 0;
+  background: linear-gradient(180deg, #535a5b, #373d3e);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 0 rgba(0,0,0,.32), 0 2px 3px rgba(0,0,0,.45);
+  transition: box-shadow .16s cubic-bezier(.2,.8,.2,1), filter .16s;
+}
+.dv-tasto.is-ptt { font-size: 17px; letter-spacing: .02em; color: light-dark(#fff, #1c0d05); background: linear-gradient(180deg, light-dark(#d74a14, #ff7d42), light-dark(#bd3a09, #ea5c20)); }
+.dv-tasto:hover { filter: brightness(1.07); }
+.dv-tasto:active { box-shadow: inset 0 3px 6px rgba(0,0,0,.5), inset 0 0 0 rgba(0,0,0,0); filter: brightness(.94); }
+.dv-tasto:focus-visible { outline: 3px solid light-dark(#171513, #f3efe8); outline-offset: 3px; }
+
+/* ---------- viti incassate ---------- */
+.vite { position: absolute; z-index: 6; width: 18px; height: 18px; border-radius: 50%; background: #1b1917; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255,255,255,.28); display: grid; place-items: center; }
+.vite::before { content: ""; width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(from 40deg, #d5d1c7, #8a867d 20%, #b9b5ab 38%, #6d6961 55%, #c6c2b8 75%, #8f8b82 90%, #d5d1c7); grid-area: 1/1; }
+.vite::after { content: ""; width: 7px; height: 7px; grid-area: 1/1; background: #24211e; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); transform: rotate(var(--r, 0deg)); }
+.vite.v1 { left: 17px; top: 32px; --r: 12deg; } .vite.v2 { right: 17px; top: 32px; --r: 41deg; }
+.vite.v3 { left: 17px; bottom: 32px; --r: 27deg; } .vite.v4 { right: 17px; bottom: 32px; --r: 8deg; }
+
+/* graffi radi, solo su zone senza testo */
+.graffi { position: absolute; pointer-events: none; z-index: 3; }
+
+@media (max-width: 479px) {
+  .palco { padding: 14px 12px; }
+  .dv-alto { padding: 18px 20px 56px; } .dv-pannello { padding-inline: 28px; }
+  .dv-zona { left: 32px; } .dv-tasto { padding-inline: 4px; } .dv-comandi { gap: 10px; }
+  .con-passkey .dv-comandi { grid-template-columns: 1fr 1fr; } .con-passkey .dv-nicchia:has(.is-ptt) { grid-column: 1 / -1; order: -1; }
+  .dv-pannello { padding-bottom: 46px; } .vite.v3 { left: 32px; bottom: 15px; } .vite.v4 { right: 32px; bottom: 15px; } .dv-vetro { height: 116px; } .dv-esito strong { font-size: 25px; } .is-errore .dv-esito strong { font-size: 19px; }
+  .dv-marca { padding: 0 18px; } .dv-nome { font-size: 18px; }
+}
+@media (max-height: 719px) { .dv-vetro { height: 108px; } .dv-form { gap: 11px; } .palco { padding-block: 10px; } }
+@media (forced-colors: active), print { .dv-corpo::after, .graffi { display: none; } .dv-tasto { border: 2px solid ButtonText; } }
+
+/* ---------- strumenti del mockup e campioni ---------- */
+.mk { opacity: .92; position: fixed; right: 14px; bottom: 14px; z-index: 50; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 60vw; }
+.campioni { max-width: 1080px; margin: 0 auto; padding: 40px 24px 110px; display: grid; gap: 44px; }
+.campioni h2 { font: 600 20px/1.3 var(--ui-font); margin: 0 0 6px; color: var(--ui-fg); }
+.campioni p { margin: 0 0 20px; max-width: 66ch; color: var(--ui-fg-2); }
+.gr { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 26px; }
+.cap { display: block; margin-top: 10px; font-size: 13px; color: var(--ui-fg-2); }
+.pc { position: relative; min-height: 142px; box-sizing: border-box; padding: 24px 38px; border-radius: 20px; background: linear-gradient(170deg, var(--dv-scocca), var(--dv-scocca-2)); box-shadow: inset 0 1px 0 light-dark(rgba(255,255,255,.8), rgba(255,255,255,.08)), 0 2px 4px light-dark(rgba(70,58,40,.22), rgba(0,0,0,.4)), 0 6px 12px light-dark(rgba(70,58,40,.14), rgba(0,0,0,.35)); color: var(--ui-fg); }
+.pc::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 60px solid transparent; border-image: var(--u) 120 / 60px / 0 round repeat; }
+.pc .vite { width: 16px; height: 16px; } .pc .vite::before { width: 11px; height: 11px; } .pc .vite::after { width: 6px; height: 6px; }
+.pc .a { left: 13px; top: 13px; } .pc .b { right: 13px; top: 13px; --r: 31deg; } .pc .c { left: 13px; bottom: 13px; --r: 48deg; } .pc .d { right: 13px; bottom: 13px; --r: 17deg; }
+.pc small { display: block; font: 600 12px/1.3 var(--ui-font); color: var(--ui-fg-2); } .pc b { display: block; font: 600 21px/1.25 var(--ui-font); margin: 7px 0 4px; } .pc i { font: 500 13px/1.3 var(--ui-font-mono); font-style: normal; } .pc em { font-style: normal; color: light-dark(#a01c30, #f6748a); font-weight: 600; }
+.mr { background: var(--dv-grafite); color: var(--dv-serig); border-radius: 10px; padding: 26px 24px; font-size: 27px; line-height: 1.2; }
+.mr.is-chiaro { background: var(--dv-scocca); color: var(--ui-fg); margin-top: 8px; }
+</style>
+</head>
+<body class="ui-root">
+
+<div class="palco">
+<main class="dv" id="dv">
+  <div class="dv-corpo">
+    <span class="vite v1" aria-hidden="true"></span><span class="vite v2" aria-hidden="true"></span><span class="vite v3" aria-hidden="true"></span><span class="vite v4" aria-hidden="true"></span>
+    <section class="dv-alto">
+      <div class="dv-marca"><span class="dv-nome">Gestionale</span><span class="dv-ver">V.0.1.0</span></div>
+      <div class="dv-cornice"><div class="dv-gola">
+        <div class="dv-vetro" role="status" aria-live="polite">
+          <div class="dv-riga"><span id="data"></span><span id="ora"></span></div>
+          <div class="dv-esito"><strong id="esito">Pronto</strong><span id="msg">Inserisci email e password</span></div>
+          <div class="dv-riga is-piede"><span id="campo">Accesso</span><span id="maiusc">Maiusc off</span></div>
+        </div>
+      </div></div>
+      <h1 class="dv-zona">Area riservata</h1>
+    </section>
+    <section class="dv-basso">
+      <div class="dv-pannello">
+        <form class="dv-form" novalidate>
+          <label class="ui-field"><span class="ui-form-label">Email</span><input class="ui-input" id="em" type="email" autocomplete="username webauthn" placeholder="nome@dominio.it"></label>
+          <label class="ui-field"><span class="ui-form-label">Password</span><input class="ui-input" id="pw" type="password" autocomplete="current-password"></label>
+          <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Ricordami</label>
+          <div class="dv-comandi">
+            <div class="dv-nicchia dv-passkey"><button class="dv-tasto" type="button">Passkey</button></div>
+            <div class="dv-nicchia"><button class="dv-tasto is-ptt" type="submit">Accedi</button></div>
+            <div class="dv-nicchia"><a class="dv-tasto" href="#">Password dimenticata?</a></div>
+          </div>
+        </form>
+      </div>
+      <svg class="graffi" style="right:12px;top:8px" width="96" height="46" viewBox="0 0 96 46" fill="none" aria-hidden="true"><g fill="#fffdf6" opacity=".5"><path d="M20 10l38 15.2-37-13z"/><path d="M46 13l34 17.2-33-15.2z"/></g><g fill="#5f594f" opacity=".62"><path d="M20 9l38 15-37-13.6z"/><path d="M46 12l34 17-33-15.7z"/><path d="M62 30l15 6-15-4.6z"/><path d="M34 6l12 4-12-2.9z"/></g></svg>
+    </section>
+  </div>
+</main>
+</div>
+
+<section class="campioni" id="campioni">
+  <div>
+    <h2>Usura della card «Prossima consegna»</h2>
+    <p>La stessa card con quella attuale e tre intensità nuove. Il segno segue tutto il bordo: spigolo lucidato, metallo, ruggine solo dove la scheggia è profonda.</p>
+    <div class="gr">
+      <div><article data-ui-wear="heavy" class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts ui-plate ui-plate-rounded" style="display:block;min-height:142px;padding:24px 38px;box-sizing:border-box"><span>Prossima consegna</span><br><b style="font-size:18px">Osteria del Ponte</b><br>11 dic · 2,5 h</article><span class="cap">Attuale</span></div>
+      <div><article class="pc" style="--u:url('usura/card-leggera.webp')"><span class="vite a"></span><span class="vite b"></span><span class="vite c"></span><span class="vite d"></span><small>Prossima consegna</small><b>Osteria del Ponte</b><i>11 dic · 2,5 h da fare · <em>scaduta da 12 gg</em></i></article><span class="cap">Leggera</span></div>
+      <div><article class="pc" style="--u:url('usura/card-media.webp')"><span class="vite a"></span><span class="vite b"></span><span class="vite c"></span><span class="vite d"></span><small>Prossima consegna</small><b>Osteria del Ponte</b><i>11 dic · 2,5 h da fare · <em>scaduta da 12 gg</em></i></article><span class="cap">Media</span></div>
+      <div><article class="pc" style="--u:url('usura/card-forte.webp')"><span class="vite a"></span><span class="vite b"></span><span class="vite c"></span><span class="vite d"></span><small>Prossima consegna</small><b>Osteria del Ponte</b><i>11 dic · 2,5 h da fare · <em>scaduta da 12 gg</em></i></article><span class="cap">Forte</span></div>
+    </div>
+  </div>
+  <div>
+    <h2>Carattere del marchio</h2>
+    <p>Tutti con licenza OFL. Goldman e Chakra Petch hanno gli angoli tagliati a 45° del riferimento scelto; Oxanium è quello in uso.</p>
+    <div class="gr" id="marchi"></div>
+  </div>
+</section>
+
+<div class="mk">
+  <button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-theme-toggle>Chiaro / scuro</button>
+  <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-err">Errore</button>
+  <button class="ui-btn ui-btn-soft ui-btn-sm" id="b-pk">Con passkey</button>
+</div>
+
+<script src="../../plancia/js/plancia.js"></script>
+<script>
+const $ = (i) => document.getElementById(i);
+const agg = () => { const d = new Date();
+  $('data').textContent = d.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+  $('ora').textContent = d.toLocaleTimeString('it-IT'); };
+agg(); setInterval(agg, 1000);
+const errore = (si) => {
+  $('dv').classList.toggle('is-errore', si);
+  $('esito').textContent = si ? 'Accesso negato' : 'Pronto';
+  $('msg').textContent = si ? 'Email o password non corrette' : 'Inserisci email e password';
+  document.querySelectorAll('.dv .ui-input').forEach((e) => e.setAttribute('aria-invalid', si));
+};
+$('b-err').onclick = () => errore(!$('dv').classList.contains('is-errore'));
+$('b-pk').onclick = () => $('dv').classList.toggle('con-passkey');
+document.querySelector('form').onsubmit = (e) => { e.preventDefault(); errore(true); };
+[['em', 'Email'], ['pw', 'Password']].forEach(([i, t]) => {
+  $(i).onfocus = () => { $('campo').textContent = 'Campo: ' + t; };
+  $(i).oninput = () => errore(false);
+  $(i).onkeyup = (e) => { $('maiusc').textContent = e.getModifierState('CapsLock') ? 'Maiusc attivo' : 'Maiusc off'; };
+});
+[['Oxanium 800 (attuale, più pesante)', '800 27px Oxanium'], ['Goldman Bold', '700 25px Goldman'], ['Chakra Petch Bold', '700 28px "Chakra Petch"']].forEach(([n, f]) => {
+  const d = document.createElement('div');
+  d.innerHTML = '<div class="mr">GESTIONALE<br>PLANCIA 01 47</div><div class="mr is-chiaro">PROGETTI APERTI</div><span class="cap"></span>';
+  d.querySelectorAll('.mr').forEach((e) => { e.style.font = f; e.style.letterSpacing = '.1em'; });
+  d.querySelector('.cap').textContent = n; $('marchi').append(d);
+});
+</script>
+</body>
+</html>
