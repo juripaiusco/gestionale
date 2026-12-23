@@ -105,7 +105,7 @@
     linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) center / 100% 1px no-repeat,
     linear-gradient(var(--ui-line-strong), var(--ui-line-strong)) right center / 1px 7px no-repeat;
 }
-/* variante allineata a sinistra con versione/codice a destra (es. GESTIONALE      // v0.1.0) */
+/* variante allineata a sinistra con versione/codice a destra (es. GESTIONALE      V.0.1.0) */
 .ui-brand-eva.is-split { justify-content: space-between; }
 .ui-brand-eva.is-split::before,
 .ui-brand-eva.is-split::after { display: none; }
@@ -126,7 +126,7 @@
     calc(-.75px * var(--ui-depth)) calc(-.75px * var(--ui-depth)) calc(.5px * var(--ui-depth)) var(--ui-engraved-lo),
     calc(.75px * var(--ui-depth)) calc(.75px * var(--ui-depth)) calc(.5px * var(--ui-depth)) var(--ui-engraved-hi);
 }
-/* variante compatta da sidebar (es. GESTIONALE // v0.1.0 nei 232px utili, collassa su G) */
+/* variante compatta da sidebar (es. GESTIONALE V.0.1.0 nei 232px utili, collassa su G) */
 .ui-brand-eva.is-sidebar {
   gap: 8px; min-height: 36px; padding: 0 6px;
   font-size: 15px; letter-spacing: .18em; align-items: center;

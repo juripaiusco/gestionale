@@ -1,5 +1,5 @@
 /**
- * Plancia 0.10.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Plancia 0.10.1 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
  * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
