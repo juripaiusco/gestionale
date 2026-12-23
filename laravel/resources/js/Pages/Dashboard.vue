@@ -465,7 +465,7 @@ function sollecito(f) {
                 <span class="ui-metric-val" :class="{ 'ui-text-danger': blockedRevenue > 0 }">
                     <UiCountUp :value="Math.round(blockedRevenue)" /><span class="ui-metric-unit">€</span>
                 </span>
-                <span class="dash-kpi-note">{{ pl(blockedProjects.length, 'progetto', 'progetti') }} a rischio o scaduti</span>
+                <span class="dash-kpi-note">{{ blockedProjects.length }} a rischio o scaduti</span>
             </article>
         </div>
 
@@ -518,7 +518,7 @@ function sollecito(f) {
                 <div class="ui-col-12">
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card" aria-labelledby="h-list">
                         <header class="dash-sec-bar">
-                            <h3 id="h-list" class="ui-h3">Progetti per priorità</h3>
+                            <h3 id="h-list" class="ui-h3 dash-card-title">Progetti per priorità</h3>
                             <div class="ui-segmented ui-segmented-sm dash-filters" role="group" aria-label="Filtra per stato">
                                 <button
                                     v-for="opt in FILTER_OPTIONS"
@@ -556,7 +556,7 @@ function sollecito(f) {
                                             <th scope="col" class="is-num" :aria-sort="sortAria('dl')">
                                                 <button type="button" class="ui-sort" :class="{ 'is-asc': sortKey === 'dl' && sortDir === 'asc', 'is-desc': sortKey === 'dl' && sortDir === 'desc' }" @click="toggleSort('dl')">Deadline</button>
                                             </th>
-                                            <th scope="col">Stato</th>
+                                            <th scope="col" class="c-st">Stato</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -662,7 +662,7 @@ function sollecito(f) {
         <!-- ===================================================== 02 / DA GESTIRE: solo nei giorni in cui serve -->
         <section v-if="hasDaGestire" id="da-gestire" class="dash-section" aria-labelledby="h-da-gestire">
             <header class="dash-sec-bar">
-                <h2 id="h-da-gestire" class="dash-sec-title">Da gestire</h2>
+                <h2 id="h-da-gestire" class="ui-engraved ui-title-engraved dash-title">Da gestire</h2>
                 <span class="dash-kpi-note">{{ pl(daGestireCount, 'elemento', 'elementi') }}</span>
             </header>
 
@@ -672,7 +672,7 @@ function sollecito(f) {
                     <article class="ui-card ui-card-sm ui-card-l2 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h3 class="ui-h3">
+                                <h3 class="ui-h3 dash-card-title">
                                     {{ pl(fatture.totale, 'fattura da incassare', 'fatture da incassare') }}
                                 </h3>
                                 <p class="ui-small ui-muted">
@@ -682,7 +682,7 @@ function sollecito(f) {
                                     </template>
                                 </p>
                             </div>
-                            <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" arrow>Tutte</UiButton>
+                            <UiButton :as="Link" :href="fattureAllHref" variant="ghost" size="sm" arrow class="ui-btn-flush-end">Tutte</UiButton>
                         </div>
 
                         <ul class="ui-list ui-list-aligned dash-ops-list">
@@ -698,20 +698,6 @@ function sollecito(f) {
                                         <UiBadge code class="dash-inline-code">{{ f.numero }}</UiBadge>
                                     </div>
                                 </div>
-                                <span class="ui-col-date">{{ fmtCompactItDate(f.data) }}</span>
-                                <span class="ui-col-amount">{{ fmtEur(f.importo) }}</span>
-                                <span class="ui-col-status">
-                                    <span v-if="firstExpiredInvoice && f.id === firstExpiredInvoice.id" class="ui-label-hazard is-compact">
-                                        <span class="ui-label-hazard-title">
-                                            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M8 2 1.5 13.5h13z" /><path d="M8 6.5v3.4" /></svg>
-                                            Scaduta
-                                        </span>
-                                        <span class="ui-label-hazard-sub">{{ f.ritardo }} gg</span>
-                                    </span>
-                                    <UiBadge v-else :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
-                                        {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
-                                    </UiBadge>
-                                </span>
                                 <span class="ui-col-act">
                                     <UiButton
                                         v-if="f.ritardo"
@@ -725,6 +711,20 @@ function sollecito(f) {
                                         <Icon name="send" :size="15" />
                                     </UiButton>
                                 </span>
+                                <span class="ui-col-date">{{ fmtCompactItDate(f.data) }}</span>
+                                <span class="ui-col-amount">{{ fmtEur(f.importo) }}</span>
+                                <span class="ui-col-status">
+                                    <span v-if="firstExpiredInvoice && f.id === firstExpiredInvoice.id" class="ui-label-hazard is-compact">
+                                        <span class="ui-label-hazard-title">
+                                            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 1.5 13.5h13z" /><path d="M8 6.5v3.4" /></svg>
+                                            Scaduta
+                                        </span>
+                                        <span class="ui-label-hazard-sub">{{ f.ritardo }} gg</span>
+                                    </span>
+                                    <UiBadge v-else :variant="opsBadgeVariant(f.livello)" dot :square="Boolean(f.ritardo)">
+                                        {{ f.bozza ? 'da emettere' : f.ritardo ? `${f.ritardo} gg ritardo` : quandoOps(f.giorni) }}
+                                    </UiBadge>
+                                </span>
                             </li>
                         </ul>
                     </article>
@@ -735,10 +735,10 @@ function sollecito(f) {
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h3 class="ui-h3">Scadenze</h3>
+                                <h3 class="ui-h3 dash-card-title">Scadenze</h3>
                                 <p class="ui-small ui-muted">Servizi e rinnovi entro 30 giorni</p>
                             </div>
-                            <UiButton :as="Link" :href="route('scadenze', { stato: 'attive' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
+                            <UiButton :as="Link" :href="route('scadenze', { stato: 'attive' })" variant="ghost" size="sm" arrow class="ui-btn-flush-end">Tutte</UiButton>
                         </div>
 
                         <ul class="ui-list ui-list-aligned is-no-amount dash-ops-list">
@@ -766,7 +766,7 @@ function sollecito(f) {
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h3 class="ui-h3">
+                                <h3 class="ui-h3 dash-card-title">
                                     {{ pl(preventiviDaFare.totale, 'preventivo da fare', 'preventivi da fare') }}
                                 </h3>
                                 <p class="ui-small ui-muted">
@@ -775,7 +775,7 @@ function sollecito(f) {
                             </div>
                             <div class="dash-ops-actions">
                                 <UiButton :as="Link" :href="route('preventivi.create')" variant="soft" size="sm">Nuovo</UiButton>
-                                <UiButton :as="Link" :href="route('preventivi', { stato: 'bozza' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
+                                <UiButton :as="Link" :href="route('preventivi', { stato: 'bozza' })" variant="ghost" size="sm" arrow class="ui-btn-flush-end">Tutti</UiButton>
                             </div>
                         </div>
 
@@ -810,20 +810,20 @@ function sollecito(f) {
         <!-- ===================================================== 03 / IN ARRIVO -->
         <section v-if="hasInArrivo" class="dash-section" aria-labelledby="h-in-arrivo">
             <header class="dash-sec-bar">
-                <h2 id="h-in-arrivo" class="dash-sec-title">In arrivo</h2>
+                <h2 id="h-in-arrivo" class="ui-engraved ui-title-engraved dash-title">In arrivo</h2>
                 <span class="dash-kpi-note">{{ pl(inArrivoCount, 'voce', 'voci') }}</span>
             </header>
 
             <div class="ui-row dash-grid">
                 <!-- Spese in arrivo -->
-                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-12 ui-col-lg-5' : 'ui-col-12'">
+                <div v-if="hasSpese" :class="hasPreventiviDaConfermare ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h3 class="ui-h3">{{ pl(spese.totale, 'spesa in arrivo', 'spese in arrivo') }}</h3>
+                                <h3 class="ui-h3 dash-card-title">{{ pl(spese.totale, 'spesa in arrivo', 'spese in arrivo') }}</h3>
                                 <p class="ui-small ui-muted">Da pagare entro 30 giorni</p>
                             </div>
-                            <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow>Tutte</UiButton>
+                            <UiButton :as="Link" :href="route('spese', { stato: 'da_pagare' })" variant="ghost" size="sm" arrow class="ui-btn-flush-end">Tutte</UiButton>
                         </div>
 
                         <ul class="ui-list ui-list-aligned is-no-act dash-ops-list">
@@ -848,18 +848,18 @@ function sollecito(f) {
                 </div>
 
                 <!-- Preventivi da confermare (inviati) -->
-                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-12 ui-col-lg-7' : 'ui-col-12'">
+                <div v-if="hasPreventiviDaConfermare" :class="hasSpese ? 'ui-col-xl-6' : 'ui-col-12'">
                     <article class="ui-card ui-card-sm ui-card-l2 ui-h-100 dash-card">
                         <div class="dash-card-head">
                             <div>
-                                <h3 class="ui-h3">
+                                <h3 class="ui-h3 dash-card-title">
                                     {{ pl(preventiviDaConfermare.totale, 'preventivo da confermare', 'preventivi da confermare') }}
                                 </h3>
                                 <p class="ui-small ui-muted">
                                     In attesa risposta · totale <strong class="ui-num ui-text-fg">{{ fmtEur(preventiviDaConfermare.totaleImporto) }}</strong>
                                 </p>
                             </div>
-                            <UiButton :as="Link" :href="route('preventivi', { stato: 'inviato' })" variant="ghost" size="sm" arrow>Tutti</UiButton>
+                            <UiButton :as="Link" :href="route('preventivi', { stato: 'inviato' })" variant="ghost" size="sm" arrow class="ui-btn-flush-end">Tutti</UiButton>
                         </div>
 
                         <ul class="ui-list ui-list-aligned is-no-act dash-ops-list">

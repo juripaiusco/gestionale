@@ -6,25 +6,32 @@
    Superfici, bordi e gerarchia L1/L2/L3 vivono in Plancia.
    ============================================================ */
 
-/* ---------- Prima riga: consegna (più larga) e fatturato ---------- */
+/* ---------- Allineamenti ----------
+   --dash-pad: margine interno unico di card, letture, timeline ed elenchi.
+   --dash-cols: colonne comuni a prima riga e quattro letture. */
+.dash-kpis,
+.dash-section {
+    --dash-pad: 22px;
+    --dash-cols: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- Prima riga: consegna (più larga) e fatturato ----------
+   Tre righe comuni a tutte le card: etichetta 24, valore 36, nota 20. */
 .dash-kpis {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: var(--dash-cols);
     gap: var(--ui-space-4);
 }
 
 .dash-next,
 .dash-kpi {
-    gap: 6px;
-    justify-content: center;
-}
-
-.dash-next {
+    gap: 4px;
+    justify-content: flex-start;
     padding-block: 20px;
 }
 
 .dash-kpi {
-    padding: var(--ui-space-4) 20px;
+    padding-inline: var(--dash-pad);
 }
 
 .dash-kpi-label,
@@ -37,7 +44,19 @@
     color: var(--ui-fg-2);
 }
 
+.dash-kpis .dash-kpi-label {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.dash-kpis .dash-kpi-note {
+    line-height: 20px;
+}
+
 .dash-kpi .ui-metric-val {
+    height: 36px;
+    line-height: 36px;
     font-size: 1.875rem;
     font-weight: 500;
     color: var(--ui-fg);
@@ -58,22 +77,24 @@
     font-size: 20px;
 }
 
-/* titolo di sezione nella testata a filo: più grande dell'etichetta di Plancia */
-.dash-sec-title {
-    margin: 0;
-    font: 600 17px/1.3 var(--ui-font);
+.dash-card-title {
+    font-size: 17px;
+    font-weight: 600;
     letter-spacing: 0;
-    text-transform: none;
-    color: var(--ui-fg);
 }
 
 /* ---------- Quattro letture sotto la timeline ---------- */
 .dash-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--ui-space-4) var(--ui-space-5);
+    grid-template-columns: var(--dash-cols);
+    gap: var(--ui-space-4);
     margin: 0;
-    padding: var(--ui-space-4) 20px;
+    padding: 0;
+}
+
+/* +1px: il bordo della fascia, per cadere sotto il testo delle card in alto */
+.dash-strip > div {
+    padding: var(--ui-space-4) calc(var(--dash-pad) + 1px);
 }
 
 .dash-strip dd {
@@ -91,17 +112,29 @@
 .dash-strip dd.ui-text-danger { color: var(--ui-danger); }
 .dash-strip dd.ui-text-success { color: var(--ui-success); }
 
+/* portatili: prima card più larga, così il badge resta accanto all'etichetta */
+@media (min-width: 1101px) and (max-width: 1399px) {
+    .dash-kpis,
+    .dash-section { --dash-cols: minmax(0, 1.95fr) repeat(3, minmax(0, 1fr)); }
+    .dash-kpi { padding-inline: 18px; }
+    .dash-strip > div:not(:first-child) { padding-inline: 19px; }
+}
+
 @media (max-width: 1100px) {
     .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .dash-next { grid-column: 1 / -1; }
+    .dash-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
 }
 
 @media (max-width: 700px) {
+    .dash-kpis,
+    .dash-section { --dash-pad: 16px; }
     .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-3); }
-    .dash-kpi { padding: 14px; }
-    .dash-kpi .ui-metric-val { font-size: 1.5rem; }
+    .dash-kpi { padding-block: 14px; }
+    .dash-kpi .ui-metric-val { height: 32px; line-height: 32px; font-size: 1.5rem; }
     .dash-kpi:last-child { grid-column: 1 / -1; }
     .dash-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-strip > div { padding-block: var(--ui-space-3); }
 }
 
 /* ---------- Sezioni e griglia (32px tra sezioni, 16px tra card) ---------- */
@@ -167,7 +200,8 @@
 
 .dash-ops-item {
     min-height: 48px;
-    padding: var(--ui-space-2) var(--ui-space-1);
+    column-gap: var(--ui-space-4);
+    padding: var(--ui-space-2) 0;
     cursor: pointer;
 }
 
@@ -228,6 +262,7 @@
 
 .dash-tl-well {
     margin-top: var(--ui-space-1);
+    padding-inline: var(--dash-pad);
 }
 
 .ui-echart {
@@ -252,7 +287,6 @@
     justify-content: space-between;
     gap: var(--ui-space-1) var(--ui-space-3);
     margin-bottom: 6px;
-    padding-inline: 6px;
 }
 
 /* Tooltip HTML ECharts in stile Plancia */
@@ -336,6 +370,15 @@
     padding-right: 6px;
 }
 
+/* ogni cella parte dalla prima riga di testo; lo stato chiude sul bordo destro */
+.dash-tbl tbody td {
+    vertical-align: baseline;
+}
+
+.dash-tbl .c-st {
+    text-align: right;
+}
+
 .dash-tbl tbody tr {
     cursor: pointer;
 }
@@ -400,22 +443,35 @@
 
 .dash-foot {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--ui-space-2) var(--ui-space-4);
+    gap: var(--ui-space-2) var(--ui-space-6);
     border-top: 1px solid var(--ui-line);
     padding-top: var(--ui-space-3);
 }
 
+.dash-foot > :first-child {
+    max-width: 78ch;
+}
+
+/* sette colonne intere anche tra 901 e 1399px */
+@media (min-width: 901px) and (max-width: 1399px) {
+    .dash-tbl th { letter-spacing: .04em; }
+    .dash-tbl th,
+    .dash-tbl td { padding-inline: 5.5px; }
+    .dash-tbl td.c-name { min-width: 148px; }
+    .dash-tbl td.c-ore { min-width: 120px; }
+}
+
 @media (max-width: 900px) {
+    .dash-foot { flex-wrap: wrap; }
     .dash-tbl thead { display: none; }
     .dash-tbl, .dash-tbl tbody, .dash-tbl tr, .dash-tbl td { display: block; }
     .dash-tbl td.c-ore,
     .dash-tbl td.c-name { min-width: 0; }
     .dash-tbl tbody tr {
         display: grid;
-        grid-template-columns: 36px 1fr 1fr 1fr;
+        grid-template-columns: 36px minmax(0, .6fr) minmax(0, .9fr) minmax(0, 1.35fr);
         gap: 10px 10px;
         padding: 14px 6px;
         border-bottom: 1px solid var(--ui-line);
@@ -423,9 +479,10 @@
     .dash-tbl tbody tr:last-child { border-bottom: 0; }
     .dash-tbl tbody tr.dash-empty-row { display: block; padding: 0; cursor: default; }
     .dash-tbl td { border: 0; padding: 0 !important; }
+    .dash-tbl td .ui-small { white-space: normal; }
     .dash-tbl td.c-prio { grid-area: 1 / 1; align-self: start; padding-top: 2px !important; }
     .dash-tbl td.c-name { grid-area: 1 / 2 / auto / -1; }
-    .dash-tbl td.c-st   { grid-area: 2 / 2 / auto / -1; }
+    .dash-tbl td.c-st   { grid-area: 2 / 2 / auto / -1; text-align: left; }
     .dash-tbl td.c-ore  { grid-column: 1 / -1; }
     .dash-tbl td.c-res  { grid-column: 1 / 3; text-align: left !important; }
     .dash-tbl td.c-imp  { grid-column: 3 / 4; text-align: left !important; }
@@ -436,8 +493,9 @@
         margin-bottom: 2px;
         font-size: var(--ui-text-2xs);
         font-weight: 600;
-        letter-spacing: var(--ui-track-label);
+        letter-spacing: .03em;
         text-transform: uppercase;
+        white-space: nowrap;
         color: var(--ui-fg-subtle);
     }
 }
@@ -452,9 +510,13 @@
 }
 
 .dash-next-client {
-    font-size: 21px;
+    overflow: hidden;
+    font-size: 24px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 36px;
+    letter-spacing: -.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--ui-fg);
 }
 

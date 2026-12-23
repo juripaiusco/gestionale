@@ -237,6 +237,26 @@ function tooltipHtml(p) {
     `;
 }
 
+/**
+ * Date dell'asse: 1 e 16 del mese; se lo spazio non basta solo il primo, poi un mese ogni n.
+ */
+function dateTicks(minDate, maxDate, plotWidth) {
+    const monthWidth = (plotWidth / ((maxDate - minDate) / DAY_MS)) * 30;
+    const minGap = 52;
+    const days = monthWidth / 2 >= minGap ? [1, 16] : [1];
+    const step = Math.max(1, Math.ceil(minGap / monthWidth));
+    const ticks = [];
+    for (let m = new Date(minDate.getFullYear(), minDate.getMonth(), 1); m <= maxDate; m.setMonth(m.getMonth() + step)) {
+        for (const day of days) {
+            const t = new Date(m.getFullYear(), m.getMonth(), day).getTime();
+            if (t >= minDate.getTime() && t <= maxDate.getTime()) {
+                ticks.push(t);
+            }
+        }
+    }
+    return ticks;
+}
+
 const datedHeight = computed(() => Math.max(120, 44 + datedProjects.value.length * ROW_H + 30));
 const packageHeight = computed(() => Math.max(90, 16 + packageProjects.value.length * ROW_H));
 
@@ -271,6 +291,7 @@ const datedOption = computed(() => {
     const maxSub = isNarrow ? 22 : 36;
 
     const bandColor = { ok: pal.success, warn: pal.warning, over: pal.danger };
+    const ticks = dateTicks(minDate, maxDate, containerWidth.value - leftWidth - rightWidth);
 
     const yLabels = list.map((p) => {
         const sub = subLabel(p, true);
@@ -319,13 +340,15 @@ const datedOption = computed(() => {
             min: minDate.getTime(),
             max: maxDate.getTime(),
             axisLine: { show: false },
-            axisTick: { show: false },
+            // customValues vale anche per le righe verticali: una per ogni data scritta
+            axisTick: { show: false, customValues: ticks },
             splitLine: { show: true, lineStyle: { color: pal.line, width: 1 } },
             axisLabel: {
                 color: pal.subtle,
                 fontFamily: pal.font,
                 fontSize: 11.5,
                 fontWeight: 500,
+                customValues: ticks,
                 hideOverlap: true,
                 formatter: (val) => fmtShortDate(new Date(val)),
             },
@@ -339,7 +362,8 @@ const datedOption = computed(() => {
             splitLine: { show: false },
             axisLabel: {
                 align: 'left',
-                margin: leftWidth - 6,
+                margin: leftWidth,
+                textMargin: 0,
                 lineHeight: 16,
                 rich: {
                     name: { color: pal.fg, fontFamily: pal.font, fontSize: 13, fontWeight: 500 },
@@ -412,6 +436,8 @@ const datedOption = computed(() => {
                     : undefined,
                 markLine: {
                     silent: true,
+                    // riferimento fisso: animata, ricresceva a ogni ridimensionamento
+                    animation: false,
                     symbol: 'none',
                     lineStyle: { color: pal.danger, width: 1.5, type: [4, 3] },
                     label: {
@@ -493,7 +519,8 @@ const packageOption = computed(() => {
             splitLine: { show: false },
             axisLabel: {
                 align: 'left',
-                margin: leftWidth - 6,
+                margin: leftWidth,
+                textMargin: 0,
                 lineHeight: 16,
                 rich: {
                     name: { color: pal.fg, fontFamily: pal.font, fontSize: 13, fontWeight: 500 },
