@@ -159,8 +159,9 @@
   --ui-shimmer:       light-dark(rgba(255, 252, 246, .58), rgba(255, 248, 236, .06));
   --ui-engraved-hi:   light-dark(rgba(255, 253, 248, .95), rgba(255, 248, 236, .26));
   --ui-engraved-lo:   light-dark(rgba(120, 110, 94, .58), rgba(0, 0, 0, .8));
-  /* fondo dell'incisione: un tono sotto --ui-bg, scende con la profondità (a 0 coincide col fondo) */
-  --ui-engraved-floor: light-dark(#c6bdae, #100f0e);
+  /* fondo dell'incisione: ≥ 3:1 su --ui-bg nei due temi (in scuro è più chiaro del piano: lo smalto
+     nel solco prende luce). Scende con la profondità: a 0 coincide col fondo */
+  --ui-engraved-floor: light-dark(#7f7667, #7d756a);
 
   /* ---------- serigrafia tecnica (tratteggio diagonale per residui e zone di guardia) ---------- */
   --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11)) 4px 5.5px);

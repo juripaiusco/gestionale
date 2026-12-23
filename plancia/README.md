@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.10.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.11.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -25,8 +25,10 @@ plancia/
 │     ├─ pickers.css          combobox e datepicker (pannello, lista opzioni, calendario)
 │     ├─ feedback.css         badge, chip, alert, toast, progress, anello, spinner, skeleton, tooltip, popover, empty
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
+│     ├─ device.css           scocca dispositivo .ui-device (schermata di accesso)
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     └─ overlays.css         backdrop, modal, offcanvas
+├─ img/usura/                 vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
 ├─ js/
 │  ├─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 │  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
@@ -113,7 +115,7 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/plancia/vue';`
 |---|---|
 | Azioni | `UiButton` (variant, size, icon, block, solid, loading, dish, arrow, href, `as`; con `href` + `disabled` diventa un link non attivabile, in `loading` resta focusabile e ignora i clic) · `UiClose` (`ariaLabel`) |
 | Form | `UiField` (label, help, error, `required` con asterisco, `group` per più controlli: collega id, `aria-describedby`, `aria-invalid`) · `UiInput` (size, pill, valid, invalid, disabled, slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, disabled, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max, disabled; una data scritta male mostra l'errore invece di sparire) · `UiCheckbox` (anche `radio` e array, `ariaLabel`) · `UiSwitch` (`ariaLabel`) · `UiRange` · `UiFileDrop` (`disabled`, `invalid`) · `UiSegmented` (radiogroup con frecce, `disabled`, `ariaLabel`) |
-| Superfici | `UiCard` (label, index, caption, art, `as`, slot `#foot`) · `UiSecHead` |
+| Superfici | `UiCard` (label, index, caption, art, `worn` 0–4, `bolts`, `as`, slot `#foot`) · `UiSecHead` |
 | Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` (`ariaLabel`) · `UiRing` (`ariaLabel`) · `UiSpinner` (`ariaLabel`) · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
 | Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
@@ -319,7 +321,28 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
    - *Liste / tabelle CRUD*: base minimale con azioni e filtri nitidi; EVA solo se la densità richiede separazione netta tra barra strumenti e tabella.
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
+## Usura: quando e quanta
+
+- `.ui-worn` sta sulla singola card o su `.ui-device-body`. `data-ui-wear` sul contenitore porta solo grana, vetro e tasti vissuti: non consuma più le card al suo interno.
+- Livelli con `data-ui-worn` (`<UiCard :worn="n">`, `0` = nessuna): **1** leggera, **2** media (predefinita, `worn` senza valore), **3** forte, **4** estrema. Il disegno di partenza è lo stesso, quindi salendo di livello le schegge crescono invece di cambiare posto.
+- Il livello può seguire un dato, come una scadenza che si avvicina, a due condizioni: il dato è anche scritto, e le soglie stanno nella pagina, non in Plancia.
+- Una card usurata per vista, due al massimo: se tutto è consumato niente chiede attenzione.
+- `.ui-bolts` riserva 38px ai lati, così le viti non toccano il testo.
+- In `forced-colors` e in stampa usura e viti spariscono; al risveglio arrivano col dato (`--ui-ink`).
+- Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
+
 ## Versioni
+
+### 0.11.0 · 23 dicembre 2026
+
+**Vernice scheggiata a livelli, scocca dispositivo, risveglio pulito**
+- **Usura rifatta**: al posto delle quattro macchie negli angoli, un'immagine a 9 sezioni che segue tutto il bordo a ogni misura (spigolo lucidato, metallo, ruggine solo nelle schegge profonde). Quattro livelli con `data-ui-worn="1…4"` e `<UiCard :worn="n">`. `.ui-worn-heavy` resta e vale 3.
+- **Cambia**: `data-ui-wear` su un contenitore non consuma più le card al suo interno, serve `.ui-worn`.
+- **Viti** in nicchia da 16px con rotazioni diverse; codici esagonale / taglio / croce invariati.
+- **Nuovo `.ui-device`** (`components/device.css`): dispositivo a due materiali con visore, giunzione sagomata e tasti in nicchia (`.ui-device-key`, `.is-ptt`).
+- **Testo inciso** leggibile: `--ui-engraved-floor` ora supera 3:1 su `--ui-bg` in chiaro e in scuro.
+- **Risveglio**: bordi EVA di badge, bottoni, spie e tabelle, etichetta hazard, barre a segmenti e targhette non si vedono più prima della loro accensione allo scroll.
+
 
 ### 0.10.1 · 16 dicembre 2026
 

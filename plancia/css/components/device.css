@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Plancia · scocca dispositivo (.ui-device)
+   Un apparecchio intero, non una card: zona grafite col visore, giunzione
+   sagomata, zona scocca coi comandi. Per una sola schermata focalizzata
+   (accesso, blocco, conferma); mai due nella stessa vista.
+
+   <main class="ui-device">
+     <div class="ui-device-body ui-worn ui-bolts">        usura e viti: wear.css, data-ui-worn="1..4"
+       <section class="ui-device-head">
+         <div class="ui-device-brand"><span class="ui-device-name">…</span><span class="ui-device-ver">…</span></div>
+         <div class="ui-device-bezel"><div class="ui-device-well"><div class="ui-device-glass">
+           <div class="ui-device-row">…</div>
+           <div class="ui-device-readout"><strong>…</strong><span>…</span></div>
+           <div class="ui-device-row is-foot">…</div>
+         </div></div></div>
+         <h1 class="ui-device-zone">…</h1>
+       </section>
+       <section class="ui-device-base"><div class="ui-device-panel">… campi, .ui-device-keys …</div></section>
+     </div>
+   </main>
+   Errore: .is-fault su .ui-device (esito in negativo sul visore).
+   ========================================================================== */
+.ui-device {
+  --_dv-graphite:    color-mix(in srgb, light-dark(#474c4d, #33393b) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --_dv-graphite-2:  color-mix(in srgb, light-dark(#3a3f40, #282d2f) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --_dv-graphite-hi: light-dark(#666c6c, #4b5355);
+  --_dv-shell:       color-mix(in srgb, light-dark(#e9e4da, #2a2825) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --_dv-shell-2:     color-mix(in srgb, light-dark(#ddd7cb, #22201e) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  --_dv-print:       #ece7db;   /* serigrafia avorio sulla grafite, nei due temi */
+  --_dv-print-2:     #c3c0b6;
+  --_dv-lcd-ink:     #2b1608;
+  --_dv-pad:         34px;
+  width: min(460px, 100%); min-width: 0;
+  filter:
+    drop-shadow(0 calc(14px * var(--ui-depth)) calc(18px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(70, 58, 40, .26), rgba(0, 0, 0, .5)) calc(var(--ui-depth) * 100%), transparent))
+    drop-shadow(0 calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) color-mix(in srgb, light-dark(rgba(70, 58, 40, .24), rgba(0, 0, 0, .45)) calc(var(--ui-depth) * 100%), transparent));
+}
+.ui-device-body {
+  --_dv-cut: 26px;   /* smusso con cui sono disegnate le immagini scocca-*.webp */
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, var(--_dv-graphite), var(--_dv-graphite-2));
+  clip-path: polygon(var(--_dv-cut) 0, calc(100% - var(--_dv-cut)) 0, 100% var(--_dv-cut), 100% calc(100% - var(--_dv-cut)), calc(100% - var(--_dv-cut)) 100%, var(--_dv-cut) 100%, 0 calc(100% - var(--_dv-cut)), 0 var(--_dv-cut));
+}
+
+/* ---------- zona grafite: marchio e visore ---------- */
+.ui-device-head { position: relative; padding: 20px var(--_dv-pad) 58px; color: var(--_dv-print); }
+.ui-device-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 12px; margin-bottom: 14px; }
+.ui-device-name { font: 800 21px/1 var(--ui-font-display); letter-spacing: .16em; text-transform: uppercase; }
+.ui-device-ver { font: 600 12px/1 var(--ui-font-mono); letter-spacing: .06em; color: var(--_dv-print-2); }
+/* cornice a gradini: bisello, gola, vetro */
+.ui-device-bezel {
+  padding: 9px; border-radius: 13px;
+  background: linear-gradient(145deg, var(--_dv-graphite-hi), var(--_dv-graphite-2) 60%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(0, 0, 0, .35), 0 2px 5px rgba(0, 0, 0, .35);
+}
+.ui-device-well { padding: 7px; border-radius: 8px; background: #141210; box-shadow: inset 0 3px 7px #000, 0 1px 0 rgba(255, 255, 255, .16); }
+.ui-device-glass {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 4px;
+  height: 132px; box-sizing: border-box; padding: 11px 14px 10px; border-radius: 4px; overflow: hidden;
+  color: var(--_dv-lcd-ink); font: 600 12px/1.25 var(--ui-font-mono); letter-spacing: .02em; font-variant-numeric: tabular-nums;
+  background:
+    linear-gradient(rgba(43, 22, 8, .055) 1px, transparent 1px) 0 0 / 3px 3px,
+    linear-gradient(90deg, rgba(43, 22, 8, .055) 1px, transparent 1px) 0 0 / 3px 3px,
+    radial-gradient(110% 130% at 50% 40%, #ffb65c, #f59b36 62%, #dc7f22);
+  box-shadow: inset 0 0 14px rgba(120, 48, 0, .5), inset 0 2px 5px rgba(70, 24, 0, .5);
+}
+.ui-device-row { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.ui-device-row > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.ui-device-row.is-foot { border-top: 1px solid rgba(43, 22, 8, .4); padding-top: 7px; }
+.ui-device-readout { align-self: center; min-width: 0; }
+.ui-device-readout > strong { display: block; font: 800 30px/1 var(--ui-font-display); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.ui-device-readout > span { display: block; margin-top: 7px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-device.is-fault .ui-device-readout { margin: 0 -6px; padding: 7px 10px; border-radius: 2px; background: var(--_dv-lcd-ink); color: #ffb04f; }
+.ui-device.is-fault .ui-device-readout > strong { font-size: 23px; }
+.ui-device.is-fault .ui-device-readout > span { margin-top: 5px; }
+/* titolo del comparto, sulla linguetta grafite a sinistra della giunzione */
+.ui-device-zone { position: absolute; left: calc(var(--_dv-pad) + 10px); bottom: 15px; z-index: 2; margin: 0; font: 600 13px/1 var(--ui-font); letter-spacing: .02em; color: var(--_dv-print); }
+
+/* ---------- zona scocca con giunzione sagomata ---------- */
+.ui-device-base {
+  --_dv-step: 40px;   /* dislivello della giunzione */
+  position: relative; margin-top: calc(var(--_dv-step) * -1);
+  filter: drop-shadow(0 -1.5px 0 color-mix(in srgb, light-dark(rgba(255, 253, 246, .9), rgba(255, 248, 236, .2)) calc(var(--ui-ink) * 100%), transparent)) drop-shadow(0 -2px 1px rgb(0 0 0 / calc(.65 * var(--ui-ink))));
+}
+.ui-device-panel {
+  padding: calc(var(--_dv-step) + 20px) calc(var(--_dv-pad) + 8px) 26px;
+  background: linear-gradient(180deg, var(--_dv-shell), var(--_dv-shell-2));
+  clip-path: polygon(0 var(--_dv-step), 45% var(--_dv-step), calc(45% + 40px) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- tasti: fila di comandi in nicchia ---------- */
+.ui-device-keys { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.ui-device-niche {
+  display: grid; padding: 5px; border-radius: 13px;
+  background: color-mix(in srgb, light-dark(#a8a091, #100f0e) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  box-shadow: inset 0 calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) rgb(0 0 0 / calc(.5 * var(--ui-depth))), 0 1px 0 color-mix(in srgb, light-dark(rgba(255, 255, 255, .85), rgba(255, 248, 236, .12)) calc(var(--ui-depth) * 100%), transparent);
+}
+.ui-device-key {
+  appearance: none; border: 0; cursor: pointer; box-sizing: border-box; min-width: 0; min-height: 56px; padding: 6px 12px; border-radius: 9px;
+  display: grid; place-items: center; text-align: center; text-decoration: none;
+  font: 600 12.5px/1.25 var(--ui-font); color: #f0ece2;
+  background: linear-gradient(180deg, #535a5b, #373d3e);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -3px 0 rgba(0, 0, 0, .32), 0 2px 3px rgba(0, 0, 0, .45);
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), filter var(--ui-dur-fast);
+}
+.ui-device-key.is-ptt { font-size: 17px; letter-spacing: .02em; color: light-dark(#fff, #1c0d05); background: linear-gradient(180deg, light-dark(#cb430f, #ff7d42), light-dark(#b53708, #ea5c20)); }
+.ui-device-niche:has(.is-ptt) { min-width: 0; }
+.ui-device-key:hover { filter: brightness(1.07); color: #f0ece2; }
+.ui-device-key.is-ptt:hover { color: light-dark(#fff, #1c0d05); }
+.ui-device-key:active { box-shadow: inset 0 3px 6px rgba(0, 0, 0, .5), inset 0 0 0 transparent, 0 0 0 transparent; filter: brightness(.94); transition-duration: var(--ui-dur-press); }
+.ui-device-key:focus-visible { outline: 3px solid light-dark(#171513, #f3efe8); outline-offset: 3px; }
+.ui-device-key:disabled { cursor: progress; filter: saturate(.7) brightness(.92); }
+
+@media (max-width: 479px) {
+  .ui-device { --_dv-pad: 20px; }
+  .ui-device-head { padding-top: 18px; padding-bottom: 56px; }
+  .ui-device-brand { padding: 0 18px; }
+  .ui-device-name { font-size: 18px; }
+  .ui-device-zone { left: 32px; }
+  .ui-device-panel { padding-bottom: 46px; }
+  .ui-device-glass { height: 116px; }
+  .ui-device-readout > strong { font-size: 25px; }
+  .ui-device.is-fault .ui-device-readout > strong { font-size: 19px; }
+  .ui-device-keys { gap: 10px; }
+  .ui-device-key { padding-inline: 4px; }
+}
+@media (max-height: 719px) { .ui-device-glass { height: 108px; } }
+
+/* Accensione: la scocca sale con --ui-depth (sopra), poi arrivano visore, serigrafie e tasti */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-device-brand, .ui-device-bezel, .ui-device-zone, .ui-device-key) { opacity: var(--ui-ink); }
+
+@media (forced-colors: active) {
+  .ui-device-body, .ui-device-panel { clip-path: none; }
+  .ui-device-body, .ui-device-glass { border: 1px solid CanvasText; }
+  .ui-device-key { border: 2px solid ButtonText; }
+  .ui-device-head, .ui-device-glass, .ui-device-zone, .ui-device-name, .ui-device-ver, .ui-device-readout { color: CanvasText; }
+}
+@media print {
+  .ui-device { filter: none; }
+  .ui-device-body, .ui-device-head, .ui-device-panel, .ui-device-glass, .ui-device-well, .ui-device-bezel { background: none; box-shadow: none; color: #000; }
+}

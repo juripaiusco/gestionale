@@ -57,7 +57,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · V.0.10.1</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · V.0.11.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema, densità, stile (Minimale / EVA) e patina vissuta si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -244,14 +244,14 @@
 &lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle&gt;Stile EVA&lt;/button&gt;</script>
     </section>
 
-    <section class="doc-sec" id="wear-mode" data-group="Fondamenta" data-title="Patina e usura EVA" data-keys="eva consumato vintage patina usura ruggine viti bolts seam plate stamp targhetta data-ui-wear worn">
+    <section class="doc-sec" id="wear-mode" data-group="Fondamenta" data-title="Patina e usura EVA" data-keys="eva consumato vintage patina usura ruggine viti bolts seam plate stamp targhetta data-ui-wear worn data-ui-worn livelli vernice scheggiata scadenza">
       <h2>Patina e usura EVA</h2>
-      <p class="ui-lead">Strato opt-in (<code class="ui-mono">data-ui-wear="subtle"</code> o <code class="ui-mono">"heavy"</code>) che porta il carattere <em>vissuto ma affidabile</em> della strumentazione industriale: micro-grana opaca, sbeccature di vernice e ruggine agli spigoli esterni, 4 viti incassate (<code class="ui-mono">.ui-bolts</code>), cornice/vetro LCD vissuti, solchi tra pannelli (<code class="ui-mono">.ui-seam</code>), targhette (<code class="ui-mono">.ui-plate</code>) e timbri (<code class="ui-mono">.ui-stamp</code>). I campi form restano sempre puliti nel loro incasso senza bordi né ruggine.</p>
+      <p class="ui-lead">Strato opt-in (<code class="ui-mono">data-ui-wear="subtle"</code> o <code class="ui-mono">"heavy"</code>) che porta il carattere <em>vissuto ma affidabile</em> della strumentazione industriale: micro-grana opaca, 4 viti incassate (<code class="ui-mono">.ui-bolts</code>), cornice/vetro LCD vissuti, solchi tra pannelli (<code class="ui-mono">.ui-seam</code>), targhette (<code class="ui-mono">.ui-plate</code>) e timbri (<code class="ui-mono">.ui-stamp</code>). I campi form restano sempre puliti nel loro incasso senza bordi né ruggine.</p>
       <div class="doc-example ui-row" data-ui-style="eva">
         <div class="ui-col-lg-4 ui-stack">
           <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Pulito (senza patina)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
           <article class="ui-card ui-card-l2 ui-card-sm ui-stack" style="--ui-gap:12px">
-            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span></div>
             <div class="ui-field">
               <label class="ui-form-label" for="wear-clean-in">Operatore</label>
               <input class="ui-input ui-input-sm" id="wear-clean-in" value="admin@example.com">
@@ -261,7 +261,7 @@
               <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
             </div>
             <div class="ui-screen ui-screen-bar">
-              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Canale cifrato</span></span><span class="ui-screen-meta">Pronto</span></div>
               <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
             </div>
           </article>
@@ -269,7 +269,7 @@
         <div class="ui-col-lg-4 ui-stack" data-ui-wear="subtle">
           <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">Patina lieve (subtle)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
           <article class="ui-card ui-card-l2 ui-card-sm ui-bolts ui-stack" style="--ui-gap:12px">
-            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span></div>
             <div class="ui-field">
               <label class="ui-form-label" for="wear-subtle-in">Operatore</label>
               <input class="ui-input ui-input-sm" id="wear-subtle-in" value="admin@example.com">
@@ -279,7 +279,7 @@
               <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
             </div>
             <div class="ui-screen ui-screen-bar">
-              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Canale cifrato</span></span><span class="ui-screen-meta">Pronto</span></div>
               <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
             </div>
           </article>
@@ -287,7 +287,7 @@
         <div class="ui-col-lg-4 ui-stack" data-ui-wear="heavy">
           <div class="ui-sec-head-eva"><span class="ui-sec-code">03 /</span><span class="ui-label">Patina vissuta (heavy)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
           <article class="ui-card ui-card-l2 ui-card-sm ui-bolts ui-stack" style="--ui-gap:12px">
-            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span><span class="ui-sec-code">AUTH // 01</span></div>
+            <div class="ui-sec-head-eva"><span class="ui-dish is-signal" aria-hidden="true"></span><span class="ui-label">Modulo accesso</span><span class="ui-sec-line" aria-hidden="true"></span></div>
             <div class="ui-field">
               <label class="ui-form-label" for="wear-heavy-in">Operatore</label>
               <input class="ui-input ui-input-sm" id="wear-heavy-in" value="admin@example.com">
@@ -297,10 +297,55 @@
               <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Passkey</button>
             </div>
             <div class="ui-screen ui-screen-bar">
-              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">TLS 1.3 · Canale cifrato</span></span><span class="ui-screen-meta">Nodo IT-01 · Pronto</span></div>
+              <div class="ui-screen-stack"><span class="ui-screen-row"><span class="ui-dish" aria-hidden="true"></span><span class="ui-screen-label">Canale cifrato</span></span><span class="ui-screen-meta">Pronto</span></div>
               <div class="ui-screen-stack is-end"><span class="ui-screen-val ui-num">12 ms</span><span class="ui-screen-meta ui-num">09:42:10 UTC</span></div>
             </div>
           </article>
+        </div>
+      </div>
+
+      <div class="doc-example ui-stack ui-mt-4" style="--ui-gap:20px" data-ui-style="eva">
+        <h3 class="ui-h4">Vernice scheggiata: quattro livelli</h3>
+        <p class="doc-note">L'usura è sempre esplicita sulla singola card: <code class="ui-mono">.ui-worn</code> (media) o <code class="ui-mono">data-ui-worn="1…4"</code>. Il disegno di partenza è lo stesso: salendo, le schegge crescono dove già sono. Una card per vista, due al massimo.</p>
+        <div class="ui-row" style="--ui-gap:16px">
+          <div class="ui-col-sm-6 ui-col-lg-3">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts" data-ui-worn="1">
+              <span class="ui-label">data-ui-worn="1"</span>
+              <span class="ui-h4">Leggera</span>
+            </article>
+          </div>
+          <div class="ui-col-sm-6 ui-col-lg-3">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts" data-ui-worn="2">
+              <span class="ui-label">data-ui-worn="2"</span>
+              <span class="ui-h4">Media</span>
+            </article>
+          </div>
+          <div class="ui-col-sm-6 ui-col-lg-3">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts" data-ui-worn="3">
+              <span class="ui-label">data-ui-worn="3"</span>
+              <span class="ui-h4">Forte</span>
+            </article>
+          </div>
+          <div class="ui-col-sm-6 ui-col-lg-3">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts" data-ui-worn="4">
+              <span class="ui-label">data-ui-worn="4"</span>
+              <span class="ui-h4">Estrema</span>
+            </article>
+          </div>
+        </div>
+        <div class="ui-row" style="--ui-gap:24px;align-items:center">
+          <div class="ui-col-lg-6">
+            <article class="ui-card ui-card-sm ui-card-l2 ui-worn ui-bolts" id="worn-demo" data-ui-worn="2">
+              <span class="ui-label">Prossima consegna</span>
+              <span class="ui-h4">Officina Bianchi</span>
+              <span class="ui-num" id="worn-demo-when" role="status">tra 5 giorni</span>
+            </article>
+          </div>
+          <div class="ui-col-lg-6 ui-field">
+            <label class="ui-form-label" for="worn-demo-range">Giorni alla consegna</label>
+            <input class="ui-range" type="range" id="worn-demo-range" min="-15" max="20" value="5">
+            <span class="doc-note">Il livello segue un dato, ma il dato resta sempre scritto: l'usura rinforza, non informa da sola. Le soglie le decide chi usa la card.</span>
+          </div>
         </div>
       </div>
 
@@ -323,6 +368,10 @@
 &lt;div data-ui-style="eva" data-ui-wear="subtle"&gt;
     &lt;UiCard :level="2" bolts&gt;…&lt;/UiCard&gt;
 &lt;/div&gt;
+
+&lt;!-- vernice scheggiata: true = media, oppure 0–4 anche da un dato --&gt;
+&lt;UiCard :level="2" worn bolts&gt;…&lt;/UiCard&gt;
+&lt;UiCard :level="2" :worn="giorni &lt; 0 ? 3 : giorni &lt;= 7 ? 2 : 1" bolts&gt;…&lt;/UiCard&gt;
 
 &lt;!-- primitive hardware riutilizzabili --&gt;
 &lt;span class="ui-plate ui-plate-amber is-tilted"&gt;UNIT 5X65 · OK&lt;/span&gt;
@@ -412,6 +461,33 @@
           </div>
         </div>
         <p class="doc-note" style="max-width:260px">Il tag sagomato e il badge circolare stanno accanto al testo che spiegano: nessuno stato è affidato al solo colore.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="device" data-group="Fondamenta" data-title="Scocca dispositivo" data-keys="device dispositivo scocca login accesso visore giunzione ptt nicchia tasto">
+      <div class="ui-sec-head"><span class="ui-label">Scocca dispositivo</span><span class="ui-sec-index">.ui-device</span></div>
+      <p class="ui-lead">Un apparecchio intero per una sola schermata focalizzata: zona grafite col visore, giunzione sagomata, comandi in nicchia. Mai due nella stessa vista. In errore: <code class="ui-mono">.is-fault</code>. Usura e viti con le stesse classi delle card.</p>
+      <div class="doc-example" style="display:grid;place-items:center">
+        <div class="ui-device">
+          <div class="ui-device-body ui-worn ui-bolts" data-ui-worn="2">
+            <div class="ui-device-head">
+              <div class="ui-device-brand"><span class="ui-device-name">Plancia</span><span class="ui-device-ver">V.0.11.0</span></div>
+              <div class="ui-device-bezel"><div class="ui-device-well"><div class="ui-device-glass">
+                <div class="ui-device-row"><span>mer 23 dic 2026</span><span>09:42:10</span></div>
+                <div class="ui-device-readout"><strong>Pronto</strong><span>Inserisci il codice</span></div>
+                <div class="ui-device-row is-foot"><span>Accesso</span><span>Maiusc off</span></div>
+              </div></div></div>
+              <h3 class="ui-device-zone">Area riservata</h3>
+            </div>
+            <div class="ui-device-base"><div class="ui-device-panel ui-stack" style="--ui-gap:16px">
+              <div class="ui-field"><label class="ui-form-label" for="dev-code">Codice</label><input class="ui-input" id="dev-code"></div>
+              <div class="ui-device-keys">
+                <div class="ui-device-niche"><button type="button" class="ui-device-key is-ptt">Accedi</button></div>
+                <div class="ui-device-niche"><button type="button" class="ui-device-key">Annulla</button></div>
+              </div>
+            </div></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1311,6 +1387,20 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       ex.after(bar, wrap);
     });
   })();
+</script>
+<script>
+/* esempio: livello di usura guidato dai giorni alla consegna */
+(() => {
+  const range = document.getElementById('worn-demo-range'), card = document.getElementById('worn-demo'), out = document.getElementById('worn-demo-when');
+  const giorni = (n) => `${n} ${n === 1 ? 'giorno' : 'giorni'}`;
+  const update = () => {
+    const n = Number(range.value);
+    card.dataset.uiWorn = n < -7 ? 4 : n < 0 ? 3 : n <= 7 ? 2 : 1;
+    out.textContent = n < 0 ? `scaduta da ${giorni(-n)}` : n === 0 ? 'oggi' : `tra ${giorni(n)}`;
+  };
+  range.addEventListener('input', update);
+  update();
+})();
 </script>
 </body>
 </html>

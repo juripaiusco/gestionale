@@ -546,26 +546,48 @@
   border-top: 1px solid var(--ui-line);
 }
 
-/* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ---------- */
-:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle, .ui-nav-link:is(.is-active, [aria-current="page"])) {
+/* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ----------
+   Prima della forma non si vede niente: bordi e tinte partono trasparenti e arrivano col dato.
+   Ogni regola vale sia quando si accende un antenato sia quando si accende l'elemento stesso.
+   :not(#_) alza la specificità sopra le regole base di questo file, che hanno sempre un attributo in più. */
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge-code, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle, .ui-dish, .ui-btn:not(.ui-btn-primary, .ui-btn-dark, .is-solid, .ui-btn-ghost), .ui-nav-link:is(.is-active, [aria-current="page"])):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge-code, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle, .ui-dish, .ui-btn:not(.ui-btn-primary, .ui-btn-dark, .is-solid, .ui-btn-ghost), .ui-nav-link:is(.is-active, [aria-current="page"])):not(#_) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid) {
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-badge:not(.ui-badge-code):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-badge:not(.ui-badge-code):not(#_) {
+  border-color: color-mix(in srgb, var(--_badge-fg) calc(var(--ui-ink) * 26%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-btn-primary:not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-btn-primary:not(#_) {
+  border-color: color-mix(in srgb, color-mix(in srgb, var(--ui-primary) 72%, var(--ui-fg)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-btn:is(.ui-btn-dark, .is-solid):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-btn:is(.ui-btn-dark, .is-solid):not(#_) {
+  border-color: color-mix(in srgb, var(--ui-surface-border-l1) calc(var(--ui-ink) * 100%), transparent);
+}
+:where([data-ui-style="eva"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva"], [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], :root:not(.ui-woke)[data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid):not(#_),
+:where([data-ui-style="eva"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(.ui-alert-solid):not(#_) {
   background-color: color-mix(in srgb, var(--_v-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
 }
-:where(:root[data-ui-style="eva"]:not(.ui-woke), [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], [data-ui-asleep] [data-ui-style="eva"], .ui-wake-in [data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid)::after {
+:where([data-ui-style="eva"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva"], [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], :root:not(.ui-woke)[data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid):not(#_)::after,
+:where([data-ui-style="eva"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(.ui-alert-solid):not(#_)::after {
   opacity: var(--ui-ink);
 }
-:where(:root[data-ui-style="eva-full"]:not(.ui-woke), [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], [data-ui-asleep] [data-ui-style="eva-full"], .ui-wake-in [data-ui-style="eva-full"]) .ui-alert {
+:where([data-ui-style="eva-full"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva-full"], [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], :root:not(.ui-woke)[data-ui-style="eva-full"]) .ui-alert:not(#_),
+:where([data-ui-style="eva-full"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(#_) {
   border-left-color: color-mix(in srgb, var(--a-c, var(--ui-surface-border-l1)) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root[data-ui-style="eva-full"]:not(.ui-woke), [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], [data-ui-asleep] [data-ui-style="eva-full"], .ui-wake-in [data-ui-style="eva-full"]) :is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-segmented) {
+:where([data-ui-style="eva-full"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva-full"], [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], :root:not(.ui-woke)[data-ui-style="eva-full"]) :is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-segmented):not(#_),
+:where([data-ui-style="eva-full"]) :where([data-ui-asleep], .ui-wake-in):is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-segmented):not(#_) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root:is([data-ui-style="eva-full"], [data-ui-fields="eva"]):not(.ui-woke), :is([data-ui-style="eva-full"], [data-ui-fields="eva"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), [data-ui-asleep] :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), .ui-wake-in :is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control) {
+:where(:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), :is([data-ui-style="eva-full"], [data-ui-fields="eva"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), :root:not(.ui-woke):is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control):not(#_),
+:where(:is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control):not(#_) {
   border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
 }
-:where(:root:is([data-ui-style="eva"], [data-ui-style="eva-full"]):not(.ui-woke), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), [data-ui-asleep] :is([data-ui-style="eva"], [data-ui-style="eva-full"]), .ui-wake-in :is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-card.is-alert::before, .ui-nav-link.is-active::before, .ui-nav-link[aria-current="page"]::before) {
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-card.is-alert, .ui-nav-link.is-active, .ui-nav-link[aria-current="page"]):not(#_)::before,
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-card.is-alert, .ui-nav-link.is-active, .ui-nav-link[aria-current="page"]):not(#_)::before {
   opacity: var(--ui-ink);
 }
 

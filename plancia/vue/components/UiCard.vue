@@ -1,7 +1,9 @@
 <script setup>
+import { computed } from 'vue';
+
 // Card piatta (in rilievo solo con `alert`): etichetta e numero in alto, contenuto, didascalia in basso.
 // <UiCard label="Monitor" index="02" caption="Quattro controlli, accesi da soli."> … </UiCard>
-defineProps({
+const props = defineProps({
     label: { type: String, default: null },
     index: { type: [String, Number], default: null },
     caption: { type: String, default: null },
@@ -12,9 +14,11 @@ defineProps({
     art: { type: Boolean, default: false }, // centra il contenuto come illustrazione
     hoverable: { type: Boolean, default: false },
     bolts: { type: Boolean, default: false }, // 4 viti incassate agli angoli (.ui-bolts)
-    worn: { type: Boolean, default: false }, // patina/sbeccature perimetrali (.ui-worn)
+    worn: { type: [Boolean, Number, String], default: false }, // vernice scheggiata (.ui-worn): true = media, 0 nessuna, 1 leggera, 2 media, 3 forte, 4 estrema
     as: { type: [String, Object], default: 'article' },
 });
+
+const wearLevel = computed(() => (props.worn === true || props.worn === '' ? 2 : Math.min(4, Math.max(0, Math.round(Number(props.worn)) || 0))));
 </script>
 
 <template>
@@ -25,8 +29,9 @@ defineProps({
             size && `ui-card-${size}`,
             variant && `ui-card-${variant}`,
             level && `ui-card-l${level}`,
-            { 'is-hoverable': hoverable, 'is-alert': alert, 'ui-bolts': bolts, 'ui-worn': worn },
+            { 'is-hoverable': hoverable, 'is-alert': alert, 'ui-bolts': bolts, 'ui-worn': wearLevel > 0 },
         ]"
+        :data-ui-worn="wearLevel || null"
     >
         <header v-if="label || index !== null || $slots.head" class="ui-card-head">
             <slot name="head">

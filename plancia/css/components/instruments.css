@@ -118,3 +118,9 @@
 }
 .ui-led.is-blink { animation: ui-led-blink 1.4s steps(2, jump-none) infinite; }
 @keyframes ui-led-blink { 50% { opacity: .25; } }
+
+/* barra a segmenti al risveglio: prima l'incasso, poi i segmenti */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segbar,
+:where([data-ui-asleep], .ui-wake-in).ui-segbar { --_segbar-off: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 14%), transparent); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segbar::before,
+:where([data-ui-asleep], .ui-wake-in).ui-segbar::before { opacity: var(--ui-ink); }

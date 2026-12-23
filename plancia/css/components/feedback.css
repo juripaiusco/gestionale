@@ -405,3 +405,6 @@
   background-color: color-mix(in srgb, var(--ui-bg-sunken) calc(var(--ui-depth) * 100%), var(--ui-bg));
   background-image: linear-gradient(90deg, transparent 10%, color-mix(in srgb, var(--ui-shimmer) calc(var(--ui-ink) * 100%), transparent) 50%, transparent 90%);
 }
+/* etichetta hazard: il giallo arriva col dato, mai prima */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-label-hazard,
+:where([data-ui-asleep], .ui-wake-in).ui-label-hazard { background: color-mix(in srgb, var(--_hzl) calc(var(--ui-ink) * 100%), transparent); color: color-mix(in srgb, var(--_hzl-ink) calc(var(--ui-ink) * 100%), transparent); }
