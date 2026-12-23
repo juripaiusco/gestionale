@@ -135,6 +135,11 @@
 .ui-device-body.ui-worn[data-ui-worn="1"]::after { border-image-source: url("../img/usura/scocca-1.webp"); }
 .ui-device-body.ui-worn[data-ui-worn="3"]::after { border-image-source: url("../img/usura/scocca-3.webp"); }
 .ui-device-body.ui-worn[data-ui-worn="4"]::after { border-image-source: url("../img/usura/scocca-4.webp"); }
+/* graffi radi sulla linguetta libera, dove non c'è testo */
+.ui-device-body.ui-worn .ui-device-base::after {
+  content: ""; position: absolute; right: 12px; top: 8px; width: 96px; height: 46px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='46' viewBox='0 0 96 46'%3E%3Cg fill='%23fffdf6' opacity='.5'%3E%3Cpath d='M20 10l38 15.2-37-13z'/%3E%3Cpath d='M46 13l34 17.2-33-15.2z'/%3E%3C/g%3E%3Cg fill='%235f594f' opacity='.62'%3E%3Cpath d='M20 9l38 15-37-13.6z'/%3E%3Cpath d='M46 12l34 17-33-15.7z'/%3E%3Cpath d='M62 30l15 6-15-4.6z'/%3E%3Cpath d='M34 6l12 4-12-2.9z'/%3E%3C/g%3E%3C/svg%3E") no-repeat; opacity: var(--ui-ink);
+}
 .ui-device-body.ui-bolts {
   --_w-b1: var(--_w-hex-1); --_w-b2: var(--_w-hex-2); --_w-b3: var(--_w-hex-3); --_w-b4: var(--_w-hex-4);
 }
@@ -418,7 +423,7 @@
   :is([data-ui-wear].ui-root, [data-ui-wear] .ui-root, .ui-root[data-ui-wear])::before,
   .ui-card.ui-worn:not(.ui-card-l1, .is-alert)::before,
   .ui-card.ui-bolts::after,
-  .ui-device-body::before, .ui-device-body::after,
+  .ui-device-body::before, .ui-device-body::after, .ui-device-base::after,
   :is([data-ui-wear] .ui-screen, .ui-screen.ui-worn)::after {
     display: none;
   }

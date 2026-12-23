@@ -1,6 +1,6 @@
 /* ============================================================
    Auth (Login / ForgotPassword / ResetPassword / Register)
-   Basato su Plancia (mockup 4_area_riservata.html).
+   Scocca dispositivo di Plancia (.ui-device): qui solo la pagina intorno.
    ============================================================ */
 
 html:has(.ui-root, .ui-splash),
@@ -16,56 +16,23 @@ body:has(.ui-root, .ui-splash) {
     grid-template-rows: 1fr auto;
     justify-items: center;
     align-items: center;
-    padding: 32px 20px 22px;
-    gap: 24px;
+    padding: 24px 20px 18px;
+    gap: 18px;
 }
 
-.auth-stage {
-    width: min(444px, 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 36px;
+.auth-form {
+    --ui-gap: 15px;
 }
 
-.auth-card {
-    width: 100%;
-    gap: 24px;
+/* tasti: Accedi più largo, i servizi ai lati */
+.auth-keys {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    margin-top: 5px;
 }
 
-.auth-brand {
-    align-items: flex-end;
-}
-
-.auth-brand-version {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--ui-space-1);
-    padding-left: 0;
-}
-
-.auth-brand-version > .ui-vents {
-    width: 100%;
-    height: 20px;
-}
-
-.auth-brand-version > .ui-engraved {
-    letter-spacing: .24em;
-    margin-right: -.24em;
-}
-
-.auth-gate .ui-sec-head-eva > :not(.ui-dish) {
-    opacity: .78;
-    transition: opacity var(--ui-dur) var(--ui-ease);
-}
-
-.auth-card.is-fault .auth-gate .ui-sec-head-eva > :not(.ui-dish) {
-    opacity: 1;
-}
-
-.auth-gate h1 {
-    margin: 0;
+.auth-keys.has-passkey {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .auth-note {
@@ -73,18 +40,6 @@ body:has(.ui-root, .ui-splash) {
     font-size: var(--ui-text-sm);
     color: var(--ui-fg-muted);
     line-height: 1.5;
-}
-
-.auth-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.auth-actions .ui-btn-ghost {
-    flex: none;
-    white-space: nowrap;
 }
 
 .auth-pw-toggle {
@@ -106,26 +61,36 @@ body:has(.ui-root, .ui-splash) {
 }
 
 .auth-credit {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: .08em;
-    color: color-mix(in srgb, var(--ui-fg-subtle) 36%, var(--ui-bg));
+    color: var(--ui-fg-subtle);
     text-align: center;
     opacity: var(--ui-ink);
 }
 
 @media (max-width: 479px) {
-    .auth-stage {
-        gap: 28px;
+    .auth-shell {
+        padding: 14px 12px;
     }
 
-    .auth-card.ui-card {
-        padding: 26px 24px;
-        gap: 19px;
+    /* con passkey: Accedi a tutta larghezza, i due servizi sotto */
+    .auth-keys.has-passkey {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .auth-actions {
-        flex-direction: column;
-        align-items: stretch;
+    .auth-keys.has-passkey > :has(.is-ptt) {
+        grid-column: 1 / -1;
+        order: -1;
+    }
+}
+
+@media (max-height: 719px) {
+    .auth-shell {
+        padding-block: 10px;
+        gap: 12px;
+    }
+
+    .auth-form {
+        --ui-gap: 11px;
     }
 }

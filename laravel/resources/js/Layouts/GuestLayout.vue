@@ -3,39 +3,47 @@ import { usePage } from '@inertiajs/vue3';
 import { releaseSplash } from '@plancia/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
+// Scocca dispositivo (Plancia .ui-device). Il visore mostra solo dati veri:
+// data e ora, esito, campo attivo, stato di Maiusc.
 const props = defineProps({
     title: { type: String, default: 'Area riservata' },
-    code: { type: String, default: 'AUTH // 01' },
-    telemetryStatus: { type: String, default: 'Nodo IT-01 · Auth pronto' },
+    readout: { type: String, default: 'Pronto' },
+    hint: { type: String, default: '' },
+    busy: { type: Boolean, default: false },
     fault: { type: Boolean, default: false },
     faultKey: { type: Number, default: 0 },
-    faultCode: { type: String, default: 'AUTH // ERR' },
-    faultStatus: { type: String, default: 'Accesso negato · Verifica credenziali' },
+    faultReadout: { type: String, default: 'Accesso negato' },
+    faultHint: { type: String, default: 'Email o password non corrette' },
 });
 
 const page = usePage();
 const appVersion = computed(() => page.props.app?.version);
-const utcClock = ref('--:--:-- UTC');
-const latencyMs = ref(12);
+const now = ref(null);
+const activeField = ref('');
+const capsLock = ref(false);
 const jolting = ref(false);
 let clockTimer = null;
 let joltTimer = null;
 
-function updateClock() {
-    const d = new Date();
-    const pad = (n) => String(n).padStart(2, '0');
-    utcClock.value = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+const dateLabel = computed(() => now.value?.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) ?? '');
+const timeLabel = computed(() => now.value?.toLocaleTimeString('it-IT') ?? '');
+
+const display = computed(() => {
+    if (props.busy) {
+        return { title: 'Verifica', text: 'Attendi un momento' };
+    }
+    return props.fault
+        ? { title: props.faultReadout, text: props.faultHint }
+        : { title: props.readout, text: props.hint };
+});
+
+function onFocusIn(e) {
+    const label = e.target.id && document.querySelector(`label[for="${CSS.escape(e.target.id)}"]`);
+    activeField.value = label ? `Campo: ${label.textContent.trim()}` : '';
 }
 
-function resolveLatency() {
-    const nav = performance?.getEntriesByType?.('navigation')?.[0];
-    if (nav && nav.responseStart > 0 && nav.requestStart >= 0) {
-        const ms = Math.round(nav.responseStart - nav.requestStart);
-        if (ms >= 4 && ms <= 250) {
-            return ms;
-        }
-    }
-    return 12;
+function onKey(e) {
+    capsLock.value = Boolean(e.getModifierState?.('CapsLock'));
 }
 
 watch(() => props.faultKey, (key) => {
@@ -53,64 +61,56 @@ watch(() => props.faultKey, (key) => {
 });
 
 onMounted(() => {
-    latencyMs.value = resolveLatency();
-    updateClock();
-    clockTimer = setInterval(updateClock, 1000);
+    now.value = new Date();
+    clockTimer = setInterval(() => {
+        now.value = new Date();
+    }, 1000);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKey);
     releaseSplash('#ui-app-splash', { minMs: 900 });
 });
 
 onBeforeUnmount(() => {
-    if (clockTimer) {
-        clearInterval(clockTimer);
-    }
+    clearInterval(clockTimer);
     clearTimeout(joltTimer);
+    window.removeEventListener('keydown', onKey);
+    window.removeEventListener('keyup', onKey);
 });
 </script>
 
 <template>
-    <div class="auth-shell ui-root" data-ui-style="eva" data-ui-wear="subtle">
-        <div class="auth-stage">
-            <div class="ui-brand-eva is-split auth-brand">
-                <span class="ui-engraved" aria-hidden="true">GESTIONALE</span>
-                <span class="auth-brand-version">
-                    <span class="ui-vents is-short" aria-hidden="true" />
-                    <span v-if="appVersion" class="ui-engraved ui-num" aria-hidden="true">V.{{ appVersion }}</span>
-                </span>
-            </div>
-
-            <main class="auth-card ui-card ui-card-l2 ui-bolts" :class="{ 'is-fault': fault, 'is-fault-jolt': jolting }">
-                <header class="auth-gate">
-                    <div class="ui-sec-head-eva">
-                        <span class="ui-dish" :class="fault ? 'is-danger' : 'is-signal'" aria-hidden="true" />
-                        <h1 class="ui-label"><UiScramble :text="title" /></h1>
-                        <span class="ui-sec-line" aria-hidden="true" />
-                        <span class="ui-sec-code" :class="{ 'ui-text-danger': fault }">
-                            <UiScramble :text="fault ? faultCode : code" />
-                        </span>
+    <div class="auth-shell ui-root" data-ui-style="eva">
+        <main class="ui-device" :class="{ 'is-fault': fault && !busy, 'is-fault-jolt': jolting }">
+            <div class="ui-device-body ui-worn ui-bolts" data-ui-worn="2">
+                <header class="ui-device-head">
+                    <div class="ui-device-brand">
+                        <span class="ui-device-name">Gestionale</span>
+                        <span v-if="appVersion" class="ui-device-ver">V.{{ appVersion }}</span>
                     </div>
+
+                    <div class="ui-device-bezel">
+                        <div class="ui-device-well">
+                            <div class="ui-device-glass">
+                                <div class="ui-device-row"><span>{{ dateLabel }}</span><span>{{ timeLabel }}</span></div>
+                                <div class="ui-device-readout"><strong>{{ display.title }}</strong><span>{{ display.text }}</span></div>
+                                <div class="ui-device-row is-foot">
+                                    <span>{{ activeField || 'Accesso' }}</span>
+                                    <span>Maiusc {{ capsLock ? 'attivo' : 'off' }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h1 class="ui-device-zone">{{ title }}</h1>
                 </header>
 
-                <div class="ui-junction" aria-hidden="true"></div>
-
-                <slot />
-
-                <aside class="ui-screen ui-screen-bar is-stepped" :class="{ 'is-alert': fault }" aria-label="Telemetria di connessione">
-                    <div class="ui-screen-stack">
-                        <span class="ui-screen-row">
-                            <span class="ui-dish" aria-hidden="true" />
-                            <span class="ui-screen-label"><UiScramble text="TLS 1.3 · Canale cifrato" /></span>
-                        </span>
-                        <span class="ui-screen-meta"><UiScramble :text="fault ? faultStatus : telemetryStatus" /></span>
+                <section class="ui-device-base">
+                    <div class="ui-device-panel" @focusin="onFocusIn" @focusout="activeField = ''">
+                        <slot />
                     </div>
-
-                    <div class="ui-screen-stack is-end">
-                        <span class="ui-screen-val ui-num"><UiCountUp :value="latencyMs" :from="44" /> ms</span>
-                        <span class="ui-screen-meta ui-num">{{ utcClock }}</span>
-                    </div>
-                    <span class="ui-screen-status">{{ fault ? 'FAULT' : 'READY' }}</span>
-                </aside>
-            </main>
-        </div>
+                </section>
+            </div>
+        </main>
 
         <footer class="auth-credit">Paiusco Studio</footer>
         <UiPageLoader />

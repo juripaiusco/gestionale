@@ -42,16 +42,17 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 <template>
     <GuestLayout
         title="Area riservata"
-        code="AUTH // 01"
-        telemetry-status="Nodo IT-01 · Auth pronto"
+        readout="Pronto"
+        hint="Inserisci email e password"
+        :busy="form.processing"
         :fault="form.hasErrors"
         :fault-key="faultKey"
-        fault-code="AUTH // ERR"
-        fault-status="Accesso negato · Verifica credenziali"
+        fault-readout="Accesso negato"
+        fault-hint="Email o password non corrette"
     >
         <Head title="Area riservata" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
+        <form ref="formEl" class="ui-stack auth-form" novalidate @submit.prevent="runSubmit">
             <span class="ui-sr-only" role="alert" aria-live="assertive">
                 {{ form.hasErrors ? 'Accesso negato. Verifica le credenziali.' : '' }}
             </span>
@@ -104,34 +105,18 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                 </UiInput>
             </UiField>
 
-            <div class="ui-split">
-                <UiCheckbox v-model="form.remember">Ricordami</UiCheckbox>
-            </div>
+            <UiCheckbox v-model="form.remember">Ricordami</UiCheckbox>
 
-            <div class="auth-actions ui-mt-4">
-                <div class="ui-btn-niche">
-                    <UiButton type="submit" variant="primary" class="ui-btn-rec" :loading="form.processing">Accedi</UiButton>
+            <div class="ui-device-keys auth-keys" :class="{ 'has-passkey': canPasskey }">
+                <div v-if="canPasskey" class="ui-device-niche">
+                    <button type="button" class="ui-device-key" aria-label="Accedi con passkey">Passkey</button>
                 </div>
-                <div v-if="canPasskey && canResetPassword" class="ui-btn-cluster">
-                    <UiButton variant="ghost" aria-label="Accedi con passkey" size="sm">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                            <circle cx="5.5" cy="8" r="3" />
-                            <path d="M8.5 8h6M12.5 8v2.5" />
-                        </svg>
-                        Passkey
-                    </UiButton>
-                    <UiButton :as="Link" :href="route('password.request')" variant="ghost" size="sm">Password dimenticata?</UiButton>
+                <div class="ui-device-niche">
+                    <button type="submit" class="ui-device-key is-ptt" :disabled="form.processing" :aria-busy="form.processing">Accedi</button>
                 </div>
-                <template v-else>
-                    <UiButton v-if="canPasskey" variant="ghost" aria-label="Accedi con passkey" size="sm">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                            <circle cx="5.5" cy="8" r="3" />
-                            <path d="M8.5 8h6M12.5 8v2.5" />
-                        </svg>
-                        Passkey
-                    </UiButton>
-                    <UiButton v-if="canResetPassword" :as="Link" :href="route('password.request')" variant="ghost" size="sm">Password dimenticata?</UiButton>
-                </template>
+                <div v-if="canResetPassword" class="ui-device-niche">
+                    <Link :href="route('password.request')" class="ui-device-key">Password dimenticata?</Link>
+                </div>
             </div>
 
             <div v-if="canRegister" class="auth-secondary">

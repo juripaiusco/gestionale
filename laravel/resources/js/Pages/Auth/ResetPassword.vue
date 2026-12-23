@@ -36,16 +36,17 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 <template>
     <GuestLayout
         title="Nuova password"
-        code="AUTH // 03"
-        telemetry-status="Nodo IT-01 · Token valido"
+        readout="Nuova chiave"
+        hint="Scegli una password nuova"
+        :busy="form.processing"
         :fault="form.hasErrors"
         :fault-key="faultKey"
-        fault-code="AUTH // ERR"
-        fault-status="Aggiornamento negato · Verifica dati"
+        fault-readout="Non salvata"
+        fault-hint="Controlla i campi segnati"
     >
         <Head title="Nuova password" />
 
-        <form ref="formEl" class="ui-stack" novalidate @submit.prevent="runSubmit">
+        <form ref="formEl" class="ui-stack auth-form" novalidate @submit.prevent="runSubmit">
             <p class="auth-note">Imposta una nuova password per <span class="ui-mono">{{ email }}</span>.</p>
 
             <UiAlert v-if="form.errors.email" variant="danger" role="alert">{{ form.errors.email }}</UiAlert>
@@ -93,9 +94,13 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                 />
             </UiField>
 
-            <div class="auth-actions ui-mt-4">
-                <UiButton type="submit" variant="primary" :loading="form.processing">Salva password</UiButton>
-                <UiButton :as="Link" :href="route('login')" variant="ghost">Accedi</UiButton>
+            <div class="ui-device-keys auth-keys">
+                <div class="ui-device-niche">
+                    <button type="submit" class="ui-device-key is-ptt" :disabled="form.processing" :aria-busy="form.processing">Salva password</button>
+                </div>
+                <div class="ui-device-niche">
+                    <Link :href="route('login')" class="ui-device-key">Torna all’accesso</Link>
+                </div>
             </div>
         </form>
     </GuestLayout>

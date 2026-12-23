@@ -88,6 +88,10 @@
   clip-path: polygon(0 var(--_dv-step), 45% var(--_dv-step), calc(45% + 40px) 0, 100% 0, 100% 100%, 0 100%);
 }
 
+/* campi: appena più scuri della scocca, senza bordo; il rosso resta all'errore */
+.ui-device-panel :is(.ui-input, .ui-input-group):not([aria-invalid="true"], .is-invalid, :has([aria-invalid="true"])) { background: light-dark(rgba(90, 72, 44, .055), rgba(0, 0, 0, .24)); }
+.ui-device-panel .ui-input-group .ui-input { background: none; }
+
 /* ---------- tasti: fila di comandi in nicchia ---------- */
 .ui-device-keys { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
 .ui-device-niche {
