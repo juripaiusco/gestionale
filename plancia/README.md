@@ -341,6 +341,7 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 - **Viti** in nicchia da 16px con rotazioni diverse; codici esagonale / taglio / croce invariati.
 - **Nuovo `.ui-device`** (`components/device.css`): dispositivo a due materiali con visore, giunzione sagomata e tasti in nicchia (`.ui-device-key`, `.is-ptt`).
 - **Testo inciso** leggibile: `--ui-engraved-floor` ora supera 3:1 su `--ui-bg` in chiaro e in scuro.
+- **Barra a segmenti**: tono `is-success` e prop `show-value` su `UiSegBar`; il contatore `.ui-btn-badge` sta fuori dall'icona.
 - **Risveglio**: bordi EVA di badge, bottoni, spie e tabelle, etichetta hazard, barre a segmenti e targhette non si vedono più prima della loro accensione allo scroll.
 
 

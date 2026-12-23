@@ -106,7 +106,7 @@
 .ui-btn .ui-badge, .ui-btn-badge { -webkit-text-fill-color: currentColor; }
 .ui-btn:has(> .ui-btn-badge) { position: relative; }
 .ui-btn-badge {
-  position: absolute; top: 2px; right: 2px;
+  position: absolute; top: -3px; right: -5px;
   min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--ui-radius-pill);
   display: inline-grid; place-items: center;
   font: 700 9.5px/1 var(--ui-font-mono); letter-spacing: 0; pointer-events: none;

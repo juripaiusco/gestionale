@@ -12,6 +12,7 @@ const emit = defineEmits(['select']);
 const RENEW_THRESHOLD = 0.75;
 const BREAKEVEN = 0.75;
 const DAY_MS = 86_400_000;
+const ROW_H = 38;
 
 const containerRef = ref(null);
 const containerWidth = ref(960);
@@ -106,11 +107,12 @@ function calcMargin(p) {
     return { hrs, eur, cls: hrs < 0 ? 'loss' : hrs < 0.1 * p.oreVendute ? 'thin' : 'gain' };
 }
 
+/* Etichetta sotto al nome: breve in timeline, con le ore nel tooltip */
 function subLabel(p, short) {
     if (isRenew(p)) {
         const done = p.stato?.chiave === 'renew-x';
         return {
-            txt: (done ? 'Esaurito' : 'Da rinnovare') + (short ? '' : ' · sentire il cliente'),
+            txt: (done ? 'Esaurito' : 'Da rinnovare') + (short ? '' : ', sentire il cliente'),
             cls: done ? 'loss' : 'thin',
         };
     }
@@ -118,11 +120,11 @@ function subLabel(p, short) {
     if (!m) {
         return { txt: '', cls: '' };
     }
-    const ee = m.eur == null ? '' : fmtEur(Math.abs(m.eur));
     const hh = fmtHours(Math.abs(m.hrs));
+    const value = m.eur == null ? hh : fmtEur(Math.abs(m.eur));
     const txt = m.cls === 'loss'
-        ? `In perdita${ee ? ` di ${ee}` : ''}${short ? '' : ` · ${hh} oltre`}`
-        : `Margine${ee ? ` ${ee}` : ''}${short ? '' : ` · ${hh} prima della perdita`}`;
+        ? `In perdita di ${value}${short ? '' : `, ${hh} oltre`}`
+        : `Margine ${value}${short ? '' : `, ${hh} prima della perdita`}`;
     return { txt, cls: m.cls };
 }
 
@@ -235,8 +237,8 @@ function tooltipHtml(p) {
     `;
 }
 
-const datedHeight = computed(() => Math.max(120, 44 + datedProjects.value.length * 46 + 30));
-const packageHeight = computed(() => Math.max(90, 26 + packageProjects.value.length * 46 + 12));
+const datedHeight = computed(() => Math.max(120, 44 + datedProjects.value.length * ROW_H + 30));
+const packageHeight = computed(() => Math.max(90, 16 + packageProjects.value.length * ROW_H));
 
 const datedOption = computed(() => {
     const list = datedProjects.value;
@@ -263,7 +265,7 @@ const datedOption = computed(() => {
         }
     }
 
-    const leftWidth = isNarrow ? Math.min(148, Math.round(containerWidth.value * 0.44)) : 248;
+    const leftWidth = isNarrow ? Math.min(148, Math.round(containerWidth.value * 0.44)) : 212;
     const rightWidth = isNarrow ? 12 : 68;
     const maxName = isNarrow ? 18 : 30;
     const maxSub = isNarrow ? 22 : 36;
@@ -271,7 +273,7 @@ const datedOption = computed(() => {
     const bandColor = { ok: pal.success, warn: pal.warning, over: pal.danger };
 
     const yLabels = list.map((p) => {
-        const sub = subLabel(p, isNarrow);
+        const sub = subLabel(p, true);
         const name = truncate(p.cliente || p.codice, maxName);
         const detail = truncate(sub.txt, maxSub);
         const styleKey = sub.cls === 'loss' ? 'loss' : sub.cls === 'thin' ? 'thin' : 'gain';
@@ -385,11 +387,15 @@ const datedOption = computed(() => {
                     });
 
                     if (!isNarrow) {
+                        // la data non finisce sotto la linea di oggi: se si toccano, passa oltre
+                        const todayX = api.coord([today.getTime(), yIdx])[0];
+                        const labelX = endCoord[0] + 8;
+                        const crossesToday = todayX > labelX - 4 && todayX < labelX + 44;
                         children.push({
                             type: 'text',
                             style: {
                                 text: item.dlLabel,
-                                x: endCoord[0] + 8,
+                                x: crossesToday ? todayX + 8 : labelX,
                                 y: startCoord[1],
                                 fill: pal.fg2,
                                 font: `500 12px ${pal.font}`,
@@ -433,14 +439,14 @@ const packageOption = computed(() => {
     }
     const pal = readPalette();
     const isNarrow = narrow.value;
-    const leftWidth = isNarrow ? Math.min(148, Math.round(containerWidth.value * 0.44)) : 248;
+    const leftWidth = isNarrow ? Math.min(148, Math.round(containerWidth.value * 0.44)) : 212;
     const rightWidth = isNarrow ? 12 : 68;
     const maxName = isNarrow ? 18 : 30;
     const maxSub = isNarrow ? 22 : 36;
     const bandColor = { ok: pal.success, warn: pal.warning, over: pal.danger };
 
     const yLabels = list.map((p) => {
-        const sub = subLabel(p, isNarrow);
+        const sub = subLabel(p, true);
         const name = truncate(p.cliente || p.codice, maxName);
         const detail = truncate(sub.txt, maxSub);
         const styleKey = sub.cls === 'loss' ? 'loss' : sub.cls === 'thin' ? 'thin' : 'gain';

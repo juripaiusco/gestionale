@@ -1,53 +1,107 @@
 /* ============================================================
-   Dashboard — gerarchia EVA a 3 livelli (Plancia 0.6.5)
+   Dashboard
+   Ordine visivo quotidiano: prima consegna e progetti aperti (ogni giorno),
+   poi ciò che serve solo in certi giorni (da gestire, in arrivo).
    Spaziatura su scala fissa (4 / 8 / 16 / 24 / 32).
    Superfici, bordi e gerarchia L1/L2/L3 vivono in Plancia.
    ============================================================ */
 
-/* ---------- Testata pagina ---------- */
-.dash-header {
-    margin-bottom: var(--ui-space-5);
+/* ---------- Prima riga: consegna (più larga) e fatturato ---------- */
+.dash-kpis {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+    gap: var(--ui-space-4);
 }
 
-.dash-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--ui-space-2) var(--ui-space-4);
+.dash-next,
+.dash-kpi {
+    gap: 6px;
+    justify-content: center;
 }
 
-.dash-top-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ui-space-1);
+.dash-next {
+    padding-block: 20px;
 }
 
-.dash-status-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ui-space-2);
-    margin-bottom: var(--ui-space-1);
+.dash-kpi {
+    padding: var(--ui-space-4) 20px;
 }
 
-.dash-status-line .ui-dish {
-    width: 10px;
-    height: 10px;
+.dash-kpi-label,
+.dash-strip dt {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--ui-fg-2);
 }
 
-.dash-top-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ui-space-2);
+.dash-kpi .ui-metric-val {
+    font-size: 1.875rem;
+    font-weight: 500;
+    color: var(--ui-fg);
 }
 
-.dash-fresh {
-    font-size: var(--ui-text-xs);
+.dash-kpi .ui-metric-val.ui-text-danger {
+    color: var(--ui-danger);
+}
+
+.dash-kpi-note {
+    font-size: 13px;
+    line-height: 1.4;
     color: var(--ui-fg-muted);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+}
+
+.dash-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+/* titolo di sezione nella testata a filo: più grande dell'etichetta di Plancia */
+.dash-sec-title {
+    margin: 0;
+    font: 600 17px/1.3 var(--ui-font);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ui-fg);
+}
+
+/* ---------- Quattro letture sotto la timeline ---------- */
+.dash-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--ui-space-4) var(--ui-space-5);
+    margin: 0;
+    padding: var(--ui-space-4) 20px;
+}
+
+.dash-strip dd {
+    margin: 0;
+}
+
+.dash-strip dd.ui-num {
+    margin-top: 2px;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ui-fg);
+}
+
+.dash-strip dd.ui-text-danger { color: var(--ui-danger); }
+.dash-strip dd.ui-text-success { color: var(--ui-success); }
+
+@media (max-width: 1100px) {
+    .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dash-next { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+    .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-3); }
+    .dash-kpi { padding: 14px; }
+    .dash-kpi .ui-metric-val { font-size: 1.5rem; }
+    .dash-kpi:last-child { grid-column: 1 / -1; }
+    .dash-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---------- Sezioni e griglia (32px tra sezioni, 16px tra card) ---------- */
@@ -107,6 +161,7 @@
 
 /* ---------- Liste operative allineate (.ui-list-aligned) ---------- */
 .dash-ops-list {
+    --ui-col-status-w: 136px;
     margin: 0;
 }
 
@@ -294,8 +349,26 @@
     width: 100%;
 }
 
+.dash-tbl td.c-name {
+    min-width: 260px;
+}
+
 .dash-tbl td.c-ore {
-    min-width: 220px;
+    min-width: 170px;
+}
+
+.dash-ore {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.dash-pct {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .dash-meta {
@@ -338,7 +411,8 @@
 @media (max-width: 900px) {
     .dash-tbl thead { display: none; }
     .dash-tbl, .dash-tbl tbody, .dash-tbl tr, .dash-tbl td { display: block; }
-    .dash-tbl td.c-ore { min-width: 0; }
+    .dash-tbl td.c-ore,
+    .dash-tbl td.c-name { min-width: 0; }
     .dash-tbl tbody tr {
         display: grid;
         grid-template-columns: 36px 1fr 1fr 1fr;
@@ -368,12 +442,7 @@
     }
 }
 
-/* ---------- Riepiloghi (Livello 3) ---------- */
-.dash-metric-card {
-    padding: var(--ui-space-4);
-    justify-content: center;
-}
-
+/* ---------- Prossima consegna ---------- */
 .dash-next-top {
     display: flex;
     align-items: center;
@@ -383,16 +452,14 @@
 }
 
 .dash-next-client {
-    display: block;
-    font-size: 1.15rem;
+    font-size: 21px;
+    font-weight: 600;
     line-height: 1.25;
-    font-weight: 500;
-    letter-spacing: -.02em;
-    color: var(--ui-fg-2);
-    margin-top: 2px;
+    color: var(--ui-fg);
 }
 
-/* Ancora dalla sidebar: la sezione non finisce sotto la topbar sticky */
-#progetti {
+/* Ancore da sidebar e topbar: le sezioni non finiscono sotto la topbar sticky */
+#progetti,
+#da-gestire {
     scroll-margin-top: calc(var(--app-topbar-h) + var(--ui-space-4));
 }

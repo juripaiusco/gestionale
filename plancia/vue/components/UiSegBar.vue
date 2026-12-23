@@ -6,7 +6,8 @@ const props = defineProps({
     value: { type: Number, default: 0 },
     max: { type: Number, default: 100 },
     segments: { type: Number, default: 10 },
-    tone: { type: String, default: '' }, // 'warn' | 'danger'
+    tone: { type: String, default: '' }, // 'success' | 'warn' | 'danger'
+    showValue: { type: Boolean, default: true }, // false se il valore è già scritto accanto
     label: { type: String, default: 'Avanzamento' }, // nome letto dagli screen reader
 });
 
@@ -27,10 +28,10 @@ const realValueText = computed(() => `${fmt(props.value)} / ${fmt(props.max)}`);
             role="meter"
             :aria-label="label"
             :aria-valuenow="clamped"
-            :aria-valuetext="outOfScale ? realValueText : undefined"
+            :aria-valuetext="outOfScale || !showValue ? realValueText : undefined"
             aria-valuemin="0"
             :aria-valuemax="max"
         />
-        <span class="ui-segbar-val">{{ fmt(value) }} / {{ fmt(max) }}</span>
+        <span v-if="showValue" class="ui-segbar-val">{{ fmt(value) }} / {{ fmt(max) }}</span>
     </div>
 </template>

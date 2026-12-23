@@ -377,11 +377,11 @@ function logout() {
                         <span class="ui-dish" aria-hidden="true" />
 
                         <Link
-                            :href="route('fatture', { stato: 'scaduta' })"
+                            :href="telemetry.fattureScaduteCount > 0 ? `${route('dashboard')}#da-gestire` : route('fatture')"
                             class="ui-screen-seg"
-                            :title="telemetry.fattureScaduteCount > 0 ? `Fatturato bloccato: ${fmtEurInt(telemetry.fatturatoBloccato)} (${telemetry.fattureScaduteCount} fatture scadute)` : 'Nessuna fattura scaduta'"
+                            :title="telemetry.fattureScaduteCount > 0 ? `${telemetry.fattureScaduteCount} ${telemetry.fattureScaduteCount === 1 ? 'fattura scaduta' : 'fatture scadute'}: ${fmtEurInt(telemetry.fatturatoBloccato)}` : 'Nessuna fattura scaduta'"
                         >
-                            <span class="ui-screen-label">Bloccato</span>
+                            <span class="ui-screen-label">Fatture scadute</span>
                             <span class="ui-screen-val" :class="{ 'is-alert': telemetry.fatturatoBloccato > 0 }">{{ fmtEurInt(telemetry.fatturatoBloccato) }}</span>
                         </Link>
 
