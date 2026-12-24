@@ -122,6 +122,7 @@ $('#mk-riforma').onclick = () => vai(pagina); $('#mk-tutto').onclick = () => { s
 premi($('#mk-lento'), (si) => { k = si ? 5 : 1; root.style.setProperty('--ui-k', k); }); premi($('#mk-stato'), stato); premi($('#mk-sfoca'), (si) => document.body.classList.toggle('is-blur', si));
 $('#mk-tema').onclick = () => { const s = root.dataset.uiTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); root.dataset.uiTheme = s === 'dark' ? 'light' : 'dark'; };
 
+premi($('#mk-min'), (si) => { $('#minimale').disabled = !si; linguetta(); });
 if (qs.get('tema')) root.dataset.uiTheme = qs.get('tema');
 monta(PAGINE[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard');
 document.fonts.ready.then(() => { linguetta(); if (qs.has('fermo')) return; apri(); });
