@@ -36,6 +36,8 @@
   --riga: light-dark(#cbc3b5, #37332e);
   --corpo: "IBM Plex Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --display: "Stampo", "Oxanium", sans-serif;
   --lento: 1;
+  /* spazi: due soli margini interni, un passo tra i blocchi, uno tra le sezioni */
+  --dentro: 28px; --dentro-viti: 44px; --vite-da: 12px; --tra-blocchi: 24px; --tra-sezioni: 44px;
 }
 [data-ui-theme="light"] { color-scheme: light; } [data-ui-theme="dark"] { color-scheme: dark; }
 [data-originale] { --display: "Stampo Originale", sans-serif; }
@@ -83,7 +85,7 @@ button, input { font: inherit; color: inherit; }
 .inc {
   --prof: 3px; --h: calc(var(--k) * var(--prof) + var(--b) * 4px);
   border: 0; border-radius: 8px; background: var(--fondo); min-width: 0;
-  box-shadow: inset 0 var(--h) 0 var(--fondo-parete), inset calc(var(--k) * 1px) 0 0 var(--fondo-parete), 0 calc(var(--k) * 1px) 0 var(--luce);
+  box-shadow: inset 0 var(--h) 0 var(--fondo-parete), 0 calc(var(--k) * 1px) 0 var(--luce);
 }
 .su-grafite .inc:not(.su-foglio *) { --fondo: var(--pozzo); --fondo-parete: #0b0d0e; --luce: var(--grafite-hi); }
 :is(.a-filo, .si-forma, .esce) :is(.inc, .sede, .ghost[aria-pressed="true"], .ghost[aria-current]), :is(.a-filo, .si-forma, .esce):is(.inc, .sede) { clip-path: inset(calc((100% - var(--t)) / 2) 0); }
@@ -138,12 +140,14 @@ input.inc { height: 38px; padding: 3px 14px 0; width: 100%; appearance: none; co
 .avviso { display: inline-flex; align-items: center; height: 26px; padding: 0 12px 0 24px; white-space: nowrap; font: 700 13px/1 var(--corpo); color: var(--su-giallo); background: repeating-linear-gradient(-45deg, #1a1500 0 5px, var(--giallo) 5px 10px) 0 0 / 15px 100% no-repeat, var(--giallo); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
 :is(.a-filo, .si-forma, .esce) .avviso { clip-path: polygon(min(6px, var(--x) * 100%) 0, calc(var(--x) * 100%) 0, calc(var(--x) * 100%) calc(100% - 6px), calc(var(--x) * (100% - 6px)) 100%, 0 100%, 0 6px); }
 /* ore usate; da incassare e in arrivo */
-.sotto { display: grid; grid-template-columns: 1.18fr 1fr; gap: 56px; } .sotto header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; } .sotto .tit { --ht: 2px; font-size: 19px; } .sotto header b { font-size: 17px; color: var(--testo); }
-.elenco li { display: grid; grid-template-columns: minmax(0, 1fr) 96px 78px auto; align-items: center; gap: 14px; min-height: 48px; background: linear-gradient(var(--riga), var(--riga)) 0 0 / calc(var(--x) * 100%) 1px no-repeat; } .elenco b { font-weight: 600; color: var(--testo); } .elenco .imp { text-align: right; font-weight: 600; color: var(--testo); } .elenco .ghost { margin-right: -11px; } .elenco.spese li { grid-template-columns: minmax(0, 1fr) 110px 70px; }
+.sotto { display: grid; grid-template-columns: 1.18fr 1fr; gap: 48px; } .sotto header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; } .sotto .tit { --ht: 2px; font-size: 17px; } .sotto header b { font-size: 16px; color: var(--testo); }
+.elenco li { display: grid; grid-template-columns: minmax(0, 1fr) 64px 64px auto; align-items: center; gap: 16px; min-height: 44px; background: linear-gradient(var(--riga), var(--riga)) 0 0 / calc(var(--x) * 100%) 1px no-repeat; } .elenco b { font-weight: 600; color: var(--testo); } .elenco li > .n { text-align: right; } .elenco .imp { font-weight: 600; color: var(--testo); } .elenco .ghost { margin-right: -11px; } .elenco.spese li { grid-template-columns: minmax(0, 1fr) 80px 64px; }
 
 .barra-ore { display: block; height: 6px; background: linear-gradient(var(--_c), var(--_c)) 0 0 / calc(var(--v) * 100%) 100% no-repeat, light-dark(#c4bbab, #45403a); --_c: var(--ok); } .barra-ore.warn { --_c: light-dark(#a9690f, #e3a83b); } .barra-ore.danger { --_c: light-dark(#a01c2d, #e2606f); }
-@media (max-width: 1100px) { .sotto { grid-template-columns: 1fr; gap: 36px; } }
-@media (max-width: 719px) { .elenco li, .elenco.spese li { grid-template-columns: minmax(0, 1fr) auto auto; } .elenco li .rit { display: none; } }
+@media (max-width: 1100px) { .sotto { grid-template-columns: 1fr; gap: var(--tra-sezioni); } }
+@media (max-width: 719px) { .elenco li, .elenco.spese li { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 56px; } .sotto .tit { font-size: 16px; } .elenco li .rit { display: none; } .elenco li > :first-child > :is(.cod, .nota) { display: block; margin-top: 2px; } }
+/* dita: bersagli da 44 px */
+@media (max-width: 719px), (pointer: coarse) { .tasto, .tasto.primo, .ghost, .ghost.icona { min-height: 44px; } .ghost.icona { min-width: 44px; } input.inc { height: 44px; font-size: 16px; } .cerca .ico { top: 15px; } }
 .vuoto { display: grid; justify-items: start; gap: 8px; padding: 34px 0; }
 
 /* ---------- comandi del mockup (non fanno parte del design) ---------- */

@@ -72,6 +72,8 @@ const Vista = { d: null, filtro: '', ordine: 'consegna', cerca: '', scelto: null
 const FILTRI = [['', 'Tutti'], ['danger', 'Scaduti'], ['warn', 'In scadenza'], ['ok', 'In linea']];
 const ORDINI = { consegna: ['Consegna', (a, b) => a.fine - b.fine], ore: ['Ore usate', (a, b) => b.quota - a.quota], importo: ['Importo', (a, b) => b.importo - a.importo] };
 const visibili = () => Vista.d.progetti.filter((p) => (!Vista.filtro || p.stato === Vista.filtro) && `${p.cliente} ${p.desc} ${p.codice}`.toLowerCase().includes(Vista.cerca.trim().toLowerCase())).sort(ORDINI[Vista.ordine][1]);
+/* esito di filtri e ricerca, per chi usa un lettore di schermo */
+const annuncia = () => { let e = $('#esito'); if (!e) { e = Object.assign(document.createElement('div'), { id: 'esito', className: 'sr' }); e.setAttribute('role', 'status'); document.body.append(e); } const n = visibili().length; e.textContent = n ? `${n} ${n === 1 ? 'progetto' : 'progetti'}` : 'Nessun progetto'; };
 const quanti = (f) => Vista.d.progetti.filter((p) => !f || p.stato === f).length;
 const scelto = () => Vista.d.progetti.find((p) => p.id === Vista.scelto);
 const registra = (p) => { p.usate += .5; p.quota = p.usate / p.vendute; p.consumo = p.quota > .75 ? 'danger' : p.quota > .5 ? 'warn' : 'ok'; };
