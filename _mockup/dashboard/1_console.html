@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comune/estrusione.css">
+<title>1 Console · mockup dashboard</title>
+<style>
+/* Un apparecchio intero, dalle immagini di ispirazione: grande visore ambra, tasti fisici sotto, pannelli
+   di scafo avvitati e divisi da canali scuri che piegano a 45°. Niente texture sotto ai dati. */
+:root { --canale: light-dark(#1c1f20, #0c0d0e); --g: 10px; }
+html, body { background: var(--canale); }
+.scafo { min-height: 100dvh; padding: var(--g) var(--g) 18px; display: grid; gap: calc(var(--g) + 6px) var(--g); grid-template-columns: 208px minmax(0, 1fr) 348px; grid-template-areas: "guida visore destra" "guida sotto sotto"; grid-template-rows: 1fr auto; }
+.pz { --fianco: var(--parete); }
+/* impugnatura: marchio, conteggio a stencil, sezioni, carica */
+.guida { grid-area: guida; --c: 16px; --alt: 4px; padding: 22px 14px 20px; display: flex; flex-direction: column; } .marchio { font-size: 21px; text-decoration: none; padding: 0 8px; } .ver { font: 600 11px/1 var(--mono); color: var(--stampa-2); padding: 10px 8px 0; }
+.stencil { margin: 22px 8px 18px; } .stencil .tratti { height: 20px; background: repeating-linear-gradient(-45deg, var(--stampa-2) 0 3px, transparent 3px 8px); } .stencil .tit { --ht: 4px; font-size: 62px; margin: 8px 0 7px; letter-spacing: .02em; } .stencil > span { font-size: 13px; color: var(--stampa-2); }
+.menu { display: grid; gap: 2px; } .menu .ghost { width: 100%; height: 36px; padding: 0 9px; font-weight: 500; font-size: 14.5px; gap: 11px; } .menu [aria-current] { background: var(--pozzo); box-shadow: inset 0 3px 0 #0b0d0e; font-weight: 700; } .conta { margin-left: auto; font: 600 11.5px/18px var(--mono); padding: 0 5px; border-radius: 3px; } .conta.g { background: var(--giallo); color: var(--su-giallo); }
+.carica { margin: auto 8px 0; padding-top: 20px; font-size: 13px; color: var(--stampa-2); } .carica b { display: block; font: 700 17px/1.4 var(--mono); color: var(--stampa); } .celle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 6px; margin-bottom: 9px; background: #0f1112; border-radius: 5px; box-shadow: inset 0 calc(var(--k) * 3px) 0 #000; } .celle i { height: 20px; background: #33291c; } .celle i.si { background: var(--ambra); }
+/* visore: cornice, filo arancio, gola, vetro */
+.monitor { grid-area: visore; --c: 20px; --alt: 4px; padding: 14px 20px 18px; display: flex; flex-direction: column; }
+.monitor > header { display: flex; align-items: center; gap: 10px; height: 44px; margin-bottom: 10px; } .monitor h1 { font-size: 22px; margin-right: auto; } .monitor .cerca { width: 200px; }
+.gola { flex: 1; display: grid; padding: 9px; border-radius: 14px; background: #121110; box-shadow: 0 0 0 2px #d9611c, 0 calc(2px + var(--k) * 3px + var(--b) * 5px) 0 2px var(--grafite-parete); } .vetro { display: grid; grid-auto-rows: minmax(43px, 54px); align-content: start; --ink: var(--inchiostro); background: var(--ambra); color: var(--ink); border-radius: 7px; padding: 12px 0 10px; box-shadow: inset 0 calc(var(--k) * 4px) 0 #b9691c; font: 600 13px/1.3 var(--mono); }
+:is(.a-filo, .si-forma) .gola { clip-path: inset(calc((100% - var(--t)) / 2 - 3px) -3px calc((100% - var(--t)) / 2 - 12px)); }
+.l { display: grid; grid-template-columns: 190px minmax(0, 1fr) 78px 88px 70px; column-gap: 14px; align-items: center; padding: 0 18px; width: 100%; } .l > :nth-child(n+3) { text-align: right; } .assi { position: relative; height: 26px; } .assi > span { position: absolute; transform: translateX(-50%); line-height: 26px; white-space: nowrap; } .assi .oggi { background: var(--ink); color: var(--ambra); padding: 0 6px; line-height: 20px; top: 3px; } .capo { font-size: 12.5px; grid-row: 1; } .vetro:has(.capo) { grid-template-rows: 28px; }
+.prog { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-top: 1px solid #c67a28; } .prog b { display: block; font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .prog small { font: 500 12px/1.2 var(--mono); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prog:hover { background: #e59238; } .prog[aria-pressed="true"] { background: var(--ink); color: var(--ambra); border-color: var(--ink); } .prog:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; } .prog[aria-pressed="true"]:focus-visible { outline-color: var(--ambra); }
+.pista { position: relative; align-self: stretch; background: linear-gradient(currentColor, currentColor) var(--oggi) 0 / 2px 100% no-repeat; } .pista .tempo { position: absolute; top: calc(50% - 6.5px); height: 13px; border: 1.5px solid; background: linear-gradient(currentColor, currentColor) 0 0 / calc(var(--v) * 100%) 100% no-repeat, repeating-linear-gradient(-45deg, currentColor 0 1.2px, transparent 1.2px 6px); } .quando > i { font-style: normal; } .quando.neg > i { display: inline-block; margin-right: -5px; padding: 0 5px; line-height: 19px; background: var(--ink); color: var(--ambra); } .prog[aria-pressed="true"] .neg > i { background: var(--ambra); color: var(--ink); }
+/* plancetta dei tasti */
+.tasti { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin-top: 20px; } .tasti .sede:first-child .tasto { padding: 0 11px; }
+.lcd { background: var(--ambra); color: var(--inchiostro); border: 4px solid #121110; border-radius: 8px; box-shadow: inset 0 calc(var(--k) * 3px) 0 #b9691c, 0 calc(var(--k) * 1px) 0 var(--grafite-hi); padding: 8px 12px 6px; font: 600 12.5px/1.45 var(--mono); min-width: 0; height: 55px; } .lcd p { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; } :is(.a-filo, .si-forma) .lcd { clip-path: inset(calc((100% - var(--t)) / 2) 0); }
+.tasto.primo { height: 40px; } .monitor.pz .tasto { --f: #17191a; --w: #050606; --su: #4c5355; } .monitor.pz .tasto[aria-pressed="true"] { --tx: var(--ambra); } .monitor.pz .tasto.primo { --f: var(--arancio); --w: var(--arancio-parete); --su: light-dark(#ee7a4c, #ffb08a); }
+/* pannelli di scafo */
+.destra { grid-area: destra; display: grid; gap: calc(var(--g) + 6px) var(--g); grid-template-rows: auto 1fr; } .destra:not(:has(.consegna)) { grid-template-rows: 1fr; } .pann { --alt: 3px; --c: 14px; padding: 20px 24px; } .pann .et { display: block; }
+.sblocco { padding: 24px 28px 22px; display: flex; flex-direction: column; } .sblocco .tit { --ht: 4px; font-size: 41px; white-space: nowrap; margin-bottom: 11px; }
+/* serbatoio: ogni quota è alta quanto pesa */
+.sblocco ul { flex: 1; min-height: 230px; margin-top: 22px; display: flex; flex-direction: column; gap: 4px; } .sblocco li { flex: var(--v) 1 0; min-height: 48px; display: grid; grid-template-columns: 34px 1fr; gap: 16px; } .sblocco li i { background: var(--_c); } .sblocco li span { font-size: 14px; } .sblocco li b { display: block; font-size: 19px; line-height: 1.25; font-weight: 600; color: var(--testo); }
+.consegna { --c: 22px; --alt: 8px; padding: 28px 46px 28px; margin-bottom: 4px; } .consegna h2 { font: 500 13px/1.3 var(--corpo); color: var(--testo-3); } .consegna b { display: block; font: 600 24px/1.25 var(--corpo); color: var(--testo); margin: 2px 0 3px; } .consegna .avviso { margin-top: 13px; } .consegna:not(.danger, .warn) { --alt: 3px; }
+.consegna .usura { position: absolute; z-index: -1; inset: 0; border: 42px solid transparent; border-image: var(--_u) 120 / 42px / 0 round; clip-path: var(--_poli); pointer-events: none; } :is(.a-filo, .si-forma, .esce) .usura { mask: linear-gradient(90deg, #000 var(--t), transparent 0); }
+.v4 .vite:nth-of-type(1) { left: var(--vx, 10px); top: var(--vy, 20px); } .v4 .vite:nth-of-type(2) { right: var(--vx, 10px); top: var(--vy, 20px); } .v4 .vite:nth-of-type(3) { left: var(--vx, 10px); bottom: var(--vy, 20px); } .v4 .vite:nth-of-type(4) { right: var(--vx, 10px); bottom: var(--vy, 20px); } .sx .vite:nth-of-type(4) { right: 32px; } .consegna { --vx: 16px; --vy: 26px; }
+/* canale che piega a 45° tra due pannelli */
+.sx { --_poli: polygon(var(--c) 0, 100% 0, 100% 44%, calc(100% - 22px) calc(44% + 22px), calc(100% - 22px) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); } .dx { margin-left: -22px; --_poli: polygon(22px 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 calc(44% + 22px), 22px 44%); padding-left: 44px !important; }
+.fondo { grid-area: sotto; } .fondo .sotto { gap: var(--g); grid-template-columns: 1.25fr 1fr; height: 100%; } .fondo section { --alt: 3px; --c: 16px; padding: 18px 46px 16px 34px; } .fondo section.sx { padding-right: 66px; } .fondo section.dx { padding-left: 58px !important; padding-right: 34px; }
+.guida.pz .ghost:hover { background: var(--grafite); }
+@media (max-width: 1399px) { .scafo { grid-template-columns: 196px minmax(0, 1fr); grid-template-areas: "guida visore" "guida destra" "guida sotto"; } .destra { grid-template-columns: minmax(290px, .7fr) 1.3fr; grid-template-rows: auto; } .sblocco ul { flex-direction: row; min-height: 0; margin-top: 16px; } .sblocco li { grid-template-columns: 1fr; grid-template-rows: 18px auto; gap: 8px; min-height: 0; min-width: 126px; } .tasti { grid-template-columns: minmax(0, 1fr) auto; } .tasti .sede:first-child { grid-column: 1 / -1; justify-self: start; } .fondo .sotto { grid-template-columns: 1fr; gap: 16px; } .fondo section.pz { --_poli: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); margin: 0; padding: 18px 34px !important; } .sx .vite:nth-of-type(4) { right: 10px; } }
+@media (max-width: 1023px) { .scafo { grid-template-columns: minmax(0, 1fr); grid-template-areas: "guida" "visore" "destra" "sotto"; } .guida { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 14px 18px; } .stencil, .carica, .ver { display: none; } .menu { display: none; } .menu-aperto .menu { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; margin-top: 12px; } #apri-menu { justify-self: end; grid-column: 3; } }
+@media (min-width: 1024px) { #apri-menu { display: none; } }
+@media (max-width: 719px) {
+  .monitor { padding: 12px 12px 16px; } .monitor > header { height: auto; flex-wrap: wrap; gap: 6px 4px; } .monitor > header .cerca { width: 100%; order: 9; } .monitor h1 { font-size: 18px; white-space: nowrap; } .vetro:has(.capo) { grid-template-rows: none; } .fondo .vite { display: none; } .l { grid-template-columns: minmax(0, 1fr) auto; padding: 0 12px; } .capo { display: none; } .vetro { grid-auto-rows: auto; } .prog { padding-block: 9px 10px; } .prog > :nth-child(1) { grid-area: 1 / 1; } .prog > :nth-child(3) { grid-area: 1 / 2; } .prog .pista { grid-area: 2 / 1; height: 22px; margin-top: 4px; } .prog > :nth-child(4) { grid-area: 2 / 2; } .prog > :nth-child(5) { display: none; } .vetro { padding-top: 6px; }
+  .tasti { grid-template-columns: minmax(0, 1fr); } .tasti .sede:first-child { max-width: 100%; overflow-x: auto; } .tasti .sede:last-child .tasto { width: 100%; } .destra { grid-template-columns: 1fr; } .sblocco .tit { font-size: 35px; } .sblocco ul { flex-direction: column; min-height: 230px; } .sblocco li { grid-template-columns: 34px 1fr; grid-template-rows: auto; gap: 16px; min-height: 48px; } .consegna { padding: 28px 44px; } .fondo section.pz { padding: 18px 20px !important; }
+}
+</style>
+</head>
+<body>
+<div class="scafo">
+  <aside class="guida pz grafite su-grafite" data-cornice>
+    <a class="tit marchio" href="#">Gestionale</a><span class="ver">V.0.1.0</span><button class="ghost icona" id="apri-menu" aria-label="Menu" aria-expanded="false"></button>
+    <div class="stencil" id="stencil"></div><nav class="menu" id="menu" aria-label="Sezioni"></nav><div class="carica" id="carica"></div>
+  </aside>
+  <main data-piano id="piano" style="display:contents"></main>
+</div>
+<script src="comune/dati.js"></script><script src="comune/estrusione.js"></script>
+<script>
+$('#apri-menu').innerHTML = ic('menu');
+$('#menu').innerHTML = VOCI.map(([id, t, n, g]) => `<button class="ghost" ${id === 'dashboard' ? 'aria-current="page"' : ''}>${ic(id)}${t}${n ? `<span class="conta ${g ? 'g' : ''}">${n}</span>` : ''}</button>`).join('');
+const viti = '<i class="vite"></i><i class="vite" style="--n:1;--r:62deg"></i><i class="vite" style="--n:2;--r:40deg"></i><i class="vite" style="--n:3;--r:8deg"></i>';
+const prossimo = () => [...Vista.d.progetti].sort(ORDINI.consegna[1])[0];
+const riga = (p, x) => `<button class="l prog" data-id="${p.id}" aria-pressed="${p.id === Vista.scelto}"><span style="min-width:0"><b>${p.cliente}</b><small>${p.desc}</small></span><span class="pista" style="--oggi:${x(OGGI)}%"><i class="tempo scopri" style="--v:${Math.min(1, p.quota)};left:${x(p.inizio)}%;width:${x(p.fine) - x(p.inizio)}%"></i></span><span class="n quando ${p.gg < 0 ? 'neg' : ''}"><i>${gm(p.fine)}</i></span><span class="n">${num(p.usate)}/${ore(p.vendute)}</span><span class="n">${eur(p.importo)}</span></button>`;
+const vetro = () => { const l = visibili(); const { x, tacche } = asse(Vista.d.progetti, 19); const freccia = (o) => (o === Vista.ordine ? '▾' : ''); if (!l.some((p) => p.id === Vista.scelto)) Vista.scelto = l[0]?.id;
+  return `<div class="l capo"><span>progetto</span><span class="assi">${tacche.map((t) => `<span style="left:${x(t)}%">${gm(t)}</span>`).join('')}<span class="oggi" style="left:${x(OGGI)}%">oggi</span></span><span>consegna${freccia('consegna')}</span><span>ore${freccia('ore')}</span><span>importo${freccia('importo')}</span></div>` + (l.length ? l.map((p) => riga(p, x)).join('') : '<p style="padding:40px 18px">Nessun progetto con questo filtro.</p>'); };
+const lcd = () => { const p = scelto(); return p ? `<p><span>${p.vendute >= p.usate ? 'ore da fare' : 'ore oltre'}</span><span class="n">${ore(Math.abs(p.vendute - p.usate))}</span></p><p><span>${p.margine < 0 ? 'perdita' : 'margine'}</span><span class="n">${eur(Math.abs(p.margine))}</span></p>` : '<p>Nessun progetto scelto</p>'; };
+const consegna = (p) => `${viti}<i class="usura" style="--_u:url(../../plancia/img/usura/scocca-${usura(p)}.webp)"></i><h2>Prossima consegna</h2><b>${p.cliente}</b><p class="n">${gm(p.fine)}, restano ${ore(Math.max(0, p.vendute - p.usate))}</p>${p.gg < 0 ? `<span class="avviso">${p.gg < -1 ? `Scaduta da ${-p.gg} giorni` : 'Scaduta ieri'}</span>` : `<span class="stato ${p.stato}" style="margin-top:12px">${p.quando}</span>`}`;
+const sblocco = (t, n) => { const q = [[t.fermo, n ? `fermi, ${n} ${n === 1 ? 'scaduto' : 'scaduti'}` : 'fermi', 'var(--danger)'], [t.dicembre - t.fermo, 'entro fine dicembre', 'light-dark(#a9690f, #e3a83b)'], [t.dopo, 'da gennaio', 'light-dark(#6f685c, #8d8579)']];
+  return `<p class="tit n">${eur(t.sbloccare)}</p><span class="et">da sbloccare con i progetti aperti</span>${t.sbloccare ? `<ul>${q.filter(([v]) => v).map(([v, e, c]) => `<li style="--v:${v};--_c:${c}"><i class="scopri"></i><div><b class="n">${eur(v)}</b><span>${e}</span></div></li>`).join('')}</ul>` : ''}`; };
+const guida = ({ progetti, tot }) => { const n = progetti.length; const q = tot.vendute ? (tot.vendute - tot.usate) / tot.vendute : 0;
+  $('#stencil').innerHTML = `<div class="tratti scopri"></div><p class="tit n">${String(n).padStart(2, '0')}</p><span>progetti aperti</span>`;
+  $('#carica').innerHTML = `<div class="celle" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < Math.round(q * 10) ? 'si scopri' : ''}"></i>`).join('')}</div><b class="n">${ore(tot.vendute - tot.usate)}</b>ore residue su ${num(tot.vendute)}`; };
+const disegna = (d) => { Object.assign(Vista, { d, filtro: '', cerca: '', ordine: 'consegna', scelto: null }); guida(d); const p = prossimo(); const { tot, fermi } = d;
+  const e = elenchi(d).replace('<section data-forma>', `<section class="pz sx v4" data-forma>${viti}`).replace('<section data-forma>', `<section class="pz dx" data-forma>`);
+  $('#piano').innerHTML = `<section class="monitor pz grafite su-grafite" data-forma><header><h1 class="tit">Progetti aperti</h1>${p ? '<button class="ghost" id="ordina">Ordina</button>' : ''}<label class="cerca"><span class="sr">Cerca un progetto</span>${ic('search')}<input class="inc" id="cerca" type="search" placeholder="Cerca"></label><button class="ghost icona" aria-label="Notifiche: 9">${ic('bell')}<sup>9</sup></button></header>
+    <div class="gola"><div class="vetro su-foglio" id="vetro">${p ? vetro() : '<p style="padding:28px 24px;font-size:16px">Nessun progetto aperto. Il prossimo comparirà qui.</p>'}</div></div>
+    ${p ? `<div class="tasti"><span class="sede" role="group" aria-label="Filtra per stato">${tagliaFiltri()}</span><div class="lcd" role="status" id="lcd">${lcd()}</div><span class="sede"><button class="tasto primo" id="registra">Registra 0,5 h</button></span></div>` : '<div class="tasti"><span class="sede"><button class="tasto primo">Nuovo contenitore</button></span></div>'}</section>
+    <div class="destra">${p ? `<article class="consegna pz v4 ${p.stato}" data-forma id="consegna">${consegna(p)}</article>` : ''}<div class="pann sblocco pz" data-forma>${sblocco(tot, fermi.length)}</div></div>
+    <div class="fondo">${e}</div>`; };
+const filtra = () => { const prima = Vista.scelto; $('#vetro').innerHTML = vetro(); $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === Vista.filtro)); $('#registra').disabled = !scelto(); Estr.testo($('#vetro'), { dur: 260 }); if (prima !== Vista.scelto) Estr.cambia($('#lcd'), () => { $('#lcd').innerHTML = lcd(); }); };
+document.addEventListener('click', (e) => { if (e.target.closest('a[href="#"]')) e.preventDefault(); const b = e.target.closest('button'); if (!b || b.closest('.mk')) return;
+  if (b.dataset.id) { Vista.scelto = b.dataset.id; $$('.prog').forEach((r) => r.setAttribute('aria-pressed', r === b)); Estr.cambia($('#lcd'), () => { $('#lcd').innerHTML = lcd(); }); }
+  else if (b.dataset.filtro !== undefined) { Vista.filtro = b.dataset.filtro; filtra(); }
+  else if (b.id === 'ordina') { const o = Object.keys(ORDINI); Vista.ordine = o[(o.indexOf(Vista.ordine) + 1) % o.length]; filtra(); }
+  else if (b.id === 'registra' && scelto()) { registra(scelto()); const u = $('.prog[aria-pressed="true"]'); const c = u.children[3]; Estr.cambia(c, () => { c.textContent = `${num(scelto().usate)}/${ore(scelto().vendute)}`; }); $('.tempo', u).style.setProperty('--v', Math.min(1, scelto().quota)); Estr.cambia($('#lcd'), () => { $('#lcd').innerHTML = lcd(); }); if (scelto() === prossimo()) { const t = $('#consegna p'); Estr.cambia(t, () => { t.textContent = `${gm(scelto().fine)}, restano ${ore(Math.max(0, scelto().vendute - scelto().usate))}`; }); } }
+  else if ('sollecita' in b.dataset) { b.setAttribute('aria-pressed', 'true'); Estr.cambia(b, () => { b.textContent = 'Inviato'; }); }
+  else if (b.id === 'apri-menu') { const s = document.body.classList.toggle('menu-aperto'); b.setAttribute('aria-expanded', s); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'cerca') { Vista.cerca = e.target.value; if (Vista.d.progetti.length) filtra(); } });
+Comandi('1_console', disegna);
+</script>
+</body>
+</html>

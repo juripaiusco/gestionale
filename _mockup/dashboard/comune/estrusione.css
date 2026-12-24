@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Estrusione · motore comune dei tre mockup della dashboard.
+   Nessuna dissolvenza: niente opacità né colori che sfumano. Un pezzo cresce in
+   pixel (output verso chi guarda, input verso lo schermo), una superficie colorata
+   si scopre a bordo netto, il testo si decodifica.
+   ========================================================================== */
+@font-face { font-family: "Stampo"; src: url("font/stampo.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "Stampo Originale"; src: url("font/stampo-originale.otf") format("opentype"); font-display: block; }
+
+/* i tempi: ereditati da ogni blocco [data-forma], mai annidati */
+@property --t { syntax: "<percentage>"; inherits: true; initial-value: 100%; }  /* taglio */
+@property --k { syntax: "<number>"; inherits: true; initial-value: 1; }         /* estrusione */
+@property --b { syntax: "<number>"; inherits: true; initial-value: 0; }         /* slancio: più alto mentre si forma, poi calma */
+@property --x { syntax: "<number>"; inherits: true; initial-value: 1; }         /* titoli, cifre, barre, icone */
+/* per elemento */
+@property --p  { syntax: "<number>"; inherits: false; initial-value: 0; }       /* pressione: 1 sale, -1 affonda */
+@property --hv { syntax: "<length>"; inherits: true; initial-value: 1px; }      /* vite: altezza */
+@property --gv { syntax: "<angle>"; inherits: true; initial-value: 0deg; }      /* vite: giro */
+@property --cv { syntax: "<length>"; inherits: true; initial-value: 8px; }      /* vite: foro */
+
+:root {
+  color-scheme: light dark;
+  --foglio: light-dark(#e6e1d7, #262421);
+  --foglio-parete: light-dark(#a89f8f, #0d0c0b);
+  --luce: light-dark(#fbf8f1, #4a453e);
+  --fondo: light-dark(#d8d1c4, #181614);          /* fondo degli input */
+  --fondo-parete: light-dark(#a39a89, #050505);
+  --grafite: light-dark(#424748, #2f3537); --grafite-hi: light-dark(#6a7070, #535b5d); --grafite-parete: light-dark(#202425, #0c0e0f); --pozzo: light-dark(#24282a, #131516);
+  --testo: light-dark(#171513, #f3efe8); --testo-2: light-dark(#36312c, #d8d2c8); --testo-3: light-dark(#5a5349, #aca59a);
+  --lettera: light-dark(#2b2723, #e9e3d8); --lettera-parete: light-dark(#a89f8f, #0d0c0b);
+  --stampa: #ece7db; --stampa-2: #c3c0b6;
+  --arancio: light-dark(#cb430f, #ff7d42); --arancio-parete: light-dark(#7a2607, #a33c0f); --su-arancio: light-dark(#fff, #1c0d05);
+  --ambra: #f3a146; --ambra-2: #e18a2c; --inchiostro: #2b1608;
+  --giallo: #f2c400; --su-giallo: #1a1500;
+  --ok: light-dark(#2f6146, #6fb88e); --warn: light-dark(#87540d, #e3a83b); --danger: light-dark(#a01c2d, #f4808d);
+  --riga: light-dark(#cbc3b5, #37332e);
+  --corpo: "IBM Plex Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace; --display: "Stampo", "Oxanium", sans-serif;
+  --lento: 1;
+}
+[data-ui-theme="light"] { color-scheme: light; } [data-ui-theme="dark"] { color-scheme: dark; }
+[data-originale] { --display: "Stampo Originale", sans-serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--foglio); }
+body { margin: 0; min-height: 100dvh; font: 400 15px/1.45 var(--corpo); color: var(--testo-2); background: var(--foglio); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--testo); outline-offset: 3px; } .su-grafite :focus-visible:not(.su-foglio *) { outline-color: var(--stampa); }
+.n { font-variant-numeric: tabular-nums; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 18px; height: 18px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- movimento ---------- */
+@keyframes e-taglio { from { --t: 0%; } to { --t: 100%; } }
+@keyframes e-spinta { 0% { --k: 0; --b: 0; } 58% { --k: 1; --b: 1; } 100% { --k: 1; --b: 0; } }
+@keyframes e-dato   { from { --x: 0; } to { --x: 1; } }
+@keyframes e-vite   { 0% { --cv: 0px; --hv: 0px; --gv: -900deg; } 10% { --cv: 8px; --hv: 0px; } 32% { --hv: 10px; --gv: -900deg; } 42% { --cv: 8px; --hv: 10px; --gv: -900deg; } 100% { --cv: 8px; --hv: 1px; --gv: 0deg; } }
+@keyframes u-dato   { to { --x: 0; } } @keyframes u-spinta { to { --k: 0; } } @keyframes u-taglio { to { --t: 0%; } }
+@keyframes u-vite   { 45% { --hv: 7px; --gv: -360deg; --cv: 8px; } 80% { --hv: 0px; --cv: 8px; } 100% { --hv: 0px; --gv: -360deg; --cv: 0px; } }
+.a-filo { --t: 0%; --k: 0; --b: 0; --x: 0; } .a-filo .vite { --cv: 0px; --hv: 0px; }
+.si-forma { --_l: var(--lento); --_d: calc(var(--i, 0) * 65ms * var(--lento));
+  animation: e-taglio calc(150ms * var(--_l)) linear var(--_d) both, e-spinta calc(430ms * var(--_l)) cubic-bezier(.3, .6, .25, 1) calc(110ms * var(--_l) + var(--_d)) both, e-dato calc(240ms * var(--_l)) cubic-bezier(.2, .7, .3, 1) calc(560ms * var(--_l) + var(--_d)) both; }
+.si-forma .vite { animation: e-vite calc(640ms * var(--lento)) linear calc(360ms * var(--lento) + var(--i, 0) * 65ms * var(--lento) + var(--n, 0) * 45ms * var(--lento)) both; }
+.esce { animation: u-dato calc(110ms * var(--lento)) ease-in both, u-spinta calc(150ms * var(--lento)) ease-in calc(90ms * var(--lento)) both, u-taglio calc(90ms * var(--lento)) linear calc(210ms * var(--lento)) both; }
+.esce .vite { animation: u-vite calc(200ms * var(--lento)) linear both; }
+
+/* ---------- output: pezzo che sporge verso chi guarda ---------- */
+.pz {
+  --alt: 2px; --c: 12px; --faccia: var(--foglio); --parete: var(--foglio-parete); --filo: var(--luce);
+  --h: calc(var(--k) * var(--alt) + var(--b) * 6px);
+  --_poli: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
+  position: relative; isolation: isolate; min-width: 0;
+}
+.pz::before, .pz::after { content: ""; position: absolute; pointer-events: none; clip-path: var(--_poli); }
+.pz::before { z-index: -3; inset: 0 calc(var(--k) * -1px) calc(var(--h) * -1); background: linear-gradient(0deg, var(--parete) calc(var(--h) + var(--c)), var(--fianco, var(--foglio-parete)) 0); }
+.pz::after  { z-index: -2; inset: 0; background: linear-gradient(var(--filo), var(--filo)) 0 0 / 100% calc(var(--k) * 1px) no-repeat, var(--faccia); }
+.pz.media { --alt: 4px; } .pz.alta { --alt: 8px; }
+.pz.alta { filter: drop-shadow(0 calc(var(--h) * .5) calc(var(--h) * .6) light-dark(rgb(74 62 44 / .45), rgb(0 0 0 / .6))); }
+.pz.grafite { --faccia: var(--grafite); --parete: var(--grafite-parete); --filo: var(--grafite-hi); --fianco: var(--grafite-parete); color: var(--stampa); }
+/* finché si forma, la superficie si scopre a bordo netto */
+:is(.a-filo, .si-forma, .esce) .pz::before, :is(.a-filo, .si-forma, .esce).pz::before, :is(.a-filo, .si-forma, .esce) .pz::after, :is(.a-filo, .si-forma, .esce).pz::after { mask: linear-gradient(90deg, #000 var(--t), transparent 0); }
+
+/* ---------- input: incasso che entra nello schermo ---------- */
+.inc {
+  --prof: 3px; --h: calc(var(--k) * var(--prof) + var(--b) * 4px);
+  border: 0; border-radius: 8px; background: var(--fondo); min-width: 0;
+  box-shadow: inset 0 var(--h) 0 var(--fondo-parete), inset calc(var(--k) * 1px) 0 0 var(--fondo-parete), 0 calc(var(--k) * 1px) 0 var(--luce);
+}
+.su-grafite .inc:not(.su-foglio *) { --fondo: var(--pozzo); --fondo-parete: #0b0d0e; --luce: var(--grafite-hi); }
+:is(.a-filo, .si-forma, .esce) :is(.inc, .sede, .ghost[aria-pressed="true"], .ghost[aria-current]), :is(.a-filo, .si-forma, .esce):is(.inc, .sede) { clip-path: inset(calc((100% - var(--t)) / 2) 0); }
+input.inc { height: 38px; padding: 3px 14px 0; width: 100%; appearance: none; color: var(--testo); } input.inc::placeholder { color: var(--testo-3); opacity: 1; }
+.su-grafite input.inc { color: var(--stampa); } .su-grafite input.inc::placeholder { color: var(--stampa-2); }
+.cerca { position: relative; display: block; } .cerca .ico { position: absolute; left: 12px; top: 12px; z-index: 1; pointer-events: none; } .cerca input { padding-left: 38px; }
+
+/* ---------- tasti: la sede entra, il tasto ci sta dentro (come nel login) ---------- */
+.sede { --prof: 3px; --h: calc(var(--k) * var(--prof)); display: inline-flex; gap: 3px; padding: 4px 4px 7px; border-radius: 11px; background: light-dark(#a39b8c, #0f0e0d); box-shadow: inset 0 var(--h) 0 light-dark(#7d7566, #000), 0 calc(var(--k) * 1px) 0 var(--luce); }
+:is(.su-grafite, .grafite) .sede:not(.su-foglio *) { background: var(--pozzo); box-shadow: inset 0 var(--h) 0 #0b0d0e, 0 calc(var(--k) * 1px) 0 var(--grafite-hi); }
+.tasto {
+  --f: light-dark(#4d5455, #434a4c); --w: light-dark(#1f2324, #0a0c0c); --tx: #f2eee5; --su: light-dark(#7c8383, #666e70);
+  --h: max(0px, calc(var(--k) * (3px + var(--p) * 1.5px)));
+  appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 7px; white-space: nowrap; text-decoration: none;
+  font: 600 13.5px/1 var(--corpo); color: var(--tx); background: var(--f); box-shadow: 0 var(--h) 0 var(--w), inset 0 1px 0 var(--su), inset 0 calc(max(0, var(--p) * -1) * 3px) 0 var(--w); transition: --p .12s cubic-bezier(.2, .7, .3, 1);
+}
+.tasto:hover { --p: 1; } .tasto:active, .tasto[aria-pressed="true"] { --p: -2; } .tasto:active { transition-duration: .05s; }
+.tasto.primo { --f: var(--arancio); --w: var(--arancio-parete); --tx: var(--su-arancio); --su: light-dark(#ee7a4c, #ffb08a); height: 36px; padding: 0 24px; font-size: 15px; }
+.tasto.chiaro { --f: light-dark(#ece7dc, #3a3530); --w: light-dark(#8d8473, #080706); --tx: var(--testo-2); --su: light-dark(#fff, #5b554c); }
+.tasto.chiaro[aria-pressed="true"] { --f: light-dark(#cfc7b8, #14120f); --tx: var(--testo); }
+.tasto.icona { width: 36px; padding: 0; } .tasto:disabled { --p: -2; --f: transparent !important; --tx: var(--testo-2); cursor: default; } .su-grafite .tasto:disabled:not(.su-foglio *) { --tx: var(--stampa-2); }
+/* ghost: a filo del foglio; sale all'hover, affonda al clic */
+.ghost { --h: max(0px, calc(var(--p) * 3px)); appearance: none; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 7px; white-space: nowrap; font: 600 13.5px/1 var(--corpo); color: var(--testo-2); text-decoration: none;
+  box-shadow: 0 var(--h) 0 var(--foglio-parete), inset 0 calc(max(0, var(--p)) * 1px) 0 var(--luce), inset 0 calc(max(0, var(--p) * -1) * 3px) 0 var(--fondo-parete); transition: --p .12s cubic-bezier(.2, .7, .3, 1); }
+.ghost:hover { --p: 1; background: var(--foglio); } .ghost:active, .ghost[aria-pressed="true"] { --p: -1; background: var(--fondo); } .ghost:active { transition-duration: .05s; }
+:is(.su-grafite, .grafite) .ghost:not(.su-foglio *) { --foglio: var(--grafite); --foglio-parete: var(--grafite-parete); --luce: var(--grafite-hi); --fondo: var(--pozzo); --fondo-parete: #0b0d0e; color: var(--stampa); }
+.ghost.icona { width: 36px; padding: 0; justify-content: center; } .ghost sup { font: 600 11px/1 var(--mono); margin: -10px -4px 0 -5px; }
+
+/* ---------- viti: escono, poi si avvitano ---------- */
+.vite { position: absolute; z-index: 3; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #1b1917 var(--cv), transparent calc(var(--cv) + .5px)); }
+.vite::before { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; bottom: calc(3px - var(--hv)); border-radius: 5px; scale: min(1, var(--cv) / 8px);
+  background: repeating-linear-gradient(0deg, #6b675f 0 1.2px, #35322d 1.2px 2.4px); }
+.vite::after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; rotate: calc(var(--gv) + var(--r, 20deg)); scale: min(1, var(--cv) / 8px);
+  background: linear-gradient(#24211e, #24211e) 50% / 7px 1.8px no-repeat, linear-gradient(#24211e, #24211e) 50% / 1.8px 7px no-repeat, conic-gradient(#e2ded4, #8a867d 20%, #c6c2b8 38%, #6d6961 55%, #d0ccc2 75%, #8f8b82 90%, #e2ded4); }
+
+/* ---------- titoli e cifre: sempre estrusi ---------- */
+.tit { --ht: 3px; --_h: calc(var(--x) * var(--ht)); font-family: var(--display); font-weight: 400; line-height: 1.12; letter-spacing: .03em; text-transform: uppercase; color: var(--lettera);
+  text-shadow: 0 calc(var(--_h) * .25) 0 var(--lettera-parete), 0 calc(var(--_h) * .5) 0 var(--lettera-parete), 0 calc(var(--_h) * .75) 0 var(--lettera-parete), 0 var(--_h) 0 var(--lettera-parete); }
+:is(.su-grafite, .grafite) .tit:not(.su-foglio *) { --lettera: var(--stampa); --lettera-parete: var(--grafite-parete); }
+.tit.rosso { --lettera: var(--danger); --lettera-parete: light-dark(#dba9a6, #4a1119); }
+
+/* ---------- testo: decodifica. Il testo vero resta al suo posto, quindi niente salti ---------- */
+.dec.off, .dec.on { -webkit-text-fill-color: transparent; text-shadow: none; } .dec.on { position: relative; }
+.dec.on::after { content: attr(data-s); position: absolute; left: 0; top: 0; width: max(100%, 1ch); white-space: pre; overflow: clip; overflow-clip-margin: 2px; -webkit-text-fill-color: currentColor; text-shadow: none; }
+/* icone e barre: si scoprono a bordo netto insieme al dato */
+:is(.a-filo, .si-forma, .esce) :is(.ico, .scopri, .conta.g, .neg > i, .assi .oggi) { clip-path: inset(0 calc(100% - var(--x) * 100%) 0 0); }
+
+/* ---------- pezzi di servizio ---------- */
+.et { font: 500 13px/1.3 var(--corpo); color: var(--testo-3); } .nota { font-size: 13px; line-height: 1.4; color: var(--testo-3); } .cod { font: 600 12px/1.2 var(--mono); color: var(--testo-3); }
+.stato { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 500; font-size: 14px; } .stato::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); scale: var(--x) 1; } .stato.warn::before { background: var(--warn); } .stato.danger { color: var(--danger); } .stato.danger::before { background: var(--danger); border-radius: 1px; }
+.rosso-t { color: var(--danger); } .verde-t { color: var(--ok); }
+.avviso { display: inline-flex; align-items: center; height: 26px; padding: 0 12px 0 24px; white-space: nowrap; font: 700 13px/1 var(--corpo); color: var(--su-giallo); background: repeating-linear-gradient(-45deg, #1a1500 0 5px, var(--giallo) 5px 10px) 0 0 / 15px 100% no-repeat, var(--giallo); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+:is(.a-filo, .si-forma, .esce) .avviso { clip-path: polygon(min(6px, var(--x) * 100%) 0, calc(var(--x) * 100%) 0, calc(var(--x) * 100%) calc(100% - 6px), calc(var(--x) * (100% - 6px)) 100%, 0 100%, 0 6px); }
+/* ore usate; da incassare e in arrivo */
+.sotto { display: grid; grid-template-columns: 1.18fr 1fr; gap: 56px; } .sotto header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; } .sotto .tit { --ht: 2px; font-size: 19px; } .sotto header b { font-size: 17px; color: var(--testo); }
+.elenco li { display: grid; grid-template-columns: minmax(0, 1fr) 96px 78px auto; align-items: center; gap: 14px; min-height: 48px; background: linear-gradient(var(--riga), var(--riga)) 0 0 / calc(var(--x) * 100%) 1px no-repeat; } .elenco b { font-weight: 600; color: var(--testo); } .elenco .imp { text-align: right; font-weight: 600; color: var(--testo); } .elenco .ghost { margin-right: -11px; } .elenco.spese li { grid-template-columns: minmax(0, 1fr) 110px 70px; }
+
+.barra-ore { display: block; height: 6px; background: linear-gradient(var(--_c), var(--_c)) 0 0 / calc(var(--v) * 100%) 100% no-repeat, light-dark(#c4bbab, #45403a); --_c: var(--ok); } .barra-ore.warn { --_c: light-dark(#a9690f, #e3a83b); } .barra-ore.danger { --_c: light-dark(#a01c2d, #e2606f); }
+@media (max-width: 1100px) { .sotto { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 719px) { .elenco li, .elenco.spese li { grid-template-columns: minmax(0, 1fr) auto auto; } .elenco li .rit { display: none; } }
+.vuoto { display: grid; justify-items: start; gap: 8px; padding: 34px 0; }
+
+/* ---------- comandi del mockup (non fanno parte del design) ---------- */
+.mk { position: fixed; right: 14px; bottom: 14px; z-index: 90; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 8px; background: #fff; color: #111; font: 500 12.5px/1 system-ui, sans-serif; box-shadow: 0 4px 18px rgb(0 0 0 / .3); max-width: calc(100vw - 28px); }
+.mk :is(button, a) { display: inline-flex; align-items: center; border: 1px solid #ccc; background: #fff; color: #111; border-radius: 5px; height: 28px; padding: 0 9px; cursor: pointer; font: inherit; text-decoration: none; } .mk :is(button, a):hover { background: #eee; } .mk :is([aria-pressed="true"], [aria-current]) { background: #111; color: #fff; border-color: #111; } .mk :focus-visible { outline: 2px solid #06f; outline-offset: 2px; }
+.sfocata body > :not(.mk) { filter: blur(7px); }
+
+@media (prefers-reduced-motion: reduce) { .a-filo { --t: 100%; --k: 1; --x: 1; } .si-forma, .esce, .si-forma .vite, .esce .vite { animation: none; } .tasto, .ghost { transition: none; } }
+@media (forced-colors: active) { .pz, .inc, .tasto, .ghost { border: 1px solid ButtonText; } .pz::before, .pz::after, .vite { display: none; } .avviso, .stato::before, .scopri { forced-color-adjust: none; } [aria-pressed="true"] { outline: 2px solid Highlight; } }

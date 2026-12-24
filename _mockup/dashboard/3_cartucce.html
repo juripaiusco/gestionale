@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Cartucce · mockup dashboard</title>
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comune/estrusione.css">
+<style>
+/* Il login ingrandito a schermata: testata in grafite col visore, linguetta, base in avorio.
+   L'altezza di una cartuccia è un dato: sporge quanto la consegna è urgente. */
+:root { --m: 40px; --gradino: 46px; }
+.testata { position: relative; padding: 0 var(--m); color: var(--stampa); }
+.testata > .lamiera { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 calc(var(--k) * 3px + var(--b) * 5px) 0 var(--grafite-parete)); }
+.testata > .lamiera i { position: absolute; inset: 0; background: var(--grafite); clip-path: polygon(0 0, calc(var(--t)) 0, calc(var(--t)) calc(100% - var(--gradino)), min(var(--t), calc(var(--lingua, 330px) + var(--gradino))) calc(100% - var(--gradino)), min(var(--t), var(--lingua, 330px)) 100%, 0 100%); }
+.barra { position: relative; display: flex; align-items: center; gap: 22px; height: 66px; }
+.marchio { font-size: 23px; text-decoration: none; } .ver { font: 600 11px/1 var(--mono); color: var(--stampa-2); margin-left: -10px; }
+.menu { display: flex; gap: 0; margin-left: 6px; } .menu .ghost { padding: 0 10px; font-weight: 500; font-size: 14px; } .menu [aria-current] { font-weight: 700; box-shadow: inset 0 3px 0 #0b0d0e; background: var(--pozzo); }
+.conta { font: 600 11.5px/18px var(--mono); padding: 0 5px; border-radius: 3px; } .conta.g { background: var(--giallo); color: var(--su-giallo); }
+.fine { margin-left: auto; display: flex; align-items: center; gap: 6px; } .fine .cerca { width: 176px; margin-right: 6px; } .solo-stretto { display: none; }
+
+/* visore del login, in orizzontale */
+.visore { position: relative; padding: 7px; border-radius: 13px; background: var(--grafite-hi); box-shadow: 0 calc(var(--k) * 3px + var(--b) * 5px) 0 var(--grafite-parete), inset 0 -1px 0 var(--grafite-parete); }
+.vetro { position: relative; border-radius: 6px; padding: 15px 22px 14px; color: var(--inchiostro); background: var(--ambra); border: 5px solid #141210; box-shadow: inset 0 calc(var(--k) * 3px) 0 #b9691c; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+:is(.a-filo, .si-forma) .visore { clip-path: inset(0 calc(100% - var(--t)) -10px 0); }
+.vetro .tit { --lettera: var(--inchiostro); --lettera-parete: #c87722; --ht: 3px; font-size: 31px; } .vetro .riga { font: 600 13px/1.3 var(--mono); display: block; margin-bottom: 7px; }
+.letture { display: flex; gap: 30px; } .letture div { white-space: nowrap; } .letture dt { font: 500 12.5px/1.3 var(--mono); } .letture dd { font: 700 19px/1.25 var(--mono); }
+.linguetta { position: relative; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.linguetta .tit { font-size: 20px; margin-top: 12px; white-space: nowrap; } .linguetta .azioni { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+
+/* rastrelliera */
+.base { padding: 30px var(--m) 84px; display: grid; gap: 34px; max-width: 1560px; }
+.banco { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 34px; align-items: start; }
+.rastrelliera { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 24px; }
+@property --q { syntax: "<number>"; inherits: false; initial-value: 0; }
+.cart { --c: 10px; --_alt: 2px; --h: calc((1 - var(--q)) * (var(--k) * (var(--_alt) + var(--p) * 2px) + var(--b) * 6px)); --qi: calc(var(--q) * var(--k) * 4px);
+  appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; height: 84px; padding: 0 18px 0 0; display: grid; grid-template-columns: 104px minmax(0, 1fr) 112px; align-items: center; gap: 0 14px; transition: --p .12s cubic-bezier(.2, .7, .3, 1), --q .16s cubic-bezier(.3, .7, .3, 1); }
+.cart.warn { --_alt: 4px; --parete: light-dark(#a9690f, #b9801d); } .cart.danger { --_alt: 8px; --parete: light-dark(#a01c2d, #b3283b); }
+.cart:hover { --p: 1; } .cart:active, .cart[aria-pressed="true"] { --q: 1; } .cart[aria-pressed="true"] { --faccia: var(--fondo); }
+.cart::after { background: linear-gradient(var(--fondo-parete), var(--fondo-parete)) 0 0 / 100% var(--qi) no-repeat, linear-gradient(var(--filo), var(--filo)) 0 0 / 100% calc(var(--k) * 1px) no-repeat, var(--faccia); }
+.cart .gg { justify-self: center; text-align: center; font-size: 34px; } .cart .gg small { display: block; margin-top: 5px; font: 500 12px/1 var(--corpo); letter-spacing: 0; text-transform: none; text-shadow: none; color: var(--testo-3); }
+.cart b { display: block; font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--testo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cart .nota { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cart .uso { font-size: 13px; } .cart .uso > span { display: block; text-align: right; margin-bottom: 7px; }
+
+/* dettaglio: esce mentre la cartuccia entra, e ne prende altezza e colore */
+.dettaglio { --c: 18px; padding: 22px 38px 26px; } .dettaglio.warn { --alt: 4px; --parete: light-dark(#a9690f, #b9801d); } .dettaglio.danger { --alt: 8px; --parete: light-dark(#a01c2d, #b3283b); }
+.dettaglio .vite:nth-of-type(1) { left: 12px; top: 22px; } .dettaglio .vite:nth-of-type(2) { right: 12px; top: 22px; } .dettaglio .vite:nth-of-type(3) { left: 12px; bottom: 22px; } .dettaglio .vite:nth-of-type(4) { right: 12px; bottom: 22px; }
+.dettaglio h2 { font: 600 22px/1.25 var(--corpo); color: var(--testo); margin: 3px 0 1px; } .dettaglio .grande { display: flex; align-items: baseline; gap: 10px; margin: 14px 0 13px; font-size: 16px; } .dettaglio .grande .tit { --ht: 4px; font-size: 46px; }
+.dettaglio .barra-ore { height: 10px; } .dettaglio .stati { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13.5px; }
+.dettaglio dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin: 16px 0 20px; padding-top: 16px; border-top: 1px solid var(--riga); } .dettaglio dd { font-weight: 600; font-size: 16px; color: var(--testo); } .dettaglio dd.rosso-t { color: var(--danger); }
+.dettaglio .azioni { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-right: -11px; }
+:is(.a-filo, .si-forma, .esce).dettaglio dl { border-image: linear-gradient(90deg, var(--riga) calc(var(--x) * 100%), transparent 0) 1; }
+
+@media (max-width: 1399px) { .cart { grid-template-columns: 96px minmax(0, 1fr); gap: 0 10px; } .cart .uso { display: none; } }
+@media (max-width: 1279px) { .vetro .tit { font-size: 27px; } .banco { grid-template-columns: minmax(0, 1fr) 344px; } .dettaglio { padding-inline: 34px; } .menu { display: none; } .solo-stretto { display: inline-flex; } .menu-aperto .menu { display: flex; flex-wrap: wrap; position: static; margin: 0 0 12px -10px; } .menu-aperto .barra { height: auto; min-height: 66px; flex-wrap: wrap; } .menu-aperto .menu { order: 9; width: 100%; } .cart { grid-template-columns: 78px minmax(0, 1fr); padding-right: 10px; } .cart b { font-size: 15px; } .cart .gg { font-size: 30px; } }
+@media (max-width: 1023px) { :root { --m: 26px; } .banco { grid-template-columns: 1fr; } .rastrelliera { grid-auto-flow: dense; } .rastrelliera .dettaglio { grid-column: 1 / -1; } .letture div:nth-child(3) { display: none; } .vetro .tit { font-size: 24px; } .linguetta .tit { font-size: 18px; } .linguetta .azioni { gap: 2px; } .linguetta .azioni .tasto { padding: 0 9px; } .linguetta .azioni .ghost { padding: 0 8px; } .linguetta { height: auto; } .linguetta .azioni { margin-top: 24px; } }
+@media (max-width: 719px) {
+  :root { --m: 16px; } .ver, .fine .cerca, .fine .ghost.opz { display: none; } .marchio { font-size: 20px; }
+  .vetro { display: block; padding: 12px 14px; } .vetro .tit { font-size: 22px; } .letture { margin-top: 12px; gap: 22px; } .letture dd { font-size: 16px; }
+  .linguetta { height: 58px; } .linguetta .tit { font-size: 18px; } .linguetta .azioni { display: none; } .mobile-filtri { display: flex !important; overflow-x: auto; margin: -8px calc(var(--m) * -1) 0; padding: 0 var(--m) 4px; }
+  .base { padding-top: 24px; gap: 32px; } .rastrelliera { grid-template-columns: 1fr; } .dettaglio { padding-inline: 34px; }
+}
+.mobile-filtri { display: none; }
+@media (forced-colors: active) { .cart { border: 1px solid ButtonText; } }
+</style>
+</head>
+<body>
+<header class="testata su-grafite" data-cornice id="testata">
+  <div class="lamiera" aria-hidden="true"><i></i></div>
+  <div class="barra">
+    <button class="ghost icona solo-stretto" id="apri-menu" aria-label="Menu" aria-expanded="false"></button>
+    <a class="tit marchio" href="#">Gestionale</a><span class="ver">V.0.1.0</span>
+    <nav class="menu" id="menu" aria-label="Sezioni"></nav>
+    <div class="fine"><label class="cerca"><span class="sr">Cerca un progetto</span><span id="i-cerca"></span><input class="inc" id="cerca" type="search" placeholder="Cerca progetto"></label><button class="ghost icona" id="notifiche" aria-label="Notifiche: 9"></button><button class="ghost icona opz" id="aggiorna" aria-label="Aggiorna"></button></div>
+  </div>
+  <div class="visore" role="status"><div class="vetro su-foglio" id="vetro"></div></div>
+  <div class="linguetta"><h1 class="tit" id="titolo">Progetti aperti</h1><div class="azioni su-foglio" id="azioni"></div></div>
+</header>
+<main class="base" data-piano id="piano"></main>
+<script src="comune/dati.js"></script><script src="comune/estrusione.js"></script>
+<script>
+$('#apri-menu').innerHTML = ic('menu'); $('#i-cerca').innerHTML = ic('search'); $('#notifiche').innerHTML = ic('bell') + '<sup>9</sup>'; $('#aggiorna').innerHTML = ic('refresh');
+$('#menu').innerHTML = VOCI.map(([id, t, n, g]) => `<button class="ghost" data-voce="${id}" ${id === 'dashboard' ? 'aria-current="page"' : ''}>${t}${n ? `<span class="conta ${g ? 'g' : ''}">${n}</span>` : ''}</button>`).join('');
+const data = OGGI.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const cartuccia = (p) => `<button class="cart pz ${p.stato}" data-forma data-id="${p.id}" aria-pressed="${p.id === Vista.scelto}"><span class="tit gg n ${p.gg < 0 ? 'rosso' : ''}">${Math.abs(p.gg)}<small>${p.gg < 0 ? 'giorni fa' : 'giorni'}</small></span><span style="min-width:0"><b>${p.cliente}</b><span class="nota">${p.desc}</span></span><span class="uso n"><span>${num(p.usate)} di ${ore(p.vendute)}</span><i class="barra-ore scopri ${p.consumo}" style="--v:${Math.min(1, p.quota)}"></i></span></button>`;
+const dettaglio = (p) => `<i class="vite"></i><i class="vite" style="--n:1;--r:62deg"></i><i class="vite" style="--n:2;--r:40deg"></i><i class="vite" style="--n:3;--r:8deg"></i>
+  <span class="cod">${p.codice}</span><h2>${p.cliente}</h2><p class="nota">${p.desc}</p>
+  <p class="grande"><span class="tit n">${num(p.usate)}</span><span>di ${ore(p.vendute)}</span></p>
+  <i class="barra-ore scopri ${p.consumo}" style="--v:${Math.min(1, p.quota)}"></i><p class="stati"><span>${Math.round(p.quota * 100)}% usate</span><span>${p.vendute > p.usate ? ore(p.vendute - p.usate) + ' da fare' : 'Ore finite'}</span></p>
+  <dl><div><dt class="et">Consegna</dt><dd class="${p.gg < 0 ? 'rosso-t' : ''}">${gm(p.fine)}</dd><span class="nota">${p.quando}</span></div><div><dt class="et">Importo</dt><dd class="n">${eur(p.importo)}</dd></div><div><dt class="et">Inizio</dt><dd>${gm(p.inizio)}</dd></div><div><dt class="et">Margine</dt><dd class="n ${p.margine < 0 ? 'rosso-t' : ''}">${eur(p.margine)}</dd></div></dl>
+  <div class="azioni"><span class="sede"><button class="tasto primo" id="registra">Registra 0,5 h</button></span><button class="ghost">Apri progetto${ic('right')}</button></div>`;
+const mostra = (el) => { el.innerHTML = dettaglio(scelto()); el.className = 'dettaglio pz ' + scelto().stato; };
+const posa = () => { const d = $('#dettaglio'); if (!d) return; const c = $('.cart[aria-pressed="true"]'); if (innerWidth < 1024 && c) c.after(d); else $('.banco')?.append(d); };
+const visore = () => { const { tot, fermi, progetti } = Vista.d; const n = fermi.length;
+  $('#vetro').innerHTML = `<div><span class="riga">${data}</span><p class="tit n">${n ? `${n} ${n === 1 ? 'scaduto' : 'scaduti'} · ${eur(tot.fermo)} fermi` : progetti.length ? 'Tutto in linea' : 'Nessun progetto aperto'}</p></div>${progetti.length ? `<dl class="letture n"><div><dt>da sbloccare</dt><dd>${eur(tot.sbloccare)}</dd></div><div><dt>entro fine dicembre</dt><dd>${eur(tot.dicembre)}</dd></div><div><dt>ore residue</dt><dd>${ore(tot.vendute - tot.usate)}</dd></div></dl>` : ''}`; };
+const azioni = () => { $('#azioni').innerHTML = Vista.d.progetti.length ? `<button class="ghost" id="ordina">Ordina: ${ORDINI[Vista.ordine][0].toLowerCase()}</button><span class="sede">${tagliaFiltri('chiaro')}</span>` : ''; };
+const rastrelliera = () => { const l = visibili(); if (!l.some((p) => p.id === Vista.scelto)) Vista.scelto = l[0]?.id; return l.length ? l.map(cartuccia).join('') : `<div class="vuoto" data-forma style="grid-column:1/-1"><h2 class="tit" style="font-size:20px">Nessun progetto</h2><p class="nota">Nessun progetto con questo filtro.</p><span class="sede"><button class="tasto chiaro" id="tutti">Mostra tutti</button></span></div>`; };
+const disegna = (d) => {
+  Object.assign(Vista, { d, filtro: '', cerca: '', scelto: null }); $('#cerca').value = ''; visore(); azioni();
+  $('#piano').innerHTML = d.progetti.length ? `<div class="mobile-filtri"><span class="sede" data-forma>${tagliaFiltri('chiaro')}</span></div><div class="banco"><div class="rastrelliera" id="rack">${rastrelliera()}</div><aside class="dettaglio pz ${scelto().stato}" id="dettaglio" data-forma aria-live="polite" aria-label="Progetto scelto">${dettaglio(scelto())}</aside></div>${elenchi(d)}`
+    : `<div class="vuoto" data-forma><h2 class="tit" style="font-size:22px">Banco libero</h2><p class="nota">Il prossimo progetto comparirà qui come una cartuccia.</p><span class="sede"><button class="tasto primo">Nuovo contenitore</button></span></div>${elenchi(d)}`;
+  posa(); lingua();
+};
+const lingua = () => $('#testata').style.setProperty('--lingua', Math.round($('#titolo').getBoundingClientRect().right + 18) + 'px');
+const scegli = (id) => { if (id === Vista.scelto) return; Vista.scelto = id; $$('.cart').forEach((c) => c.setAttribute('aria-pressed', c.dataset.id === id)); posa(); Estr.cambia($('#dettaglio'), () => { mostra($('#dettaglio')); }); };
+const filtra = () => { const prima = Vista.scelto; const det = $('#dettaglio'); $('.banco').append(det); $('#rack').innerHTML = rastrelliera(); $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === Vista.filtro)); $$('#rack > :not(.dettaglio)').forEach((c) => Estr.testo(c, { dur: 280 })); posa(); if (scelto() && scelto().id !== prima) Estr.cambia(det, () => mostra(det)); det.hidden = !scelto(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.closest('.mk')) return;
+  if (b.classList.contains('cart')) scegli(b.dataset.id);
+  else if (b.dataset.filtro !== undefined) { Vista.filtro = b.dataset.filtro; filtra(); }
+  else if (b.id === 'tutti') { Vista.filtro = Vista.cerca = $('#cerca').value = ''; filtra(); }
+  else if (b.id === 'ordina') { const o = Object.keys(ORDINI); Vista.ordine = o[(o.indexOf(Vista.ordine) + 1) % o.length]; Estr.cambia(b, () => { b.textContent = `Ordina: ${ORDINI[Vista.ordine][0].toLowerCase()}`; }); filtra(); }
+  else if (b.id === 'registra') { const p = scelto(); registra(p); Estr.cambia($('#dettaglio'), () => mostra($('#dettaglio'))); const c = $(`.cart[data-id="${p.id}"] .uso`); Estr.cambia(c, () => { c.innerHTML = `<span>${num(p.usate)} di ${ore(p.vendute)}</span><i class="barra-ore ${p.consumo}" style="--v:${Math.min(1, p.quota)}"></i>`; }); visore(); }
+  else if ('sollecita' in b.dataset) { b.setAttribute('aria-pressed', 'true'); Estr.cambia(b, () => { b.textContent = 'Inviato'; }); }
+  else if (b.id === 'apri-menu') { const s = document.body.classList.toggle('menu-aperto'); b.setAttribute('aria-expanded', s); }
+  else if (b.id === 'aggiorna') Estr.vista(() => {});
+});
+$('#cerca').oninput = (e) => { Vista.cerca = e.target.value; if (Vista.d.progetti.length) filtra(); }; addEventListener('resize', () => { posa(); lingua(); });
+Comandi('3_cartucce', disegna); document.fonts.ready.then(lingua);
+</script>
+</body>
+</html>

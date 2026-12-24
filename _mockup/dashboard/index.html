@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comune/estrusione.css">
+<title>Tre dashboard · mockup</title>
+<style>
+.ingresso { max-width: 1420px; margin: 0 auto; padding: 48px 48px 72px; } .ingresso h1 { font-size: 30px; --ht: 3px; } .ingresso > p { max-width: 62ch; margin: 14px 0 38px; }
+.prove { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 34px 30px; } .prova { display: block; color: inherit; text-decoration: none; }
+.quadro { position: relative; overflow: hidden; aspect-ratio: 16 / 10; container-type: inline-size; border-radius: 8px; box-shadow: 0 0 0 1px var(--riga), 0 4px 0 1px var(--foglio-parete); } .quadro iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; pointer-events: none; transform-origin: 0 0; transform: scale(calc(100cqw / 1440px)); }
+.prova h2 { font-size: 22px; margin: 22px 0 9px; } .prova:hover .quadro { box-shadow: 0 0 0 1px var(--riga), 0 8px 0 1px var(--foglio-parete); } .prova:focus-visible { outline: 3px solid var(--arancio); outline-offset: 8px; }
+@media (max-width: 719px) { .ingresso { padding: 28px 18px 48px; } .ingresso h1 { font-size: 22px; } }
+</style>
+</head>
+<body>
+<main class="ingresso">
+  <h1 class="tit">Tre dashboard</h1>
+  <p>Stessi dati inventati, stesse funzioni, stesso movimento. Cambia quanto apparecchio si vede. In ogni pagina la barra in basso rifà l'apertura, la rallenta, cambia tema e mostra i giorni in cui è tutto in ordine.</p>
+  <div class="prove">
+    <a class="prova" href="1_console.html"><div class="quadro"><iframe src="1_console.html?nudo&fermo" title="Anteprima di Console" tabindex="-1" loading="lazy"></iframe></div><h2 class="tit">1 Console</h2><p>Segue le immagini di ispirazione: un apparecchio intero, visore ambra con i progetti nel tempo, tasti fisici, pannelli avvitati.</p></a>
+    <a class="prova" href="2_minimale.html"><div class="quadro"><iframe src="2_minimale.html?nudo&fermo" title="Anteprima di Minimale" tabindex="-1" loading="lazy"></iframe></div><h2 class="tit">2 Minimale</h2><p>Un foglio solo. Tempo e tabella stanno sulla stessa riga, e sporge soltanto la prossima consegna.</p></a>
+    <a class="prova" href="3_cartucce.html"><div class="quadro"><iframe src="3_cartucce.html?nudo&fermo" title="Anteprima di Cartucce" tabindex="-1" loading="lazy"></iframe></div><h2 class="tit">3 Cartucce</h2><p>L'altezza è un dato: ogni progetto sporge quanto è urgente. Se il lavoro è in ordine, la pagina è piatta.</p></a>
+  </div>
+</main>
+</body>
+</html>
