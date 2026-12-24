@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Morbido · materiale comune dei mockup 4, 5 e 6.
+   Regole prese da neu (neu.beyondtheinnovation.com), riscritte in CSS puro:
+   - un solo colore, --sup: luce, ombra e bordi ne derivano;
+   - il rilievo è uno stato: alto = si preme, incassato = scelto, scrivibile o misura;
+   - il resto è piatto. Il rosso vuol dire ritardo, l'arancio il punto su cui agisci.
+   ========================================================================== */
+@font-face { font-family: "Stampo"; src: url("font/stampo.otf") format("opentype"); font-display: block; }
+@font-face { font-family: "Plex"; src: url("font/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --sup-l: #eae6df; --sup-d: #242220;            /* avorio di Plancia */
+  --ril: 1;                                       /* quantità di rilievo, 0 - 1.6 */
+  --sup: light-dark(var(--sup-l), var(--sup-d));
+  --ombra: light-dark(color-mix(in srgb, color-mix(in srgb, var(--sup-l) 66%, #3a2f1e) 75%, transparent), color-mix(in srgb, color-mix(in srgb, var(--sup-d) 35%, #000) 90%, transparent));
+  --luce: light-dark(color-mix(in srgb, color-mix(in srgb, var(--sup-l) 20%, #fff) 95%, transparent), color-mix(in srgb, color-mix(in srgb, var(--sup-d) 88%, #fff) 60%, transparent));
+  --faccia: light-dark(color-mix(in srgb, var(--sup-l) 68%, #fff), color-mix(in srgb, var(--sup-d) 95%, #fff));
+  --fondo: light-dark(color-mix(in srgb, var(--sup-l) 96%, #3a2f1e), color-mix(in srgb, var(--sup-d) 78%, #000));
+  --riga: light-dark(color-mix(in srgb, var(--sup-l) 86%, #3a2f1e), color-mix(in srgb, var(--sup-d) 84%, #fff));
+  --bordo: light-dark(color-mix(in srgb, color-mix(in srgb, var(--sup-l) 80%, #3a2f1e) 55%, transparent), color-mix(in srgb, color-mix(in srgb, var(--sup-d) 78%, #fff) 50%, transparent));
+  --t1: light-dark(#1e1b18, #f2ede4); --t2: light-dark(#575148, #b5aea2);
+  --pieno: light-dark(#4a4640, #cbc4b8);
+  --rosso: light-dark(#a82030, #f4808d);
+  --arancio: light-dark(#cc420e, #f2642a); --su-arancio: light-dark(#fff, #16120e);
+}
+[data-ui-theme="light"] { color-scheme: light; } [data-ui-theme="dark"] { color-scheme: dark; }
+[data-sup="nebbia"] { --sup-l: #e2e5e8; --sup-d: #202327; }
+[data-sup="salvia"] { --sup-l: #e0e5dc; --sup-d: #20241f; }
+[data-sup="sabbia"] { --sup-l: #e9dfcf; --sup-d: #28231c; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--sup); color: var(--t1); font: 400 16px/1.45 "Plex", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; } button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--arancio); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 20px; height: 20px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.stampo { font-family: "Stampo", "Plex", sans-serif; text-transform: uppercase; font-weight: 400; line-height: 1; }
+.nota { color: var(--t2); font-size: 14px; } .rit { color: var(--rosso); } .d { text-align: right; }
+
+/* ---------- i due stati del materiale ---------- */
+.alto, .giu { --a: 6; --_a: calc(var(--a) * var(--ril) * 1px); }
+.alto { background: var(--faccia); box-shadow: var(--_a) var(--_a) calc(var(--_a) * 2.2) var(--ombra), calc(var(--_a) * -1) calc(var(--_a) * -1) calc(var(--_a) * 2) var(--luce), inset 0 0 0 1px var(--bordo); }
+.giu { background: var(--fondo); box-shadow: inset var(--_a) var(--_a) calc(var(--_a) * 2) var(--ombra), inset calc(var(--_a) * -1) calc(var(--_a) * -1) calc(var(--_a) * 2) var(--luce), inset 0 0 0 1px var(--bordo); }
+@media (forced-colors: active) { .alto, .giu { border: 1px solid; } .pieno { forced-color-adjust: none; } }
+
+.tasto { --a: 4; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.tasto:active { --a: 1; } .tasto.primo { background: var(--arancio); color: var(--su-arancio); box-shadow: var(--_a) var(--_a) calc(var(--_a) * 2.2) var(--ombra), calc(var(--_a) * -1) calc(var(--_a) * -1) calc(var(--_a) * 2) var(--luce); }
+.tasto[aria-disabled="true"] { box-shadow: none; background: none; color: var(--t2); padding: 0; }
+.cerca { position: relative; display: block; } .cerca .ico { position: absolute; left: 14px; top: 12px; color: var(--t2); pointer-events: none; }
+.cerca input { --a: 2; width: 100%; height: 44px; border: 0; border-radius: 12px; padding: 0 14px 0 42px; appearance: none; } .cerca input::placeholder { color: var(--t2); opacity: 1; }
+
+/* scanalatura: una misura è un solco che si riempie */
+.solco { --a: 1.6; display: block; height: 10px; border-radius: 99px; padding: 2px; } .solco .pieno { display: block; height: 100%; min-width: 6px; width: calc(var(--v) * 100%); border-radius: 99px; background: var(--pieno); transition: width .35s cubic-bezier(.2, .7, .2, 1); } .solco.tardi .pieno { background: var(--rosso); }
+
+/* selettore: un tasto solo, che scorre nella sua sede */
+.scelta { --a: 2.4; display: inline-flex; border-radius: 14px; padding: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.scelta button { min-height: 40px; padding: 0 15px; border-radius: 10px; font-weight: 500; font-size: 15px; color: var(--t2); white-space: nowrap; } .scelta button:hover { color: var(--t1); }
+.scelta [aria-pressed="true"] { color: var(--t1); font-weight: 600; background: var(--faccia); box-shadow: 0 calc(var(--ril) * 1px) calc(var(--ril) * 4px) var(--ombra), inset 0 0 0 1px var(--bordo); }
+
+/* ---------- navigazione ---------- */
+.marchio { font-size: 19px; text-decoration: none; letter-spacing: .02em; }
+.voci a { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 11px; text-decoration: none; color: var(--t2); font-size: 15px; font-weight: 500; } .voci a:hover { color: var(--t1); } .voci [aria-current] { --a: 2; color: var(--t1); font-weight: 600; } .voci .q { margin-left: auto; font-size: 14px; }
+#apri { display: none; }
+.lato { display: grid; grid-template-columns: 228px minmax(0, 1fr); } .lato > .guida { position: sticky; top: 0; height: 100dvh; padding: 34px 18px 24px 26px; display: flex; flex-direction: column; } .lato .marchio { padding: 0 12px; margin-bottom: 30px; } .lato .voci { display: grid; gap: 3px; } .guida .ver { margin-top: auto; padding: 0 12px; }
+@media (max-width: 1023px) {
+  .lato { display: block; } .guida.guida { position: static; height: auto; display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; padding: 16px 20px; gap: 0; } .guida .marchio.marchio { padding: 0; margin: 0; } #apri { display: inline-flex; } .guida .ver { display: none; }
+  .guida .voci.voci { display: none; width: 100%; } .aperta .voci.voci { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 14px; }
+}
+
+/* ---------- comandi del mockup: fuori dal disegno ---------- */
+.mk { position: fixed; z-index: 50; right: 14px; bottom: 14px; display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: #1b1a18; color: #f2ede4; font: 500 13px/1 "Plex", system-ui, sans-serif; } .mk > a, .mk > button { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 9px; text-decoration: none; } .mk > [aria-current], .mk > [aria-expanded="true"] { background: #45413b; }
+.mk-p { position: absolute; right: 0; bottom: calc(100% + 8px); width: 292px; padding: 18px; border-radius: 14px; background: #1b1a18; display: grid; gap: 16px; } .mk-p p { color: #b5aea2; margin-bottom: 8px; } .mk-p div > span { display: flex; gap: 6px; } .mk-p button { flex: 1; min-height: 40px; border-radius: 8px; background: #33302c; text-align: center; padding: 0 4px; } .mk-p [aria-pressed="true"] { background: #f2ede4; color: #1b1a18; } .mk-p input { width: 100%; accent-color: #f2642a; height: 28px; margin: 0; }
+@media (max-width: 1023px) { body { padding-bottom: 76px; } }
+@media (max-width: 480px) { .mk { left: 14px; justify-content: space-between; } .mk > a, .mk > button { padding: 0 9px; } .mk-p { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

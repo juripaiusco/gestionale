@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="comune/morbido.css">
+<title>5 Quadrante · mockup dashboard</title>
+<style>
+/* Un solo strumento. Oggi è in alto: a destra il futuro, a sinistra il ritardo. La manopola indica il progetto. */
+.guida { display: flex; align-items: center; gap: 34px; padding: 26px 48px; } .voci { display: flex; flex-wrap: wrap; gap: 2px; } .voci .ico, .ver { display: none; } .voci .q { margin-left: 0; } .voci a { gap: 6px; }
+main { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 30px 72px; padding: 14px 48px 80px; max-width: 1400px; margin: 0 auto; align-items: start; }
+.strumento { display: grid; justify-items: center; gap: 26px; }
+.q-tondo { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; container-type: inline-size; touch-action: pan-y; }
+.gola { --a: 7; position: absolute; inset: 9%; border-radius: 50%; } .q-tondo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .q-tondo text { font: 500 13px "Plex", sans-serif; fill: var(--t2); text-anchor: middle; dominant-baseline: middle; } .q-tondo text.dx { text-anchor: start; } .q-tondo text.sx { text-anchor: end; } .q-tondo text.oggi { fill: var(--t1); font-weight: 600; }
+.manopola { --a: 12; position: absolute; inset: 22.5%; border-radius: 50%; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 9%; cursor: grab; } .manopola:active { cursor: grabbing; }
+.tacca { position: absolute; inset: 22.5%; border-radius: 50%; pointer-events: none; rotate: var(--g); transition: rotate .45s cubic-bezier(.3, 1.25, .5, 1); } .tacca::before { content: ""; position: absolute; left: calc(50% - 3px); top: 3.5%; width: 6px; height: 8.5%; border-radius: 3px; background: var(--arancio); } .trascina .tacca { transition-duration: .12s; }
+.manopola .stampo { font-size: 17cqw; } .manopola .nota { font-size: max(12px, 2.6cqw); margin: 1.4cqw 0 2.6cqw; } .manopola b { font-weight: 600; font-size: max(14px, 3.5cqw); line-height: 1.2; } .manopola small { color: var(--t2); font-size: max(12px, 2.6cqw); }
+.segno { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; display: grid; place-items: center; translate: calc(sin(var(--g)) * 34.2cqw) calc(cos(var(--g)) * -34.2cqw); } .segno i { width: 13px; height: 13px; border-radius: 50%; background: var(--pieno); transition: scale .2s; } .segno.tardi i { background: var(--rosso); } .segno:hover i { scale: 1.3; } .segno[aria-pressed="true"] i { scale: 1.55; }
+.sotto-q { width: 100%; max-width: 520px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; } .sotto-q p { display: flex; justify-content: space-between; margin-bottom: 9px; }
+h1 { font-size: 29px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; margin: 12px 0 6px; text-wrap: balance; } .intro { color: var(--t2); margin-bottom: 24px; }
+.elenco button { width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; gap: 14px; align-items: center; min-height: 46px; border-radius: 13px; } .elenco button.giu { --a: 2.4; font-weight: 600; } .elenco button:not(.giu):hover { background: var(--fondo); } .elenco span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .elenco small { font-size: 14px; font-weight: 400; color: var(--t2); margin-left: 6px; }
+.conti { margin-top: 22px; border-top: 1px solid var(--riga); } details { border-bottom: 1px solid var(--riga); } summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 14px; align-items: center; min-height: 54px; cursor: pointer; font-weight: 600; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; width: 8px; height: 8px; border: solid var(--t2); border-width: 0 1.6px 1.6px 0; rotate: 45deg; margin: -4px 0 0 5px; } [open] summary::after { rotate: 225deg; margin-top: 4px; } summary .nota { font-weight: 400; margin-left: 6px; } details li { display: grid; grid-template-columns: minmax(0, 1fr) auto 78px; gap: 14px; min-height: 38px; align-items: center; } details ul { padding: 0 32px 12px 0; }
+@media (max-width: 1199px) { main { gap: 30px 44px; padding-inline: 32px; } .guida { padding-inline: 32px; gap: 18px; } }
+@media (max-width: 1023px) { main { grid-template-columns: 1fr; padding: 4px 20px 60px; } main > :last-child { max-width: 640px; width: 100%; margin: 0 auto; } }
+@media (max-width: 480px) { h1 { font-size: 25px; } .q-tondo text { font-size: 18px; } .elenco small { display: none; } .elenco button { grid-template-columns: minmax(0, 1fr) 62px 74px; } .segno i { width: 11px; height: 11px; } .q-tondo { margin: 0 -8px; width: calc(100% + 16px); } }
+</style>
+</head>
+<body>
+<div class="guida"></div>
+<main id="m"></main>
+<script src="comune/dati.js"></script><script src="comune/morbido.js"></script>
+<script>
+let passo = 6; let lista = []; const ang = (g) => g * passo; const tieni = (g) => ((g % 360) + 540) % 360 - 180;
+let giro = 0; // angolo continuo: la manopola prende sempre la strada corta
+const polo = (g, r) => [290 + Math.sin(g * Math.PI / 180) * r, 290 - Math.cos(g * Math.PI / 180) * r];
+const scala = () => { const min = Math.min(0, ...lista.map((p) => p.gg)); const max = Math.max(7, ...lista.map((p) => p.gg)); let s = '';
+  for (let g = min - 1; g <= max + 1; g++) { const sett = g % 7 === 0; const [a, b] = polo(ang(g), 234); const [c, d] = polo(ang(g), g === 0 ? 167 : sett ? 220 : 227); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(${g === 0 ? '--t1' : '--t2'})" stroke-width="${g === 0 ? 2 : 1.3}" opacity="${g === 0 || sett ? 1 : .5}"/>`;
+    if (sett) { const [x, y] = polo(ang(g), 252); s += `<text x="${x}" y="${y}" class="${g === 0 ? 'oggi' : x > 380 ? 'dx' : x < 200 ? 'sx' : ''}">${g === 0 ? 'oggi' : gm(new Date(+OGGI + g * GIORNO))}</text>`; } }
+  return `<svg viewBox="0 0 580 580" aria-hidden="true">${s}</svg>`; };
+const cuore = (p) => `<span class="stampo ${p.gg < 0 ? 'rit' : ''}">${Math.abs(p.gg)}</span><span class="nota">${p.gg < 0 ? 'giorni di ritardo' : p.gg === 0 ? 'si consegna oggi' : 'giorni alla consegna'}</span><b>${p.cliente}</b><small>${p.desc}</small>`;
+const piede = (p) => `<div><p><span>${resto(p)[0].toUpperCase() + resto(p).slice(1)}</span><span class="nota">${num(p.usate)} di ${ore(p.vendute)}</span></p>${solco(p)}</div><button class="tasto primo alto" id="reg">Registra 0,5 h</button>`;
+const scegli = (id) => { Vista.scelto = id; const p = scelto(); giro += tieni(ang(p.gg) - giro); $('.tacca').style.setProperty('--g', `${giro}deg`); $('#cuore').innerHTML = cuore(p); $('.sotto-q').innerHTML = piede(p); $$('[data-p]').forEach((b) => { const s = b.dataset.p === id; b.setAttribute('aria-pressed', s); if (b.closest('.elenco')) b.classList.toggle('giu', s); }); };
+const conto = (t, n, tot, l) => `<details><summary><span>${t}<span class="nota">${n}</span></span><span>${eur(tot)}</span></summary><ul>${l.join('')}</ul></details>`;
+const disegna = (d) => { Object.assign(Vista, { d, filtro: '', cerca: '', ordine: 'consegna', scelto: primoProgetto(d) }); lista = visibili(); const gg = lista.map((p) => p.gg); passo = Math.min(6, 326 / (Math.max(7, ...gg) - Math.min(0, ...gg))); const p = scelto(); giro = p ? ang(p.gg) : 0;
+  $('#m').innerHTML = `<section class="strumento" aria-label="Consegne nel tempo"><div class="q-tondo"><div class="gola giu"></div>${scala()}${lista.map((q) => `<button class="segno ${q.gg < 0 ? 'tardi' : ''}" style="--g:${ang(q.gg)}deg" data-p="${q.id}" aria-pressed="${q === p}" aria-label="${q.cliente}, ${q.desc}, ${quando(q.gg)}"><i></i></button>`).join('')}<div class="manopola alto" id="cuore" aria-live="polite">${p ? cuore(p) : '<b>Nessun progetto</b><small>Il prossimo comparirà qui</small>'}</div>${p ? `<div class="tacca" style="--g:${giro}deg"></div>` : ''}</div>${p ? `<div class="sotto-q">${piede(p)}</div>` : '<button class="tasto primo alto">Nuovo contenitore</button>'}</section>
+  <section><h1>${titolo(d)}</h1><p class="intro">${d.progetti.length ? `${eur(d.tot.sbloccare)} da sbloccare in tutto.` : 'Restano solo le spese in arrivo e gli incassi.'}</p><ul class="elenco">${lista.map((q) => `<li><button class="${q === p ? 'giu' : ''}" data-p="${q.id}" aria-pressed="${q === p}"><span>${q.cliente}<small>${q.desc}</small></span><span class="d ${q.gg < 0 ? 'rit' : ''}">${gm(q.fine)}</span><span class="d">${eur(q.importo)}</span></button></li>`).join('')}</ul>
+  <div class="conti">${conto('Da incassare', d.fatture.length ? `${d.fatture.length} fatture scadute` : 'nessuna fattura scaduta', d.tot.incassare, d.fatture.map(([c, , , i, g]) => `<li><span>${c}</span><span class="nota rit">da ${giorni(g)}</span><span class="d">${eur(i)}</span></li>`))}${conto('Spese in arrivo', `${d.spese.length} entro metà gennaio`, d.tot.spese, d.spese.map(([c, , , i, g]) => `<li><span>${c}</span><span class="nota">tra ${giorni(g)}</span><span class="d">${eur(i)}</span></li>`))}</div></section>`; };
+$('#m').onclick = (e) => { const b = e.target.closest('button'); if (b?.dataset.p) scegli(b.dataset.p); else if (b?.id === 'reg') { registra(scelto()); $('.sotto-q').innerHTML = piede(scelto()); $('#reg').focus({ preventScroll: true }); } };
+/* la manopola si gira trascinandola: scatta sul progetto più vicino */
+$('#m').onpointerdown = (e) => { const k = e.target.closest('.manopola'); if (!k || !lista.length) return; e.preventDefault(); const q = k.parentElement; const c = q.getBoundingClientRect(); q.classList.add('trascina');
+  const gira = (v) => { const g = Math.atan2(v.clientX - c.left - c.width / 2, c.top + c.height / 2 - v.clientY) * 180 / Math.PI; const d = (p) => Math.abs(tieni(ang(p.gg) - g)); const v0 = lista.reduce((a, b) => (d(b) < d(a) ? b : a)); if (v0.id !== Vista.scelto) scegli(v0.id); };
+  const fine = () => { removeEventListener('pointermove', gira); q.classList.remove('trascina'); }; addEventListener('pointermove', gira); addEventListener('pointerup', fine, { once: true }); addEventListener('pointercancel', fine, { once: true }); };
+$('#m').onkeydown = (e) => { const v = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; const b = e.target.closest('[data-p]'); if (!v || !b) return; e.preventDefault(); const n = lista[(lista.findIndex((p) => p.id === b.dataset.p) + v + lista.length) % lista.length]; scegli(n.id); $(`${b.closest('.elenco') ? '.elenco' : '.q-tondo'} [data-p="${n.id}"]`).focus(); };
+Comandi('5_quadrante', disegna);
+</script>
+</body>
+</html>

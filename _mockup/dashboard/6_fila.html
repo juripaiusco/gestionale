@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="comune/morbido.css">
+<title>6 Fila · mockup dashboard</title>
+<style>
+/* Consegne, incassi e spese in un'unica fila, in ordine di data. Un elemento aperto alla volta. */
+main { display: grid; grid-template-columns: minmax(0, 760px) 290px; gap: 76px; padding: 34px 48px 90px 30px; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; margin-bottom: 22px; text-wrap: balance; }
+.gruppo { margin-top: 34px; } .gruppo header { display: flex; justify-content: space-between; align-items: baseline; padding: 0 18px 8px; } h2 { font-size: 18px; font-weight: 600; } .gruppo header span { font-weight: 600; }
+.v { border-radius: 16px; } .v.giu { --a: 3; margin: 6px 0; } .v > button { width: 100%; display: grid; grid-template-columns: 58px 20px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 16px; } .v:not(.giu) > button:hover { background: var(--fondo); } .v .ico { color: var(--t2); } .v b { font-weight: 500; } .v.giu b { font-weight: 600; } .v b + .nota { margin-left: 8px; }
+.dentro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; padding: 4px 18px 18px 124px; } .dentro .solco { margin-top: 9px; }
+.somma { position: sticky; top: 34px; align-self: start; padding-top: 6px; } .somma .stampo { font-size: 38px; margin: 0 0 10px; white-space: nowrap; } .somma ul { display: grid; gap: 22px; margin-top: 34px; } .somma li p { display: flex; justify-content: space-between; margin-bottom: 8px; }
+@media (max-width: 1279px) { main { grid-template-columns: minmax(0, 760px); gap: 30px; } .somma { position: static; order: -1; display: grid; grid-template-columns: auto 1fr; gap: 0 48px; align-items: center; } .somma ul { margin: 0; gap: 12px; } }
+@media (max-width: 767px) { main { padding: 10px 14px 60px; gap: 26px; } h1 { font-size: 25px; } .somma { display: block; order: 0; padding: 0 10px; } .somma ul { margin-top: 22px; } .gruppo header { padding-inline: 10px; } .v > button { padding: 7px 10px; gap: 10px; grid-template-columns: 52px minmax(0, 1fr) auto; min-height: 54px; } .v > button .ico { display: none; } .v b + .nota { display: block; margin: 0; } .v b { display: block; line-height: 1.3; } .dentro { grid-template-columns: 1fr; padding: 4px 10px 14px 72px; } .scelta button { padding: 0 11px; } }
+</style>
+</head>
+<body class="lato">
+<div class="guida"></div>
+<main id="m"></main>
+<script src="comune/dati.js"></script><script src="comune/morbido.js"></script>
+<script>
+const TIPI = { '': 'Tutto', consegna: 'Consegne', incasso: 'Incassi', spesa: 'Spese' }; const ICO = { consegna: 'contenitori', incasso: 'fatture', spesa: 'spese' }; const NOMI = { consegna: 'Consegna', incasso: 'Fattura', spesa: 'Spesa' };
+const GRUPPI = [['In ritardo', (g) => g < 0], ['Prossimi 7 giorni', (g) => g >= 0 && g <= 7], ['Più avanti', (g) => g > 7]];
+let voci = []; let tipo = ''; let aperta = null; const segno = (n) => (n < 0 ? '−' : '') + eur(Math.abs(n)); const tot = (l) => somma(l, (v) => v.imp);
+const fila = (d) => [...d.progetti.map((p) => ({ id: p.id, tipo: 'consegna', nome: p.cliente, sub: p.desc, gg: p.gg, imp: p.importo, p })), ...d.fatture.map(([c, n, , i, g]) => ({ id: n, tipo: 'incasso', nome: c, sub: n, gg: -g, imp: i })), ...d.spese.map(([c, s, , i, g]) => ({ id: c, tipo: 'spesa', nome: c, sub: s, gg: g, imp: -i }))].sort((a, b) => a.gg - b.gg);
+const dentro = (v) => (v.p ? `<div><span class="${v.gg < 0 ? 'rit' : ''}">Consegna ${quando(v.gg)}</span>, ${resto(v.p)} su ${ore(v.p.vendute)}${solco(v.p)}</div><button class="tasto primo alto" data-reg>Registra 0,5 h</button>` : v.tipo === 'incasso' ? `<div class="rit">Scaduta da ${giorni(-v.gg)}</div>${v.inviato ? '<span class="nota">Sollecito inviato</span>' : '<button class="tasto primo alto" data-sol>Invia sollecito</button>'}` : `<div>Si paga ${quando(v.gg)}</div>`);
+const voce = (v) => { const a = v.id === aperta; return `<li class="v ${a ? 'giu' : ''}"><button data-v="${v.id}" aria-expanded="${a}"><span class="${v.gg < 0 ? 'rit' : 'nota'}">${gm(new Date(+OGGI + v.gg * GIORNO))}</span>${ic(ICO[v.tipo])}<span><span class="sr">${NOMI[v.tipo]}: </span><b>${v.nome}</b><span class="nota">${v.sub}</span></span><span>${segno(v.imp)}</span></button>${a ? `<div class="dentro">${dentro(v)}</div>` : ''}</li>`; };
+const elenco = () => { const l = voci.filter((v) => !tipo || v.tipo === tipo); return GRUPPI.map(([t, f]) => [t, l.filter((v) => f(v.gg))]).filter(([, g]) => g.length).map(([t, g]) => `<section class="gruppo"><header><h2>${t}</h2><span>${segno(tot(g))}</span></header><ul>${g.map(voce).join('')}</ul></section>`).join('') || '<p class="nota" style="padding:30px 18px">Niente in fila.</p>'; };
+const rifai = (fuoco) => { $('#fila').innerHTML = elenco(); if (fuoco) $(fuoco)?.focus({ preventScroll: true }); };
+const riepilogo = () => { const q = GRUPPI.map(([t, f]) => [t, tot(voci.filter((v) => f(v.gg)))]); const m = Math.max(1, ...q.map(([, n]) => Math.abs(n))); return `<div><p class="stampo">${segno(tot(voci))}</p><p class="nota">in arrivo dalla fila, spese già tolte</p></div><ul>${q.map(([t, n], i) => `<li><p><span>${t}</span><span>${segno(n)}</span></p><span class="solco giu ${i ? '' : 'tardi'}">${n > 0 ? `<i class="pieno" style="--v:${n / m}"></i>` : ''}</span></li>`).join('')}</ul>`; };
+const disegna = (d) => { voci = fila(d); tipo = ''; aperta = voci.find((v) => v.tipo === 'consegna')?.id ?? voci[0]?.id; const n = voci.filter((v) => v.gg < 0).length;
+  $('#m').innerHTML = `<div><h1>${n ? `${n} cose in ritardo, <span class="rit">${eur(tot(voci.filter((v) => v.gg < 0)))} da recuperare</span>.` : 'Niente in ritardo.'}</h1><div class="scelta giu" role="group" aria-label="Mostra">${Object.entries(TIPI).map(([k, t]) => `<button data-t="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div><div id="fila">${elenco()}</div></div><aside class="somma" aria-label="Riepilogo">${riepilogo()}</aside>`; };
+$('#m').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const v = voci.find((x) => x.id === aperta);
+  if (b.dataset.v) { aperta = aperta === b.dataset.v ? null : b.dataset.v; rifai(`[data-v="${b.dataset.v}"]`); } else if (b.dataset.t !== undefined) { tipo = b.dataset.t; $$('[data-t]').forEach((x) => x.setAttribute('aria-pressed', x === b)); rifai(); } else if ('reg' in b.dataset) { registra(v.p); rifai('[data-reg]'); } else if ('sol' in b.dataset) { v.inviato = true; rifai(`[data-v="${v.id}"]`); } };
+Comandi('6_fila', disegna);
+</script>
+</body>
+</html>
