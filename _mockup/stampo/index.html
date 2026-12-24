@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stampo.css">
+<title>Plancia 1.0 «Stampo» · mockup</title>
+</head>
+<body>
+<div class="ui-app" id="app">
+  <aside class="ui-sidebar" aria-label="Menu principale">
+    <a class="ui-brand" href="#dashboard" data-vai="dashboard"><b class="ui-data">G<span>estionale</span></b><span class="ui-data">V.1.0.0</span></a>
+    <a class="ui-screen ui-side-screen" href="#dashboard" data-vai="dashboard" aria-label="Progetti: 11 aperti, 3 scaduti, 2 da rinnovare">
+      <div class="ui-screen-glass"><strong>11</strong>
+        <dl><div><dt>scaduti</dt><dd class="ui-screen-val is-alert">3</dd></div><div><dt>rinnovi</dt><dd class="ui-screen-val">2</dd></div></dl></div>
+    </a>
+    <nav class="ui-nav" id="nav" aria-label="Sezioni"></nav>
+    <div class="ui-side-foot">
+      <div class="ui-user"><i class="ui-data">A</i><span class="ui-data"><b>Admin</b><small>Amministratore</small></span></div>
+      <div class="ui-keys"><button class="ui-key is-icon" id="comprimi" aria-label="Comprimi il menu" title="Comprimi il menu"><svg class="ui-icon"><use href="#i-left"/></svg></button></div>
+    </div>
+  </aside>
+
+  <div class="ui-main">
+    <header class="ui-top" id="top">
+      <div class="ui-top-shape" aria-hidden="true"><i></i></div>
+      <div class="ui-topbar">
+        <div class="ui-keys ui-menu-key"><button class="ui-key is-icon" id="menu" aria-label="Apri il menu"><svg class="ui-icon"><use href="#i-menu"/></svg></button></div>
+        <div class="ui-screen" role="region" aria-label="Indicatori">
+          <div class="ui-screen-glass ui-screen-bar">
+            <a href="#dashboard" data-vai="dashboard">Fatture scadute <span class="ui-screen-val is-alert">6.100 €</span></a>
+            <a href="#dashboard" data-vai="dashboard">A rischio <span class="ui-screen-val is-alert">4</span></a>
+            <a href="#dashboard" data-vai="dashboard">Ore 7 gg <span class="ui-screen-val">31,5</span></a>
+          </div>
+        </div>
+        <div class="ui-topbar-end">
+          <label class="ui-search"><span class="ui-sr-only">Cerca ovunque</span><svg class="ui-icon"><use href="#i-search"/></svg><input class="ui-input" type="search" placeholder="Cerca"></label>
+          <div class="ui-keys" role="group" aria-label="Servizio">
+            <button class="ui-key is-icon is-opt" aria-label="Filtri rapidi" title="Filtri rapidi"><svg class="ui-icon"><use href="#i-funnel"/></svg></button>
+            <button class="ui-key is-icon" aria-label="Notifiche: 9" title="Notifiche"><svg class="ui-icon"><use href="#i-bell"/></svg><span class="ui-key-badge">9</span></button>
+            <button class="ui-key is-icon" id="aggiorna" aria-label="Aggiorna" title="Aggiorna"><svg class="ui-icon"><use href="#i-refresh"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-tongue" id="tongue"><h1 class="ui-tongue-title" id="titolo"></h1><div class="ui-tongue-acts" id="azioni" data-form></div></div>
+    </header>
+
+    <!-- ======================= dashboard -->
+    <main class="ui-plane" data-pagina="dashboard">
+      <div class="dash-top">
+        <article class="ui-plate" data-form data-ui-worn="4"><div class="ui-plate-body">
+          <span class="ui-bolt"></span><span class="ui-bolt"></span><span class="ui-bolt"></span><span class="ui-bolt"></span>
+          <div class="dash-next ui-data"><div><h2 class="ui-label">Prossima consegna</h2><span class="ui-hazard">Scaduta da 13 giorni</span></div><b>Osteria del Ponte</b><p class="ui-num">11 dic, restano 2,5 h da fare</p></div>
+        </div></article>
+        <div class="ui-well ui-reads" data-form><div class="ui-data"><dl><dt class="ui-label">Fatturato da sbloccare</dt><dd class="ui-val">16.650 <small>€</small></dd><dd class="ui-note">8 progetti aperti</dd></dl></div><div class="ui-data"><dl><dt class="ui-label">Entro fine dicembre</dt><dd class="ui-val">9.000 <small>€</small></dd><dd class="ui-note">5 progetti in consegna</dd></dl></div><div class="ui-data"><dl><dt class="ui-label">Progetti bloccati</dt><dd class="ui-val is-danger-text">6.000 <small>€</small></dd><dd class="ui-note">3 scaduti</dd></dl></div></div>
+      </div>
+
+      <section class="ui-sec">
+        <header class="ui-sec-head" data-form><h2 class="ui-engraved">Progetti aperti</h2>
+          <ul class="t-legend ui-data" aria-label="Legenda del consumo ore"><li><i style="--c:light-dark(#2f6146,#57a077)"></i>ore usate fino al 50%</li><li><i style="--c:light-dark(#a9690f,#e3a83b)"></i>fino al 75%</li><li><i style="--c:light-dark(#a01c2d,#e2606f)"></i>oltre</li></ul></header>
+        <div class="ui-well t" data-form><div class="ui-data" id="timeline"></div></div>
+        <div class="ui-well ui-reads is-small" style="--n:4" data-form><div class="ui-data"><dl><dt class="ui-label">Attivi</dt><dd class="ui-val">11</dd><dd class="ui-note">8 progetti, 3 pacchetti</dd></dl></div><div class="ui-data"><dl><dt class="ui-label">Scaduti</dt><dd class="ui-val is-danger-text">3</dd><dd class="ui-note">il più vecchio da 13 giorni</dd></dl></div><div class="ui-data"><dl><dt class="ui-label">Ore residue</dt><dd class="ui-val">114,5 h</dd><dd class="ui-note">su 218 h vendute</dd></dl></div><div class="ui-data"><dl><dt class="ui-label">Margine disponibile</dt><dd class="ui-val is-ok-text">2.859 €</dd><dd class="ui-note">1 progetto in perdita</dd></dl></div></div>
+      </section>
+
+      <section class="ui-sec">
+        <header class="ui-sec-head" data-form><h2 class="ui-engraved">Priorità</h2>
+          <div class="ui-scroll-x"><div class="ui-keys is-light" role="group" aria-label="Filtra per stato" id="filtri"><button class="ui-key" aria-pressed="true"><span>Tutti</span><span class="ui-num">8</span></button><button class="ui-key" aria-pressed="false" data-f="danger"><span>Scaduti</span><span class="ui-num">3</span></button><button class="ui-key" aria-pressed="false" data-f="warn"><span>In scadenza</span><span class="ui-num">2</span></button><button class="ui-key" aria-pressed="false" data-f="ok"><span>In linea</span><span class="ui-num">3</span></button></div></div></header>
+        <div class="ui-well ui-table-wrap" data-form><table class="ui-table ui-data"><thead><tr><th scope="col" aria-sort="ascending"><button>Prio</button></th><th scope="col">Progetto</th><th scope="col">Ore usate</th><th scope="col" class="is-num">Importo</th><th scope="col" class="is-num">Consegna</th><th scope="col">Stato</th></tr></thead><tbody id="progetti"></tbody></table></div>
+      </section>
+
+      <div class="ui-two">
+        <section class="ui-sec">
+          <header class="ui-sec-head" data-form><h2 class="ui-engraved">Da incassare</h2><button class="ui-ghost is-end"><span>Tutte le fatture</span><svg class="ui-icon"><use href="#i-right"/></svg></button></header>
+          <div class="ui-well" data-form><ul class="ui-list ui-data" id="fatture"></ul></div>
+        </section>
+        <section class="ui-sec">
+          <header class="ui-sec-head" data-form><h2 class="ui-engraved">In arrivo</h2><button class="ui-ghost is-end"><span>Tutte le spese</span><svg class="ui-icon"><use href="#i-right"/></svg></button></header>
+          <div class="ui-well" data-form><ul class="ui-list ui-data" id="spese"></ul></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ======================= lista -->
+    <main class="ui-plane" data-pagina="clienti" hidden>
+      <div class="ui-toolbar" data-form><label class="ui-search"><span class="ui-sr-only">Cerca un cliente</span><svg class="ui-icon"><use href="#i-search"/></svg><input class="ui-input" type="search" id="cerca" placeholder="Cerca nome, codice o email"></label><span class="ui-note ui-data" id="conta">9 clienti</span></div>
+      <div class="ui-well" data-form id="lista"><div class="ui-table-wrap"><table class="ui-table ui-data"><thead><tr><th scope="col" aria-sort="ascending"><button>Nome</button></th><th scope="col">Codice</th><th scope="col">Email</th><th scope="col" class="is-num">Contenitori</th><th scope="col" class="is-num">Utile annuo</th><th scope="col"><span class="ui-sr-only">Azioni</span></th></tr></thead><tbody id="righe-clienti"></tbody></table></div>
+        <div class="ui-empty ui-data"><h2 class="ui-title">Nessun cliente trovato</h2><p class="ui-note">Prova con una parte del nome o con il codice.</p><div class="ui-keys is-light"><button class="ui-key" id="pulisci"><span>Cancella la ricerca</span></button></div></div></div>
+    </main>
+
+    <!-- ======================= form -->
+    <main class="ui-plane" data-pagina="contenitori" hidden id="form">
+      <div class="ui-fault" data-form role="alert"><svg class="ui-icon"><use href="#i-warning"/></svg><p>Contenitore non salvato: scegli il <a href="#f-cliente">cliente</a> e cambia il <a href="#f-codice">codice</a>, che esiste già.</p></div>
+      <div class="ui-form"><div>
+        <section class="ui-card" data-form><h2 class="ui-title ui-data">Contenitore</h2>
+          <div class="ui-fields">
+            <label class="ui-field is-bad"><span class="ui-label">Cliente <span class="req">*</span></span><select class="ui-input" id="f-cliente"><option>Scegli un cliente</option><option>Agriturismo Le Querce</option><option>Osteria del Ponte</option></select><span class="ui-err">Scegli un cliente.</span></label>
+            <label class="ui-field"><span class="ui-label">Tipo <span class="req">*</span></span><select class="ui-input"><option>Pacchetto ore (PKG)</option><option>Progetto (PRJ)</option></select></label>
+            <label class="ui-field is-wide is-bad"><span class="ui-label">Codice <span class="req">*</span></span><input class="ui-input" id="f-codice" value="PKG-2026-OSTERIA-01"><span class="ui-note ui-data">Es. PKG-2026-CLIENTE-01</span><span class="ui-err">Codice già usato. Il prossimo libero è PKG-2026-OSTERIA-02.</span></label>
+            <label class="ui-field is-wide"><span class="ui-label">Descrizione</span><textarea class="ui-input" placeholder="Cosa comprende"></textarea></label>
+          </div></section>
+        <section class="ui-card" data-form><h2 class="ui-title ui-data">Ore e tempi</h2>
+          <div class="ui-fields">
+            <label class="ui-field"><span class="ui-label">Ore vendute</span><span class="ui-suffix"><input class="ui-input ui-num" value="20" inputmode="decimal"><span>h</span></span></label>
+            <label class="ui-field"><span class="ui-label">Importo</span><span class="ui-suffix"><input class="ui-input ui-num" value="1.100,00" inputmode="decimal"><span>€</span></span></label>
+            <label class="ui-field"><span class="ui-label">Data inizio</span><input class="ui-input ui-num" value="02/01/2027"></label>
+            <label class="ui-field"><span class="ui-label">Consegna</span><input class="ui-input ui-num" placeholder="gg/mm/aaaa"></label>
+          </div></section></div>
+        <aside class="ui-well" data-form style="padding:20px 24px 24px"><div class="ui-data"><h2 class="ui-title">Riepilogo</h2><dl class="ui-sum"><div><dt>Tariffa oraria</dt><dd>55,00 €</dd></div><div><dt>Pareggio (75%)</dt><dd>15 h</dd></div><div><dt>Avviso rinnovo</dt><dd>da 15 h usate</dd></div></dl></div></aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="mk" role="group" aria-label="Comandi del mockup">
+  <button id="mk-riforma">Riforma</button><button id="mk-tutto">Riapri l'app</button><button id="mk-lento" aria-pressed="false">Lento ×5</button><button id="mk-tema">Chiaro / scuro</button><button id="mk-stato" aria-pressed="false">Errore / vuoto</button><button id="mk-sfoca" aria-pressed="false">Sfoca</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="icone"></defs></svg>
+<script src="stampo.js"></script>
+</body>
+</html>
