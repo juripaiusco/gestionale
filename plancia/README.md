@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.11.1** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.12.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -13,6 +13,7 @@ plancia/
 ├─ css/
 │  ├─ plancia.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
 │  ├─ tokens.css              variabili: colori chiaro/scuro, luce/ombra, tipografia, raggi, spazi, densità
+│  ├─ stagioni.css            tema facoltativo: montagna, una palette per stagione (non importato)
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
 │  ├─ eva.css                 modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
@@ -332,6 +333,13 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.12.0 · 29 dicembre 2026
+
+**Tema stagioni, filtro scelto**
+- **Nuovo `css/stagioni.css`**, facoltativo e non importato da `plancia.css`: quattro stagioni con `data-ui-stagione="inverno | primavera | estate | autunno"` su `<html>`. Cambia colori, luce e ombra; forme e gesti restano gli stessi. Il primario prende l'inchiostro della stagione, il rosso resta uguale. Solo tema chiaro.
+- **Nuovo `.ui-btn-ghost.is-active`**: il filtro o la vista scelta resta affondata.
+- **Uso senza risveglio**: con `class="ui-woke" data-ui-wake="off"` su `<html>` la pagina è subito tutta visibile e i bottoni tengono il loro gesto.
 
 ### 0.11.1 · 23 dicembre 2026
 

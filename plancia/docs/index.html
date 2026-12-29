@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/plancia.css">
+<link rel="stylesheet" href="../css/stagioni.css">
 <style>
   /* stili della sola documentazione */
   body { margin: 0; }
@@ -57,7 +58,7 @@
 
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
-    <div class="ui-sec-head"><span class="ui-label">Plancia · V.0.11.1</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
+    <div class="ui-sec-head"><span class="ui-label">Plancia · V.0.12.0</span><span class="ui-sec-index">EVA // STRUMENTAZIONE ANALOGICA</span></div>
     <h1 class="ui-mt-6">Componenti del gestionale</h1>
     <p class="ui-lead ui-mt-4" style="max-width:640px">Superfici pietra/avorio caldo opaco, rilievi neumorfici netti, geometria meccanica, arancio segnale per azione primaria e telemetria. Struttura e nomi come Bootstrap 5, classi con prefisso <code class="ui-mono">ui-</code> per convivere con Tailwind. Ogni componente esiste in tre forme: classi CSS, comportamenti <code class="ui-mono">data-ui-*</code> e componente Vue. Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue.</p>
     <p class="doc-note ui-mt-4">Tema, densità, stile (Minimale / EVA) e patina vissuta si cambiano dalla barra laterale. Gli effetti in fondo alla pagina servono solo alle landing: nel gestionale non si usano.</p>
@@ -153,6 +154,27 @@
 &lt;div data-ui-density="compact"&gt;
     &lt;UiTable :columns="colonne" :rows="righe" /&gt;
 &lt;/div&gt;</script>
+    </section>
+
+    <section class="doc-sec" id="seasons" data-group="Fondamenta" data-title="Stagioni" data-keys="montagna inverno primavera estate autunno tema palette stagione neve roccia">
+      <h2>Stagioni</h2>
+      <p class="ui-lead">Tema facoltativo, in un file a parte. Cambiano colori, luce e ombra; forme e gesti restano gli stessi. Il rosso non cambia: vuol dire ritardo o perdita. Solo tema chiaro.</p>
+      <div class="doc-example ui-stack">
+        <div class="ui-btn-group" role="group" aria-label="Prova una stagione su questa pagina"><button class="ui-btn ui-btn-ghost" type="button" data-stagione-prova="inverno">Inverno</button><button class="ui-btn ui-btn-ghost" type="button" data-stagione-prova="primavera">Primavera</button><button class="ui-btn ui-btn-ghost" type="button" data-stagione-prova="estate">Estate</button><button class="ui-btn ui-btn-ghost" type="button" data-stagione-prova="autunno">Autunno</button><button class="ui-btn ui-btn-ghost is-active" type="button" data-stagione-prova="">Nessuna</button></div>
+        <div class="ui-btn-group"><button class="ui-btn ui-btn-primary" type="button">Registra ore</button><button class="ui-btn ui-btn-soft" type="button">Aggiorna</button></div>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;html data-ui-stagione="inverno" data-ui-theme="light"&gt;
+
+&lt;link rel="stylesheet" href="plancia/css/plancia.css"&gt;
+&lt;link rel="stylesheet" href="plancia/css/stagioni.css"&gt;</script>
+      <script>
+        document.getElementById('seasons').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-stagione-prova]'), r = document.documentElement;
+          if (!b) return;
+          if (b.dataset.stagioneProva) { r.dataset.uiStagione = b.dataset.stagioneProva; r.dataset.uiTheme = 'light'; } else delete r.dataset.uiStagione;
+          b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('is-active', x === b));
+        });
+      </script>
     </section>
 
     <section class="doc-sec" id="style-mode" data-group="Fondamenta" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style eva-full bilanciamento">
@@ -471,7 +493,7 @@
         <div class="ui-device">
           <div class="ui-device-body ui-worn ui-bolts" data-ui-worn="2">
             <div class="ui-device-head">
-              <div class="ui-device-brand"><span class="ui-device-name">Plancia</span><span class="ui-device-ver">V.0.11.1</span></div>
+              <div class="ui-device-brand"><span class="ui-device-name">Plancia</span><span class="ui-device-ver">V.0.12.0</span></div>
               <div class="ui-device-bezel"><div class="ui-device-well"><div class="ui-device-glass">
                 <div class="ui-device-row"><span>mer 23 dic 2026</span><span>09:42:10</span></div>
                 <div class="ui-device-readout"><strong>Pronto</strong><span>Inserisci il codice</span></div>

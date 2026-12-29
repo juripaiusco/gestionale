@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it" class="ui-woke" data-ui-wake="off" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Montagna, progetti aperti</title>
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<!-- Di Plancia si usano solo i token e i bottoni: niente risveglio, la pagina è già tutta visibile. -->
+<link rel="stylesheet" href="../../plancia/css/tokens.css">
+<link rel="stylesheet" href="../../plancia/css/components/buttons.css">
+<link rel="stylesheet" href="../../plancia/css/stagioni.css">
+<style>
+/* IBM Plex Sans, licenza SIL OFL 1.1, Copyright IBM Corp. */
+@font-face{font-family:"IBM Plex Sans";src:url(comune/font/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 var(--ui-font);background:var(--ui-bg);color:var(--ui-fg);font-variant-numeric:tabular-nums}
+.pagina{max-width:1240px;margin:0 auto;padding:28px 40px 130px}
+.rosso{color:var(--ui-danger)}.quieto{color:var(--ui-fg-muted)}
+.testa{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em}.testa .quieto{margin-left:auto;font-size:15px}
+h2{font-size:18px;font-weight:600}
+/* prima riga: una scheda sola, il resto è testo */
+.prima{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;margin-top:26px;align-items:center}
+.prossima{position:relative;overflow:hidden;background:var(--ui-fg);color:var(--ui-bg);border-radius:14px;padding:20px 22px;min-height:148px;isolation:isolate}
+.prossima svg{position:absolute;right:0;bottom:0;width:170px;height:78px;z-index:-1}
+.prossima p{font-size:15px;opacity:.82}.prossima b{display:block;font-size:24px;line-height:1.25;font-weight:600}
+.prossima .quando{opacity:1;margin-top:2px}.prossima .quando i{font-style:normal;font-weight:600}
+.prossima .ui-btn{margin-top:14px;--_btn-fg:var(--ui-fg);box-shadow:none}
+.prossima .ui-btn:active{box-shadow:var(--ui-m-inset)}.prossima .ui-btn:focus-visible{outline-color:var(--ui-bg)}
+.num p,.num small{display:block;font-size:15px;color:var(--ui-fg-muted)}.num b{display:block;font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+/* orizzonte e timeline: stesso asse del tempo */
+.blocco{margin-top:44px}
+.capo{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;font-size:14px;color:var(--ui-fg-muted)}
+.legenda i{display:inline-block;width:16px;height:8px;border-radius:4px;margin-right:7px}
+.legenda .t{width:2px;height:14px;border-radius:0;vertical-align:-2px;background:var(--ui-fg)}
+.spiega{font-size:15px;color:var(--ui-fg-muted);max-width:70ch;margin-top:4px}
+#fig{display:block;width:100%;margin-top:14px;overflow:visible}
+#fig text{font-size:14px;fill:var(--ui-fg-muted)}#fig .n{font-size:15px;font-weight:500;fill:var(--ui-fg)}#fig .f{font-weight:600;fill:var(--ui-fg)}
+#fig .r{fill:var(--ui-danger)}#fig .b{font-weight:600}
+#fig .alone{paint-order:stroke;stroke:var(--ui-bg);stroke-width:5px;stroke-linejoin:round}
+#fig [data-c]{cursor:pointer;outline:none}
+#fig .fondo{fill:transparent}#fig .su .fondo{fill:color-mix(in srgb,var(--ui-roccia) 26%,transparent)}
+#fig [data-c]:focus-visible .fondo{stroke:var(--ui-focus);stroke-width:2}
+#fig .cima path{transition:opacity .15s}#fig.scelta .cima:not(.su) path{opacity:.45}
+#fig .piena{transition:width .3s var(--ui-ease)}
+.lettura{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-top:1px solid var(--ui-line-strong);padding-top:14px;margin-top:10px;min-height:64px}
+.lettura b{font-weight:600}.lettura .ui-btn{margin-left:auto}
+.somma{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;border-block:1px solid var(--ui-line-strong);padding-block:20px}
+/* elenco */
+.filtri{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px -12px}.filtri .ui-btn{--b-h:44px;padding:0 14px;font-size:15px}.filtri span{font-weight:400;opacity:.75}
+table{width:100%;border-collapse:collapse}th{font-size:14px;font-weight:500;color:var(--ui-fg-muted);text-align:left;padding:8px 12px 8px 0}
+td{border-top:1px solid var(--ui-line);padding:14px 12px 14px 0;vertical-align:top}.d{text-align:right}
+td small{display:block;font-size:14px;color:var(--ui-fg-muted)}td small.rosso{color:var(--ui-danger)}td b{font-weight:600}
+tbody tr{cursor:pointer}tbody tr.su td{background:color-mix(in srgb,var(--ui-roccia) 26%,transparent)}
+td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-left:16px}
+.barra{position:relative;height:8px;border-radius:4px;background:var(--resto);margin:5px 0;max-width:180px;overflow:hidden}.barra i{display:block;height:100%;transition:width .3s var(--ui-ease)}
+.stato{display:inline-block;font-size:14px;font-weight:500;white-space:nowrap}
+.stato.late{background:var(--ui-danger);color:#fff;border-radius:6px;padding:1px 9px}.stato.risk{color:var(--ui-danger);font-weight:600}
+.stato.ok,.stato.pkg,.stato.none{color:var(--ui-fg-muted)}
+.riga-nome{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid var(--ui-focus);outline-offset:2px;border-radius:6px}
+.note{font-size:14px;color:var(--ui-fg-muted);margin-top:16px;max-width:80ch}
+[data-ui-stagione]{--resto:color-mix(in srgb,var(--ui-roccia) 42%,var(--ui-bg));--ok:var(--ui-roccia-scura);--warn:var(--ui-fg);--over:var(--ui-danger)}
+/* avviso con annulla */
+#avviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--ui-fg);color:var(--ui-bg);border-radius:12px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100% - 24px);z-index:3}
+#avviso[hidden]{display:none}#avviso .ui-btn{--_btn-fg:var(--ui-bg);text-decoration:underline;text-underline-offset:4px}#avviso .ui-btn:hover{--_btn-fg:var(--ui-fg)}
+/* barra del mockup */
+.mk{position:fixed;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;background:#1b1d1c;border-radius:12px;padding:5px;width:max-content;max-width:calc(100% - 20px)}
+.nudo .mk{display:none}.mk div,.mk nav{display:flex}
+.mk a,.mk button{font:500 15px var(--ui-font);color:#d8d8d4;background:none;border:0;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer}
+.mk [aria-current]{background:#4a4d4b;color:#fff}.mk [aria-pressed=true]{background:#fff;color:#1b1d1c}.mk :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(max-width:1000px){.prima{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.prossima{grid-column:1/-1}}
+@media(max-width:760px){
+ .pagina{padding:18px 18px 150px}.testa .quieto{order:3;width:100%;margin:0}.testa .ui-btn{margin-left:auto}
+ .prima{grid-template-columns:1fr 1fr;gap:20px 16px}.num b{font-size:25px}.somma{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .lettura .ui-btn{margin-left:0}.lettura .ui-btn,.lettura div{width:100%}
+ #avviso{bottom:122px}
+ thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--ui-line);padding:14px 0}
+ tbody tr.su{background:color-mix(in srgb,var(--ui-roccia) 26%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--ui-roccia) 26%,transparent),10px 0 0 color-mix(in srgb,var(--ui-roccia) 26%,transparent)}
+ tbody tr.su td{background:none}
+ tbody td,tbody td:first-child,tbody td:last-child{border:0;padding:0}.c-p,.c-r{display:none}.c-n{grid-area:1/1}.c-s{grid-area:1/2;text-align:right}.c-o{grid-area:2/1}.c-d{grid-area:2/2}.c-i{grid-area:3/1/4/3;text-align:left}.c-i small{display:inline}
+ .barra{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="../_test/progetti_aperti/data.js"></script>
+</head>
+<body>
+<main class="pagina">
+<header class="testa"><h1>Progetti aperti</h1><span class="quieto" id="fresco"></span><button class="ui-btn ui-btn-soft" id="aggiorna" type="button">Aggiorna</button></header>
+<section class="prima" id="prima" aria-label="Prossima consegna e fatturato"></section>
+<section class="blocco" aria-labelledby="h-o">
+ <div class="capo"><h2 id="h-o">Orizzonte</h2><ul class="legenda"><li><i style="background:var(--ok)"></i>ore usate fino al 50%</li><li><i style="background:var(--warn)"></i>fino al 75%</li><li><i style="background:var(--over)"></i>oltre, in perdita</li><li><i style="background:var(--resto)"></i>ore residue</li><li><i class="t"></i>consegna</li></ul></div>
+ <p class="spiega">Ogni cima è un incasso legato a una consegna: più è alta, più vale.</p>
+ <svg id="fig" role="group" aria-label="Orizzonte degli incassi e timeline dei progetti"></svg>
+ <div class="lettura" id="lettura" aria-live="polite"></div>
+</section>
+<section class="somma" id="somma" aria-label="Riepilogo"></section>
+<section class="blocco" aria-labelledby="h-e">
+ <h2 id="h-e">Progetti per priorità</h2>
+ <div class="filtri" id="filtri" role="group" aria-label="Filtra per stato"></div>
+ <table><thead><tr><th>Prio</th><th>Cliente</th><th>Ore usate</th><th class="d">Residue / disp.</th><th class="d">Importo</th><th class="d">Consegna</th><th>Stato</th></tr></thead><tbody id="righe"></tbody></table>
+ <p class="note">Margine: pareggio al 75% delle ore vendute. Pacchetti ore senza consegna: da rinnovare dal 75% delle ore usate. Dati inventati, gli stessi del mockup «Progetti aperti».</p>
+</section>
+</main>
+<div id="avviso" role="status" hidden><span></span><button class="ui-btn ui-btn-ghost" type="button">Annulla</button></div>
+<div class="mk"><nav aria-label="Mockup"><a href="index.html">Tutte</a><a href="7_montagna.html">7</a><a href="8_montagna_cifra.html">8</a><a href="9_montagna_progetti.html" aria-current="page">9</a></nav><div role="group" aria-label="Stagione del mockup" id="prova"></div></div>
+<script>
+{
+const D=window.PA_DATA,PAREGGIO=.75,GIORNO=864e5,$=i=>document.getElementById(i),html=document.documentElement;
+const iso=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const g=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'}),ore=n=>(Math.round(n*10)/10).toLocaleString('it-IT')+' h';
+const eur=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('it-IT',{useGrouping:'always'})+' €';
+const oggi=iso(D.oggi),P=D.progetti.map(p=>({...p,s:p.stato[1],da:iso(p.inizio),al:iso(p.deadline)}));
+const NEVE={inverno:.34,primavera:.66,estate:2,autunno:.84};
+let scelto=null,filtro='all',ultimo=null,timer;
+const quota=p=>p.usate/p.ore,fascia=p=>quota(p)<=.5?'ok':quota(p)<=PAREGGIO?'warn':'over';
+const margine=p=>{const h=PAREGGIO*p.ore-p.usate;return{h,e:h*p.importo/p.ore}};
+const testoM=(p,corto)=>{const m=margine(p);return m.h<0?`In perdita di ${eur(-m.e)}`+(corto?'':`, ${ore(-m.h)} oltre`):`Margine ${eur(m.e)}`+(corto?'':`, ${ore(m.h)} prima della perdita`)};
+const quando=n=>n==null?'':n<-1?`scaduta da ${-n} giorni`:n===-1?'scaduta da ieri':n===0?'oggi':n===1?'domani':`tra ${n} giorni`;
+const rischio=p=>p.s==='late'||p.s==='risk',somma=(l,f)=>l.reduce((a,p)=>a+f(p),0),cime=()=>P.filter(p=>p.tipo==='Progetto'&&p.al);
+const trova=c=>P.find(p=>p.codice===c),dati=()=>P.filter(p=>p.al).sort((a,b)=>a.al-b.al);
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+/* una cima: due versanti spezzati, sempre la stessa pendenza, così l'altezza si confronta */
+const profilo=(x,b,h,k)=>{const l=h*1.15,q=[.1,-.07,.05][k%3];return`M${x-l},${b}L${x-l*.62},${b-h*(.34+q)}L${x-l*.4},${b-h*(.52+q)}L${x},${b-h}L${x+l*.34},${b-h*(.6-q)}L${x+l*.58},${b-h*(.46-q)}L${x+l},${b}Z`};
+
+function testata(){
+ const n=dati()[0],pr=P.filter(p=>p.tipo==='Progetto'),fine=new Date(oggi.getFullYear(),oggi.getMonth()+1,0),mese=pr.filter(p=>p.al&&p.al<=fine),bl=pr.filter(rischio),tot=l=>eur(somma(l,p=>p.importo));
+ $('fresco').textContent='Dati del '+g(new Date(D.aggiornato))+', '+D.aggiornato.slice(11);
+ $('prima').innerHTML=`<div class="prossima"><svg viewBox="0 0 190 96" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,96L46,54L66,62L122,8L150,40L164,34L190,58V96Z" fill="var(--ui-roccia-scura)"/><path d="M122,8L150,40L140,36L131,47L121,34L109,43L99,30Z" fill="var(--ui-neve)"/></svg>
+  <p>Prossima consegna</p><b>${n.cliente}</b><p class="quando"><i>${quando(n.giorni)}</i>, ${g(n.al)}. Restano ${ore(n.residue)}.</p><button class="ui-btn ui-btn-soft" type="button" data-ore="${n.codice}">Registra 0,5 h</button></div>
+  <div class="num"><p>Fatturato da sbloccare</p><b>${tot(pr)}</b><small>chiudendo ${pl(pr.length,'progetto','progetti')}</small></div>
+  <div class="num"><p>Entro fine ${fine.toLocaleDateString('it-IT',{month:'long'})}</p><b>${tot(mese)}</b><small>${pl(mese.length,'consegna','consegne')} nel mese</small></div>
+  <div class="num"><p>Bloccato</p><b class="${bl.length?'rosso':''}">${tot(bl)}</b><small>${pl(bl.length,'progetto','progetti')} a rischio o in ritardo</small></div>`;
+ const ms=P.map(margine),persi=ms.filter(m=>m.h<0),r=P.filter(rischio).length,late=P.filter(p=>p.s==='late').length;
+ $('somma').innerHTML=[['Progetti attivi',P.length,`${P.filter(p=>p.s==='ok').length} in linea, ${P.filter(p=>p.s==='soon').length} in scadenza`],['A rischio o in ritardo',r,late?`di cui ${late} in ritardo`:'nessuno in ritardo',r],['Ore residue',ore(somma(P,p=>Math.max(0,p.residue))),`su ${ore(somma(P,p=>p.ore))} vendute`],['Margine disponibile',eur(somma(ms,m=>m.e)),persi.length?`${persi.length} in perdita, ${eur(somma(persi,m=>m.e))}`:'nessuno in perdita']].map(([a,b,c,x])=>`<div class="num"><p>${a}</p><b class="${x?'rosso':''}">${b}</b><small>${c}</small></div>`).join('');
+}
+
+function figura(){
+ const W=$('fig').clientWidth,s=W<700,L=s?0:270,R=s?4:66,rh=s?50:46,l=dati(),pk=P.filter(p=>p.s==='pkg'),C=cime(),B=150,A=s?84:112,top=B+34,max=Math.max(...C.map(p=>p.importo)),neve=NEVE[html.dataset.uiStagione];
+ const t0=new Date(Math.min(oggi,...l.map(p=>p.da))-GIORNO),t1=new Date(Math.max(...l.map(p=>+p.al))+2*GIORNO),x=d=>L+(d-t0)/(t1-t0)*(W-L-R);
+ /* sul telefono l'orizzonte ha una scala sua, solo attorno alle consegne */
+ const c0=new Date(Math.min(oggi,...C.map(p=>+p.al))-11*GIORNO),c1=new Date(Math.max(...C.map(p=>+p.al))+17*GIORNO),xc=s?d=>(d-c0)/(c1-c0)*W:x;
+ const HD=top+l.length*rh,HP=HD+(pk.length?64:0),H=HP+pk.length*rh+4,on=p=>p.codice===scelto?' su':'';
+ const o0=s?0:L,ow=W-o0;let h=`<defs><clipPath id="oz"><rect x="${o0}" y="0" width="${ow}" height="${B}"/></clipPath>${C.map((p,i)=>`<clipPath id="cp${i}"><path d="${profilo(xc(p.al),B,p.importo/max*A,i)}"/></clipPath>`).join('')}</defs>`;
+ h+=`<g clip-path="url(#oz)"><path fill="var(--ui-roccia-lontana)" d="M${o0},${B}${[.5,.36,.52,.3,.46,.38,.6,.42,.55].map((v,i)=>`L${o0+ow*i/8},${B-B*(1-v)*.8}`).join('')}L${W},${B}Z"/></g>`;
+ [...C].map((p,i)=>({p,i})).sort((a,b)=>b.p.importo-a.p.importo).forEach(({p,i})=>{
+  const X=xc(p.al),a=p.importo/max*A,yn=B-A*neve,sx=C.some(q=>q!==p&&q.al>p.al&&xc(q.al)-X<90),dx=C.some(q=>q!==p&&q.al<p.al&&X-xc(q.al)<90),an=sx||(oggi>p.al&&xc(oggi)-X<44)?'end':dx?'start':'middle';
+  let z=`M${X-160},-5L${X-160},${yn}`;for(let k=0;k<=16;k++)z+=`L${X-160+k*20},${yn+(k%2?13:-4)+(k%3)*4}`;z+=`L${X+160},-5Z`;
+  h+=`<g class="cima${on(p)}" data-c="${p.codice}"><path d="${profilo(X,B,a,i)}" fill="var(--ui-roccia)" stroke="var(--ui-bg)" stroke-width="1.5"/><g clip-path="url(#cp${i})"><path d="${z}" fill="var(--ui-neve)"/></g><text class="f alone${p.giorni<0?' r':''}" x="${X+({end:-6,start:6}[an]||0)}" y="${B-a-9}" text-anchor="${an}">${eur(p.importo)}</text></g>`;
+ });
+ h+=`<line x1="${o0}" x2="${W}" y1="${B}" y2="${B}" stroke="var(--ui-roccia-scura)" stroke-width="1.5"/>`;
+ const xo=x(oggi),xco=xc(oggi);
+ if(s){C.forEach(p=>h+=`<text x="${xc(p.al)}" y="${B+18}" text-anchor="middle"${p.giorni<0?' class="r"':''}>${g(p.al)}</text>`);h+=`<line x1="${xco}" x2="${xco}" y1="26" y2="${B}" stroke="var(--ui-fg)" stroke-dasharray="3 4"/><text class="f alone" x="${xco}" y="18" text-anchor="middle">oggi</text>`}
+ else{let u=-1e9;for(let d=new Date(t0);d<t1;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+14)){const X=x(d);h+=`<line x1="${X}" x2="${X}" y1="${B}" y2="${HD}" stroke="var(--ui-line)"/>`;if(X-u>70&&Math.abs(X-xo)>58){h+=`<text x="${X+4}" y="${B+19}">${g(d)}</text>`;u=X}}h+=`<text class="f" x="${xo}" y="${B+19}" text-anchor="middle">oggi</text>`}
+ const riga=(p,y,bar,data,rosso)=>{const by=s?y+27:y+14,t=testoM(p,1),m=margine(p),cl=m.h<0?'r b':m.h<.1*p.ore?'f':'';
+  h+=`<g class="riga${on(p)}" data-c="${p.codice}" tabindex="0" role="button" aria-pressed="${p.codice===scelto}" aria-label="${p.cliente}, ${p.descrizione}. ${p.al?'Consegna '+g(p.al)+'. ':''}${testoM(p)}"><rect class="fondo" x="${s?-8:-12}" y="${y-3}" width="${W+(s?16:12)}" height="${rh-3}" rx="8"/>`;
+  h+=s?`<text class="alone" x="0" y="${y+15}"><tspan class="n">${p.cliente}</tspan><tspan dx="8" class="${cl}">${t}</tspan></text><text class="alone${rosso?' r':''}" x="${W}" y="${y+15}" text-anchor="end">${data}</text>`:`<text class="n" x="0" y="${y+14}">${p.cliente}</text><text class="${cl}" x="0" y="${y+33}">${testoM(p,1)}${m.h>=0&&m.h<.1*p.ore?`, ${ore(m.h)} al pareggio`:''}</text>`;
+  const[a,b]=bar,w=Math.max(6,b-a),f=Math.min(1,quota(p));
+  h+=`<rect x="${a}" y="${by}" width="${w}" height="11" rx="5.5" fill="var(--resto)"/>${f?`<rect class="piena" x="${a}" y="${by}" width="${Math.max(6,w*f)}" height="11" rx="5.5" fill="var(--${fascia(p)})"/>`:''}`;
+  if(w>60)h+=`<rect x="${a+w*PAREGGIO-1}" y="${by}" width="2" height="11" fill="var(--ui-bg)"/>`;
+  if(p.al)h+=`<rect x="${b-1}" y="${by-5}" width="2" height="21" fill="var(--ui-fg)"/>`;
+  if(!s)h+=`<text class="alone${rosso?' r b':''}" x="${b+8}" y="${by+10}">${data}</text>`;h+='</g>'};
+ h+=`<path d="M${xo},${s?top:B+26}V${HD}${s?'':`M${xo},30V${B}`}" stroke="var(--ui-fg)" stroke-dasharray="3 4" fill="none" pointer-events="none"/>`;
+ l.forEach((p,i)=>riga(p,top+i*rh,[x(p.da),x(p.al)],g(p.al),p.giorni<0));
+ if(pk.length){h+=`<text class="f" x="0" y="${HD+30}">A consumo, senza consegna</text>`;pk.forEach((p,i)=>riga(p,HP-14+i*rh,[L,W-R],Math.round(quota(p)*100)+'%'))}
+ $('fig').setAttribute('viewBox',`0 0 ${W} ${H-10}`);$('fig').style.height=H-10+'px';$('fig').classList.toggle('scelta',!!scelto&&C.some(p=>p.codice===scelto));$('fig').innerHTML=h;
+}
+
+function lettura(){
+ const p=trova(scelto);
+ $('lettura').innerHTML=p?`<div><b>${p.cliente}</b>, ${p.descrizione}<br><span class="quieto">${ore(p.usate)} di ${ore(p.ore)}. ${testoM(p)}.${p.tipo==='Progetto'?` Alla consegna: ${eur(p.importo)}.`:''}</span></div><button class="ui-btn ui-btn-soft" type="button" data-ore="${p.codice}">Registra 0,5 h</button>`:'<span class="quieto">Tocca una cima o una barra per vedere il progetto.</span>';
+}
+const F=[['all','Tutti',()=>1],['risk','A rischio',rischio],['soon','In scadenza',p=>p.s==='soon'],['ok','In linea',p=>p.s==='ok'],['pkg','A consumo',p=>p.s==='pkg'],['none','Senza data',p=>p.s==='none']];
+function elenco(){
+ $('filtri').innerHTML=F.map(([k,t,f])=>`<button class="ui-btn ui-btn-ghost${k===filtro?' is-active':''}" type="button" data-f="${k}" aria-pressed="${k===filtro}">${t} <span>${P.filter(f).length}</span></button>`).join('');
+ $('righe').innerHTML=P.filter(F.find(f=>f[0]===filtro)[2]).map(p=>`<tr data-c="${p.codice}" class="${p.codice===scelto?'su':''}"><td class="c-p">${p.priorita?'P'+p.priorita:'–'}</td>
+ <td class="c-n"><button class="riga-nome" type="button" aria-pressed="${p.codice===scelto}">${p.cliente}</button><small>${p.descrizione}</small></td>
+ <td class="c-o">${ore(p.usate)} <span class="quieto">di ${ore(p.ore)}</span><div class="barra"><i style="width:${Math.min(100,quota(p)*100)}%;background:var(--${fascia(p)})"></i></div><small class="${margine(p).h<0?'rosso':''}">${testoM(p)}</small></td>
+ <td class="c-r d">${ore(p.residue)} <span class="quieto">/ ${p.disponibili==null?'–':ore(p.disponibili)}</span></td>
+ <td class="c-i d"><b>${eur(p.importo)}</b><small>${p.tipo==='Progetto'?'':' non a consegna'}</small></td>
+ <td class="c-d d">${p.al?g(p.al):'–'}<small class="${p.giorni<0?'rosso':''}">${quando(p.giorni)||(p.s==='pkg'?'a consumo':'da inserire')}</small></td>
+ <td class="c-s"><span class="stato ${p.s}">${{late:'In ritardo',none:'Senza data'}[p.s]||p.stato[0]}</span></td></tr>`).join('');
+}
+const tutto=()=>{testata();figura();lettura();elenco()};
+const scegli=(c,da)=>{scelto=scelto===c?null:c;figura();lettura();elenco();if(da)document.querySelector(da)?.focus({preventScroll:true})};
+const registra=(c,h)=>{const p=trova(c);p.usate+=h;p.residue=p.ore-p.usate;
+ /* la barra parte dalla lunghezza di prima e arriva alla nuova: si muove solo il dato cambiato */
+ const prima=document.querySelector(`#fig .riga[data-c="${c}"] .piena`)?.getAttribute('width');tutto();
+ const b=document.querySelector(`#fig .riga[data-c="${c}"] .piena`);if(b&&prima&&!matchMedia('(prefers-reduced-motion:reduce)').matches)b.animate([{width:prima+'px'},{width:b.getAttribute('width')+'px'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'});
+ return p};
+const avvisa=(t,annulla)=>{const a=$('avviso');a.firstElementChild.textContent=t;a.lastElementChild.hidden=!annulla;a.hidden=false;clearTimeout(timer);timer=setTimeout(()=>a.hidden=true,6000)};
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-ore]'),c=e.target.closest('[data-c]'),f=e.target.closest('[data-f]'),k=e.target.closest('[data-k]');
+ if(o){const id=o.dataset.ore,dove=o.closest('#prima')?'#prima':'#lettura';ultimo=id;avvisa(`0,5 h su ${registra(id,.5).cliente}.`,1);document.querySelector(dove+' [data-ore]')?.focus({preventScroll:true})}
+ else if(f){filtro=f.dataset.f;elenco();document.querySelector(`[data-f="${filtro}"]`).focus({preventScroll:true})}
+ else if(k){html.dataset.uiStagione=k.dataset.k;stagioni();figura();document.querySelector(`[data-k="${k.dataset.k}"]`).focus({preventScroll:true})}
+ else if(c)scegli(c.dataset.c,e.target.closest('tr')?`#righe [data-c="${c.dataset.c}"] .riga-nome`:null);
+});
+$('fig').addEventListener('keydown',e=>{const c=e.target.closest('.riga');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();scegli(c.dataset.c,`#fig .riga[data-c="${c.dataset.c}"]`)}});
+$('avviso').lastElementChild.onclick=()=>{if(ultimo)registra(ultimo,-.5);ultimo=null;$('avviso').hidden=true};
+$('aggiorna').onclick=()=>{tutto();avvisa('Dati aggiornati.')};
+const stagioni=()=>$('prova').innerHTML=Object.keys(NEVE).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===html.dataset.uiStagione}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+if(new URLSearchParams(location.search).has('nudo'))html.classList.add('nudo');
+stagioni();tutto();let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!==largo){largo=innerWidth;figura()}});document.fonts?.ready.then(figura);
+}
+</script>
+</body></html>
