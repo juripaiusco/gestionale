@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it" data-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Montagna</title>
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<style>
+/* IBM Plex Sans, licenza SIL OFL 1.1, Copyright IBM Corp. */
+@font-face{font-family:Plex;src:url(comune/font/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700}
+:root{--ritardo:#a81c30;--neve:#fff}
+[data-stagione=inverno]{--fondo:#dfe7ed;--ink:#1b252d;--t2:#4c5a65;--riga:#c2ced6;--lontano:#d0dbe3;--piano:#9fb1be;--fatto:#4a5f6e}
+[data-stagione=primavera]{--fondo:#eff4ea;--ink:#1e281c;--t2:#53614d;--riga:#d0dbc7;--lontano:#dfe9d8;--piano:#b3cba3;--fatto:#527a45}
+[data-stagione=estate]{--fondo:#f5f3e5;--ink:#22271a;--t2:#5d5f48;--riga:#dcd9bf;--lontano:#e8e7d0;--piano:#a9bd90;--fatto:#2f6047}
+[data-stagione=autunno]{--fondo:#f6eee5;--ink:#2b2019;--t2:#6b5748;--riga:#e2d3c3;--lontano:#ecdfd1;--piano:#dab78f;--fatto:#8d5630}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 Plex,system-ui,sans-serif;background:var(--fondo);color:var(--ink);transition:background .6s,color .6s;font-variant-numeric:tabular-nums}
+.pagina{max-width:1160px;margin:0 auto;padding:36px 40px 120px}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;color:var(--t2)}
+.vista{display:flex;border:1px solid var(--t2);border-radius:10px;padding:3px}
+.vista button{font:500 16px Plex,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:7px;background:none;color:var(--ink);cursor:pointer}
+.vista button[aria-pressed=true]{background:var(--ink);color:var(--fondo)}
+.vista button:focus-visible{outline:3px solid var(--fatto);outline-offset:2px}
+.settimana .monte{cursor:pointer}
+.barra{height:8px;border-radius:4px;background:var(--riga);overflow:hidden}.barra i{display:block;height:100%;background:var(--fatto)}.barra i.oltre{background:var(--ritardo)}
+.micro{margin-top:22px;max-width:560px}
+.progetti{margin-top:44px}.progetti li{display:grid;grid-template-columns:1fr 240px 110px 90px;align-items:center;gap:28px}
+.quando,.progetti li>b{text-align:right}h2{display:flex;justify-content:space-between}.due .ritardo,.progetti .ore.ritardo{color:var(--ritardo)}.progetti li .ore{margin:0 0 5px}.progetti li span.ritardo{color:var(--ritardo);font-weight:400}
+.testa b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em;margin-top:52px;text-wrap:balance}
+.sotto .ritardo,h1 .ritardo,.ritardo{color:var(--ritardo)}
+.sotto{font-size:18px;color:var(--t2);margin-top:12px;max-width:60ch}
+.monte{margin-top:20px;display:block;width:100%}
+.monte text{font:500 14px Plex,system-ui,sans-serif;fill:var(--t2)}
+.monte .forte{fill:var(--ink);font-weight:600;font-size:15px}
+.monte path{transition:fill .6s}
+.conto{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--riga);margin-top:20px}
+.conto div{padding:18px 0}.conto dt{color:var(--t2);font-size:15px}.conto dd{margin:0;font-size:22px;font-weight:500}
+.conto div:last-child dd{font-weight:700}
+.due{margin-top:44px}
+h2{font-size:18px;font-weight:600;margin-bottom:8px}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--riga)}
+li span{display:block;color:var(--t2);font-size:15px}li>b{font-weight:600;white-space:nowrap}
+.mk{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;background:#1b1d1c;border-radius:12px;padding:5px;width:max-content;max-width:calc(100% - 20px)}
+.nudo .mk{display:none}.prova,.altre{display:flex}
+.altre a{font-size:15px;font-weight:500;color:#d8d8d4;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:8px}
+.altre a[aria-current]{background:#4a4d4b;color:#fff}.altre a:focus-visible{outline:3px solid #ff9a5c;outline-offset:1px}
+.prova button{font:500 15px Plex,system-ui,sans-serif;color:#d8d8d4;background:none;border:0;border-radius:8px;min-height:44px;padding:0 15px;cursor:pointer}
+.prova button[aria-pressed=true]{background:#fff;color:#1b1d1c}
+.prova button:focus-visible{outline:3px solid #ff9a5c;outline-offset:1px}
+@media(max-width:760px){.pagina{padding:22px 18px 110px}h1{margin-top:34px}.conto{grid-template-columns:1fr 1fr}.testa{flex-wrap:wrap}.vista{order:3;width:100%}.vista button{flex:1}.progetti li{grid-template-columns:1fr auto;gap:10px 16px}.progetti li>div:nth-child(2){grid-row:2}.progetti li>.quando{grid-row:2;grid-column:2}.progetti li>b{grid-row:1;grid-column:2}.prova button{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="pagina" id="pagina">
+<div class="testa"><b>Gestionale</b><div class="vista" id="vista" role="group" aria-label="Vista"><button data-v="settimana">Settimana</button><button data-v="anno">Anno</button></div><span id="data"></span></div>
+<svg class="monte" id="monte" role="img"></svg>
+<h1 id="titolo" aria-live="polite"></h1>
+<p class="sotto" id="sotto"></p>
+<div id="corpo"></div>
+</main>
+<div class="mk"><nav class="altre" aria-label="Mockup"><a href="index.html">Tutte</a><a href="7_montagna.html" aria-current=page>7</a><a href="8_montagna_cifra.html">8</a></nav><div class="prova" role="group" aria-label="Stagione del mockup" id="prova"></div></div>
+<script>
+// Tutti i dati sono inventati.
+const META=24000, PIANO=[0,1200,2900,5000,7200,9300,11600,13400,14000,16500,19000,21600,24000];
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const S={
+inverno:{nome:'Inverno',m:1,g:12,neve:.36,storia:[0,900],incassato:6600,spese:1150,tasse:1550,compenso:2400,settimana:310,
+ fatture:[['Osteria del Ponte','Fattura scaduta da 16 giorni',1200]],
+ progetti:[['Farmacia Centrale','Landing servizi',9,12,'16 feb',950],['Cantina Valbruna','E-commerce vini',44,40,'20 feb',3250],['Studio Legale Ferri','Area riservata clienti',17,60,'27 feb',4500]]},
+primavera:{nome:'Primavera',m:4,g:14,neve:.72,storia:[0,900,2300,4600,7100],incassato:27000,spese:4300,tasse:6900,compenso:7200,settimana:420,
+ fatture:[['Emporio Sette','Fattura scaduta da 5 giorni',1700]],
+ progetti:[['Palestra Kinetic','Prenotazione corsi',13,16,'18 mag',1250],['Agriturismo Le Querce','Nuovo sito',19,32,'29 mag',2400]]},
+estate:{nome:'Estate',m:7,g:6,neve:2,storia:[0,900,2300,4600,7100,9700,11700,13900],incassato:43100,spese:6700,tasse:10900,compenso:11500,settimana:100,
+ fatture:[],progetti:[['Agriturismo Le Querce','Galleria camere',2.5,8,'28 ago',600]]},
+autunno:{nome:'Autunno',m:9,g:15,neve:.88,storia:[0,900,2300,4600,7100,9700,11700,13900,14600,16200],incassato:54600,spese:9200,tasse:13300,compenso:15200,settimana:380,
+ fatture:[['Osteria del Ponte','Fattura scaduta da 30 giorni',1200]],
+ progetti:[['Ferramenta Bassi','Catalogo prodotti',18,24,'9 ott',1900,'6 giorni fa'],['Farmacia Centrale','Nuove pagine',6,10,'19 ott',600],['Cantina Valbruna','Schede vini',46,40,'23 ott',800],['Studio Legale Ferri','Archivio documenti',12,30,'30 ott',2200]]}};
+const eur=n=>Math.round(n).toLocaleString('it-IT',{useGrouping:'always'})+' €';
+const $=i=>document.getElementById(i);
+let ora='inverno',vista='settimana';
+const ore=n=>n.toLocaleString('it-IT');
+function disegna(){
+ const s=S[ora],giorni=new Date(2026,s.m+1,0).getDate(),pos=s.m+s.g/giorni;
+ const utile=s.incassato-s.spese-s.tasse-s.compenso,atteso=PIANO[s.m]+(PIANO[s.m+1]-PIANO[s.m])*s.g/giorni,diff=utile-atteso;
+ const sett=(new Date(2026,11,31)-new Date(2026,s.m,s.g))/6048e5,serve=(META-utile)/sett;
+ document.documentElement.dataset.stagione=ora;
+ $('data').textContent=s.g+' '+MESI[s.m]+' 2026';
+ const anno=vista==='anno';$('pagina').className='pagina '+vista;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
+ if(anno){
+  $('titolo').innerHTML=diff<0?`<span class="ritardo">${eur(-diff)} sotto</span> il passo per la vetta.`:`${eur(diff)} sopra il passo per la vetta.`;
+  $('sotto').textContent=`Per arrivarci servono ${eur(serve)} di utile a settimana.`;
+  $('corpo').innerHTML='<dl class="conto">'+[['Incassato',eur(s.incassato)],['Spese','−'+eur(s.spese)],['Tasse, stima','−'+eur(s.tasse)],['Compenso','−'+eur(s.compenso)],['Utile, da investire',eur(utile)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')+'</dl>';
+ }else{
+  const f=s.fatture.reduce((a,x)=>a+x[2],0),g=s.progetti.reduce((a,x)=>a+x[5],0);
+  $('titolo').textContent=`${eur(f+g)} da portare a incasso.`;
+  $('sotto').textContent=`Utile della settimana: ${eur(s.settimana)} su ${eur(serve)}, mancano ${eur(serve-s.settimana)}.`;
+  $('corpo').innerHTML=`<div class="micro barra"><i style="width:${s.settimana/serve*100}%"></i></div>`+
+  (f?`<section class="due"><h2>Da incassare subito<b>${eur(f)}</b></h2><ul>`+s.fatture.map(x=>`<li><div>${x[0]}<span class="ritardo">${x[1]}</span></div><b>${eur(x[2])}</b></li>`).join('')+'</ul></section>':'')+
+  `<section class="progetti"><h2>Da consegnare per incassare<b>${eur(g)}</b></h2><ul>`+s.progetti.map(([c,d,u,v,q,e,r])=>`<li><div>${c}<span>${d}</span></div><div><span class="ore${u>v?' ritardo':''}">${ore(u)} di ${ore(v)} h${u>v?`, ${ore(u-v)} h oltre`:''}</span><div class="barra"><i class="${u>v?'oltre':''}" style="width:${Math.min(100,u/v*100)}%"></i></div></div><div class="quando">${q}${r?`<span class="ritardo">${r}</span>`:''}</div><b>${eur(e)}</b></li>`).join('')+'</ul></section>';
+ }
+ // montagna: altezza = utile, larghezza = mesi. Il profilo chiaro è il piano, quello scuro l'utile reale.
+ const W=$('monte').clientWidth,stretto=W<600,H=anno?(stretto?270:370):(stretto?96:120),alto=anno?46:14,base=anno?H-30:H,fine=W-(stretto?(anno?10:40):150);
+ const x=m=>m/12*fine,y=v=>base-v/META*(base-alto);
+ const piano=PIANO.map((v,i)=>`${x(i)},${y(v)}`),vero=[...s.storia.map((v,i)=>`${x(i)},${y(v)}`),`${x(pos)},${y(utile)}`];
+ const dietro=fine+(W-fine)*.95;
+ const mont=`M0,${base}L${piano.join('L')}L${W},${stretto?y(23000):y(17500)}L${W},${base}Z`;
+ const yn=alto+(base-alto)*(1-s.neve);let zig=`M0,-20L0,${yn}`;for(let i=1,q=0;q<W+30;i++){q+=[38,22,51,30,44,19,60][i%7];zig+=`L${q},${yn+(i%2?[26,12,34,18][i%4>>1|(i%8>3?2:0)]:[-6,3,-12][i%3])}`}zig+=`L${W+30},-20Z`;
+ const px=x(pos),destra=px>W*.6;
+ $('monte').setAttribute('viewBox',`0 0 ${W} ${H}`);$('monte').style.height=H+'px';
+ $('monte').setAttribute('aria-label',`Utile ${eur(utile)} su un obiettivo di ${eur(META)}. A oggi il piano prevede ${eur(atteso)}.`);
+ $('monte').innerHTML=`<defs><clipPath id="c"><path d="${mont}"/></clipPath></defs>
+ <path fill="var(--lontano)" d="M0,${base}L0,${H*.62}L${W*.13},${H*.42}L${W*.22},${H*.55}L${W*.37},${H*.27}L${W*.5},${H*.47}L${W*.62},${H*.3}L${W*.8},${H*.5}L${W},${H*.35}L${W},${base}Z"/>
+ <path fill="var(--piano)" d="${mont}"/><path clip-path="url(#c)" fill="var(--neve)" d="${zig}"/><path d="M${piano.join('L')}L${W},${stretto?y(23000):y(17500)}" fill="none" stroke="var(--piano)" stroke-width="2" stroke-linejoin="round"/>
+ <path fill="var(--fatto)" d="M0,${base}L${vero.join('L')}L${px},${base}Z"/>
+ ${anno?'':`<text class="forte" x="0" y="20">Utile ${eur(utile)}</text><text x="0" y="40">su ${eur(META)}</text><circle cx="${px}" cy="${y(utile)}" r="5" fill="var(--ink)" stroke="var(--fondo)" stroke-width="2"/>`}
+ ${anno?`<line x1="${px}" x2="${px}" y1="${y(utile)}" y2="${y(utile)-42}" stroke="var(--ink)" stroke-width="1.5"/>
+ <circle cx="${px}" cy="${y(utile)}" r="6" fill="var(--ink)" stroke="var(--fondo)" stroke-width="2.5"/>
+ <text class="forte" x="${px+(destra?-8:8)}" y="${y(utile)-34}" text-anchor="${destra?'end':'start'}">Oggi ${eur(utile)}</text>
+ <text class="forte" x="${fine}" y="${alto-26}" text-anchor="${stretto?'end':'middle'}">Obiettivo ${eur(META)}</text>
+ <path d="M${fine},${alto-18}V${alto-3}" stroke="var(--ink)" stroke-width="1.5"/>
+ ${MESI.map((m,i)=>stretto&&i%2?'':`<text x="${x(i+.5)}" y="${H-8}" text-anchor="middle">${m}</text>`).join('')}`:''}`;
+ $('prova').innerHTML=Object.entries(S).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===ora}">${v.nome}</button>`).join('');
+}
+$('prova').onclick=e=>{const k=e.target.dataset.k;if(k){ora=k;disegna();document.querySelector(`[data-k=${k}]`).focus({preventScroll:true})}};
+const cambia=v=>{vista=v;disegna()};$('vista').onclick=e=>{if(e.target.dataset.v)cambia(e.target.dataset.v)};$('monte').onclick=()=>{if(vista!=='anno')cambia('anno')};
+if(new URLSearchParams(location.search).has('nudo'))document.documentElement.classList.add('nudo');
+addEventListener('resize',disegna);disegna();
+</script>
+</body></html>
