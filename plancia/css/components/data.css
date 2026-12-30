@@ -289,8 +289,8 @@
    Inchiostro scuro per testo, spia e traccia; il valore critico si inverte (.is-alert). */
 .ui-screen {
   --_screen-bezel: light-dark(#2a2723, #0f0e0d);
-  --_screen-bg: light-dark(#f39a4c, #e0843a);
-  --_screen-glow: light-dark(#ffc27e, #f5a25a);
+  --_screen-bg: light-dark(#f4ab48, #dd9336);
+  --_screen-glow: light-dark(#ffd289, #f6b966);
   --_screen-fg: #2b1608;
   --_screen-muted: rgba(43, 22, 8, .62);
   --_screen-grid: rgba(43, 22, 8, .07);
@@ -314,7 +314,7 @@
   transition: box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
 }
 a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
-:is(a, button).ui-screen:hover { --_screen-bg: light-dark(#f7a85e, #e8904a); }
+:is(a, button).ui-screen:hover { --_screen-bg: light-dark(#f8b75c, #e59e43); }
 :is(a, button).ui-screen:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
 
 /* ---------- fosfori: stessa famiglia .ui-screen, altra luce ----------

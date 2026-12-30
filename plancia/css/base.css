@@ -65,7 +65,7 @@
 }
 .ui-num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 /* decimali / frazioni attenuate nei numeri grandi (es. 1.894<span class="ui-num-dec">,00</span>) */
-.ui-num-dec { color: color-mix(in srgb, currentColor 42%, transparent); font-weight: 300; }
+.ui-num-dec { color: color-mix(in srgb, currentColor 72%, transparent); font-weight: 300; }
 .ui-mono { font-family: var(--ui-font-mono); font-size: .88em; letter-spacing: -.01em; }
 .ui-kbd {
   display: inline-flex; align-items: center; min-width: 22px; height: 22px; padding: 0 6px; justify-content: center;

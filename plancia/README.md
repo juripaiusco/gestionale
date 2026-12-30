@@ -1,8 +1,8 @@
 # Plancia
 
-Versione **0.12.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.13.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
-Libreria di componenti in stile da plancia di comando (strumentazione analogica EVA / retrofuturismo anni 70-80): superfici pietra/avorio caldo opaco (basalto caldo in scuro), rilievi neumorfici netti, geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per l'azione primaria e la telemetria. È organizzata come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
+Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
 CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Laravel + Vite) come in qualsiasi altro progetto.
 
@@ -12,30 +12,31 @@ CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Larave
 plancia/
 ├─ css/
 │  ├─ plancia.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
-│  ├─ tokens.css              variabili: colori chiaro/scuro, luce/ombra, tipografia, raggi, spazi, densità
-│  ├─ stagioni.css            tema facoltativo: montagna, una palette per stagione (non importato)
+│  ├─ stagioni.css            palette di base: quattro stagioni, giorno e notte, sette valori ciascuna
+│  ├─ tokens.css              variabili divise per tipo: colore, superficie, luce e ombra, tipografia, spazio, raggio, misura, livello, tempo; densità
+│  ├─ movimento.css           accensione e spegnimento della pagina
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
-│  ├─ eva.css                 modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
-│  ├─ wear.css                patina e usura industriale opt-in data-ui-wear="subtle|heavy" (layer ui.style)
+│  ├─ eva.css                 in uscita con la 1.0 · modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
+│  ├─ wear.css                in uscita con la 1.0 · patina e usura industriale opt-in data-ui-wear="subtle|heavy" (layer ui.style)
 │  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion / forced-colors
 │  └─ components/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
-│     ├─ surfaces.css         rilievo, incasso, dish, orb, card, pannello pillola, list group, acqua
+│     ├─ surfaces.css         rilievo, incasso, dish, orb, card, pannello pillola, list group
 │     ├─ forms.css            campi, select, gruppi, checkbox, radio, switch, range, file, segmented
 │     ├─ pickers.css          combobox e datepicker (pannello, lista opzioni, calendario)
 │     ├─ feedback.css         badge, chip, alert, toast, progress, anello, spinner, skeleton, tooltip, popover, empty
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
-│     ├─ device.css           scocca dispositivo .ui-device (schermata di accesso)
+│     ├─ device.css           in uscita con la 1.0 · scocca dispositivo .ui-device (schermata di accesso)
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
+│     ├─ instruments.css      strumenti: quadrante, valvole, barra, LED
 │     └─ overlays.css         backdrop, modal, offcanvas
-├─ img/usura/                 vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
+├─ img/usura/                 in uscita con la 1.0 · vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
 ├─ js/
-│  ├─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
-│  └─ effects.js              opzionale: superfici d'acqua in WebGL2 (data-ui-water)
+│  └─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 ├─ vue/
 │  ├─ index.js                export di tutti i componenti + plugin app.use(Plancia)
-│  └─ components/             57 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, vReveal
+│  └─ components/             61 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, useStagione, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -52,7 +53,6 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 <body class="ui-root">
   <button class="ui-btn ui-btn-primary">Salva</button>
   <script src="plancia/js/plancia.js"></script>
-  <script src="plancia/js/effects.js"></script> <!-- solo se usi data-ui-water -->
 </body>
 ```
 
@@ -121,7 +121,8 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/plancia/vue';`
 | Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
 | Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
-| Effetti (solo landing) | `UiWater` (WebGL, pausa automatica fuori schermo e su `visibilitychange`) · `UiWordFill` (`as`) · direttiva `v-reveal` |
+| Strumenti | `UiGauge` (value, max, redzone, unit, label) · `UiNixie` (value, digits, label) · `UiSegBar` (value, max, unit, mark, tone, showValue, label) · `UiLed` (state, on, blink, label) · `UiSparkline` · `UiScramble` |
+| Landing | `UiWordFill` (`as`) · direttiva `v-reveal` |
 
 Prop rinominate (dicembre 2026): `label` → `ariaLabel` in `UiClose`, `UiSegmented`, `UiProgress`, `UiRing`, `UiSpinner`, `UiPagination`; `tag` → `as` in `UiCard`; l'evento `toggle` di `UiAccordionItem` diventa `update:open` (`v-model:open`).
 
@@ -177,13 +178,20 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `data-ui-wake-scroll` | aggiunge un elemento qualsiasi all'accensione allo scroll (vedi [Movimento](#movimento-accensione-e-spegnimento)) |
 | `data-ui-wordfill` (`data-ui-dim="8"`) | le parole si colorano scorrendo |
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
-| `data-ui-water="ripple\|liquid"` (`data-cx`, `data-cy`, `data-scale`) | effetto acqua WebGL (`effects.js`) |
+| `data-ui-gauge="14.4"` (`data-max`, `data-redzone`, `data-unit`) | disegna il quadrante; per cambiare valore `Plancia.gauge(el, v)` |
+| `data-ui-nixie="126"` (`data-digits`, `data-label`) | disegna le valvole; per cambiare numero `Plancia.nixie(el, v)` |
+| `data-ui-stagione-set="inverno\|primavera\|estate\|autunno\|auto"` | cambia stagione alla pagina |
 
-API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.setMotion('full'|'open'|'off')` (modalità di movimento), `.wake()` (accensione: superfici a rilievo, poi il contenuto), `.sleep()` (spegnimento: contenuto spento, poi tutto a filo), `.water(canvas, opts)`.
+API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.setMotion('full'|'open'|'off')` (modalità di movimento), `.wake()` (accensione: superfici a rilievo, poi il contenuto), `.sleep()` (spegnimento: contenuto spento, poi tutto a filo), `.setStagione(nome)` (senza nome torna alla data), `.stagioneDi(data)`, `.gauge(el, v)`, `.nixie(el, v)`.
 
 ## Temi
 
-Tutto passa dalle variabili di `tokens.css`, scritte una volta sola come `light-dark(chiaro, scuro)`. Il tema segue il dispositivo; per forzarlo usa `data-ui-theme="dark"` o `"light"` su `<html>` o su un contenitore. Per un brand diverso basta ridefinire `--ui-bg`, `--ui-surface-ink`, `--ui-accent` e le coppie `--ui-*-bg / --ui-*-fg`.
+Tutto passa dalle variabili. La palette sta in `stagioni.css`: sette valori per stagione, scritti come `light-dark(giorno, notte)`. `tokens.css` ne ricava superfici, ombre, fili e stati, quindi una stagione nuova o un brand diverso si aggiunge con sette righe.
+
+- **Stagione**: la mette `plancia.js` (o il pacchetto Vue) secondo la data: 1° dicembre, 1° marzo, 1° giugno, 1° settembre. `data-ui-stagione` su `<html>` o su un contenitore la fissa. `stagioneDi(data)` serve quando la pagina segue un periodo scelto.
+- **Giorno e notte**: seguono il dispositivo; `data-ui-theme="dark"` o `"light"` li fissa.
+- **Significato dei colori**: roccia scura = già fatto, roccia = ciò che resta, neve = nessuna misura, rosso = ritardo, perdita, errore. `success` è roccia scura, `warning` è inchiostro: lo stato va sempre anche scritto.
+- **Luce ambra** (`--ui-lume*`): solo dentro gli strumenti.
 
 Token da conoscere oltre a colori e ombre:
 
@@ -232,7 +240,7 @@ La plancia si **accende** quando la pagina si apre e si **spegne** quando la si 
 
 Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnimento del dato. Ritoccare un tempo significa ritoccare l'ordine: il dato parte sempre quando la forma è (quasi) completa.
 
-### CSS (`tokens.css`, `forms.css`, `utilities.css`)
+### CSS (`movimento.css`, `tokens.css`, `forms.css`, `utilities.css`)
 
 - **Variabili animabili** (registrate con `@property`, numeri da 0 a 1): `--ui-depth` (rilievo di tutto), `--ui-depth-alert` (rilievo extra di ciò che è in allarme), `--ui-ink` (presenza del dato).
 - **Ombre**: ogni token d'ombra (`--ui-raise-*`, `--ui-inset-*`, `--ui-m-*`, …) scrive spostamento **e** sfocatura come `calc(Npx * var(--ui-depth))`, in proporzione (niente `sqrt`: l'ombra resterebbe un alone prima della forma). Ciò che è in allarme usa `--ui-depth-alert`. I token sono dichiarati su `:root, [data-ui-asleep], .ui-wake-in`: così ogni elemento spento ricalcola le sue ombre con la sua profondità.
@@ -243,7 +251,7 @@ Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnim
   - colori pieni, tinte, fili piatti, testi e icone dei controlli (bottoni primari/solid/outline/ghost/soft, badge, chip, pallini alert e alert solid, barre progress e anelli, spunte check, piste accese degli switch, segmented, combobox, datepicker, avatar, tab e paginazione) tramite `color-mix()` verso `--ui-bg` o `transparent` nel layer dei componenti; i bottoni `primary` e `.is-solid` salgono prima in puro rilievo perla e sfumano poi nella loro ombra finale.
   - Le luci superficiali dei rilievi chiari (`--ui-bg-raised`, `--ui-bg-raised-2`, `--ui-orb`) partono da `--ui-bg` e crescono insieme a `--ui-depth`, solo mentre l'accensione gira: a riposo valgono i colori pieni, senza `color-mix()`.
 - **Stati della pagina** su `<html>`: `.ui-waking` (accensione in corso: transizioni ferme, altrimenti ripartirebbero a ogni fotogramma), `.ui-woke` (accesa: le regole del dato si spengono), `.ui-asleep` (spenta). Sugli elementi: `[data-ui-asleep]` (in attesa sotto lo schermo), `.ui-wake-in` (si sta accendendo allo scroll).
-- **Elenchi del dato**: i contenitori del dato (`:is()` della regola in `tokens.css`, `CONTAINERS` in JS) e le forme (`:not()` della regola, `FORMS` in JS: `WAKE_SCROLL` più `.ui-tile` e `.ui-empty-mark`). Se ne cambi uno, cambia tutti i punti (`tokens.css`, `plancia.js`, `useMotion.js`).
+- **Elenchi del dato**: i contenitori del dato (`:is()` della regola in `movimento.css`, `CONTAINERS` in JS) e le forme (`:not()` della regola, `FORMS` in JS: `WAKE_SCROLL` più `.ui-tile` e `.ui-empty-mark`). Se ne cambi uno, cambia tutti i punti (`tokens.css`, `plancia.js`, `useMotion.js`).
 - **Senza JS** l'accensione all'apertura funziona comunque (è solo CSS); mancano attesa dei font, accensione allo scroll, spegnimento tra le pagine e i marcatori `data-ui-host`: un contenitore puro con bottoni dentro una card sfuma in blocco.
 
 ### JS (`plancia.js`) e Vue (`useMotion.js`)
@@ -277,8 +285,8 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 1. Ombre scritte con i token o con la geometria moltiplicata per `var(--ui-depth)` (`--ui-depth-alert` se è in allarme), spostamento e sfocatura in proporzione. Un'ombra fissa resta fuori dall'accensione.
 2. Stati che cambiano (hover, attivo) con le liste a quattro posti `--ui-m-*`, così si interpolano.
-3. Aggiungi la classe radice a `WAKE_SCROLL` in `plancia.js` **e** `useMotion.js`, e all'elenco delle forme (`:not()`) della regola del dato in `tokens.css`.
-4. Se contiene dato da far comparire dopo il rilievo, aggiungila anche ai contenitori del dato (`tokens.css` e `CONTAINERS` nei due JS). Se ha forma propria ma anche un testo suo, accendi il testo con una regola `--ui-ink` nel layer dei componenti (come `.ui-dial-value`); se ha un valore digitato (come un campo), usa la regola sul colore in `forms.css`.
+3. Aggiungi la classe radice a `WAKE_SCROLL` in `plancia.js` **e** `useMotion.js`, e all'elenco delle forme (`:not()`) della regola del dato in `movimento.css`.
+4. Se contiene dato da far comparire dopo il rilievo, aggiungila anche ai contenitori del dato (`movimento.css` e `CONTAINERS` nei due JS). Se ha forma propria ma anche un testo suo, accendi il testo con una regola `--ui-ink` nel layer dei componenti (come `.ui-dial-value`); se ha un valore digitato (come un campo), usa la regola sul colore in `forms.css`.
 5. Verifica a fotogrammi: a filo all'apertura, forma che sale, poi il dato, anche dentro una card; sotto lo schermo deve restare spento (anche le etichette) finché non ci arrivi; allo spegnimento prima il dato, poi la forma. Controlla anche la larghezza su mobile (`scrollWidth` uguale alla larghezza dello schermo).
 
 ## Accessibilità
@@ -295,11 +303,12 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 - Profondità con luce e ombra, non con bordi. Le superfici sono **piatte**: card e contenitori di sezione senza ombra né bordo, separati dallo spazio. Il **rilievo esterno** segnala ciò che chiede attenzione (`.ui-card.is-alert`, `<UiCard alert>`) e le azioni; l'**incasso** va a campi, tracce e contenitori di dati.
 - Niente sfumature su barre e tracce: tinta unita, con tratteggio diagonale tecnico (`.ui-progress-hatch`) e tacche analogiche (`.ui-progress-ticks`, `.ui-range-ticks`, `.ui-kpi-scale`) per residui e misure.
-- Un'azione principale per area: il bottone primario in arancio segnale (`.ui-btn-primary`, variante grafite `.ui-btn-dark`). Checkbox spuntate e passi completati restano incassati, con il segno scuro.
+- Un'azione principale per area: il bottone primario, pieno nell'inchiostro della stagione (`.ui-btn-primary`). Checkbox spuntate e passi completati restano incassati, con il segno scuro.
 - Colori semantici nel testo, in spie incassate (`.ui-dish.is-signal/-success/-warning/-danger/-info`) o in tinte chiare, mai pieni salvo il primario e le conferme distruttive (`.is-solid`).
-- **Ruoli colore distinti**: il giallo hazard (`--ui-hazard-yellow`, `.ui-label-hazard`) è *attenzione* e non si confonde con l'arancio segnale delle azioni; il cremisi è riservato al pericolo; le strisce hazard stanno solo sul bordo, mai dietro al testo.
-- Il **carattere display** (Oxanium, `--ui-font-display`, utility `.ui-display`) è un timbro: solo maiuscolo, almeno 14px, massimo 2–3 parole; mai testo corrente, etichette di form o tabelle.
-- **Titoli incisi**: sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`); mai tracking negativo, `ui-brand-word` solo per il wordmark della sidebar.
+- **Un solo rosso** (`--ui-danger`): ritardo, perdita, errore. Tutto il resto è roccia o inchiostro della stagione. L'ambra sta solo dentro gli strumenti.
+- **Strumenti**: pochi per pagina, ognuno mostra una misura vera con il valore esatto scritto. Il prompt con cui sono stati disegnati è nelle docs, accanto agli esempi: per cambiarli si parte da lì.
+- **Montagna nei grafici**: altezza = denaro, larghezza = tempo, cima = traguardo, valle = denaro che esce, linea tratteggiata = oggi. Ogni forma ha il numero accanto (docs, sezione «Cime, valli e orizzonte»).
+- *In uscita con la 1.0*: carattere display Oxanium (`.ui-display`) e titoli incisi, sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`), mai tracking negativo.
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
@@ -310,13 +319,15 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ## Come bilanciare Minimale ed EVA
 
+> In uscita con la 1.0. Vale solo per le pagine che usano ancora lo stile EVA; le pagine nuove non lo usano.
+
 Plancia contiene insieme il **design minimale** (default) e la **modalità EVA** (`data-ui-style="eva"` e `data-ui-style="eva-full"`). Non sono due temi alternativi da applicare a tappeto: **EVA serve per accompagnare visivamente l'occhio** verso gerarchie, separazioni di zona e azioni. Se tutta la pagina è in EVA, ogni elemento torna sullo stesso piano e l'effetto guida si perde.
 
 **Regole pratiche quando si crea una pagina:**
 1. **Parti dal Minimale come base calma**, poi porta in EVA solo i blocchi che devono guidare lo sguardo (fasce di priorità, card operative/allerta, barre d'azione, tabelle dense, overlay).
 2. **Form leggeri (`data-ui-style="eva"` bilanciato)**: nei form EVA funziona bene su card, testate, alert e pulsanti; i **campi di inserimento** (`input`, `select`, `textarea`, `checkbox`, `switch`, `file`) restano nel loro incasso minimale senza bordo così il form non si appesantisce. Usa `data-ui-style="eva-full"` (o `data-ui-fields="eva"`) solo in pannelli tecnici molto compatti o sfondi senza ombre.
-3. **Gerarchia a 3 livelli solo dove serve separare urgenze da contesto**: nelle dashboard e nei cruscotti usa `.ui-card-l1` (azione richiesta: rilievo + barra sinistra `3px` arancio segnale), `.ui-card-l2` (stato operativo: superficie + bordo `1px`, rilievo leggero) e `.ui-card-l3` (riepiloghi/totali: incassati, mai ombra in rilievo), organizzati con `.ui-sec-head-eva`.
-4. **Arancio segnale con parsimonia**: massimo un elemento arancio pieno per vista (l'azione principale); negli altri casi lascia parlare superficie, bordo e rilievo.
+3. **Gerarchia a 3 livelli solo dove serve separare urgenze da contesto**: nelle dashboard e nei cruscotti usa `.ui-card-l1` (azione richiesta: rilievo + barra sinistra `3px` nell'inchiostro della stagione), `.ui-card-l2` (stato operativo: superficie + bordo `1px`, rilievo leggero) e `.ui-card-l3` (riepiloghi/totali: incassati, mai ombra in rilievo), organizzati con `.ui-sec-head-eva`.
+4. **Un solo pieno**: massimo un elemento pieno per vista (l'azione principale); negli altri casi lascia parlare superficie, bordo e rilievo.
 5. **Matrice rapida per tipo di schermata**:
    - *Dashboard / cruscotti*: gerarchia EVA a 3 livelli (`L1 → L2 → L3`) + `.ui-sec-head-eva`.
    - *Form di creazione/modifica*: `data-ui-style="eva"` bilanciato (bottoni e contenitori EVA, campi incassati minimali).
@@ -324,6 +335,8 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
 ## Usura: quando e quanta
+
+> In uscita con la 1.0.
 
 - `.ui-worn` sta sulla singola card o su `.ui-device-body`. `data-ui-wear` sul contenitore porta solo grana, vetro e tasti vissuti: non consuma più le card al suo interno.
 - Livelli con `data-ui-worn` (`<UiCard :worn="n">`, `0` = nessuna): **1** leggera, **2** media (predefinita, `worn` senza valore), **3** forte, **4** estrema. Il disegno di partenza è lo stesso, quindi salendo di livello le schegge crescono invece di cambiare posto.
@@ -334,6 +347,26 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.13.0 · 30 dicembre 2026
+
+**La montagna diventa lo stile di base**
+- **`stagioni.css` è la palette di Plancia**, importata da `plancia.css`: quattro stagioni, ora anche di notte. La stagione si sceglie da sola con la data. Nuovi `Plancia.setStagione()`, `Plancia.stagioneDi()` (anche in Vue), bottoni `data-ui-stagione-set`.
+- **Via l'arancio**: `--ui-primary` è l'inchiostro della stagione, `--ui-signal` e `--ui-success` la roccia scura, `--ui-warning` l'inchiostro. Resta un solo rosso. I nomi delle variabili non cambiano.
+- **`tokens.css` diviso per tipo** in nove gruppi; accensione e spegnimento passano in `movimento.css`.
+- **Nuove `--ui-lume`, `--ui-lume-core`, `--ui-lume-dim`**: la luce ambra degli strumenti. I visori passano da arancio ad ambra.
+
+**Strumenti ridisegnati**
+- **`.ui-gauge`**: quadrante tondo con ghiera, vetro, scala con i numeri veri e ago a lancia. Si disegna con `data-ui-gauge` o `UiGauge`; il vecchio markup a semicerchio non vale più.
+- **`.ui-nixie` / `UiNixie`** al posto di `.ui-odometer` / `UiOdometer`: valvole con la cifra che cambia.
+- **`.ui-segbar`**: colonna continua dentro un canale, senza lineette. In `UiSegBar` la prop `segments` non c'è più; nuove `mark` (tacca sopra il canale) e `unit`. Oltre il massimo diventa rossa da sola.
+- **`.ui-led`**: diodo con ghiera, lente e luce attorno; spento mostra il suo colore. Nuova prop `on` in `UiLed`.
+
+**Altro**
+- **Tolta l'acqua**: `js/effects.js`, `UiWater`, `data-ui-water`, `.ui-water`.
+- **Docs riordinate** in gruppi come Bootstrap, con le variabili per tipo e un'unica sezione «Strumenti».
+- **In uscita con la 1.0**: `eva.css`, `wear.css`, `device.css`, `img/usura/`, titoli incisi, Oxanium. Non vanno usati in pagine nuove.
+- **Correzione**: i decimali attenuati (`.ui-num-dec`) sono più scuri, ora si leggono.
 
 ### 0.12.0 · 29 dicembre 2026
 

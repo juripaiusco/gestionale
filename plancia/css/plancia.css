@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia 0.12.0 — punto d'ingresso unico
+   Plancia 0.13.0 — punto d'ingresso unico
    Tutto vive nel layer "ui" (sottolayer: tokens → base → layout →
    components → style → utilities), quindi:
    · le utility battono i componenti e gli stili senza !important;
@@ -10,7 +10,9 @@
    ========================================================================== */
 @layer ui.tokens, ui.base, ui.layout, ui.components, ui.style, ui.utilities;
 
+@import url("./stagioni.css") layer(ui.tokens);
 @import url("./tokens.css") layer(ui.tokens);
+@import url("./movimento.css") layer(ui.tokens);
 @import url("./base.css") layer(ui.base);
 @import url("./layout.css") layer(ui.layout);
 @import url("./components/buttons.css") layer(ui.components);

@@ -570,6 +570,24 @@
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
 
+  /* ---------------- stagione ----------------
+     Senza data-ui-stagione su <html> vale quella di oggi. Bottoni: data-ui-stagione-set="inverno | … | auto".
+     setStagione() accetta un nome, una data (es. il periodo filtrato) o null = oggi. Non si salva: la decide la data.
+     Gemello di vue/components/useStagione.js. */
+  const STAGIONI = ['inverno', 'primavera', 'estate', 'autunno'];
+  // dal primo giorno di dicembre, marzo, giugno e settembre
+  const stagioneDi = (data = new Date()) => STAGIONI[Math.floor(((new Date(data).getMonth() + 1) % 12) / 3)];
+  function syncStagione() {
+    const cur = document.documentElement.dataset.uiStagione;
+    $$('[data-ui-stagione-set]').forEach((b) => { const on = b.dataset.uiStagioneSet === cur; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-active', on); });
+  }
+  function setStagione(s) {
+    document.documentElement.dataset.uiStagione = STAGIONI.includes(s) ? s : stagioneDi(s && s !== 'auto' ? s : undefined);
+    syncStagione();
+  }
+  if (!document.documentElement.dataset.uiStagione) setStagione(null);
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-stagione-set]'); if (b) setStagione(b.dataset.uiStagioneSet); });
+
   /* ---------------- movimento (completa / solo apertura / ferma) ----------------
      Bottoni: data-ui-motion-set="full | open | off". La scelta resta nel browser;
      prefers-reduced-motion vince sempre. Gemello di setMotion() in vue/components/useMotion.js. */
@@ -635,6 +653,75 @@
     }
     setWear(cur === '' ? 'subtle' : cur === 'subtle' ? 'heavy' : 'off');
   });
+
+  /* ---------------- strumenti ----------------
+     Quadrante: <div class="ui-gauge" data-ui-gauge="14.4" data-max="20" data-redzone=".8" data-unit="h">
+     Valvole:   <div class="ui-nixie" data-ui-nixie="126" data-digits="4">
+     Il markup lo scrive init(); per cambiare valore Plancia.gauge(el, v) e Plancia.nixie(el, v).
+     Gemelli di quadrante() e VALVOLA in vue/components/strumenti.js. */
+  const NUM = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
+  /* passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte.
+     I numeri stanno fuori dall'arco, come sui voltmetri da pannello: l'ago non li copre mai.
+     Più sono lunghi, più la scala rientra (r) per lasciargli posto. */
+  function quadrante(max, redzone) {
+    const grezzo = max / 5, base = 10 ** Math.floor(Math.log10(grezzo));
+    const passo = [1, 2, 2.5, 5, 10].map((k) => k * base).find((k) => k >= grezzo * 0.99);
+    const numeri = Array.from({ length: Math.floor(max / passo + 1e-6) + 1 }, (_, i) => NUM.format(i * passo));
+    const r = 88 - 8 * Math.max(...numeri.map((t) => t.length));
+    const pt = (v, d) => { const a = ((v / max) * 240 - 120) * Math.PI / 180; return [100 + d * Math.sin(a), 100 - d * Math.cos(a)].map((n) => n.toFixed(2)); };
+    const arco = (a, b, d) => `M${pt(a, d)}A${d},${d} 0 ${((b - a) / max) * 240 > 180 ? 1 : 0} 1 ${pt(b, d)}`;
+    const tacche = (quali, da, a) => Array.from({ length: Math.floor((max / passo) * 5 + 1e-6) + 1 }, (_, i) => i).filter((i) => (i % 5 === 0) === quali)
+      .map((i) => `M${pt((i * passo) / 5, da)}L${pt((i * passo) / 5, a)}`).join('');
+    return {
+      scala: arco(0, max, r) + arco(0, max, r - 7),
+      rossa: redzone < 1 ? arco(max * redzone, max, r - 3.5) : '',
+      fini: tacche(false, r, r - 7),
+      lunghe: tacche(true, r, r - 10),
+      numeri: numeri.map((t, i) => { const [x, y] = pt(i * passo, (r + 96) / 2); return `<text x="${x}" y="${y}">${t}</text>`; }).join(''),
+      /* ago a lancia con contrappeso: la punta arriva dentro la scala */
+      ago: `M100,${105 - r}L102.8,90L102.4,121Q100,127 97.6,121L97.2,90Z`,
+    };
+  }
+  function gauge(el, value) {
+    const max = parseFloat(el.dataset.max || 100), red = parseFloat(el.dataset.redzone || 0.8), unit = el.dataset.unit || '';
+    if (!(max > 0)) return;
+    if (value === undefined) value = parseFloat(el.dataset.uiGauge) || 0;
+    if (!el.querySelector('svg')) {
+      const q = quadrante(max, red);
+      el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="ui-gauge-red" d="${q.rossa}"/><path class="ui-gauge-scale" d="${q.scala}"/><path class="ui-gauge-ticks" d="${q.fini}"/><path class="ui-gauge-ticks is-major" d="${q.lunghe}"/><g class="ui-gauge-nums">${q.numeri}</g><path class="ui-gauge-needle is-shadow" d="${q.ago}"/><path class="ui-gauge-needle" d="${q.ago}"/><circle class="ui-gauge-hub" cx="100" cy="100" r="8.5"/></svg><span class="ui-gauge-val"></span>`;
+    }
+    const clamp = Math.max(0, Math.min(max, value));
+    el.style.setProperty('--value', clamp / max);
+    const testo = el.querySelector('.ui-gauge-val');
+    testo.textContent = `${NUM.format(value)} / ${NUM.format(max)}${unit ? ' ' + unit : ''}`;
+    testo.classList.toggle('is-over', value > max);
+    el.setAttribute('role', 'meter'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', max); el.setAttribute('aria-valuenow', clamp);
+    el.setAttribute('aria-valuetext', `${NUM.format(value)} su ${NUM.format(max)} ${unit}`.trim());
+  }
+  /* le cifre sono fili: un tratto solo per numero, estremi tondi */
+  const FILI = [
+    'M20,6C9,6 7,18 7,32S9,58 20,58S33,46 33,32S31,6 20,6Z', 'M11,15L21,6V58', 'M8,18C8,2 32,2 32,18C32,32 8,42 8,58H33',
+    'M8,8H32L18,27C38,26 38,58 19,58C12,58 8,54 7,48', 'M27,58V6L6,42H35', 'M31,6H11L9,29C18,21 34,27 34,42C34,62 10,62 7,48',
+    'M29,6C16,14 7,28 7,42C7,63 34,63 34,42C34,25 12,25 8,38', 'M7,6H33L16,58', 'M20,6C6,6 6,29 20,29S34,6 20,6ZM20,29C3,29 3,58 20,58S37,29 20,29Z',
+    'M11,58C24,50 33,36 33,22C33,1 6,1 6,22C6,39 28,39 32,26',
+  ];
+  const VALVOLA = `<span class="ui-nixie-tube"><svg viewBox="-2 0 44 64" aria-hidden="true" focusable="false">${FILI.map((d) => `<path d="${d}"/>`).join('')}</svg></span>`;
+  function nixie(el, value) {
+    if (value === undefined) value = parseFloat(el.dataset.uiNixie) || 0;
+    const v = Math.max(0, Math.round(value)), cifre = String(v), n = Math.max(1, parseInt(el.dataset.digits || 4, 10), cifre.length);
+    while (el.children.length < n) el.insertAdjacentHTML('afterbegin', VALVOLA);
+    const off = el.children.length - cifre.length; // zeri iniziali spenti
+    [...el.children].forEach((t, i) => {
+      t.style.setProperty('--i', el.children.length - 1 - i);
+      [...t.querySelectorAll('path')].forEach((p, d) => p.classList.toggle('is-on', i >= off && +cifre[i - off] === d));
+    });
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', `${el.dataset.label || el.getAttribute('aria-label') || 'Totale'}: ${NUM.format(v)}`);
+  }
+  function initStrumenti(root) {
+    root.querySelectorAll('[data-ui-gauge]').forEach((el) => gauge(el));
+    root.querySelectorAll('[data-ui-nixie]').forEach((el) => nixie(el));
+  }
 
   /* ---------------- combobox ----------------
      <select data-ui-combobox [multiple] [data-ui-creatable] [data-ui-placeholder="…"]>
@@ -914,7 +1001,7 @@
      poi colore e testo arrivano col dato. CONTAINERS e FORMS sono ripetuti in tokens.css
      (regola del dato): se cambi un elenco, cambia gli altri.
      Gemello di vue/components/useMotion.js. */
-  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark';
+  const WAKE_SCROLL = '[data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-nixie, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark';
   // contenitori del dato: i loro figli senza forma propria sfumano col dato
   const CONTAINERS = '[data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset';
   // forme: salgono e non sfumano
@@ -1147,8 +1234,8 @@
   document.addEventListener('inertia:finish', (e) => { if (sleptFor && e.detail?.visit === sleptFor) { sleptFor = null; requestAnimationFrame(wake); } });
   }
 
-  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); } }
+  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); initStrumenti(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); syncStagione(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.12.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.13.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

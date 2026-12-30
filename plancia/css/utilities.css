@@ -101,7 +101,7 @@
   .ui-check-box, .ui-switch-track, .ui-range, .ui-progress, .ui-hazard, .ui-ring, .ui-tile,
   .ui-card, .ui-alert, .ui-toast, .ui-popup, .ui-popover, .ui-dropdown-menu, .ui-modal, .ui-offcanvas,
   .ui-list-inset, .ui-table-inset, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-screen-status, .ui-chart-well, .ui-chip, .ui-badge, .ui-btn-badge, .ui-kbd, .ui-avatar, .ui-mark, .ui-pill-panel,
-  .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-label-hazard, .ui-tag, .ui-badge-round, .ui-dataplate, .ui-group-frame, .ui-btn-niche, .ui-btn-cluster, .ui-satellite,
+  .ui-gauge, .ui-nixie, .ui-segbar, .ui-led, .ui-label-hazard, .ui-tag, .ui-badge-round, .ui-dataplate, .ui-group-frame, .ui-btn-niche, .ui-btn-cluster, .ui-satellite,
   [data-ui-tip]::after, .ui-step::before, .ui-timeline > li::before { border: 1px solid CanvasText; }
   /* gli angoli tagliati nasconderebbero il bordo di sistema */
   .ui-label-hazard, .ui-tag { clip-path: none; }
@@ -111,8 +111,17 @@
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
   .ui-btn-primary, .ui-btn-dark, .ui-btn.is-solid { border: 2px solid ButtonText; }
   .ui-btn-link, .ui-input-group .ui-input { border: 0; }
-  /* la spia accesa resta distinguibile: fondo a colore di sistema */
+  /* strumenti: la spia accesa si riempie, la barra usa il colore di sistema, quadrante e valvole restano solo segno */
   .ui-led.is-on { background: CanvasText; }
+  .ui-led::before, .ui-led::after, .ui-gauge::after, .ui-gauge-needle.is-shadow, .ui-nixie-tube::before, .ui-nixie-tube::after { display: none; }
+  .ui-segbar::before { forced-color-adjust: none; background: Highlight; }
+  .ui-segbar.has-mark::after { forced-color-adjust: none; background: CanvasText; }
+  .ui-gauge { --_print: CanvasText; --_needle: CanvasText; }
+  .ui-gauge > svg { background: Canvas; }   /* gli svg non si adattano da soli */
+  .ui-gauge-red { stroke: Highlight; }
+  .ui-gauge-hub { fill: CanvasText; stroke: Canvas; }
+  .ui-nixie path { stroke: none; }
+  .ui-nixie path.is-on { stroke: CanvasText; filter: none; }
 
   /* errori e validazione: bordo spesso e tratteggiato, riconoscibile senza colore (Mark non ha contrasto garantito su Canvas) */
   .ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,

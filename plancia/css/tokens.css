@@ -1,140 +1,104 @@
 /* ==========================================================================
-   Plancia · tokens
-   Stile da plancia di comando (strumentazione analogica EVA / retrofuturismo
-   anni 70-80): superfici pietra/avorio caldo opaco, rilievi neumorfici netti,
-   geometria meccanica, IBM Plex Sans + JetBrains Mono, arancio segnale per azioni
-   primarie e telemetria.
-   Tutti i componenti usano SOLO queste variabili: per un tema nuovo
-   basta ridefinirle.
+   Plancia · variabili
+   Tutti i componenti usano SOLO queste variabili. Sono divise per tipo:
+     1 colore · 2 superficie · 3 luce e ombra · 4 tipografia · 5 spazio ·
+     6 raggio · 7 misura · 8 livello · 9 tempo
+   Le palette (fondo, inchiostro, roccia, neve) stanno in stagioni.css: qui ogni
+   colore ne deriva, quindi una stagione nuova si aggiunge scrivendo sette valori.
 
-   Tema chiaro e scuro in un solo posto: ogni colore è light-dark(chiaro, scuro)
+   Giorno e notte in un solo posto: ogni colore è light-dark(giorno, notte)
    e vale lo schema di colori dell'elemento:
    · senza attributo segue il dispositivo (prefers-color-scheme);
    · data-ui-theme="light" | "dark" lo forza (su <html> o su un contenitore).
    Richiede light-dark(): Chrome/Edge 123, Safari 17.5, Firefox 120.
    ========================================================================== */
-/* capi dei gradienti di rilievo: registrati come colori, così si interpolano
-   (un linear-gradient non si anima). Piatto = entrambi --ui-bg. */
-@property --ui-g-top { syntax: "<color>"; inherits: false; initial-value: transparent; }
-@property --ui-g-bot { syntax: "<color>"; inherits: false; initial-value: transparent; }
-/* testo dei bottoni: registrato come colore così light-dark() si risolve sul bottone, col tema
-   giusto. Senza, Chrome disegna color-mix(var(--_btn-fg) …) dell'accensione col valore chiaro
-   (in scuro il primario partiva bianco e scattava scuro a fine accensione). */
-@property --_btn-fg { syntax: "<color>"; inherits: false; initial-value: transparent; }
-/* colore effettivo del testo dei bottoni (ereditato dalle icone): vedi .ui-btn in buttons.css */
-@property --_btn-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
-
-/* Risveglio: la superficie si rivela passando da piatta a rilievo o incasso. All'apertura
-   le superfici (card, incassi, rilievi, kpi, tabelle…) sono a filo: il loro fondo è
-   --ui-bg, quindi del colore della pagina, e il dato è spento. Poi
-   gli incassi affondano e i rilievi salgono, senza
-   dissolvenza mentre la forma cresce: il dato (--ui-ink) compare solo a rilievo fatto,
-   così l'occhio legge prima la forma e poi il contenuto. Prima del dato le
-   card in allarme si staccano dal piano, così l'occhio finisce sul dato che chiede
-   attenzione. Fondo e ombre non sfumano mai: cresce solo la geometria.
-   Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
-   colore) per --ui-depth: a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
-   usano --ui-depth-alert. Animazione CSS su :root all'apertura del documento;
-   "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
-   Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
-   :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
-   Allo scroll: ciò che al risveglio è sotto la linea resta a filo
-   (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando il bordo superiore
-   supera il 65% della finestra su desktop (≥ 768px) o l'80% su mobile. */
-@property --ui-depth       { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --ui-depth-alert { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --ui-ink         { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --ui-fill        { syntax: "<number>"; inherits: true; initial-value: 1; }
-@keyframes ui-ink         { from { --ui-ink: 0; } }
-@keyframes ui-sleep-ink   { to { --ui-ink: 0; } }
-@keyframes ui-wake        { from { --ui-depth: 0; } }
-@keyframes ui-wake-alert  { from { --ui-depth-alert: 0; } }
-@keyframes ui-gauge-fill  { from { --ui-fill: 0; } to { --ui-fill: 1; } }
-@keyframes ui-gauge-drain { to { --ui-fill: 0; } }
-:root {
-  --ui-reveal-ease: cubic-bezier(.45, 0, .25, 1);   /* parte lenta da piatto: i primi pixel di rilievo restano a schermo abbastanza da vederli */
-  animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .06s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .34s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .38s backwards;
-}
-:root[data-ui-wake="off"] { animation: none; }
-/* Modalità scelta da chi usa l'app (Plancia.setMotion): nessun attributo = completa,
-   "open" = tutta la pagina si forma all'apertura, niente attese allo scroll, "off" = ferma.
-   Attributo a parte da data-ui-wake, che wake() cancella dopo lo splash. */
-:root[data-ui-wake="manual"] { animation: none; --ui-depth: 0; --ui-depth-alert: 0; --ui-ink: 0; --ui-fill: 0; }
-:root[data-ui-motion="off"] { animation: none; --ui-depth: 1; --ui-depth-alert: 1; --ui-ink: 1; --ui-fill: 1; }
-@keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
-@keyframes ui-scope-sleep-ink  { from { --ui-ink: 1; } to { --ui-ink: 0; } }
-@keyframes ui-scope-sleep      { from { --ui-depth: 1; --ui-depth-alert: 1; } to { --ui-depth: 0; --ui-depth-alert: 0; } }
-@keyframes ui-scope-sleep-fill { from { --ui-fill: 1; } to { --ui-fill: 0; } }
-/* addormentamento fluido al contrario: il dato si dissolve, poi tutte le superfici affondano morbide nel piano */
-:root.ui-asleep { animation: ui-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s forwards, ui-gauge-drain .18s cubic-bezier(.4, 0, .2, 1) forwards; }
-/* addormentamento locale su <main data-ui-page-scope>: lascia ferma e accesa la cornice fissa (sidebar, topbar) */
-[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-scope-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s forwards, ui-scope-sleep-fill .18s cubic-bezier(.4, 0, .2, 1) forwards; }
-[data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; --ui-fill: 0; }
-/* Il dato: affiora quando la forma è già salita (--ui-ink parte dopo --ui-depth).
-   Sfumano solo i figli dei contenitori del dato che non hanno forma propria: testi,
-   etichette, tabelle. Le forme (superfici, campi, bottoni, badge…) restano piene e
-   salgono in --ui-bg; colore e testo li accendono le regole dei componenti. Fondo e
-   ombre non sfumano mai, così il rilievo si legge. Vale solo mentre il risveglio gira
-   (:root senza .ui-woke), sotto data-ui-asleep e in .ui-wake-in.
-   [data-ui-host], messo da plancia.js / useMotion.js, segna i contenitori puri dentro
-   un contenitore del dato (contengono una forma e niente testo sciolto): anche lì sfuma
-   solo ciò che non ha forma, così un bottone in una riga o in un piede di card sale
-   invece di comparire in dissolvenza. Senza JS quei contenitori sfumano in blocco.
-   Contenitori del dato: l'elenco in :is() qui sotto (CONTAINERS in plancia.js / useMotion.js).
-   Forme: l'elenco in :not() (WAKE_SCROLL più tessere e segno del vuoto: FORMS nel JS).
-   Se cambi un elenco, cambia gli altri. Gli elementi data-ui-reveal tengono la loro entrata. */
-:root:not(.ui-woke) :is([data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset, [data-ui-host]):not([data-ui-reveal]) > :not([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark, .ui-tile, .ui-empty-mark, [data-ui-host], [data-ui-reveal]),
-:is([data-ui-asleep], .ui-wake-in) :is([data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset, [data-ui-host]) > :not([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark, .ui-tile, .ui-empty-mark, [data-ui-host], [data-ui-reveal]),
-:is([data-ui-asleep], .ui-wake-in):is([data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset) > :not([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-odometer, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark, .ui-tile, .ui-empty-mark, [data-ui-host], [data-ui-reveal]),
-:root:not(.ui-woke) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
-:is([data-ui-asleep], .ui-wake-in) :is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track),
-:is([data-ui-asleep], .ui-wake-in):is(.ui-check, .ui-switch) > :not(input, .ui-check-box, .ui-switch-track) { opacity: var(--ui-ink); }
-/* allo scroll e nei cambi pagina su [data-ui-page-scope]: forma emerge fluida in 0,46 s, alert da 0,32 s, dato in continuità da 0,34 s */
-.ui-wake-in { animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .04s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .32s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .34s backwards; }
-
 :root { color-scheme: light dark; }
 [data-ui-theme="light"] { color-scheme: light; }
 [data-ui-theme="dark"]  { color-scheme: dark; }
 
-:root {
-  /* ---------- superfici (pietra/avorio EVA caldo in chiaro · basalto di cabina in scuro) ---------- */
-  --ui-bg:              light-dark(#eae6df, #1b1a18);   /* sfondo pagina e superfici "a filo" */
-  --ui-bg-opp:          light-dark(#1b1a18, #eae6df);   /* sfondo pagina con schema opposto (usato nello switch acceso) */
-  --ui-bg-raised-full:   light-dark(#f1eee8, #23211e);  /* elementi in rilievo (valore a profondità piena) */
-  --ui-bg-raised-2-full: light-dark(#f7f4ef, #2b2824);
-  --ui-bg-sunken:       light-dark(#e2ddd5, #151412);   /* fondo di campi e tracce incassate */
-  --ui-surface-ink:     light-dark(#1e1d1b, #f1ece3);   /* variante scura/grafite, tooltip, toast dark */
-  /* superfici gerarchiche opzionali (L1 azione richiesta · L2 stato operativo · L3 contesto/riepilogo) */
-  --ui-surface-l1-full: light-dark(#f3f0ea, #252320);
-  --ui-surface-l2-full: light-dark(#efece6, #201e1b);
-  --ui-surface-l3-full: light-dark(#e4dfd7, #171614);
-  --ui-surface-border:    light-dark(rgba(45, 38, 28, .15), rgba(255, 246, 232, .12));
-  --ui-surface-border-l1: light-dark(rgba(45, 38, 28, .21), rgba(255, 246, 232, .18));
+/* I valori che dipendono dalla palette si ricalcolano anche su un contenitore con la
+   sua stagione: su :root soltanto erediterebbe quelli già risolti della pagina. */
+:root, [data-ui-stagione] {
+  /* ==================== 1 · COLORE ==================== */
+  /* testo: contrasto ≥ 4.5:1 su tutte le superfici, tranne --ui-fg-faint */
+  --ui-fg-2:       var(--ui-fg);          /* testo corrente */
+  --ui-fg-subtle:  var(--ui-fg-muted);    /* etichette, placeholder */
+  --ui-fg-faint:   color-mix(in srgb, var(--ui-fg-muted) 62%, var(--ui-bg));   /* disabilitato, decorazioni */
+  --ui-fg-on-ink:  var(--ui-bg);
+
+  /* azione principale: l'inchiostro della stagione, mai un colore d'accento */
+  --ui-primary:    var(--ui-fg);
+  --ui-primary-h:  color-mix(in srgb, var(--ui-fg) 88%, light-dark(white, black));
+  --ui-on-primary: var(--ui-bg);
+  --ui-dark:       var(--ui-surface-ink);
+  --ui-dark-h:     var(--ui-primary-h);
+  --ui-light:      var(--ui-bg-raised-2);
+  --ui-secondary:  var(--ui-fg-muted);
+  --ui-accent:     var(--ui-fg);          /* numeri e link in evidenza */
+  --ui-accent-soft: color-mix(in srgb, var(--ui-roccia-scura) 30%, transparent);   /* alone del focus */
+  --ui-signal:     var(--ui-roccia-scura);   /* pigmento di barre, tracce e spie: ciò che è già fatto */
+
+  /* un solo rosso: ritardo, perdita, errore. Non cambia con la stagione */
+  --ui-danger:         light-dark(#a81c30, #f58391);
+  --ui-danger-solid:   #a81c30;
+  --ui-danger-solid-h: #8a1526;
+  --ui-danger-bg:      color-mix(in srgb, var(--ui-danger) 14%, var(--ui-bg));
+  --ui-danger-fg:      light-dark(#8c1526, #ffa9b3);
+  --ui-on-solid:       #ffffff;
+
+  /* gli altri nomi di Bootstrap restano, ma usano roccia e inchiostro: a posto = roccia, attenzione = inchiostro */
+  --ui-success:    var(--ui-roccia-scura);
+  --ui-warning:    var(--ui-fg);
+  --ui-info:       var(--ui-fg-muted);
+  --ui-success-solid:   light-dark(var(--ui-roccia-scura), color-mix(in srgb, var(--ui-roccia-scura) 45%, black));
+  --ui-success-solid-h: color-mix(in srgb, var(--ui-success-solid) 86%, black);
+  --ui-success-bg: color-mix(in srgb, var(--ui-roccia) 26%, var(--ui-bg));  --ui-success-fg: var(--ui-fg);
+  --ui-warning-bg: color-mix(in srgb, var(--ui-roccia) 52%, var(--ui-bg));  --ui-warning-fg: var(--ui-fg);
+  --ui-info-bg:    var(--ui-roccia-lontana);                                --ui-info-fg:    var(--ui-fg);
+  --ui-neutral-bg: var(--ui-roccia-lontana);                                --ui-neutral-fg: var(--ui-fg-muted);
+
+  --ui-line:        color-mix(in srgb, var(--ui-fg) 14%, transparent);
+  --ui-line-strong: color-mix(in srgb, var(--ui-fg) 26%, transparent);
+  --ui-focus:       var(--ui-roccia-scura);              /* anello di focus: ≥ 3:1 su ogni superficie */
+  --ui-focus-halo:  0 0 0 4px var(--ui-accent-soft);     /* alone, solo in aggiunta all'anello */
+
+  /* luce degli strumenti: vive solo dentro visori, valvole, quadranti e LED */
+  --ui-lume:      #ffa53a;
+  --ui-lume-core: #ffe9c4;
+  --ui-lume-dim:  #7a4a1c;
+
+  /* ==================== 2 · SUPERFICIE ==================== */
+  --ui-bg-opp:           var(--ui-fg);   /* fondo con schema opposto (switch acceso) */
+  --ui-bg-raised-full:   light-dark(color-mix(in srgb, var(--ui-bg) 62%, white), color-mix(in srgb, var(--ui-bg) 95%, white));   /* in rilievo, a profondità piena */
+  --ui-bg-raised-2-full: light-dark(color-mix(in srgb, var(--ui-bg) 38%, white), color-mix(in srgb, var(--ui-bg) 91%, white));
+  --ui-bg-sunken:        light-dark(color-mix(in srgb, var(--ui-bg) 94%, var(--ui-fg)), color-mix(in srgb, var(--ui-bg) 78%, black));   /* campi e tracce incassate */
+  --ui-surface-ink:      var(--ui-fg);   /* tooltip, toast scuri */
+  /* superfici gerarchiche opzionali (L1 azione richiesta · L2 stato operativo · L3 contesto) */
+  --ui-surface-l1-full:   var(--ui-bg-raised-full);
+  --ui-surface-l2-full:   light-dark(color-mix(in srgb, var(--ui-bg) 78%, white), color-mix(in srgb, var(--ui-bg) 97%, white));
+  --ui-surface-l3-full:   var(--ui-bg-sunken);
+  --ui-surface-border:    var(--ui-line);
+  --ui-surface-border-l1: var(--ui-line-strong);
   --ui-card-accent-w:     3px;
+  --ui-row-hover:     color-mix(in srgb, var(--ui-roccia) 18%, transparent);
+  --ui-row-selected:  color-mix(in srgb, var(--ui-roccia) 30%, transparent);
+  --ui-backdrop:      light-dark(color-mix(in srgb, var(--ui-roccia) 50%, transparent), rgba(0, 0, 0, .58));
+  --ui-backdrop-blur: 6px;
+  --ui-shimmer:       light-dark(rgba(255, 255, 255, .58), rgba(255, 255, 255, .06));
+  /* tratteggio diagonale: residui e zone di guardia */
+  --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-fg) 12%, transparent) 4px 5.5px);
+  --ui-hatch-signal: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) 34%, transparent) 4px 5.5px);
 
-  /* ---------- testo (contrasto AA ≥ 4.5:1 su tutte le superfici) ---------- */
-  --ui-fg:            light-dark(#171513, #f3efe8);   /* titoli, numeri */
-  --ui-fg-2:          light-dark(#322e2a, #dad4ca);   /* testo corrente */
-  --ui-fg-muted:      light-dark(#59534b, #a69f95);   /* paragrafi secondari */
-  --ui-fg-subtle:     light-dark(#645d54, #948d83);   /* etichette maiuscole, placeholder */
-  --ui-fg-faint:      light-dark(#9e978d, #686259);   /* disabilitato, decorazioni, decimali attenuati */
-  --ui-fg-on-ink:     light-dark(#f8f5f0, #161412);
-
-  /* ---------- linee ---------- */
-  --ui-line:          light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .09));
-  --ui-line-strong:   light-dark(rgba(45, 38, 28, .20), rgba(255, 246, 232, .16));
-
-  /* ---------- focus ---------- */
-  --ui-focus:         light-dark(#c24112, #ff8552);   /* anello di focus: ≥ 3:1 su ogni superficie */
-  --ui-focus-halo:    0 0 0 4px var(--ui-accent-soft);   /* alone caldo, solo in aggiunta all'anello */
-
-  /* ---------- luce e ombra (cuore del neumorfismo su scocca calda) ---------- */
-  --ui-hi:            light-dark(rgba(255, 253, 248, .92), rgba(255, 248, 236, .05));   /* luce da alto-sinistra */
-  --ui-lo:            light-dark(rgba(128, 118, 102, .42), rgba(0, 0, 0, .56));          /* ombra in basso-destra */
-  --ui-lo-soft:       light-dark(rgba(128, 118, 102, .26), rgba(0, 0, 0, .42));
-  --ui-lo-in:         light-dark(rgba(122, 112, 96, .38), rgba(0, 0, 0, .50));           /* ombra degli incassi */
-  --ui-edge-hi:       light-dark(rgba(255, 253, 248, .75), rgba(255, 248, 236, .06));    /* filo di luce sul bordo dei fogli */
-
+  /* ==================== 3 · LUCE E OMBRA ==================== */
+  /* l'ombra prende la tinta della roccia, così il rilievo non sporca il fondo */
+  --ui-hi:      light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .055));   /* luce da alto a sinistra */
+  --ui-lo:      light-dark(color-mix(in srgb, var(--ui-roccia-scura) 40%, transparent), rgba(0, 0, 0, .56));
+  --ui-lo-soft: light-dark(color-mix(in srgb, var(--ui-roccia-scura) 26%, transparent), rgba(0, 0, 0, .42));
+  --ui-lo-in:   light-dark(color-mix(in srgb, var(--ui-roccia-scura) 38%, transparent), rgba(0, 0, 0, .50));   /* ombra degli incassi */
+  --ui-edge-hi: light-dark(rgba(255, 255, 255, .75), rgba(255, 255, 255, .06));   /* filo di luce sul bordo */
+  --ui-engraved-hi:    light-dark(rgba(255, 255, 255, .95), rgba(255, 255, 255, .2));
+  --ui-engraved-lo:    light-dark(color-mix(in srgb, var(--ui-roccia-scura) 58%, transparent), rgba(0, 0, 0, .8));
+  --ui-engraved-floor: var(--ui-fg-muted);
   /* ombre in rilievo e in incasso, liste sale/affonda con profondità: blocco più sotto */
   /* ---------- liste "in movimento": sale / affonda ----------
      Quattro posti fissi [esterna luce, esterna ombra, interna ombra, interna luce].
@@ -144,34 +108,19 @@
      (esterna ↔ inset non si interpola). Da usare su tutto ciò che cambia stato. */
   --ui-m-flat:       0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
   /* rilievo delle card in allarme: stessa struttura di --ui-raise-lg, a zero e a mezza altezza (hover) */
-  --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(rgba(128, 118, 102, .12), transparent), inset 0 0 0 var(--ui-edge-hi);
+  --ui-m-lg-flat: 0 0 0 light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), 0 0 0 var(--ui-lo-soft), 0 0 0 light-dark(color-mix(in srgb, var(--ui-roccia-scura) 12%, transparent), transparent), inset 0 0 0 var(--ui-edge-hi);
 
   /* inchiostro: quattro posti [filo di luce, ombra lunga, ombra corta, incasso]; premuto affonda come gli altri */
   --ui-ink-in: light-dark(rgba(0, 0, 0, .52), rgba(0, 0, 0, .38));
-  --ui-shadow-pop: 0 24px 60px -18px light-dark(rgba(48, 40, 30, .34), rgba(0, 0, 0, .74)), 0 6px 18px light-dark(rgba(48, 40, 30, .12), rgba(0, 0, 0, .44));
+  --ui-shadow-pop: 0 24px 60px -18px light-dark(color-mix(in srgb, var(--ui-fg) 34%, transparent), rgba(0, 0, 0, .74)), 0 6px 18px light-dark(color-mix(in srgb, var(--ui-fg) 12%, transparent), rgba(0, 0, 0, .44));
+  /* pomelli (switch, range, tessere): sfumatura piena, scalata da --ui-depth più sotto */
+  --ui-orb-1-full: light-dark(white, color-mix(in srgb, var(--ui-bg) 72%, white));
+  --ui-orb-2-full: light-dark(color-mix(in srgb, var(--ui-bg) 60%, white), color-mix(in srgb, var(--ui-bg) 86%, white));
+  --ui-orb-3-full: light-dark(color-mix(in srgb, var(--ui-bg) 88%, var(--ui-roccia-scura)), color-mix(in srgb, var(--ui-bg) 94%, white));
 
-  /* ---------- sfere e pomelli (switch, range, tessere, orb; sfumatura piena, scalata da --ui-depth più sotto) ---------- */
-  --ui-orb-1-full: light-dark(#fcfaf5, #4d4841);
-  --ui-orb-2-full: light-dark(#ece7df, #2e2b27);
-  --ui-orb-3-full: light-dark(#dfd8cc, #23201c);
-
-  /* ---------- stati di righe e overlay ---------- */
-  --ui-row-hover:     light-dark(rgba(255, 252, 246, .48), rgba(255, 246, 232, .045));
-  --ui-row-selected:  light-dark(rgba(212, 74, 24, .09), rgba(242, 106, 46, .14));
-  --ui-backdrop:      light-dark(rgba(198, 191, 180, .52), rgba(10, 9, 8, .58));   /* più leggero: la sfocatura fa il resto */
-  --ui-backdrop-blur: 6px;
-  --ui-shimmer:       light-dark(rgba(255, 252, 246, .58), rgba(255, 248, 236, .06));
-  --ui-engraved-hi:   light-dark(rgba(255, 253, 248, .95), rgba(255, 248, 236, .26));
-  --ui-engraved-lo:   light-dark(rgba(120, 110, 94, .58), rgba(0, 0, 0, .8));
-  /* fondo dell'incisione: ≥ 3:1 su --ui-bg nei due temi (in scuro è più chiaro del piano: lo smalto
-     nel solco prende luce). Scende con la profondità: a 0 coincide col fondo */
-  --ui-engraved-floor: light-dark(#7f7667, #7d756a);
-
-  /* ---------- serigrafia tecnica (tratteggio diagonale per residui e zone di guardia) ---------- */
-  --ui-hatch:        repeating-linear-gradient(-45deg, transparent 0 4px, light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11)) 4px 5.5px);
-  --ui-hatch-signal: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) 34%, transparent) 4px 5.5px);
-
-  /* ---------- patina e usura industriale EVA (usati da wear.css su [data-ui-wear] e .ui-worn/.ui-plate) ---------- */
+  /* stile EVA: si toglie con Plancia 1.0 insieme a eva.css, wear.css e device.css */
+  --ui-hazard-yellow: light-dark(#f2c400, #ffd21f);
+  --ui-hazard-ink:    #1a1500;
   --ui-wear-rust:      light-dark(#8f4822, #9e532b);
   --ui-wear-rust-deep: light-dark(#5c2c14, #592a14);
   --ui-wear-metal:     light-dark(#4c453c, #c4bcb0);
@@ -183,42 +132,10 @@
   --ui-plate-amber-fg: #211909;
   --ui-plate-oxide-bg: light-dark(#dfd4c8, #2b211c);
   --ui-plate-oxide-fg: light-dark(#8c361e, #d97a58);
+}
 
-  /* ---------- colori segnale e semantici (stessi nomi di Bootstrap 5) ----------
-     Usati come TESTO su superfici calde: tutti ≥ 4.5:1.
-     --ui-signal è il pigmento grafico EVA (barre, spie, hatch, focus);
-     --ui-primary è calibrato per testo AA sul pulsante primario;
-     --ui-accent è il tono segnale calibrato per testo su --ui-bg. */
-  --ui-signal:        light-dark(#e8541e, #ff6d33);
-  --ui-primary:       light-dark(#cc420e, #f2642a);   /* azione principale: arancio segnale (AA con --ui-on-primary) */
-  --ui-primary-h:     light-dark(#b5380a, #ff7840);
-  --ui-on-primary:    light-dark(#ffffff, #16120e);
-  --ui-dark-h:        light-dark(#33302c, #ffffff);
-  --ui-secondary:     var(--ui-fg-muted);
-  --ui-accent:        light-dark(#b83d0f, #ff814a);   /* arancio segnale leggibile come testo (numeri, link) */
-  --ui-accent-soft:   light-dark(rgba(232, 84, 30, .28), rgba(255, 109, 51, .32));   /* alone caldo del focus */
-  --ui-info:          light-dark(#2c5268, #7cb0cc);   /* ardesia / petrolio tecnico */
-  --ui-success:       light-dark(#336348, #6eb58c);   /* salvia ossido industriale */
-  --ui-warning:       light-dark(#8a5710, #e3a83b);   /* ambra da quadrante analogico */
-  --ui-hazard-yellow: light-dark(#f2c400, #ffd21f);   /* giallo attenzione: mai per i comandi */
-  --ui-hazard-ink:    #1a1500;
-  --ui-danger:        light-dark(#a82030, #f06e7c);   /* cremisi emergenza (ben distinto dall'arancio segnale) */
-  --ui-light:         var(--ui-bg-raised-2);
-  --ui-dark:          var(--ui-surface-ink);
-  /* varianti piene (bottoni di conferma): testo bianco ≥ 4.5:1 in entrambi i temi */
-  --ui-success-solid:   #336348;
-  --ui-success-solid-h: #28503a;
-  --ui-danger-solid:    #9e1c2b;
-  --ui-danger-solid-h:  #821522;
-  --ui-on-solid:        #ffffff;
-  /* tinte per badge/alert (fondo, testo) */
-  --ui-info-bg:    light-dark(#dce5ea, #1d2b35);  --ui-info-fg:    light-dark(#244457, #9cc8e0);
-  --ui-success-bg: light-dark(#dce6df, #1c2e24);  --ui-success-fg: light-dark(#29543c, #9ad1b0);
-  --ui-warning-bg: light-dark(#efe3cb, #362916);  --ui-warning-fg: light-dark(#784a0b, #eec06e);
-  --ui-danger-bg:  light-dark(#f2d8dc, #3d1d23);  --ui-danger-fg:  light-dark(#8f1b29, #f59ba6);
-  --ui-neutral-bg: light-dark(#dfd9d0, #292622);  --ui-neutral-fg: light-dark(#47413a, #c9c2b8);
-
-  /* ---------- tipografia (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) ---------- */
+:root {
+  /* ==================== 4 · TIPOGRAFIA ==================== (scala in rem su base 16px: rispetta zoom 200% e preferenze browser) */
   --ui-font:       "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ui-font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ui-font-display: "Oxanium", "Eurostile", "Bank Gothic", ui-sans-serif, sans-serif;
@@ -236,7 +153,12 @@
   --ui-track-heading: -.025em;
   --ui-track-label:    .11em;  /* etichette maiuscole */
 
-  /* ---------- forme (geometria tesa da strumento meccanico) ---------- */
+  /* ==================== 5 · SPAZIO ==================== (base 4px) */
+  --ui-space-1: 4px;  --ui-space-2: 8px;   --ui-space-3: 12px; --ui-space-4: 16px;
+  --ui-space-5: 24px; --ui-space-6: 32px;  --ui-space-7: 48px; --ui-space-8: 64px;
+  --ui-space-9: 96px; --ui-space-10: 128px;
+
+  /* ==================== 6 · RAGGIO ==================== */
   --ui-radius-xs:  4px;
   --ui-radius-sm:  7px;
   --ui-radius:     11px;
@@ -248,12 +170,7 @@
   --ui-radius-pop:      14px;  /* popup, alert, toast, popover */
   --ui-radius-panel:    16px;  /* tabelle, liste e zone incassate */
 
-  /* ---------- spaziatura (base 4px) ---------- */
-  --ui-space-1: 4px;  --ui-space-2: 8px;   --ui-space-3: 12px; --ui-space-4: 16px;
-  --ui-space-5: 24px; --ui-space-6: 32px;  --ui-space-7: 48px; --ui-space-8: 64px;
-  --ui-space-9: 96px; --ui-space-10: 128px;
-
-  /* ---------- controlli ---------- */
+  /* ==================== 7 · MISURA ==================== */
   --ui-control-h-sm: 36px;
   --ui-control-h:    44px;
   --ui-control-h-lg: 52px;
@@ -273,7 +190,7 @@
   --ui-container: 1200px;
   --ui-gutter:    24px;
 
-  /* ---------- livelli (z-index) ---------- */
+  /* ==================== 8 · LIVELLO ==================== (z-index) */
   --ui-z-sticky:   20;
   --ui-z-backdrop: 1040;
   --ui-z-sidebar:  1045;
@@ -283,7 +200,7 @@
   --ui-z-tooltip:  1070;
   --ui-z-toast:    1080;
 
-  /* ---------- movimento ---------- */
+  /* ==================== 9 · TEMPO ==================== */
   --ui-ease:      cubic-bezier(.2, .7, .2, 1);
   /* molla fisica (rigidità 170, smorzamento 16) campionata con linear(): arriva, supera di poco e si assesta,
      come le molle di Motion e anime.js ma in puro CSS. Durata consigliata --ui-dur-spring. */
@@ -295,14 +212,14 @@
   --ui-dur-fast:  .18s;
   --ui-dur:       .35s;
   --ui-dur-slow:  .9s;
-
 }
 
+/* ==================== 3 · LUCE E OMBRA, valori che seguono la profondità ==================== */
 /* Luci superficiali dei rilievi chiari e dei pomelli. A riposo i valori pieni: la quiete non
    dipende da color-mix() con calc(). Mentre il risveglio gira partono da --ui-bg e si
    accendono con --ui-depth (a profondità 1 il colore è lo stesso; il passaggio non transita:
    settleClass / flushSettle in plancia.js e useMotion.js). */
-:root {
+:root, [data-ui-stagione] {
   --ui-bg-raised:   var(--ui-bg-raised-full);
   --ui-bg-raised-2: var(--ui-bg-raised-2-full);
   --ui-surface-l1:  var(--ui-surface-l1-full);
@@ -331,19 +248,19 @@
    Spostamento e sfocatura × profondità, in proporzione, come nella transizione del
    bottone ghost: la superficie si alza nitida dal piano invece di comparire come un
    alone. A profondità 1 nulla cambia. */
-:root, [data-ui-asleep], .ui-wake-in, .ui-splash {
+:root, [data-ui-stagione], [data-ui-asleep], .ui-wake-in, .ui-splash {
   --ui-raise-xs: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(4px * var(--ui-depth)) calc(7px * var(--ui-depth)) var(--ui-lo);
   --ui-raise-sm: calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi), calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo);
   /* riquadri piccoli in allarme: come --ui-raise-sm, metà con le altre superfici e metà per ultima */
   --ui-raise-sm-alert: calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-4px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(9px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-hi), calc(5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(6px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(11px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo);
-  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .9), rgba(255, 248, 236, .05));
-  --ui-raise-lg: calc(-3px * var(--ui-depth)) calc(-3px * var(--ui-depth)) calc(7px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(3.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-raise:    calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(11px * var(--ui-depth)) calc(20px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .05));
+  --ui-raise-lg: calc(-3px * var(--ui-depth)) calc(-3px * var(--ui-depth)) calc(7px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), calc(3.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
   /* card in allarme: stesso rilievo; metà sale con le altre superfici (--ui-depth), metà per ultima
      (--ui-depth-alert), così il contenuto non affiora mai prima della sua superficie */
-  --ui-raise-lg-alert: calc(-3px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-3px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(7px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(3.5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(4.5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(8px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo-soft), 0 calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(2px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) 0 var(--ui-edge-hi);
+  --ui-raise-lg-alert: calc(-3px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(-3px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(7px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), calc(3.5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(4.5px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(8px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) var(--ui-lo-soft), 0 calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(2px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) calc(1px * ((var(--ui-depth) + var(--ui-depth-alert)) / 2)) 0 var(--ui-edge-hi);
   --ui-inset-sm: inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-lo), inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-hi);
   --ui-inset:    inset calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo-in), inset calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) var(--ui-hi);
-  --ui-inset-lg: inset calc(3px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) light-dark(rgba(122, 112, 96, .38), rgba(0, 0, 0, .50)), inset calc(-3px * var(--ui-depth)) calc(-3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .75), rgba(255, 248, 236, .03));
+  --ui-inset-lg: inset calc(3px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) calc(7px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 38%, transparent), rgba(0, 0, 0, .50)), inset calc(-3px * var(--ui-depth)) calc(-3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-hi), 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .75), rgba(255, 255, 255, .03));
   /* incasso dei controlli: solo ombra, senza filo (scelta di stile: il bordo resta sotto 3:1;
      focus ed errori sono a norma, con forced-colors i bordi li disegna utilities.css) */
   --ui-inset-field:    var(--ui-inset-sm);
@@ -358,14 +275,14 @@
   --ui-m-raise-sem-hi:  calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(2.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 0 0 var(--ui-hi);
   --ui-m-inset-sm:   0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(1.5px * var(--ui-depth)) calc(1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-lo), inset calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3px * var(--ui-depth)) var(--ui-hi);
   --ui-m-inset:      0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo-in), inset calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) var(--ui-hi);
-  --ui-m-lg-lift: calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) light-dark(rgba(255, 253, 248, .65), rgba(255, 248, 236, .03)), calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(128, 118, 102, .14), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
-  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .42), rgba(0, 0, 0, .68)), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .16), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .46), rgba(0, 0, 0, .72)), 0 calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .18), transparent), inset 0 0 0 var(--ui-ink-in);
-  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 253, 248, .18), transparent), 0 0 0 calc(-2px * var(--ui-depth)) light-dark(rgba(24, 20, 16, .42), rgba(0, 0, 0, .68)), 0 0 0 light-dark(rgba(24, 20, 16, .16), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-ink-in);
-  /* primario arancio segnale: stessi quattro posti di --ui-shadow-ink */
-  --ui-shadow-primary: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 52%, transparent), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(rgba(120, 36, 8, .18), rgba(0, 0, 0, .42)), inset 0 0 0 rgba(0, 0, 0, .35);
-  --ui-shadow-primary-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 62%, transparent), 0 calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) light-dark(rgba(120, 36, 8, .20), rgba(0, 0, 0, .46)), inset 0 0 0 rgba(0, 0, 0, .35);
-  --ui-shadow-primary-press: inset 0 0 0 light-dark(rgba(255, 244, 232, .28), rgba(255, 244, 232, .22)), 0 0 0 calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 52%, transparent), 0 0 0 light-dark(rgba(120, 36, 8, .18), rgba(0, 0, 0, .42)), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) rgba(0, 0, 0, .35);
+  --ui-m-lg-lift: calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) var(--ui-lo-soft), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-shadow-ink: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .18), transparent), 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 42%, transparent), rgba(0, 0, 0, .68)), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .18), transparent), 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 46%, transparent), rgba(0, 0, 0, .72)), 0 calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), transparent), inset 0 0 0 var(--ui-ink-in);
+  --ui-shadow-ink-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .18), transparent), 0 0 0 calc(-2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 42%, transparent), rgba(0, 0, 0, .68)), 0 0 0 light-dark(color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-ink-in);
+  /* primario: stessi quattro posti di --ui-shadow-ink */
+  --ui-shadow-primary: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 52%, transparent), 0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)), inset 0 0 0 rgba(0, 0, 0, .35);
+  --ui-shadow-primary-hi: inset 0 calc(1px * var(--ui-depth)) 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 62%, transparent), 0 calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) light-dark(color-mix(in srgb, var(--ui-fg) 20%, transparent), rgba(0, 0, 0, .46)), inset 0 0 0 rgba(0, 0, 0, .35);
+  --ui-shadow-primary-press: inset 0 0 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 0 0 calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) 52%, transparent), 0 0 0 light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) rgba(0, 0, 0, .35);
 }
 
 /* Densità compatta per le schermate di lavoro (liste, tabelle, form lunghi):

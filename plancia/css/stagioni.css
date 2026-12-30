@@ -1,38 +1,52 @@
 /* ==========================================================================
-   Tema «stagioni»: la montagna al posto di pietra e arancio.
-   Facoltativo: plancia.css non lo importa. Si carica dopo e si accende con
-     <html data-ui-stagione="inverno | primavera | estate | autunno" data-ui-theme="light">
-   Cambia solo i token di colore, luce e ombra: forma, misure e gesti dei
-   componenti restano quelli di Plancia. Solo tema chiaro.
-   --ui-roccia* e --ui-neve servono a chi disegna la montagna (grafici, profili).
-   Il rosso (--ui-danger) non cambia mai con la stagione: vuol dire ritardo o perdita.
+   Plancia · stagioni
+   La palette di base: una montagna per stagione, di giorno e di notte.
+     <html data-ui-stagione="inverno | primavera | estate | autunno">
+   Senza attributo la mette plancia.js (o il pacchetto Vue) secondo la data;
+   si può mettere anche su un contenitore. Sette valori per stagione:
+     --ui-bg              fondo (il cielo)
+     --ui-fg              inchiostro: testo, azioni
+     --ui-fg-muted        testo secondario
+     --ui-roccia-lontana  catene sullo sfondo, superfici quiete
+     --ui-roccia          ciò che resta: residui, seconda serie
+     --ui-roccia-scura    ciò che è già fatto: il segno più forte dei grafici.
+                          Di notte è la roccia illuminata, quindi la più chiara
+     --ui-neve            unico segno libero, non misura nulla
+   Il resto (superfici, ombre, linee, stati) deriva da questi in tokens.css.
    ========================================================================== */
-[data-ui-stagione] {
-  --ui-neve: #ffffff;
-  --ui-danger: #a81c30;
-  --ui-danger-solid: #a81c30;
-  --ui-bg-raised-full:   color-mix(in srgb, var(--ui-bg) 62%, white);
-  --ui-bg-raised-2-full: color-mix(in srgb, var(--ui-bg) 38%, white);
-  --ui-bg-sunken: color-mix(in srgb, var(--ui-bg) 94%, var(--ui-fg));
-  --ui-fg-2: var(--ui-fg);
-  --ui-fg-subtle: var(--ui-fg-muted);
-  --ui-surface-ink: var(--ui-fg);
-  --ui-fg-on-ink: var(--ui-bg);
-  /* azione principale: l'inchiostro della stagione, mai un colore d'accento */
-  --ui-primary: var(--ui-fg);
-  --ui-primary-h: color-mix(in srgb, var(--ui-fg) 88%, white);
-  --ui-on-primary: var(--ui-bg);
-  --ui-dark-h: var(--ui-primary-h);
-  --ui-focus: var(--ui-roccia-scura);
-  --ui-line: color-mix(in srgb, var(--ui-fg) 14%, transparent);
-  --ui-line-strong: color-mix(in srgb, var(--ui-fg) 26%, transparent);
-  /* luce e ombra prendono la tinta della roccia, così il rilievo non sporca il fondo */
-  --ui-hi: rgba(255, 255, 255, .9);
-  --ui-lo: color-mix(in srgb, var(--ui-roccia-scura) 40%, transparent);
-  --ui-lo-soft: color-mix(in srgb, var(--ui-roccia-scura) 26%, transparent);
-  --ui-lo-in: color-mix(in srgb, var(--ui-roccia-scura) 38%, transparent);
+:root, [data-ui-stagione="inverno"] {
+  --ui-bg:             light-dark(#dfe7ed, #161c22);
+  --ui-fg:             light-dark(#1b252d, #e8eef3);
+  --ui-fg-muted:       light-dark(#4c5a65, #a3b2be);
+  --ui-roccia-lontana: light-dark(#d0dbe3, #202a33);
+  --ui-roccia:         light-dark(#9fb1be, #4d6170);
+  --ui-roccia-scura:   light-dark(#4a5f6e, #9db4c4);
+  --ui-neve:           light-dark(#ffffff, #dce7ef);
 }
-[data-ui-stagione="inverno"]   { --ui-bg: #dfe7ed; --ui-fg: #1b252d; --ui-fg-muted: #4c5a65; --ui-roccia-lontana: #d0dbe3; --ui-roccia: #9fb1be; --ui-roccia-scura: #4a5f6e; }
-[data-ui-stagione="primavera"] { --ui-bg: #eff4ea; --ui-fg: #1e281c; --ui-fg-muted: #53614d; --ui-roccia-lontana: #dfe9d8; --ui-roccia: #b3cba3; --ui-roccia-scura: #527a45; }
-[data-ui-stagione="estate"]    { --ui-bg: #f5f3e5; --ui-fg: #22271a; --ui-fg-muted: #5d5f48; --ui-roccia-lontana: #e8e7d0; --ui-roccia: #a9bd90; --ui-roccia-scura: #2f6047; }
-[data-ui-stagione="autunno"]   { --ui-bg: #f6eee5; --ui-fg: #2b2019; --ui-fg-muted: #6b5748; --ui-roccia-lontana: #ecdfd1; --ui-roccia: #dab78f; --ui-roccia-scura: #8d5630; }
+[data-ui-stagione="primavera"] {
+  --ui-bg:             light-dark(#eff4ea, #161c15);
+  --ui-fg:             light-dark(#1e281c, #e9efe5);
+  --ui-fg-muted:       light-dark(#53614d, #a7b5a0);
+  --ui-roccia-lontana: light-dark(#dfe9d8, #212a1f);
+  --ui-roccia:         light-dark(#b3cba3, #4a6141);
+  --ui-roccia-scura:   light-dark(#496f3d, #94b985);
+  --ui-neve:           light-dark(#ffffff, #dfe9d8);
+}
+[data-ui-stagione="estate"] {
+  --ui-bg:             light-dark(#f5f3e5, #1a1c13);
+  --ui-fg:             light-dark(#22271a, #f0efe0);
+  --ui-fg-muted:       light-dark(#5d5f48, #b3b39a);
+  --ui-roccia-lontana: light-dark(#e8e7d0, #26291b);
+  --ui-roccia:         light-dark(#a9bd90, #4c5f3e);
+  --ui-roccia-scura:   light-dark(#2f6047, #86b99b);
+  --ui-neve:           light-dark(#ffffff, #e8e7d0);
+}
+[data-ui-stagione="autunno"] {
+  --ui-bg:             light-dark(#f6eee5, #1f1814);
+  --ui-fg:             light-dark(#2b2019, #f4eae0);
+  --ui-fg-muted:       light-dark(#6b5748, #bda894);
+  --ui-roccia-lontana: light-dark(#ecdfd1, #2d231c);
+  --ui-roccia:         light-dark(#dab78f, #6e533b);
+  --ui-roccia-scura:   light-dark(#8d5630, #d09b70);
+  --ui-neve:           light-dark(#ffffff, #ecdfd1);
+}

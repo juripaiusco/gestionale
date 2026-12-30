@@ -1,127 +1,199 @@
 /* ==========================================================================
-   Strumenti: quadrante, contatore a rulli, barra a segmenti, spia di stato
-   Indicatori fisici compatti: il valore esatto resta sempre leggibile
-   accanto allo strumento, che serve solo alla lettura rapida.
-   Si pilotano con --value (0–1); un solo strumento grande per area.
+   Strumenti: quadrante, valvole, barra, LED
+   Indicatori fisici per la lettura rapida. Il valore esatto è sempre scritto
+   accanto o dentro; il colore non è mai l'unico segnale. Un solo strumento
+   grande per area. La luce ambra (--ui-lume*) vive solo qui e nei visori.
    ========================================================================== */
+:root, [data-ui-stagione] {
+  /* metallo lavorato: riflessi a settori, appena tinti dalla roccia */
+  --ui-metal: conic-gradient(from 215deg,
+    light-dark(#8b9196, #3b4045), light-dark(#f3f5f6, #8d959b) 12%, light-dark(#a9afb3, #4d5358) 24%, light-dark(#7c8287, #2c3034) 38%,
+    light-dark(#dfe3e5, #747c82) 52%, light-dark(#8f959a, #3b4045) 64%, light-dark(#6d7378, #23272a) 78%, light-dark(#cfd4d7, #666e74) 90%, light-dark(#8b9196, #3b4045));
+}
 
-/* ---------- quadrante: semicerchio con scala, zona rossa e ago ---------- */
+/* ---------- quadrante: strumento tondo da pannello, scala a 240° ----------
+   Scala, numeri e ago li disegna plancia.js (data-ui-gauge) o UiGauge.
+   --value 0–1 muove l'ago; --_gauge-w cambia la misura. */
 .ui-gauge {
   --value: 0;
-  --redzone: .8;
-  --_gauge-w: 148px;
-  --_gauge-track: color-mix(in srgb, var(--ui-fg) 14%, transparent);
-  position: relative;
-  width: var(--_gauge-w);
-  height: calc(var(--_gauge-w) / 2 + 1.5em);
-}
-/* la scala: traccia incisa fino alla zona rossa di fondo scala, poi cremisi */
-.ui-gauge::before {
-  content: "";
-  position: absolute; left: 0; top: 0;
-  width: 100%; height: calc(var(--_gauge-w) / 2);
-  border-radius: 999px 999px 0 0;
-  background: conic-gradient(from 180deg at 50% 100%,
-    var(--_gauge-track) 0deg clamp(0deg, calc(var(--redzone) * 180deg), 180deg),
-    var(--ui-danger) clamp(0deg, calc(var(--redzone) * 180deg), 180deg) 180deg,
-    transparent 180deg);
-  -webkit-mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
-  mask: radial-gradient(farthest-side at 50% 100%, transparent calc(100% - 9px), #000 calc(100% - 9px));
-}
-/* l'ago: ruota sul perno in basso al centro della scala, da -90deg (zero) a +90deg (fondo scala) */
-.ui-gauge > i {
-  position: absolute; left: 50%; top: 13px;
-  width: 2px; height: calc(var(--_gauge-w) / 2 - 13px); margin-left: -1px;
-  border-radius: 1px;
-  background: var(--ui-fg);
-  transform-origin: 50% 100%;
-  transform: rotate(calc(-90deg + var(--value) * 180deg));
-  transition: transform var(--ui-dur) var(--ui-ease);
-}
-/* perno */
-.ui-gauge > i::after {
-  content: "";
-  position: absolute; left: 50%; bottom: 0;
-  width: 9px; height: 9px; margin: 0 0 -4.5px -4.5px;
+  --_gauge-w: 176px;
+  --_face:   light-dark(#f4eedc, #17191b);
+  --_face-2: light-dark(#ddd3b8, #0c0d0e);
+  --_print:  light-dark(#2a2620, #f3b863);
+  --_needle: light-dark(#1d1a16, #ffcf8a);
+  position: relative; flex: none;
+  width: var(--_gauge-w); height: var(--_gauge-w); padding: calc(var(--_gauge-w) * .055);
   border-radius: 50%;
-  background: var(--ui-fg);
+  background: var(--ui-metal);
+  box-shadow: var(--ui-raise-sm), inset 0 0 0 1px rgba(0, 0, 0, .22);
 }
+.ui-gauge > svg {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, var(--_face) 55%, var(--_face-2));
+  /* il quadrante sta sotto la ghiera: ne riceve l'ombra */
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .5);
+}
+.ui-gauge-scale { fill: none; stroke: var(--_print); stroke-width: 1; opacity: .75; }
+.ui-gauge-red   { fill: none; stroke: light-dark(#c4303c, #e5383f); stroke-width: 7; }
+.ui-gauge-ticks { stroke: var(--_print); stroke-width: 1.2; }
+.ui-gauge-ticks.is-major { stroke-width: 2.6; }
+.ui-gauge-nums { fill: var(--_print); font: 600 15px var(--ui-font); font-variant-numeric: tabular-nums; text-anchor: middle; dominant-baseline: central; }
+.ui-gauge-needle {
+  fill: var(--_needle);
+  transform-box: view-box; transform-origin: 50% 50%;
+  transform: rotate(calc(-120deg + var(--value) * 240deg));
+  transition: transform .8s var(--ui-spring);
+}
+/* la luce viene da sinistra in alto: l'ombra dell'ago cade sempre dalla stessa parte */
+.ui-gauge-needle.is-shadow { fill: rgba(0, 0, 0, .28); translate: 2.5px 4px; }
+.ui-gauge-hub { fill: light-dark(#3a3d40, #565c61); stroke: rgba(0, 0, 0, .55); stroke-width: 1.2; }
 .ui-gauge-val {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  text-align: center;
-  font-family: var(--ui-font-mono); font-size: var(--ui-text-xs); font-weight: 600; line-height: 1.2;
-  font-variant-numeric: tabular-nums; color: var(--ui-fg);
+  position: absolute; left: 0; right: 0; bottom: 17%;
+  text-align: center; color: var(--_print);
+  font-size: calc(var(--_gauge-w) * .078); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.ui-gauge-val.is-over { color: light-dark(#a81c30, #ff8086); }
+/* vetro: bordo in ombra e un solo riflesso. Di giorno il riflesso è la parte non scurita: così non sbiadisce i numeri */
+.ui-gauge::after {
+  content: ""; position: absolute; inset: calc(var(--_gauge-w) * .055); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(115% 80% at 32% -20%, light-dark(rgba(255, 255, 255, .1), rgba(255, 255, 255, .12)), light-dark(rgba(255, 255, 255, 0), rgba(255, 255, 255, .03)) 47%, light-dark(rgba(96, 74, 28, .1), transparent) 47.6%);
+  box-shadow: inset 2px 5px 9px rgba(0, 0, 0, .34), inset -1px -2px 4px rgba(255, 255, 255, .12);
 }
 
-/* ---------- contatore a rulli: una cella incassata per cifra ---------- */
-.ui-odometer { display: inline-flex; gap: 3px; }
-.ui-odometer > span {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 1.5em; padding: 4px 0 3px;
-  border-radius: var(--ui-radius-xs);
-  background: var(--ui-bg);
-  box-shadow: var(--ui-inset-sm);
-  font-family: var(--ui-font-mono); font-size: var(--ui-text-lg); font-weight: 600; line-height: 1;
-  font-variant-numeric: tabular-nums; color: var(--ui-fg);
+/* ---------- valvole Nixie: un tubo per cifra ----------
+   Dentro ogni tubo ci sono tutti e dieci i fili; se ne accende uno. */
+.ui-nixie {
+  --_tube: 42px;
+  display: inline-flex; gap: calc(var(--_tube) * .1);
+  padding: calc(var(--_tube) * .2) calc(var(--_tube) * .24) 0;
+  border-radius: var(--ui-radius);
+  background: linear-gradient(#17130f, #231c16);
+  box-shadow: 0 1px 0 var(--ui-hi), inset 0 3px 10px rgba(0, 0, 0, .8);
+}
+.ui-nixie-tube {
+  position: relative; display: block;
+  width: var(--_tube); height: calc(var(--_tube) * 1.86);
+  padding: calc(var(--_tube) * .3) calc(var(--_tube) * .15) 0;
+  /* cupola del bulbo */
+  border-radius: 50% 50% 12% 12% / 30% 30% 5% 5%;
+  background:
+    /* griglia dell'anodo */
+    repeating-linear-gradient(60deg, rgba(255, 220, 180, .055) 0 .7px, transparent .7px 4px),
+    repeating-linear-gradient(-60deg, rgba(255, 220, 180, .055) 0 .7px, transparent .7px 4px),
+    radial-gradient(70% 46% at 50% 50%, rgba(255, 140, 40, .24), transparent),
+    linear-gradient(90deg, #3a2c20, #15100c 24%, #110d0a 72%, #33271c);
+  box-shadow: inset 0 0 0 1px rgba(255, 226, 190, .16), inset 0 calc(var(--_tube) * -.2) calc(var(--_tube) * .2) rgba(0, 0, 0, .5);
+}
+/* zoccolo */
+.ui-nixie-tube::before {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: 0; height: 13%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #0b0a09, #55504a 22%, #211e1b 48%, #3b3732 80%, #0b0a09);
+  box-shadow: 0 -1px 0 rgba(255, 190, 120, .22);
+}
+/* riflessi del vetro: uno lungo a sinistra, uno piccolo in cima */
+.ui-nixie-tube::after {
+  content: ""; position: absolute; inset: 5% 10% 17%; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(38% 7% at 40% 5%, rgba(255, 255, 255, .5), transparent),
+    linear-gradient(90deg, rgba(255, 255, 255, .26), transparent 13%, transparent 92%, rgba(255, 255, 255, .12));
+}
+.ui-nixie svg { display: block; width: 100%; height: 76%; overflow: visible; }
+.ui-nixie path {
+  fill: none; stroke: #b79a7a; stroke-opacity: .1; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+  /* spegnersi è più rapido che accendersi; le decine seguono le unità */
+  transition: stroke .1s linear, stroke-opacity .1s linear, stroke-width .1s linear, filter .1s linear;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.ui-nixie path.is-on {
+  stroke: var(--ui-lume-core); stroke-opacity: 1; stroke-width: 2.5;
+  filter: drop-shadow(0 0 .8px var(--ui-lume)) drop-shadow(0 0 2.5px #ff7d1a) drop-shadow(0 0 8px rgba(255, 110, 20, .75));
+  transition-duration: .22s; transition-delay: calc(var(--i, 0) * 70ms + 90ms);
 }
 
-/* ---------- barra a segmenti: riempimento discreto ---------- */
+/* ---------- barra: canale fresato con una colonna continua ----------
+   --value 0–1; --mark 0–1 con .has-mark disegna la tacca sopra il canale. */
 .ui-segbar {
   --value: 0;
-  --segments: 10;
-  --_segbar-h: 10px;
+  --_segbar-h: 14px;
   --_segbar-on: var(--ui-signal);
-  --_segbar-off: color-mix(in srgb, var(--ui-fg) 14%, transparent);
-  --_seg: calc(100% / var(--segments));
-  position: relative;
-  display: block;
-  height: var(--_segbar-h);
-  border-radius: var(--ui-radius-xs);
-  box-shadow: var(--ui-inset-sm);
-  background: repeating-linear-gradient(90deg, var(--_segbar-off) 0 calc(var(--_seg) - 2px), transparent 0 var(--_seg));
+  --_segbar-floor: light-dark(color-mix(in srgb, var(--ui-bg) 80%, var(--ui-roccia-scura)), color-mix(in srgb, var(--ui-bg) 55%, black));
+  position: relative; display: block;
+  height: var(--_segbar-h); border-radius: 99px;
+  background: var(--_segbar-floor);
+  box-shadow: inset 0 2px 4px light-dark(color-mix(in srgb, var(--ui-fg) 38%, transparent), rgba(0, 0, 0, .8)), inset 0 -1px 1px light-dark(rgba(255, 255, 255, .5), rgba(255, 255, 255, .06)), 0 1px 0 var(--ui-hi);
 }
-/* i segmenti accesi sono gli stessi del fondo, scoperti fino al valore */
+/* la colonna sta sul fondo del canale: rientra di 2px e riceve l'ombra del bordo superiore */
 .ui-segbar::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, var(--_segbar-on) 0 calc(var(--_seg) - 2px), transparent 0 var(--_seg));
-  -webkit-mask-image: linear-gradient(90deg, #000 clamp(0%, calc(var(--value) * 100%), 100%), transparent 0);
-  mask-image: linear-gradient(90deg, #000 clamp(0%, calc(var(--value) * 100%), 100%), transparent 0);
+  content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px;
+  width: max(var(--_segbar-h) - 4px, calc((100% - 4px) * var(--value)));
+  opacity: calc(var(--value) * 1000);
+  border-radius: inherit;
+  background: linear-gradient(color-mix(in srgb, var(--_segbar-on) 78%, black), var(--_segbar-on) 45%, color-mix(in srgb, var(--_segbar-on) 86%, white));
+  transition: width var(--ui-dur-slow) var(--ui-ease);
+}
+.ui-segbar.has-mark { margin-block: 7px; }   /* anche sotto: il valore accanto resta centrato sul canale */
+.ui-segbar.has-mark::after {
+  content: ""; position: absolute; left: calc(var(--mark, .75) * 100%); top: -7px;
+  width: 2px; height: 5px; margin-left: -1px; border-radius: 1px; background: var(--ui-fg-muted);
 }
 .ui-segbar.is-success { --_segbar-on: var(--ui-success); }
 .ui-segbar.is-warn { --_segbar-on: var(--ui-warning); }
-.ui-segbar.is-danger { --_segbar-on: var(--ui-danger); }
+.ui-segbar.is-danger { --_segbar-on: light-dark(var(--ui-danger), #e5383f); }   /* è una superficie: di notte resta rosso, non rosa */
 /* barra con il valore esatto accanto */
-.ui-segbar-box { display: flex; align-items: center; gap: 8px; }
+.ui-segbar-box { display: flex; align-items: center; gap: 10px; }
 .ui-segbar-box > .ui-segbar { flex: 1 1 auto; min-width: 24px; }
 .ui-segbar-val {
   flex: none; white-space: nowrap;
-  font-family: var(--ui-font-mono); font-size: var(--ui-text-2xs); font-weight: 600;
-  font-variant-numeric: tabular-nums; color: var(--ui-fg-muted);
+  font-size: var(--ui-text-xs); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted);
 }
+.ui-segbar-val.is-over { color: var(--ui-danger); }
 
-/* ---------- spia: spenta incisa, accesa con alone ---------- */
+/* ---------- LED: lente colorata in una ghiera ----------
+   Tre strati: lente spenta (l'elemento), lente accesa (::before), luce sul pannello (::after). */
 .ui-led {
-  --_led: var(--ui-fg-subtle);
-  display: inline-block; flex: none;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--ui-bg);
-  box-shadow: var(--ui-inset-sm);
+  --_led-w: 12px;
+  --_led: #a9b2b8; --_led-core: #ffffff;
+  position: relative; display: inline-block; flex: none;
+  width: var(--_led-w); height: var(--_led-w); margin: 3px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .5) 0 9%, transparent 24%),
+    radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--_led) 46%, #14171a), color-mix(in srgb, var(--_led) 20%, #0a0c0e) 78%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .65),
+    0 0 0 3px light-dark(#b4babe, #596066),
+    0 0 0 3.5px rgba(0, 0, 0, .28),
+    -1px -1px 1px 3px light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .2)),
+    1px 2px 3px 3px rgba(0, 0, 0, .35);
 }
-.ui-led.is-ok { --_led: var(--ui-success); }
-.ui-led.is-warn { --_led: var(--ui-warning); }
-.ui-led.is-danger { --_led: var(--ui-danger); }
-.ui-led.is-signal { --_led: var(--ui-signal); }
-.ui-led.is-on {
-  background: var(--_led);
-  box-shadow: 0 0 6px var(--_led);
+.ui-led::before, .ui-led::after { content: ""; position: absolute; border-radius: 50%; opacity: 0; pointer-events: none; }
+.ui-led::before {
+  inset: 0;
+  background:
+    radial-gradient(circle at 34% 24%, #fff 0 8%, transparent 22%),
+    radial-gradient(circle at 50% 52%, var(--_led-core) 0 16%, var(--_led) 54%, color-mix(in srgb, var(--_led) 62%, black) 100%);
 }
-.ui-led.is-blink { animation: ui-led-blink 1.4s steps(2, jump-none) infinite; }
-@keyframes ui-led-blink { 50% { opacity: .25; } }
+.ui-led::after {
+  inset: calc(var(--_led-w) * -1.25);
+  background: radial-gradient(circle, color-mix(in srgb, var(--_led) 78%, transparent) 26%, color-mix(in srgb, var(--_led) 26%, transparent) 46%, transparent 70%);
+}
+.ui-led.is-ok     { --_led: #17d65f; --_led-core: #dcffe6; }
+.ui-led.is-warn   { --_led: #ffa01c; --_led-core: #fff2d2; }
+.ui-led.is-danger { --_led: #ff2a30; --_led-core: #ffdcd6; }
+.ui-led.is-signal { --_led: #d5e9ff; --_led-core: #ffffff; }
+.ui-led.is-on::before { opacity: var(--ui-ink); }
+.ui-led.is-on::after  { opacity: calc(var(--ui-ink) * .62); }
+/* il filamento si scalda e si raffredda: niente scatto */
+.ui-led.is-blink::before, .ui-led.is-blink::after { animation: ui-led-blink 1.6s ease-in-out infinite; }
+@keyframes ui-led-blink { 46% { opacity: var(--ui-ink); } 60%, 88% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-led.is-blink::before, .ui-led.is-blink::after { animation: none; }
+  .ui-gauge-needle, .ui-nixie path, .ui-segbar::before { transition: none; }
+}
 
-/* barra a segmenti al risveglio: prima l'incasso, poi i segmenti */
+/* al risveglio: prima la forma nel colore della pagina, poi il dato */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-gauge > svg > :not(.ui-gauge-needle), .ui-gauge-needle:not(.is-shadow), .ui-gauge-val, .ui-nixie svg),
+:where([data-ui-asleep], .ui-wake-in).ui-gauge > svg > *,
+:where([data-ui-asleep], .ui-wake-in).ui-nixie svg { opacity: var(--ui-ink); }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segbar,
-:where([data-ui-asleep], .ui-wake-in).ui-segbar { --_segbar-off: color-mix(in srgb, var(--ui-fg) calc(var(--ui-ink) * 14%), transparent); }
-:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-segbar::before,
-:where([data-ui-asleep], .ui-wake-in).ui-segbar::before { opacity: var(--ui-ink); }
+:where([data-ui-asleep], .ui-wake-in).ui-segbar { --_segbar-on: color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 100%), var(--_segbar-floor)); }

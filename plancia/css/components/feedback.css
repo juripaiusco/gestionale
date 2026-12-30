@@ -111,7 +111,7 @@
 .ui-chip.is-flat, .ui-alert.is-flat { box-shadow: var(--ui-m-flat); }
 .ui-alert-solid.is-flat { box-shadow: none; }
 .ui-alert-visor.is-flat { box-shadow: var(--ui-m-flat); }
-.ui-toast.is-flat { scale: .98; box-shadow: 0 0 0 0 light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4)), inset 0 0 0 var(--ui-edge-hi); }
+.ui-toast.is-flat { scale: .98; box-shadow: 0 0 0 0 light-dark(color-mix(in srgb, var(--ui-fg) 38%, transparent), rgba(0, 0, 0, .7)), 0 0 0 light-dark(color-mix(in srgb, var(--ui-fg) 12%, transparent), rgba(0, 0, 0, .4)), inset 0 0 0 var(--ui-edge-hi); }
 
 /* ---------- progress ---------- */
 .ui-progress { position: relative; height: 12px; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--ui-bg); box-shadow: var(--ui-inset-sm); overflow: hidden; }
@@ -123,7 +123,7 @@
 }
 /* traccia residua con tratteggio diagonale tecnico (ore/budget residui) */
 .ui-progress-hatch::before {
-  --_hc: light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11));
+  --_hc: light-dark(color-mix(in srgb, var(--ui-fg) 12%, transparent), rgba(255, 255, 255, .11));
   content: ""; position: absolute; inset: 3px; border-radius: calc(var(--ui-radius-xs) - 1px);
   background-image: linear-gradient(-45deg, transparent 25%, var(--_hc) 25% 37%, transparent 37% 75%, var(--_hc) 75% 87%, transparent 87%);
   background-size: 12px 12px; pointer-events: none;
@@ -135,7 +135,7 @@
 /* tacche graduate analogiche ogni 10% sopra la traccia */
 .ui-progress-ticks::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), light-dark(rgba(45, 38, 28, .16), rgba(255, 246, 232, .14)) calc(10% - 1px) 10%);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), light-dark(color-mix(in srgb, var(--ui-fg) 16%, transparent), rgba(255, 255, 255, .14)) calc(10% - 1px) 10%);
 }
 .ui-progress-sm { height: 8px; padding: 2px; }
 .ui-progress-sm.ui-progress-hatch::before { inset: 2px; }

@@ -174,11 +174,6 @@ a.ui-list-item:hover, .ui-list-item.is-action:hover { color: var(--ui-fg); backg
 .ui-list-inset { border: 0; border-radius: var(--ui-radius-panel); padding: 6px 18px; box-shadow: var(--ui-inset-field); }
 .ui-list-inset > li:last-child { border-bottom: 0; }
 
-/* ---------- superficie d'acqua (js/effects.js) ---------- */
-.ui-water { display: block; width: 100%; height: 100%; filter: blur(2.7px); opacity: 0; transition: opacity 1.2s ease; }
-.ui-water.is-on { opacity: 1; }
-.ui-pill-panel > canvas.ui-water { filter: blur(2.2px); }
-
 /* Accensione e spegnimento: fili piatti (.ui-card-outline, spie .ui-dish,
    bordo superiore .ui-list, righe che ospitano un controllo) compaiono con --ui-ink */
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dish::before,

@@ -1,5 +1,5 @@
 /**
- * Plancia 0.12.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Plancia 0.13.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
  * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -36,7 +36,7 @@ import UiMenu from './components/UiMenu.vue';
 import UiModal from './components/UiModal.vue';
 import UiNavGroup from './components/UiNavGroup.vue';
 import UiNavLink from './components/UiNavLink.vue';
-import UiOdometer from './components/UiOdometer.vue';
+import UiNixie from './components/UiNixie.vue';
 import UiOffcanvas from './components/UiOffcanvas.vue';
 import UiPageLoader from './components/UiPageLoader.vue';
 import UiPagination from './components/UiPagination.vue';
@@ -63,9 +63,9 @@ import UiToasts from './components/UiToasts.vue';
 import UiTooltip from './components/UiTooltip.vue';
 import UiTopbar from './components/UiTopbar.vue';
 import UiVr from './components/UiVr.vue';
-import UiWater from './components/UiWater.vue';
 import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
+import { setStagione, stagioneDi } from './components/useStagione.js';
 import { useField } from './components/useField.js';
 import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
@@ -105,7 +105,7 @@ export {
     UiModal,
     UiNavGroup,
     UiNavLink,
-    UiOdometer,
+    UiNixie,
     UiOffcanvas,
     UiPageLoader,
     UiPagination,
@@ -132,7 +132,6 @@ export {
     UiTooltip,
     UiTopbar,
     UiVr,
-    UiWater,
     UiWordFill,
     useToast,
     useField,
@@ -141,6 +140,8 @@ export {
     motionMode,
     releaseSplash,
     setMotion,
+    setStagione,
+    stagioneDi,
     sleep,
     waitForSleep,
     wake,
@@ -148,7 +149,7 @@ export {
     withInertiaSleep,
 };
 
-export const version = '0.12.0';
+export const version = '0.13.0';
 
 export default {
     version,
@@ -206,7 +207,7 @@ export default {
         app.component('UiModal', UiModal);
         app.component('UiNavGroup', UiNavGroup);
         app.component('UiNavLink', UiNavLink);
-        app.component('UiOdometer', UiOdometer);
+        app.component('UiNixie', UiNixie);
         app.component('UiOffcanvas', UiOffcanvas);
         app.component('UiPageLoader', UiPageLoader);
         app.component('UiPagination', UiPagination);
@@ -233,7 +234,6 @@ export default {
         app.component('UiTooltip', UiTooltip);
         app.component('UiTopbar', UiTopbar);
         app.component('UiVr', UiVr);
-        app.component('UiWater', UiWater);
         app.component('UiWordFill', UiWordFill);
         app.directive('focus-wake', vFocusWake);
         app.directive('reveal', vReveal);
