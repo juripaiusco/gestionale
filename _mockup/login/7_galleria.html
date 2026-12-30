@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Galleria</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/login.css">
+<style>
+/* Imbocco nella roccia: il modulo sta sul getto liscio, la porta blindata accanto. La roccia prende il colore della stagione, d'inverno ha la neve. */
+.ingresso { --cemento: url("comune/galleria-cemento-giorno.webp"); }
+[data-ui-theme="dark"] .ingresso { --cemento: url("comune/galleria-cemento-notte.webp"); }
+.ingresso { --roccia: url("comune/galleria-roccia-giorno.webp"); }
+[data-ui-theme="dark"] .ingresso { --roccia: url("comune/galleria-roccia-notte.webp"); }
+.ingresso { --neve: url("comune/galleria-neve-giorno.webp"); }
+[data-ui-theme="dark"] .ingresso { --neve: url("comune/galleria-neve-notte.webp"); }
+.blindata { --porta: url("comune/galleria-porta-giorno.webp"); }
+[data-ui-theme="dark"] .blindata { --porta: url("comune/galleria-porta-notte.webp"); }
+.cemento { background-image: var(--cemento); }
+.roccia { background: var(--roccia) 0 0 / 100% 100%, color-mix(in srgb, var(--ui-roccia-scura) 50%, #7d776d); background-blend-mode: luminosity;  -webkit-mask: var(--roccia) 0 0 / 100% 100%; mask: var(--roccia) 0 0 / 100% 100%; }
+.neve { background-image: var(--neve); opacity: 0; transition: opacity .3s; }
+[data-ui-theme="light"] .roccia { filter: brightness(.8); }
+[data-ui-theme="dark"] .roccia { filter: saturate(.5) brightness(.85); }
+[data-ui-stagione="inverno"] .neve { opacity: 1; }
+.scena::before { content: ""; position: absolute; background: #15120f; }   /* buio della galleria */
+.scena::before, .cardine { left: 101px; top: -179px; width: 308px; height: 488px; perspective: 1300px; }
+.blindata { position: absolute; inset: 0; background: var(--porta) center / 100% 100%; transform-origin: 100% 50%; transition: transform var(--apre); }
+.is-aperto .blindata { transform: rotateY(74deg); }
+.lastra { left: -497px; top: -257px; width: 484px; height: 624px; display: grid; align-content: center; }
+.lastra .modulo { width: 340px; margin: 0 auto; gap: 16px; }
+.ingresso { --s: .92; --giu-min: 66px; --cresta: 283px; }
+/* tablet: la scena si riduce e il modulo resta a misura di lettura */
+@media (max-width: 1000px) { .ingresso { --s: .72; } .lastra .modulo { width: 300px; zoom: 1.3; } }
+/* sotto i 760 px: sopra la porta, sotto il muro con il modulo. È la stessa foto, spostata */
+@media (max-width: 760px) {
+  .ingresso { min-height: 0; --s: 1; }
+  .scena { position: relative; left: 0; top: 0; width: auto; height: max(100svh - 58px, 790px); transform: none; }
+  .foto { left: calc(50% - 611px); top: -162px; width: 1008px; height: 546px; clip-path: inset(0 0 134px 0); }
+  .scena::before, .cardine { left: calc(50% - 65px); top: 35px; width: 130px; height: 205px; }
+  .lastra { left: 0; right: 0; top: 250px; bottom: 0; width: auto; height: auto; align-content: start; padding: 32px 25px 0; background: var(--cemento) calc(50vw - 1512px) -640px / 3840px 2080px; box-shadow: 0 -1px 0 rgba(0, 0, 0, .35); }
+  .lastra .modulo { width: min(340px, 100%); zoom: 1; }
+  .cielo { height: 250px; bottom: auto; } .cielo svg { bottom: 40px; }
+}
+</style>
+</head>
+<body class="ui-root">
+<main class="ingresso">
+  <div class="cielo"></div>
+  <div class="scena">
+    <div class="foto cemento"></div><div class="foto roccia"></div><div class="foto neve"></div>
+    <div class="cardine"><div class="blindata"></div></div>
+    <div class="lastra"><div data-modulo></div></div>
+  </div>
+</main>
+<script src="comune/login.js"></script>
+</body>
+</html>

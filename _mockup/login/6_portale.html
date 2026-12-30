@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Portale</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/login.css">
+<style>
+/* Facciata in cemento gettato fra le tavole; il modulo sta sulla lastra smaltata della porta. La porta scorre di lato. */
+.ingresso { --muro: url("comune/portale-giorno.webp"); }
+[data-ui-theme="dark"] .ingresso { --muro: url("comune/portale-notte.webp"); }
+.vano { --porta: url("comune/portale-porta-giorno.webp"); }
+[data-ui-theme="dark"] .vano { --porta: url("comune/portale-porta-notte.webp"); }
+.muro { background-image: var(--muro); }
+.ingresso { --s: .9; --giu-min: 74px; --cresta: 305px; }
+.vano { left: -230px; top: -320px; width: 460px; height: 640px; overflow: hidden; }
+.porta { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 64px; background: var(--porta) center / 100% 100%; transition: transform var(--apre); }
+.is-aperto .porta { transform: translateX(101%); }
+.is-aperto .scena { transform: scale(calc(var(--s) * 1.12)); transition: transform .5s ease-in .45s; }
+.porta > * { zoom: 1.07; }
+.visore { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.is-errore .visore [data-ora] { display: none; }
+.visore .ui-screen-label { text-transform: none; }
+@media (max-width: 480px) { .ingresso { --s: .84; --giu-min: 34px; --cresta: 330px; } .porta { padding: 0 62px; } }
+</style>
+</head>
+<body class="ui-root">
+<main class="ingresso" data-visore>
+  <div class="cielo"></div>
+  <div class="scena">
+    <div class="foto muro"></div>
+    <div class="vano"><div class="porta">
+      <div class="ui-screen visore" role="status"><span class="ui-screen-val" data-stato>Pronto</span><span class="ui-screen-label" data-ora></span></div>
+      <div data-modulo></div>
+    </div></div>
+  </div>
+</main>
+<script src="comune/login.js"></script>
+</body>
+</html>

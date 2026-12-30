@@ -1,0 +1,70 @@
+/* Parti comuni ai tre ingressi: modulo, cielo, comandi del mockup. Token, bottoni, LED e visore sono di Montagna.
+   --s è la scala della scena: le foto hanno 100 px per unità, quindi porta e modulo restano sempre allineati.
+   --giu abbassa la scena: almeno --giu-min, di più sugli schermi alti, così il pavimento arriva sempre in fondo. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../dashboard/comune/font/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); }
+html, body { height: 100%; margin: 0; background: var(--ui-bg); }
+body { overflow-x: hidden; }
+.ingresso { --s: 1; --giu-min: 46px; --giu: max(var(--giu-min), calc(50svh - 29px - 649px * var(--s))); --cresta: 330px; position: relative; isolation: isolate; overflow: hidden; min-height: max(100svh - 58px, 740px); color: var(--ui-fg); }
+.scena { position: absolute; left: 50%; top: calc(50% + var(--giu)); width: 0; height: 0; transform: scale(var(--s)); }
+.scena > * { position: absolute; }
+.foto { left: -1200px; top: -650px; width: 2400px; height: 1300px; background-size: 100% 100%; pointer-events: none; }
+.cielo { position: absolute; inset: 0; z-index: -1; background: var(--ui-bg); }
+.cielo svg { position: absolute; left: 50%; bottom: calc(50% - var(--giu) + var(--cresta) * var(--s)); width: calc(4556px * var(--s)); height: calc(294px * var(--s)); transform: translateX(-50%); }
+/* chi guarda di notte vede la notte: le foto cambiano con il tema */
+.ingresso, [data-ui-theme="light"] .ingresso { --notte: 0; }
+[data-ui-theme="dark"] .ingresso { --notte: 1; }
+
+/* sul cemento serve un inchiostro un po' più scuro che sul fondo della pagina */
+.modulo { --ui-fg: light-dark(#14191d, #f3f5f6); --ui-focus: var(--ui-fg); }
+
+/* ---- modulo ---- */
+.modulo { display: grid; gap: 14px; font-family: var(--ui-font); }
+.modulo h1 { margin: 0; font: 600 25px/1.1 var(--ui-font-display); letter-spacing: .01em; color: var(--ui-fg); }
+.stato { display: flex; align-items: center; gap: 11px; min-height: 22px; font-size: 14px; color: var(--ui-fg); }
+.modulo label.nome { display: block; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; color: var(--ui-fg); }
+.campo { position: relative; }
+.campo .ui-input {
+  width: 100%; height: 46px; box-sizing: border-box; border: 0; font-size: 16px; color: var(--ui-fg);
+  background: light-dark(rgba(255, 255, 255, .62), rgba(6, 9, 12, .62));
+  box-shadow: inset 2px 2px 5px light-dark(rgba(30, 34, 38, .34), rgba(0, 0, 0, .8)), inset -1px -1px 1px light-dark(rgba(255, 255, 255, .9), rgba(255, 255, 255, .10));
+}
+.campo .ui-input::placeholder { color: light-dark(#565d63, #a9b3bb); opacity: 1; }
+.campo .ui-input:focus-visible { outline: 2.5px solid var(--ui-fg); outline-offset: 2px; }
+.campo .ui-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--ui-danger), inset 2px 2px 5px rgba(30, 34, 38, .3); }
+.campo.pw .ui-input { padding-right: 50px; }
+.occhio { position: absolute; right: 3px; bottom: 3px; width: 40px; height: 40px; padding: 11px; border: 0; background: none; color: var(--ui-fg); cursor: pointer; border-radius: 8px; }
+.occhio:focus-visible { outline: 2.5px solid var(--ui-fg); }
+.ricorda { display: flex; align-items: center; gap: 10px; font-size: 14.5px; cursor: pointer; }
+.ricorda input { width: 19px; height: 19px; accent-color: var(--ui-fg); }
+.azioni { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; margin-top: 2px; }
+.azioni .ui-btn { width: 100%; height: 48px; font-size: 15px; justify-content: center; }
+.altro { font-size: 14px; color: var(--ui-fg); text-decoration: underline; text-underline-offset: 3px; justify-self: start; padding: 6px 0; }
+.is-errore .stato { font-weight: 600; }
+
+/* ---- apertura: meno di un secondo, e intanto la pagina dopo si sta già caricando ---- */
+.ingresso { --apre: .75s cubic-bezier(.55, .05, .3, 1); }
+.dopo { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--ui-bg); opacity: 0; visibility: hidden; transition: opacity .25s linear .6s, visibility 0s .6s; font-family: var(--ui-font); }
+.is-aperto .dopo { opacity: 1; visibility: visible; }
+.dopo p { margin: 0; font-size: 18px; }
+[data-ui-motion="off"] .ingresso *, [data-ui-motion="off"] .ingresso { transition-duration: .01s !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .ingresso * { transition-duration: .01s !important; transition-delay: 0s !important; } }
+
+/* ---- comandi del mockup: non fanno parte del login ---- */
+.prova { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px 16px; background: var(--ui-bg); color: var(--ui-fg-muted); border-top: 1px solid var(--ui-roccia-lontana); font: 13px var(--ui-font); }
+.prova button, .prova a { font: 600 13px var(--ui-font); color: var(--ui-fg); background: none; border: 0; border-radius: 7px; padding: 8px 11px; cursor: pointer; text-decoration: none; }
+.prova button:hover, .prova a:hover { background: var(--ui-roccia-lontana); }
+.prova button[aria-pressed="true"] { background: var(--ui-fg); color: var(--ui-bg); }
+.prova i { width: 1px; height: 20px; background: var(--ui-roccia); }
+
+/* schermi larghi e alti: la foto misura 2400 × 1300 px per --s e deve sempre coprire la pagina (classe doppia: vince sui valori di ogni mockup) */
+@media (min-width: 2100px) { .ingresso.ingresso { --s: 1.1; } }
+@media (min-width: 2100px) and (min-height: 1400px) { .ingresso.ingresso { --s: 1.3; } }
+@media (min-width: 2600px) { .ingresso.ingresso { --s: 1.45; } }
+@media (min-width: 3480px) { .ingresso.ingresso { --s: 1.6; } }
+@media (min-width: 3480px) and (min-height: 1800px) { .ingresso.ingresso { --s: 2; } }
+@media (min-width: 3841px) { .ingresso.ingresso { --s: 2.14; } }
+
+/* il secondo tasto sporge dalla parete: stesso materiale, luce dall'alto a sinistra */
+.azioni .ui-btn:not(.ui-btn-primary) { color: var(--ui-fg); background: light-dark(rgba(255, 255, 255, .34), rgba(255, 255, 255, .10)); box-shadow: 0 0 0 1px light-dark(rgba(30, 34, 38, .26), rgba(255, 255, 255, .16)), 2px 3px 6px light-dark(rgba(30, 34, 38, .28), rgba(0, 0, 0, .5)), inset 1px 1px 0 light-dark(rgba(255, 255, 255, .7), rgba(255, 255, 255, .14)); }
+.azioni .ui-btn:not(.ui-btn-primary):active { box-shadow: inset 2px 2px 5px light-dark(rgba(30, 34, 38, .34), rgba(0, 0, 0, .7)); }
+.azioni .ui-btn:focus-visible { outline: 2.5px solid var(--ui-fg); outline-offset: 3px; }

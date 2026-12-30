@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 Soglia</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/login.css">
+<style>
+/* La versione quieta: una lastra di cemento, una fascia di metallo ossidato, molto vuoto. La lastra si apre lungo la fascia. */
+.ingresso { --pietra: url("comune/soglia-giorno.webp"); }
+[data-ui-theme="dark"] .ingresso { --pietra: url("comune/soglia-notte.webp"); }
+.ingresso { --f: clamp(8px, 21vw, 460px); --k: 1; }   /* centro della fascia (nella foto è a 810 px) e scala della foto, 2600 × 1300 px */
+.anta { position: absolute; inset: 0; transition: transform var(--apre); }
+.anta::before { content: ""; position: absolute; inset: 0; background: var(--pietra) calc(var(--f) - 810px * var(--k)) calc(50% - 40px) / calc(2600px * var(--k)) calc(1300px * var(--k)), var(--ui-bg); }
+[data-ui-theme="light"] .anta::before { background-color: color-mix(in srgb, var(--ui-roccia-lontana) 60%, #fff); background-blend-mode: multiply, normal; }
+[data-ui-theme="dark"] .anta::before { background-image: linear-gradient(rgba(8, 10, 13, .22) 0 0), var(--pietra); background-position: 0 0, calc(var(--f) - 810px * var(--k)) calc(50% - 40px); background-size: auto, calc(2600px * var(--k)) calc(1300px * var(--k)); }
+.sinistra { clip-path: inset(0 calc(100% - var(--f) - .7px) 0 0); }
+.destra::before { clip-path: inset(0 0 0 var(--f)); }
+.is-aperto .sinistra { transform: translateX(calc(var(--f) * -1)); }
+.is-aperto .destra { transform: translateX(calc(100% - var(--f))); }
+.luce { position: absolute; inset: 0; background: light-dark(#fff8ea, #ffdca6); }
+.modulo { position: absolute; left: calc(var(--f) + 150px); top: 50%; transform: translateY(-50%); width: 340px; gap: 18px; }
+.modulo h1 { font-size: 44px; margin-bottom: 6px; }
+@media (max-width: 720px) { .ingresso { --f: 4px; } .modulo { left: calc(var(--f) + 78px); width: auto; right: 20px; max-width: 340px; } .modulo h1 { font-size: 34px; } }
+/* schermi larghi o alti: la foto cresce finché copre la pagina */
+@media (min-width: 2100px), (min-height: 1270px) { .ingresso { --k: 1.5; } }
+@media (min-width: 3100px), (min-height: 1900px) { .ingresso { --k: 2; } .modulo { zoom: 1.35; left: calc((var(--f) + 200px) / 1.35); } }
+@media (min-width: 4000px) { .ingresso { --k: 3; } .modulo { left: calc((var(--f) + 270px) / 1.35); } }
+</style>
+</head>
+<body class="ui-root">
+<main class="ingresso">
+  <div class="luce"></div>
+  <div class="anta sinistra"></div>
+  <div class="anta destra"><div data-modulo></div></div>
+</main>
+<script src="comune/login.js"></script>
+</body>
+</html>

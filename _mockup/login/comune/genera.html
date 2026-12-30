@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><title>Foto del bunker</title>
+<!-- Le foto dei tre ingressi: modelli 3D nostri, illuminati seguendo i raggi di luce (WebGL 2), come montagna/img/strumenti/genera.html.
+     Apri in un browser con scheda grafica, premi «Scatta» e salva i file in questa cartella. -->
+<style>body{font:16px/1.5 system-ui;margin:2rem;background:#8a9098}figure{margin:1rem 0}img{display:block;max-width:90vw}</style>
+<p><button id="via">Scatta</button> <span id="stato"></span></p><main></main>
+<script type="x-shader" id="scene">#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+#define PI 3.14159265
+/* 1 unità = 100 px di pagina sul piano della facciata. u_voce: 0 portale, 1 galleria, 2 soglia.
+   u_strato: 0 muro senza porta, 1 porta, 2 solo roccia, 3 solo neve */
+uniform vec2 u_px, u_campo, u_centro; uniform float u_becco, u_notte; uniform int u_giro, u_strato, u_voce;
+uniform sampler2D u_prima, u_fili; out vec4 o_luce;
+#define NOTTE (u_notte > .5)
+uint seme;
+float caso(){ seme = seme * 747796405u + 2891336453u; uint w = ((seme >> ((seme >> 28u) + 4u)) ^ seme) * 277803737u; return min(float((w >> 22u) ^ w) / 4294967296., .9999999); }
+float h2(vec2 p){ uvec2 q = uvec2(ivec2(p)) * uvec2(1597334673u, 3812015801u); return float((q.x ^ q.y) * 1597334673u) / 4294967295.; }
+float ru(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p, int n){ float s = 0., a = .5, t = 0.; for (int i = 0; i < n; i++) { s += a * ru(p); t += a; a *= .5; p = mat2(.8, .6, -.6, .8) * p * 2.03 + 17.3; } return s / t; }
+float sc2(vec2 p, vec2 b){ vec2 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, q.y), 0.); }
+float sc3(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.); }
+
+/* ---- cemento gettato fra tavole di legno ---- */
+float tavole(vec2 q, float largo){
+  float k = q.x / largo, id = floor(k), f = fract(k), e = min(f, 1. - f) * largo;
+  float h = (h2(vec2(id, 7.)) - .5) * .045;
+  h += .022 * smoothstep(.022, .0, e) * step(.35, h2(vec2(id, floor(q.y * .4))));                /* sbavatura fra due tavole */
+  h += (ru(vec2(q.x * 26. + id * 9., q.y * .9)) - .5) * .014 + (fbm(q * 3.5, 3) - .5) * .022;       /* vena del legno */
+  vec2 c = floor(q * 5.5), o = vec2(h2(c), h2(c + 31.)); float r = length(fract(q * 5.5) - .25 - .5 * o) / 5.5;
+  return h - .03 * smoothstep(.012 + .02 * o.x, .0, r) * step(.72, h2(c + 77.));                  /* bolle */
+}
+vec3 grigio(vec2 q, float largo){
+  float id = floor(q.x / largo), v = .90 + .15 * h2(vec2(id, 3.));
+  float cola = smoothstep(.50, .78, fbm(vec2(q.x * 2.2, q.y * .16 + 4.), 4)), nube = fbm(q * .45 + 8., 4);
+  return mix(vec3(.50, .485, .455), vec3(.40, .395, .385), nube) * v * (1. - .34 * cola) * (.93 + .14 * fbm(q * 11., 2));
+}
+vec3 ruggine(vec2 q, float scudo, out float lucido){
+  float a = fbm(q * 1.5, 5), b = fbm(q * 6. + 40., 4), g = fbm(vec2(q.x * 5., q.y * .55) + 90., 4);
+  vec3 c = mix(vec3(.080, .040, .025), vec3(.255, .105, .045), smoothstep(.30, .68, b * .6 + a * .4));
+  c = mix(c, vec3(.40, .20, .085), .5 * smoothstep(.60, .82, b));
+  float resto = smoothstep(.50, .56, a * .55 + g * .45 + scudo);                                    /* vernice che resiste */
+  lucido = resto; return mix(c * (.8 + .4 * fbm(q * 22., 2)), vec3(.115, .130, .135) * (.85 + .3 * b), resto);
+}
+/* ---- roccia a facce ---- */
+float roccia(vec2 q){
+  float h = 0., a = 1.; vec2 p = q * .33;
+  for (int i = 0; i < 6; i++) { h += a * abs(ru(p) * 2. - 1.); a *= .47; p = mat2(.74, .67, -.67, .74) * p * 2.1 + 5.7; }
+  return h;
+}
+float cresta(float x){ return 4.5 + .16 * abs(x - 1.) + 1.0 * abs(fbm(vec2(x * .34, 3.), 5) * 2. - 1.) * 2. - .5; }
+
+float lampada(vec3 p){ return u_voce == 0 ? length(p - vec3(clamp(p.x, -.42, .42), 3.42, .42)) - .075 : u_voce == 1 ? length(p - vec3(clamp(p.x, 2.95, 3.85), 2.72, .95)) - .06 : 1e5; }
+vec3 Lp(){ return u_voce == 0 ? vec3((caso() - .5) * .84, 3.36, .62) : u_voce == 1 ? vec3(3.4 + (caso() - .5) * .9, 2.62, 1.15) : vec3(-7.2, 5.6 + (caso() - .5), 3.2); }
+float neon(vec3 p){ float z = p.z - clamp(p.z, -8.6, -3.6); vec2 c = u_voce == 0 ? vec2(0, 2.75) : vec2(3.4, 1.5); return u_voce == 2 ? 1e5 : length(vec3(p.xy - c, z)) - .07; }
+
+float bullone(vec2 q, float z, float r){ return max(length(vec3(q, z + r * .75)) - r * 1.25, length(q) - r); }
+/* porta: lamiera, telaio saldato, bulloni; nel portale una lastra smaltata pulita regge il modulo */
+float porta(vec3 p){
+  if (u_voce == 0) {
+    vec2 b = vec2(2.29, 3.19); float d = sc3(p - vec3(0, 0, -.42), vec3(b, .12));
+    float bordo = sc2(p.xy, b - .02), telaio = max(max(bordo, -bordo - .25), abs(p.z + .22) - .09); d = min(d, telaio - .012);
+    vec2 q = p.xy, s = b - .145; float px = clamp(round(q.x / .61) * .61, -s.x, s.x), py = clamp(round(q.y / .61) * .61, -s.y, s.y);
+    vec2 v = abs(abs(q.x) - s.x) < abs(abs(q.y) - s.y) ? vec2(sign(q.x) * s.x, py) : vec2(px, sign(q.y) * s.y);
+    d = min(d, bullone(q - v, p.z + .125, .062));
+    float lastra = sc3(p - vec3(0, -.03, -.27), vec3(1.93, 2.80, .05)) - .02; return min(d, lastra);
+  }
+  vec3 q = p - vec3(3.4, -.65, 0); vec2 b = vec2(1.52, 2.42);
+  float d = sc3(q - vec3(0, 0, -.38), vec3(b, .14)); float bo = sc2(q.xy, b - .02);
+  d = min(d, max(max(bo, -bo - .2), abs(q.z + .16) - .09) - .012);
+  d = min(d, sc3(vec3(q.x, abs(q.y) - 1.25, q.z + .18), vec3(1.35, .13, .08)) - .01);                 /* due traverse */
+  vec2 s = b - .12; vec2 v = abs(abs(q.x) - s.x) < abs(abs(q.y) - s.y) ? vec2(sign(q.x) * s.x, clamp(round(q.y / .56) * .56, -s.y, s.y)) : vec2(clamp(round(q.x / .56) * .56, -s.x, s.x), sign(q.y) * s.y);
+  d = min(d, bullone(q.xy - v, q.z + .065, .055));
+  float r = length(q.xy), an = atan(q.y, q.x), set = PI * 2. / 5.; an = mod(an + .3, set) - set * .5; vec2 w = r * vec2(cos(an), sin(an));   /* volantino */
+  d = min(d, length(vec2(r - .66, q.z - .22)) - .062);
+  d = min(d, max(length(vec2(w.y, q.z - .17 - .05 * w.x)) - .042, abs(w.x - .36) - .33));
+  d = min(d, sc2(vec2(r, q.z - .0), vec2(.15, .26)) - .03);
+  return d;
+}
+float muro(vec3 p){
+  float d;
+  if (u_voce == 0) {
+    vec2 a = vec2(2.3, 3.2); float foro = sc2(p.xy, a + .42 * max(p.z, 0.));
+    d = max(p.z, p.y - 4.45);                                                                       /* facciata */
+    d = min(d, max(sc3(p - vec3(0, .0, 0), vec3(3.55, 3.65, .95)), -1e5));                          /* portale strombato */
+    d = min(d, sc3(p - vec3(0, 3.98, .2), vec3(5.1, .40, 2.0)));                                     /* architrave */
+    d = min(d, sc3(vec3(abs(p.x) - 7.6, p.y, p.z), vec3(.42, 4.95, 1.25)));                          /* setti */
+    d = max(d, -max(foro * .92, -p.z - 10.));
+    d = min(d, p.y + 3.2);
+    if (d < .12) { vec3 n = abs(p.z) > 90. ? p : p; vec2 q = abs(foro) < .12 && p.z < .9 ? p.zy : p.y > 3.57 && p.y < 4.60 ? p.yx : p.xy; d -= p.y < -3.12 ? (fbm(p.xz * 2., 4) - .5) * .05 : tavole(q, p.y > 3.57 && p.y < 4.60 ? .26 : .47); }
+    return d * .82;
+  }
+  if (u_voce == 1) {
+    d = sc3(p - vec3(.55, -1.2, -1.0), vec3(5.0, 4.25, 1.6));                                        /* blocco in cemento */
+    d = min(d, sc3(p - vec3(3.4, -.65, -5.8), vec3(2.2, 3.1, 4.4)));                                 /* pareti della galleria */
+    d = min(d, sc3(p - vec3(3.4, 2.95, .4), vec3(2.15, .16, 1.0)));                                  /* pensilina */
+    d = min(d, max(sc3(p - vec3(3.4, -.65, .5), vec3(1.95, 2.85, .35)), -1e5));                      /* cornice della porta */
+    float foro = sc2(p.xy - vec2(3.4, -.65), vec2(1.54, 2.44)); d = max(d, -max(foro, -p.z - 10.));
+    if (p.x < 1.3) d = max(d, -sc3(p - vec3(-1.7, -.55, .66), vec3(2.42, 3.12, .16)));              /* specchio liscio per il modulo */
+    d = min(d, max(p.y + 3.12, -p.z - 9.));
+    if (d < .12) { bool liscio = abs(p.x + 1.7) < 2.44 && abs(p.y + .55) < 3.14; d -= p.y < -3.05 ? (fbm(p.xz * 2., 4) - .5) * .05 : liscio ? (fbm(p.xy * 2.4, 3) - .5) * .012 : tavole(p.xy, .42); }
+    return d * .82;
+  }
+  d = p.z;                                                                                          /* soglia: lastre lisce, una fessura */
+  if (d < .3) {
+    vec2 g = vec2(mod(p.x + 3.0 + 3.6, 7.2) - 3.6, mod(p.y + 1.4, 4.8) - 2.4); float giunto = min(abs(g.x + 3.0) + 9. * step(p.x, -2.), abs(g.y - .9));
+    d += .035 * smoothstep(.018, .008, giunto);
+    vec2 t = vec2(mod(p.x - 1.4, 2.4) - 1.2, mod(p.y + 1.0, 2.4) - 1.2); d += .05 * smoothstep(.075, .062, length(t)) * (1. - step(-3., p.x) * step(p.x, 1.9)) * step(-3., p.x);
+    d -= (fbm(p.xy * 1.1, 4) - .5) * .03 + (fbm(p.xy * 9., 2) - .5) * .004;
+    vec2 c = floor(p.xy * 4.), o = vec2(h2(c), h2(c + 31.)); d += .02 * smoothstep(.02 * o.x + .006, 0., length(fract(p.xy * 4.) - .25 - .5 * o) / 4.) * step(p.x > -3.1 && p.x < 1.6 ? .97 : .80, h2(c + 77.));
+  }
+  d = max(d, -sc3(p - vec3(-3.9, 0, 0), vec3(.62, 30., .34)));
+  return d * .8;
+}
+float fascia(vec3 p){ if (u_voce != 2) return 1e5; vec3 q = p - vec3(-3.9, 0, -.24); float y = mod(q.y + 1.5, 3.) - 1.5;
+  float d = sc3(q, vec3(.575, 30., .1)) - .01; d = max(d, -max(abs(y - 1.5 + 3. * step(y, 0.)) - .008, -(q.z)));
+  return min(d, bullone(vec2(abs(q.x) - .44, abs(y) - 1.32), q.z - .105, .055)); }
+float roccie(vec3 p){
+  if (u_voce != 1) return 1e5;
+  float r = 0.; vec2 q = vec2(p.x, p.y);
+  float base = -.9 - .30 * (p.y - 2.) ; float dentro = sc2(p.xy - vec2(.55, -1.2), vec2(4.75, 4.05)); base += .95 * smoothstep(-.4, 1.4, dentro) - 1.6 * smoothstep(.1, -.8, dentro);
+  float d = p.z - base; if (d < 2.6) d -= roccia(q) * 1.15 - .55;
+  d = max(d, p.y - cresta(p.x)); return max(d * .52, -sc2(p.xy - vec2(3.4, -.65), vec2(1.6, 2.5)));
+}
+int quale(vec3 p){ float m = muro(p), r = roccie(p), f = fascia(p), l = min(lampada(p), neon(p)), o = u_strato == 1 ? porta(p) : 1e5; float d = min(min(m, r), min(f, min(l, o))); return d == l ? 4 : d == o ? 1 : d == r ? 2 : d == f ? 3 : 0; }
+float corpi(vec3 p){ float d = min(min(muro(p), roccie(p)), min(fascia(p), min(lampada(p), neon(p)))); return u_strato == 1 ? min(d, porta(p)) : d; }
+vec3 normale(vec3 p, float e){ vec2 k = vec2(1, -1); return normalize(k.xyy * corpi(p + k.xyy * e) + k.yyx * corpi(p + k.yyx * e) + k.yxy * corpi(p + k.yxy * e) + k.xxx * corpi(p + k.xxx * e)); }
+float marcia(vec3 o, vec3 d, float max_t, int n, float eps){ float t = 0., s = 0.; for (int i = 0; i < n; i++) { s = corpi(o + d * t); if (s < eps) return t; t += s; if (t > max_t) return -1.; } return s < .004 ? t : -1.; }
+
+vec3 cielo(vec3 d){
+  vec3 c = mix(vec3(.30, .29, .28), mix(vec3(.80, .84, .90), vec3(.50, .62, .80), clamp(d.y, 0., 1.)), smoothstep(-.12, .08, d.y));
+  return NOTTE ? c * vec3(.036, .044, .060) : c * 1.05;
+}
+vec3 colore(int q, vec3 p, vec3 n, out float lucido, out float ruv){
+  lucido = 0.; ruv = .3; float s;
+  if (q == 1) {
+    if (u_voce == 0 && abs(p.x) < 1.955 && abs(p.y + .03) < 2.825 && p.z > -.33) {                    /* lastra smaltata */
+      lucido = 1.; ruv = .22; vec3 c = NOTTE ? vec3(.052, .060, .068) : vec3(.66, .665, .65); float b = -sc2(p.xy - vec2(0, -.03), vec2(1.95, 2.82));
+      float sbec = smoothstep(.55, .60, fbm(p.xy * 5. + 3., 4) + .30 * smoothstep(.10, .0, b)); vec3 r = ruggine(p.xy, -1., s); return mix(c, r, sbec * smoothstep(.13, .05, b)); }
+    vec3 c = ruggine(p.xy + float(u_voce) * 13., u_voce == 1 && length(p.xy - vec2(3.4, -.65)) < .75 && p.z > .05 ? .12 : .0, s); lucido = s; ruv = .34; return c;
+  }
+  if (q == 3) { vec3 c = ruggine(p.xy * vec2(1.6, .8) + 60., -.16, s); lucido = s * .5; return c; }
+  if (q == 2) { float v = fbm(p.xy * 1.3, 5); vec3 c = mix(vec3(.30), vec3(.50), v); return c * (.8 + .4 * fbm(p.xy * 9., 3)); }
+  if (u_voce == 2) { float nube = fbm(p.xy * vec2(.28, .22) + 5., 5), col = smoothstep(.55, .8, fbm(vec2(p.x * 1.4, p.y * .1), 4)); return mix(vec3(.60, .59, .565), vec3(.47, .465, .455), nube) * (1. - .14 * col) * (.95 + .1 * fbm(p.xy * 14., 2)); }
+  vec2 k = p.z < -.05 && u_voce == 0 ? p.zy : p.xy; vec3 c = grigio(k, u_voce == 0 ? (p.y > 3.57 && p.y < 4.60 ? 9. : .47) : .42);
+  if (n.y > .7 && p.y < -3.) c = vec3(.40, .392, .375) * (.72 + .5 * fbm(p.xz * .7, 5)) * (.94 + .12 * fbm(p.xz * 12., 2));
+  if (u_voce == 0) { float sotto = smoothstep(3.7, 1.2, p.y) * step(p.y, 3.7) ; c *= 1. - .22 * (1. - sotto) * smoothstep(.45, .7, fbm(vec2(p.x * 5., p.y * .2), 3)) * step(p.y, 3.7); }
+  if (u_voce == 1 && abs(p.x + 1.7) < 2.44 && abs(p.y + .55) < 3.14 && n.z > .6) c = mix(vec3(.60, .59, .565), vec3(.50, .495, .48), fbm(p.xy * .6, 4)) * (.96 + .08 * fbm(p.xy * 12., 2));
+  /* colature di ruggine sotto la porta e i fori */
+  float x0 = u_voce == 0 ? abs(abs(p.x) - 2.3) : abs(abs(p.x - 3.4) - 1.6); c = mix(c, c * vec3(.86, .55, .36), .75 * smoothstep(.35, .0, x0) * smoothstep(.42, .62, fbm(vec2(p.x * 9., p.y * .7), 3)) * smoothstep(1.5, -2.5, p.y) * step(-.2, p.z) * step(-3.05, p.y));
+  return c;
+}
+float neve(vec3 p, vec3 n){ return smoothstep(.46, .62, n.y + .30 * (fbm(p.xy * 1.6 + 9., 3) - .5) + .05 * (p.y - 2.)); }
+
+vec4 foto(vec3 o, vec3 d){
+  vec3 L = vec3(0), T = vec3(1); vec3 S = normalize(vec3(-.52, .80, .62)); float A = 1.;
+  for (int b = 0; b < 3; b++) {
+    float eps = b == 0 ? .0018 : .006, t = marcia(o, d, 60., b == 0 ? 260 : 90, eps);
+    if (t < 0.) { if (b == 0) return vec4(0); L += T * cielo(d); break; }
+    vec3 p = o + d * t; int q = quale(p);
+    if (b == 0) { if ((u_strato == 2 && q != 2) || (u_strato == 3 && q != 2) || (u_voce == 1 && u_strato == 0 && q == 2)) return vec4(0); }
+    if (q == 4) { bool dentro = neon(p) < .02; if (b > 0 && (dentro || NOTTE)) break; L += T * (dentro ? vec3(1., .80, .52) * 3.2 : NOTTE ? vec3(1., .74, .42) * 7. : vec3(.75, .74, .70)); break; }
+    vec3 n = normale(p, b == 0 ? .003 : .012); if (dot(n, d) > 0.) n = -n; float luc, ruv; vec3 c = colore(q, p, n, luc, ruv);
+    if (u_strato == 3) { float v = neve(p, n); if (b == 0) { A = v; if (v < .02) return vec4(0); } c = vec3(.86, .88, .92); }
+    vec3 e = p + n * .012;
+    vec3 s = normalize(S + .022 * (vec3(caso(), caso(), caso()) * 2. - 1.)); float k = dot(n, s);
+    if (k > 0. && marcia(e, s, 40., 90, .004) < 0.) L += T * c * k * (NOTTE ? vec3(.036, .042, .055) : vec3(2.05, 1.92, 1.70));
+    if (NOTTE) { vec3 l = Lp() - p; float r = length(l); l /= r; k = dot(n, l); if (k > 0.) { float m = marcia(e, l, r - .2, 80, .004); if (m < 0. || m > r - .45) L += T * c * k * vec3(1., .70, .40) * (u_voce == 2 ? 7.5 : 3.4) / (r * r + .3); } }
+    if (u_voce != 2 && p.z < .3) {                                                                   /* lampada in fondo alla galleria */
+      vec3 l = vec3(u_voce == 0 ? vec2(0, 2.75) : vec2(3.4, 1.5), -3.6 - 5. * caso()) - p; float r = length(l); l /= r; k = dot(n, l);
+      if (k > 0.) { float m = marcia(e, l, r - .1, 60, .004); if (m < 0. || m > r - .30) L += T * c * k * vec3(1., .80, .52) * (NOTTE ? 1.1 : 3.4) / (r * r + .4); }
+    }
+    float F = luc * (.04 + .5 * pow(1. - max(0., -dot(d, n)), 5.));
+    if (caso() < F) { d = normalize(reflect(d, n) + ruv * (vec3(caso(), caso(), caso()) * 2. - 1.)); }
+    else { T *= c; float z = caso() * 2. - 1., a = caso() * 2. * PI; d = normalize(n + .999 * vec3(sqrt(1. - z * z) * vec2(cos(a), sin(a)), z)); }
+    o = e; if (max(T.r, max(T.g, T.b)) < .03) break;
+  }
+  return vec4(min(L, vec3(6.)) * A, A);
+}
+void main(){
+  ivec2 ij = ivec2(gl_FragCoord.xy); seme = uint(ij.x) * 1973u + uint(ij.y) * 9277u + uint(u_giro) * 26699u + 7u; caso(); caso(); vec4 s = vec4(0);
+  for (int k = 0; k < GIRI; k++) { vec2 q = (vec2(ij) + vec2(caso(), caso())) / u_px - .5; vec3 P = vec3(q * u_campo + u_centro, 0), C = vec3(.4, 1.1, 24.); vec3 d = normalize(P - C); s += foto(C + d * 8., d); }
+  o_luce = u_giro == 0 ? s : texelFetch(u_prima, ij, 0) + s;
+}
+</script>
+<script>
+/* esposizione e sviluppo: dalla luce misurata al colore sullo schermo */
+const curva = (x) => { x = Math.max(0, x); return Math.min(1, (x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)); };
+const srgb = (x) => (x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055);
+window.fotografa = async function ({ sorgente, px, campo, centro = [0, 0], becco = 0, notte = 0, strato = 0, voce = 0, campioni = 256, giri = 4, fili = null }) {
+  const [w, h] = px, cv = Object.assign(document.createElement('canvas'), { width: w, height: h });
+  const gl = cv.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
+  if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('serve EXT_color_buffer_float');
+  gl.getExtension('OES_texture_float_linear');
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x) + '\n' + s.split('\n').map((l, i) => `${i + 1} ${l}`).filter((_, i) => (gl.getShaderInfoLog(x).match(/0:(\d+)/g) || []).some((m) => Math.abs(+m.slice(2) - i - 1) < 2)).join('\n')); return x; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 0, 1); }'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, sorgente.replace('#version 300 es\n', `#version 300 es\n#define GIRI ${giri}\n`)));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
+  const tele = [0, 1].map(() => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; });
+  const u = (n) => gl.getUniformLocation(pr, n);
+  gl.uniform2f(u('u_px'), w, h); gl.uniform2f(u('u_campo'), ...campo); gl.uniform2f(u('u_centro'), ...centro); gl.uniform1f(u('u_becco'), becco); gl.uniform1f(u('u_notte'), notte);
+  gl.uniform1i(u('u_strato'), strato); gl.uniform1i(u('u_voce'), voce); gl.uniform1i(u('u_prima'), 0); gl.uniform1i(u('u_fili'), 1);
+  if (fili) { gl.activeTexture(gl.TEXTURE1); const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, fili.w, fili.h, 0, gl.RED, gl.FLOAT, new Float32Array(fili.dati)); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }
+  gl.activeTexture(gl.TEXTURE0); gl.viewport(0, 0, w, h);
+  const tot = Math.max(1, Math.round(campioni / giri));
+  for (let i = 0; i < tot; i++) {
+    gl.bindTexture(gl.TEXTURE_2D, tele[(i + 1) % 2].t); gl.bindFramebuffer(gl.FRAMEBUFFER, tele[i % 2].f); gl.uniform1i(u('u_giro'), i); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (i % 2) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, new Float32Array(4)); await new Promise((r) => setTimeout(r)); }  /* un respiro alla GPU */
+  }
+  const b = new Float32Array(w * h * 4); gl.readPixels(0, 0, w, h, gl.RGBA, gl.FLOAT, b);
+  const n = tot * giri, out = new Float32Array(w * h * 4);
+  for (let y = 0; y < h; y++) out.set(b.subarray((h - 1 - y) * w * 4, (h - y) * w * 4).map((v) => v / n), y * w * 4);
+  gl.getExtension('WEBGL_lose_context').loseContext();
+  return { w, h, dati: out };
+};
+/* tipo: 'pieno' (con trasparenza ai bordi) o 'riflesso' (luce sopra, trasparente dove non c'è) o 'luce' (su nero, per mix-blend-mode: screen) */
+window.sviluppa = function (foto, { posa = 1, tipo = 'pieno', forza = 1, alone = 0 } = {}) {
+  const { w, h, dati } = foto;
+  if (alone) for (const [r, k] of [[w * .012, .30], [w * .035, .16], [w * .085, .09]]) { const b = sfoca(foto.dati, w, h, Math.max(1, Math.round(r))); for (let i = 0; i < dati.length; i++) if (i % 4 < 3) dati[i] += b[i] * k * alone; }
+  const cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), cx = cv.getContext('2d'), im = cx.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) {
+    let a = dati[i * 4 + 3], c = [0, 1, 2].map((k) => dati[i * 4 + k] * posa);
+    if (tipo === 'pieno') { c = c.map((v) => srgb(curva(a > 0 ? v / a : 0))); }
+    if (tipo === 'riflesso') { const cop = Math.min(1, a), m = c.map((v) => srgb(curva(v))); const lum = Math.max(...m); a = Math.min(1, Math.max(lum * forza, cop > .5 ? cop : lum * forza)); c = m.map((v) => (a > 0 ? Math.min(1, (v * (cop > .5 ? 1 : forza)) / a) : 0)); }
+    if (tipo === 'luce') { c = c.map((v) => srgb(curva(v))); a = 1; }
+    const g = (Math.random() - .5);
+    im.data[i * 4] = c[0] * 255 + g; im.data[i * 4 + 1] = c[1] * 255 + g; im.data[i * 4 + 2] = c[2] * 255 + g; im.data[i * 4 + 3] = a * 255 + (tipo === 'riflesso' ? g : 0);
+  }
+  cx.putImageData(im, 0, 0); return cv;
+};
+
+/* tre passate di media mobile: vale una sfocatura gaussiana */
+function sfoca(d, w, h, r) {
+  let a = Float32Array.from(d), b = new Float32Array(d.length);
+  for (let g = 0; g < 3; g++) for (const o of [1, 0]) {
+    const N = o ? w : h, M = o ? h : w, st = o ? 4 : w * 4, sm = o ? w * 4 : 4;
+    for (let m = 0; m < M; m++) for (let c = 0; c < 3; c++) { let s = 0; const q = m * sm + c; for (let i = -r; i < N; i++) { if (i + r < N) s += a[q + (i + r) * st]; if (i - r - 1 >= 0) s -= a[q + (i - r - 1) * st]; if (i >= 0) b[q + i * st] = s / (2 * r + 1); } }
+    [a, b] = [b, a];
+  }
+  return a;
+}
+
+/* 100 px per unità; le porte a doppia definizione */
+const PORTALE = { voce: 0, px: [2400, 1300], campo: [24, 13], centro: [0, 0], campioni: 150 }, PORTA = { voce: 0, strato: 1, px: [736, 1024], campo: [4.6, 6.4], campioni: 330 };
+const GALLERIA = { voce: 1, px: [2400, 1300], campo: [24, 13], centro: [.85, 0], campioni: 150 }, BLINDATA = { voce: 1, strato: 1, px: [616, 976], campo: [3.08, 4.88], centro: [3.4, -.65], campioni: 330 };
+const SOGLIA = { voce: 2, px: [2600, 1300], campo: [26, 13], centro: [1, 0], campioni: 130 };
+const SCATTI = {};
+for (const [t, notte] of [['giorno', 0], ['notte', 1]]) {
+  const p = (posa) => ({ posa: notte ? 2.1 : posa });
+  SCATTI['portale-' + t] = [{ ...PORTALE, notte }, p(.40)]; SCATTI['portale-porta-' + t] = [{ ...PORTA, notte }, p(.50)];
+  SCATTI['galleria-cemento-' + t] = [{ ...GALLERIA, notte }, p(.40)]; SCATTI['galleria-roccia-' + t] = [{ ...GALLERIA, strato: 2, notte }, p(.40)];
+  SCATTI['galleria-neve-' + t] = [{ ...GALLERIA, px: [1200, 650], strato: 3, notte, campioni: 260 }, p(.42)]; SCATTI['galleria-porta-' + t] = [{ ...BLINDATA, notte }, p(.40)];
+  SCATTI['soglia-' + t] = [{ ...SOGLIA, notte }, p(.42)];
+}
+window.scatta = async function (nome) { const [f, s] = SCATTI[nome]; return sviluppa(await fotografa({ ...f, giri: 1, sorgente: document.getElementById('scene').textContent }), s).toDataURL('image/webp', .80); };
+via.onclick = async () => { for (const n of Object.keys(SCATTI)) { stato.textContent = n; const u = await scatta(n); document.querySelector('main').insertAdjacentHTML('beforeend', `<figure><img src="${u}" alt=""><a download="${n}.webp" href="${u}">${n}.webp</a></figure>`); } stato.textContent = 'fatto'; };
+</script></html>
