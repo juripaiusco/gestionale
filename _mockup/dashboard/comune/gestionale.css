@@ -1,0 +1,94 @@
+/* Struttura del gestionale: barra e testata ferme, cambia solo la pagina. Colori, rilievi, campi e tasti sono di Montagna. */
+body { margin: 0; }
+.gs { --alta: 64px; --lato: clamp(20px, 3vw, 44px); --largo: 1480px; --resto: color-mix(in srgb, var(--ui-roccia) 42%, var(--ui-bg)); }
+.gs-colonna { min-width: 0; display: flex; flex-direction: column; }
+[data-i] { display: inline-flex; } [data-i] svg { width: 18px; height: 18px; } .gs-salta { position: fixed; z-index: 99; top: 10px; left: 10px; } .gs-salta:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+
+/* barra */
+.gs .ui-sidebar { padding-top: calc((var(--alta) - 36px) / 2); }
+.gs .ui-sidebar-toggle { top: calc((var(--alta) - 26px) / 2); }
+.gs-registra { width: 100%; flex: none; }
+.gs-voce-gruppo { height: 14px; }
+.gs-letture-menu { display: none; }
+.gs .gs-utente { padding: 10px; }
+.gs-scelta > span { display: block; padding: 4px 6px; font-size: 13px; color: var(--ui-fg-muted); }
+.gs-scelta > div { display: flex; gap: 4px; margin-bottom: 8px; } .gs-scelta .ui-btn { flex: 1 1 auto; padding: 0 8px; }
+@media (min-width: 1024px) { .gs.is-collapsed .gs-registra { padding: 0; gap: 0; } .gs.is-collapsed .gs-utente { width: 250px !important; } }
+
+/* testata */
+.gs-testata { position: sticky; top: 0; z-index: var(--ui-z-sticky); display: flex; align-items: center; gap: 12px 18px; min-height: var(--alta); padding-inline: max(var(--lato), calc((100% - var(--largo)) / 2 + var(--lato))); background: var(--ui-bg); border-bottom: 1px solid var(--ui-line); }
+.gs-cerca { position: relative; flex: 1 1 0; max-width: 380px; min-width: 0; } .gs-cerca .ui-input-group-text svg { width: 16px; height: 16px; }
+.gs-cerca input::-webkit-search-cancel-button { display: none; } .gs-cerca .ui-kbd { margin-right: 6px; }
+.gs-letture { margin-left: auto; flex: none; }
+.gs-trovati { position: absolute; top: calc(100% + 8px); left: 0; right: 0; min-width: min(320px, 86vw); padding: 8px; border-radius: var(--ui-radius-pop, 12px); background: var(--ui-bg); box-shadow: var(--ui-shadow-pop); }
+.gs-trovati p { padding: 6px 12px; font-size: 13px; color: var(--ui-fg-muted); } .gs-trovati small { margin-left: auto; font-size: 13px; color: var(--ui-fg-muted); }
+.gs .gs-notifiche { width: min(330px, 88vw); } .gs-notifiche .ui-dropdown-item { display: block; white-space: normal; height: auto; padding-block: 8px; } .gs-notifiche small { display: block; font-size: 13px; color: var(--ui-fg-muted); }
+
+/* pagina */
+.gs-pagina { flex: 1; width: 100%; max-width: var(--largo); margin-inline: auto; padding: 30px var(--lato) 56px; outline: none; font-variant-numeric: tabular-nums; }
+.gs-piede { padding: 16px; text-align: center; font-size: 12px; color: var(--ui-fg-muted); }
+.gs-capo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; min-height: 44px; margin-bottom: 26px; }
+.gs-capo h1 { font-size: 20px; line-height: 1.3; } .gs-capo > div { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ui-fg-muted); }
+.gs-capo nav { width: 100%; margin-bottom: -8px; font-size: 14px; } .gs-capo nav a { color: var(--ui-fg-muted); text-decoration: underline; text-underline-offset: 4px; }
+.gs-pagina h2 { font-size: 18px; line-height: 1.35; font-weight: 600; } .gs-pagina h3 { font-size: 15px; font-weight: 600; }
+.gs-pagina section { margin-top: 48px; } .gs-pagina section:first-of-type { margin-top: 0; }
+.rosso { color: var(--ui-danger) !important; } .quieto { color: var(--ui-fg-muted); }
+
+/* prima riga: una lastra, tre cifre */
+.gs-prima { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.gs-prossima { position: relative; isolation: isolate; overflow: hidden; padding: 26px 30px; background-color: var(--ui-bg); color: var(--ui-fg); }
+.gs-prossima p { font-size: 15px; color: var(--ui-fg-muted); } .gs-prossima b { display: block; font-size: 24px; line-height: 1.3; font-weight: 600; } .gs-prossima strong { color: var(--ui-fg); font-weight: 600; }
+.gs-prossima .ui-btn { margin-top: auto; align-self: flex-start; } .gs-prossima p:last-of-type { margin-bottom: 16px; }
+.gs-num p, .gs-num small { display: block; font-size: 14px; line-height: 1.45; color: var(--ui-fg-muted); }
+.gs-num b { display: block; font-size: 28px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; white-space: nowrap; }
+.gs-somma { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-block: 20px; border-block: 1px solid var(--ui-line); }
+
+/* orizzonte */
+.gs-testo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; }
+.gs-legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; font-size: 13.5px; color: var(--ui-fg-muted); }
+.gs-legenda i { display: inline-block; width: 15px; height: 9px; margin-right: 7px; clip-path: polygon(0 0, 100% 0, 50% 100%); } .gs-legenda .su { clip-path: polygon(0 100%, 100% 100%, 50% 0); }
+.gs-lettura { min-height: 24px; margin-top: 4px; font-size: 15px; line-height: 24px; color: var(--ui-fg-muted); } .gs-lettura b { font-weight: 600; color: var(--ui-fg); }
+.gs-sotto { margin-top: 18px; } .gs-legenda .barra { height: 8px; border-radius: 4px; clip-path: none; } .gs-legenda .tacca { width: 2px; height: 14px; clip-path: none; vertical-align: -2px; background: var(--ui-fg); }
+#fig { display: block; width: 100%; margin-top: 12px; overflow: visible; }
+#fig text { font: 400 13.5px var(--ui-font); fill: var(--ui-fg-muted); } #fig .n { font-weight: 500; font-size: 14.5px; fill: var(--ui-fg); } #fig .f { font-weight: 600; fill: var(--ui-fg); } #fig .r { font-weight: 600; fill: var(--ui-danger); }
+#fig .alone { paint-order: stroke; stroke: var(--ui-bg); stroke-width: 5px; stroke-linejoin: round; }
+#fig a { outline: none; } #fig [data-h] { cursor: pointer; } #fig .presa { fill: transparent; } .gs-lettura a { color: var(--ui-fg); text-decoration: underline; text-underline-offset: 4px; }
+#fig .riga.su .presa { fill: color-mix(in srgb, var(--ui-roccia) 22%, transparent); }
+#fig a:focus-visible .presa { stroke: var(--ui-focus); stroke-width: 2; }
+#fig .forma { transition: opacity .15s; } #fig.scelta .forma:not(.su) { opacity: .4; }
+
+/* tabelle ed elenchi */
+.gs-filtri { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px -12px; } .gs-filtri .ui-btn { padding: 0 13px; } .gs-filtri span { font-weight: 400; }
+.gs-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.gs-tab th { padding: 8px 28px 8px 0; font-size: 13.5px; font-weight: 500; text-align: left; color: var(--ui-fg-muted); }
+.gs-tab td { padding: 13px 28px 13px 0; border-top: 1px solid var(--ui-line); vertical-align: top; }
+.gs-tab :is(th, td).d { text-align: right; white-space: nowrap; } .gs-tab :is(th, td):last-child { padding-right: 0; }
+.gs-tab small { display: block; font-size: 13.5px; color: var(--ui-fg-muted); } .gs-tab a { font-weight: 600; color: var(--ui-fg); } .gs-tab a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gs-ore { max-width: 190px; height: 7px; margin: 6px 0 4px; border-radius: 4px; background: var(--resto); overflow: hidden; } .gs-ore i { display: block; height: 100%; }
+.gs-gruppi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 32px 40px; margin-top: 16px; }
+.gs-lista { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14.5px; } .gs-lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 10px 0; border-top: 1px solid var(--ui-line); }
+.gs-lista small { font-size: 13.5px; color: var(--ui-fg-muted); } .gs-lista li > :nth-child(even) { text-align: right; }
+
+/* modulo */
+.gs-modulo { max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; } .gs-modulo .largo { grid-column: 1 / -1; }
+.gs-azioni { display: flex; gap: 12px; padding-top: 6px; }
+
+.gs-prova { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; padding: 8px 16px; background: var(--ui-bg); border-top: 1px solid var(--ui-line); }
+.gs-prova :is(button, a) { font: 600 13px var(--ui-font); color: var(--ui-fg); border-radius: 7px; padding: 7px 11px; } .gs-prova [aria-pressed="true"] { background: var(--ui-fg); color: var(--ui-bg); } .gs-prova i { width: 1px; height: 20px; background: var(--ui-line-strong); }
+.nudo .gs-prova { display: none; }
+
+/* larghezza media: la lastra a sinistra, le tre cifre in colonna */
+@media (max-width: 1199px) { .gs-prima { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 36px; } .gs-prossima { grid-row: 1 / span 3; align-self: stretch; } .gs-num b { font-size: 25px; } .gs-testata { gap: 12px; } }
+@media (max-width: 760px) {
+  .gs { --alta: 58px; } .gs-letture, .gs-cerca .ui-kbd { display: none; } .gs-letture-menu { display: block; } .gs-cerca { max-width: none; } .gs-testata { gap: 10px; padding-inline: 14px; }
+  .gs-pagina { padding: 20px 18px 40px; } .gs-prima { grid-template-columns: 1fr; gap: 0; } .gs-prossima { grid-row: auto; margin-bottom: 14px; } .gs-somma { grid-template-columns: 1fr 1fr; gap: 20px 16px; } .gs-num b { font-size: 24px; }
+  .gs-prima .gs-num { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--ui-line); } .gs-prima .gs-num b { grid-area: 1 / 2 / span 2; align-self: center; }
+  .gs-filtri .ui-btn, .gs-testata .ui-btn-icon, .gs-capo .ui-btn-icon { --b-h: 44px; } .gs-lettura { min-height: 48px; }
+  .gs-tab thead { display: none; } .gs-tab, .gs-tab tbody { display: block; } .gs-tab tr { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 14px; padding: 13px 0; border-top: 1px solid var(--ui-line); }
+  .gs-tab td, .gs-tab td:last-child { padding: 0; border: 0; } .gs-tab td:nth-child(even) { text-align: right; } .gs-tab td[data-l]::before { content: attr(data-l) " "; color: var(--ui-fg-muted); } .gs-ore { max-width: none; }
+  .gs-largo, .gs-sotto { display: none; } .gs-capo h1 { font-size: 18px; }
+  .gs-modulo { grid-template-columns: 1fr; } .gs-prova { position: static; }
+}
+@media (max-width: 1023px) { .gs { display: block; } }
+@media (forced-colors: active) { .gs-ore { border: 1px solid; } .gs-ore i { background: Highlight !important; forced-color-adjust: none; } #fig .forma { stroke: CanvasText; } .gs-legenda i { forced-color-adjust: none; } }
+@media (prefers-reduced-motion: reduce) { #fig .forma { transition: none; } }

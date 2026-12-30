@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Gestionale, struttura e progetti aperti</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/gestionale.css">
+<!-- PROMPT
+Uno strumento che si apre trenta volte al giorno. Due pezzi restano fermi, uno cambia. A sinistra la barra: nome, un solo tasto scuro «Registra ore», nove voci, l'utente in fondo. In alto la testata: ricerca, un solo visore ambra con tre letture, notifiche. Stesso fondo della pagina, separati da un filetto. A ogni clic si spegne e si riaccende solo la pagina: titolo inciso, contenuto, piè di pagina. La dashboard risponde in un minuto: su quale consegna lavoro oggi? In cima una lastra di notte con la prossima consegna: più la data è vicina, più la vernice è scheggiata. Accanto tre cifre senza cornice. Poi l'orizzonte: una linea a terra, sopra le cime che entrano, sotto le valli che escono, stessa scala in euro e stesso tempo dei progetti sotto. Rosso solo ritardo e perdita. Il resto è testo e filetti.
+-->
+<script src="../_test/progetti_aperti/data.js"></script>
+</head>
+<body class="ui-root">
+<button class="ui-btn ui-btn-primary gs-salta" type="button" id="salta">Vai al contenuto</button>
+<div class="ui-app gs" id="app">
+  <aside class="ui-sidebar" id="barra" aria-label="Menu principale">
+    <a class="ui-brand-eva is-split is-sidebar" href="#dashboard" aria-label="Gestionale">
+      <span class="ui-engraved ui-brand-word" aria-hidden="true"><span>G</span><span class="ui-sidebar-label">ESTIONALE</span></span>
+      <span class="ui-brand-eva-meta ui-engraved ui-num ui-sidebar-label" aria-hidden="true">V.0.1.0</span>
+    </a>
+    <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm ui-sidebar-toggle" type="button" id="comprimi" aria-label="Comprimi menu" aria-expanded="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button>
+    <div class="ui-sidebar-body">
+      <div class="gs-letture-menu" data-letture></div>
+      <a class="ui-btn ui-btn-primary gs-registra" href="#registra" aria-label="Registra ore"><span data-i="plus"></span><span class="ui-sidebar-label">Registra ore</span></a>
+      <nav class="ui-nav-group" id="voci" aria-label="Sezioni"></nav>
+    </div>
+    <div class="ui-sidebar-foot">
+      <div class="ui-dropdown">
+        <button class="ui-sidebar-user" type="button" data-ui-toggle="dropdown" aria-expanded="false" aria-label="Account di Juri"><span class="ui-avatar ui-avatar-sm" aria-hidden="true">J</span><span class="ui-sidebar-user-meta ui-sidebar-label"><span class="ui-sidebar-user-name">Juri</span><span class="ui-sidebar-user-role">Amministratore</span></span><span class="ui-sidebar-user-caret ui-sidebar-label" data-i="chevron"></span></button>
+        <div class="ui-dropdown-menu is-up gs-utente">
+          <div class="gs-scelta"><span id="l-tema">Aspetto</span><div role="group" aria-labelledby="l-tema"><button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" data-tema="light">Giorno</button><button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" data-tema="dark">Notte</button></div></div>
+          <div class="gs-scelta"><span id="l-moto">Movimento delle pagine</span><div role="group" aria-labelledby="l-moto"><button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" data-ui-motion-set="full">Sempre</button><button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" data-ui-motion-set="open">All'apertura</button><button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" data-ui-motion-set="off">Mai</button></div></div>
+          <div class="ui-dropdown-divider"></div>
+          <a class="ui-dropdown-item" href="../login/11_feritoia.html"><span data-i="logout"></span>Esci</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="gs-colonna">
+    <header class="gs-testata">
+      <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm ui-app-menu" type="button" data-ui-toggle="sidebar" data-ui-target="#barra" aria-label="Apri il menu"><span data-i="menu"></span></button>
+      <div class="gs-cerca" role="search">
+        <label class="ui-input-group ui-input-sm"><span class="ui-input-group-text" data-i="search"></span><input class="ui-input" id="cerca" type="search" placeholder="Cerca" aria-label="Cerca nel gestionale" autocomplete="off"><span class="ui-kbd">/</span></label>
+        <div class="gs-trovati" id="trovati" hidden></div>
+      </div>
+      <div class="gs-letture" data-letture></div>
+      <div class="ui-dropdown">
+        <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" type="button" data-ui-toggle="dropdown" aria-expanded="false" aria-label="Notifiche, 3 nuove"><span data-i="bell"></span><span class="ui-btn-badge">3</span></button>
+        <div class="ui-dropdown-menu is-end gs-notifiche" id="notifiche"></div>
+      </div>
+    </header>
+    <main class="gs-pagina" id="pagina" data-ui-page-scope tabindex="-1"></main>
+    <footer class="gs-piede">Paiusco Studio</footer>
+  </div>
+</div>
+
+<nav class="gs-prova" aria-label="Comandi del mockup"><button data-ui-stagione-set="inverno">Inverno</button><button data-ui-stagione-set="primavera">Primavera</button><button data-ui-stagione-set="estate">Estate</button><button data-ui-stagione-set="autunno">Autunno</button><i></i><button data-ui-theme-toggle>Notte</button><i></i><button id="regola" aria-pressed="false">Nessun ritardo</button><i></i><a href="index.html">Tutti i mockup</a></nav>
+<script src="../../montagna/js/montagna.js"></script>
+<script src="comune/gestionale.js"></script>
+</body>
+</html>
