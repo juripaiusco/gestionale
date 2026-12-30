@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Feritoia</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/minimale.css">
+<!-- PROMPT · il riparo
+Dentro è buio e silenzioso, fuori c'è la montagna. La pagina è scura e vuota, anche di giorno. L'unica luce è una feritoia orizzontale, 720 × 130 px, con il cielo e le cime della stagione in tinta piatta. Attorno, un telaio d'acciaio sottile con la vernice scheggiata. Sotto, su una riga sola larga quanto la feritoia: email, password, Accedi. Più sotto, in piccolo, Ricordami e Password dimenticata. Si legge in orizzontale, come si guarda da una feritoia. All'accesso la feritoia si apre fino a riempire lo schermo: il buio se ne va e resta l'orizzonte, piccolo, su una pagina chiara e vuota. Lì comincia la dashboard.
+-->
+<style>
+/* --y inizio della feritoia, --h altezza, --m mezza larghezza, --t telaio */
+.scena { --h: 130px; --t: 16px; --m: min(360px, 50% - 32px); --y: max(72px, calc(50svh - 215px)); }
+.dentro { min-height: inherit; padding: calc(var(--y) - var(--t)) 16px 72px; display: grid; grid-template-columns: minmax(0, calc(720px + 2 * var(--t))); justify-content: center; align-content: start; background: color-mix(in srgb, var(--ui-bg) 96%, white); color: var(--ui-fg-2); }
+.telaio { height: calc(var(--h) + 2 * var(--t)); background-color: color-mix(in srgb, var(--ui-roccia-lontana) 60%, var(--ui-roccia)); }
+.testa { margin: 36px 0 26px; }
+/* fuori: tutta la pagina, ritagliata sulla feritoia. All'accensione si socchiude (--ui-depth), all'accesso si apre */
+.vista { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: var(--ui-bg); --c: calc(var(--h) / 2 * (1 - var(--ui-depth))); clip-path: inset(calc(var(--y) + var(--c)) calc(50% - var(--m)) calc(100% - var(--y) - var(--h) + var(--c)) round 6px); transition: clip-path var(--apre); }
+.vista svg { position: absolute; left: calc(50% - 2000px); top: var(--y); width: 4000px; height: 130px; max-width: none; }
+.is-aperto .vista { clip-path: inset(0 0 0 0 round 0); }
+.dopo { padding-top: 130px; }
+@media (min-width: 761px) {
+  .modulo { grid-template: "email password azioni" auto "ricorda ricorda altro" auto / minmax(0, 1fr) minmax(0, 1fr) auto; gap: 22px 16px; align-items: end; }
+  .modulo > :nth-child(1) { grid-area: email; } .modulo > :nth-child(2) { grid-area: password; }
+  .modulo .ui-check { grid-area: ricorda; } .azioni { grid-area: azioni; } .altro { grid-area: altro; justify-self: end; }
+  .azioni, .azioni:has([data-passkey]:not([hidden])) { grid-template-columns: auto; grid-auto-columns: auto; }
+  .azioni .ui-btn { --b-h: var(--ui-control-h); min-width: 132px; } .azioni:has([data-passkey]:not([hidden])) .ui-btn { min-width: 104px; padding-inline: 18px; }
+}
+@media (max-width: 760px) { .scena { --h: 116px; --y: 72px; --t: 14px; } .dentro { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="ui-root">
+<main class="scena">
+  <div class="dentro" data-ui-theme="dark">
+    <div class="ui-card ui-worn telaio" data-ui-worn="2" aria-hidden="true"></div>
+    <div class="testa"><h1 class="ui-engraved ui-title-engraved">Gestionale</h1><p class="messaggio" role="status" data-stato></p></div>
+    <div data-modulo></div>
+    <footer class="piede"><span>V.0.1.0</span><span>Paiusco Studio</span></footer>
+  </div>
+  <div class="vista" aria-hidden="true"><svg viewBox="-800 0 4000 130"></svg></div>
+</main>
+<script src="../../montagna/js/montagna.js"></script>
+<script>
+/* cime in tinta piatta con i colori della stagione, posate su una riga: è l'orizzonte che resta quando la feritoia si apre */
+(() => {
+  const catena = (passo, base, alto, seme) => { let d = 'M-900,130'; for (let i = -Math.ceil(900 / passo); i * passo <= 3300; i++) { const r = Math.abs(Math.sin(i * 12.9 + seme) * 43758.5) % 1; d += `L${(i * passo).toFixed(0)},${(base - alto * (i % 2 ? .55 + .45 * r : .25 * r)).toFixed(0)}`; } return d + 'L3300,130Z'; };
+  document.querySelector('.vista svg').innerHTML = `<path d="${catena(92.3, 104, 52, 3)}" fill="var(--ui-roccia-lontana)"/><path d="${catena(70.6, 128, 42, 8)}" fill="var(--ui-roccia)"/><path d="M1151,130L1186,96L1206,99L1290,18L1332,62L1370,104L1390,101L1417,130Z" fill="var(--ui-roccia-scura)"/><path d="M1290,18L1249,58L1262,55L1272,70L1286,57L1301,75L1314,60L1331,61Z" fill="var(--ui-neve)"/>`;
+})();
+</script>
+<script src="comune/minimale.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Lastra</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/minimale.css">
+<!-- PROMPT · il peso
+Una lastra d'acciaio scura, in piedi sul pavimento della pagina. Larga 400 px, comincia a un quinto dell'altezza e prosegue sotto il bordo inferiore: non galleggia come una card, poggia. Intorno c'è solo il cielo della stagione, vuoto. La lastra è la notte della stessa stagione dentro una pagina di giorno: tinta piatta, nessuna ombra, angoli smussati come un portello, vernice scheggiata lungo il bordo. In alto una sola riga ambra accesa: a sinistra lo stato, a destra data e ora. Sotto, il nome, due campi incassati, un bottone chiaro a tutta larghezza. Deve sembrare così pesante che, per entrare, si aspetta che si muova. All'accesso scende nel pavimento e lascia la pagina libera.
+-->
+<style>
+/* in alto un quinto di vuoto; sugli schermi bassi il vuoto cede prima del modulo */
+.scena { --sotto: 60px; display: grid; grid-template-columns: minmax(0, 400px); justify-content: center; padding: max(36px, min(20svh, 100svh - var(--barra) - 560px)) 12px 0; }
+.lastra { display: flex; flex-direction: column; gap: 28px; margin-bottom: calc(-1 * var(--sotto)); padding: 30px 40px calc(var(--sotto) + 44px); background: color-mix(in srgb, var(--ui-roccia-lontana) 72%, var(--ui-roccia)); color: var(--ui-fg-2); transition: transform var(--apre); }
+.lastra .ui-screen-bar { height: 42px; }
+.is-aperto .lastra { transform: translateY(102%); }
+/* su telefono la lastra copre il fondo: versione e firma stanno nel cielo */
+@media (max-width: 640px) { .piede { inset: 16px 20px auto; } .lastra { padding-inline: 30px; } }
+</style>
+</head>
+<body class="ui-root">
+<main class="scena" data-pronto="Pronto">
+  <section class="ui-device-body ui-worn lastra" data-ui-worn="2" data-ui-theme="dark">
+    <div class="ui-screen ui-screen-bar" role="status"><span class="ui-screen-val" data-stato></span><span class="ui-screen-val" data-ora></span></div>
+    <h1 class="ui-engraved ui-title-engraved">Gestionale</h1>
+    <div data-modulo></div>
+  </section>
+  <footer class="piede"><span>V.0.1.0</span><span>Paiusco Studio</span></footer>
+</main>
+<script src="../../montagna/js/montagna.js"></script>
+<script src="comune/minimale.js"></script>
+</body>
+</html>

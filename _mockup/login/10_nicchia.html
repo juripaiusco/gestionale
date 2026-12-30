@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Nicchia</title>
+<link rel="icon" href="../../montagna/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<link rel="stylesheet" href="comune/minimale.css">
+<!-- PROMPT · lo spessore
+Un muro e, in fondo al suo spessore, una porta. La pagina è una superficie unica e piatta: il muro. Dentro c'è un'apertura rettangolare a spigoli vivi. La profondità la dicono quattro piani piatti, senza sfumature, con la luce dall'alto a sinistra: il soffitto in ombra, il fianco sinistro a metà, il destro chiaro, il davanzale in piena luce. Sono le stesse facce delle montagne. In fondo la porta, chiara, con la vernice scheggiata sul bordo, porta il modulo. Il nome è inciso nel muro, sopra l'apertura. Nessuna luce accesa: lo stato compare solo se c'è qualcosa da dire. Quando la pagina si accende la porta arretra, e il muro prende spessore. All'accesso la porta scorre di lato, dentro il muro.
+-->
+<style>
+.scena { --muro: 60px; display: grid; place-items: center; padding: 40px 16px 60px; }
+.muro { width: min(568px, 100%); }
+.testa { margin-bottom: 18px; }
+/* lo spessore: quattro bordi, giunti a 45° dal browser. Crescono con l'accensione (--ui-depth), e la porta arretra */
+.apertura { position: relative; padding: var(--muro); overflow: hidden;
+  --soffitto: light-dark(color-mix(in srgb, var(--ui-roccia-scura) 40%, var(--ui-roccia)), color-mix(in srgb, var(--ui-bg) 45%, black));
+  --ombra: light-dark(color-mix(in srgb, var(--ui-roccia) 74%, var(--ui-roccia-lontana)), color-mix(in srgb, var(--ui-bg) 72%, black));
+  --luce: var(--ui-roccia-lontana);
+  --davanzale: light-dark(color-mix(in srgb, var(--ui-bg) 40%, white), color-mix(in srgb, var(--ui-roccia-lontana) 74%, var(--ui-roccia))); }
+.apertura::before { content: ""; position: absolute; inset: 0; border: calc(var(--muro) * var(--ui-depth)) solid; border-color: var(--soffitto) var(--luce) var(--davanzale) var(--ombra); }
+.vano { position: relative; overflow: hidden; padding: 4px; background: light-dark(var(--ui-fg), #05070a); transform: scale(calc(1.3 - .3 * var(--ui-depth))); }
+.porta { padding: 38px 36px 36px; background-color: var(--ui-bg-raised-2-full); transition: transform var(--apre); }
+/* dietro la porta c'è già la luce della pagina dopo */
+.is-aperto .vano { background: var(--ui-bg); }
+.is-aperto .porta { transform: translateX(103%); }
+@media (forced-colors: active) { .apertura::before { border-width: 1px; } }
+@media (max-width: 560px) { .scena { --muro: 26px; } .porta { padding: 30px 24px 28px; } }
+</style>
+</head>
+<body class="ui-root">
+<main class="scena">
+  <div class="muro">
+    <div class="testa"><h1 class="ui-engraved ui-title-engraved">Gestionale</h1><p class="messaggio" role="status" data-stato></p></div>
+    <div class="apertura"><div class="vano"><section class="ui-card ui-worn porta" data-ui-worn="2"><div data-modulo></div></section></div></div>
+  </div>
+  <footer class="piede"><span>V.0.1.0</span><span>Paiusco Studio</span></footer>
+</main>
+<script src="../../montagna/js/montagna.js"></script>
+<script src="comune/minimale.js"></script>
+</body>
+</html>

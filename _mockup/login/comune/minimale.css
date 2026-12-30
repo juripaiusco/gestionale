@@ -1,0 +1,40 @@
+/* Parti comuni ai tre ingressi minimali (9, 10, 11): la pagina, l'ordine del modulo, i comandi di prova.
+   Campi, casella, bottoni, visore, titolo inciso e vernice scheggiata sono di Montagna, senza ritocchi. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../dashboard/comune/font/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); }
+html { scrollbar-gutter: auto; }
+body { margin: 0; }
+.scena { --barra: 58px; --apre: .5s cubic-bezier(.6, .04, .3, 1); position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - var(--barra)); background: var(--ui-bg); color: var(--ui-fg-2); }
+.scena h1 { font-size: 20px; line-height: 1.2; }
+
+/* ---- modulo ---- */
+.modulo { display: grid; gap: 20px; }
+.modulo .ui-input-group { width: 100%; }
+.modulo .ui-check { justify-self: start; }
+.occhio { display: grid; place-items: center; width: 32px; height: 32px; margin-right: -8px; border-radius: var(--ui-radius-xs); color: var(--ui-fg-muted); }
+.occhio:hover { color: var(--ui-fg); }
+.azioni { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.azioni:has([data-passkey]:not([hidden])) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.altro { justify-self: start; font-size: var(--ui-text-sm); color: var(--ui-fg-muted); text-underline-offset: 3px; }
+.altro:hover { color: var(--ui-fg); text-decoration: underline; }
+
+/* nome a sinistra; a destra lo stato, solo quando c'è qualcosa da dire */
+.testa { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.messaggio { font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); }
+.is-errore .messaggio { color: var(--ui-danger); font-weight: 600; }
+.is-errore [data-ora] { display: none; }
+
+.piede { position: absolute; inset: auto 24px 18px; display: flex; justify-content: space-between; gap: 16px; font-size: var(--ui-text-xs); color: var(--ui-fg-muted); pointer-events: none; }
+
+/* ---- dopo l'accesso ---- */
+.dopo { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; opacity: 0; visibility: hidden; transition: opacity .2s linear, visibility 0s .2s; }
+.is-aperto .dopo { opacity: 1; visibility: visible; transition: opacity .25s linear .45s, visibility 0s .45s; }
+.dopo p { font-size: var(--ui-text-md); }
+[data-ui-motion="off"] .scena * { transition-duration: .01s !important; transition-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .scena * { transition-duration: .01s !important; transition-delay: 0s !important; } }
+
+/* ---- comandi del mockup: non fanno parte del login ---- */
+.prova { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; min-height: 58px; padding: 10px 16px; background: var(--ui-bg); color: var(--ui-fg-muted); border-top: 1px solid var(--ui-line); }
+.prova :is(button, a) { font: 600 13px var(--ui-font); color: var(--ui-fg); border-radius: 7px; padding: 8px 11px; }
+.prova :is(button, a):hover { background: var(--ui-roccia-lontana); }
+.prova :is([aria-pressed="true"], [aria-current]) { background: var(--ui-fg); color: var(--ui-bg); }
+.prova i { width: 1px; height: 20px; background: var(--ui-line-strong); }
