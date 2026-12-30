@@ -194,6 +194,58 @@ let inkHeld = false;
 const inkWaiters = new Set();
 const wokeWaiters = new Set();
 
+/*
+ * Modalità di movimento della pagina, scelta da chi usa l'app e salvata nel browser:
+ * 'full' (completa) | 'open' (si forma tutta all'apertura, niente attese allo scroll) | 'off' (ferma).
+ * prefers-reduced-motion vince sempre. Gemello di Plancia.setMotion() in js/plancia.js.
+ */
+const MOTION_KEY = 'ui-motion';
+
+export function motionMode() {
+    if (typeof document === 'undefined') {
+        return 'full';
+    }
+    const { uiWake, uiMotion } = document.documentElement.dataset;
+    if (uiWake === 'off' || uiMotion === 'off') {
+        return 'off';
+    }
+    return uiMotion === 'open' ? 'open' : 'full';
+}
+
+/** Vero se la pagina non deve muoversi: scelta «ferma» o preferenza di sistema. */
+export const motionStill = () => reduced() || motionMode() === 'off';
+
+export function setMotion(mode) {
+    const root = document.documentElement;
+    const keep = mode === 'open' || mode === 'off';
+    if (keep) {
+        root.dataset.uiMotion = mode;
+    } else {
+        delete root.dataset.uiMotion;
+    }
+    try {
+        if (keep) {
+            localStorage.setItem(MOTION_KEY, mode);
+        } else {
+            localStorage.removeItem(MOTION_KEY);
+        }
+    } catch {
+        // storage non disponibile: la scelta vale per questa pagina
+    }
+    wake(); // si vede subito com'è: la pagina si riforma, o resta ferma
+}
+
+if (typeof document !== 'undefined') {
+    try {
+        const saved = localStorage.getItem(MOTION_KEY);
+        if (saved === 'open' || saved === 'off') {
+            document.documentElement.dataset.uiMotion = saved;
+        }
+    } catch {
+        // storage non disponibile
+    }
+}
+
 /** Trattiene contatori e reveal fino al dato del prossimo risveglio (watchWake lo rilascia). */
 export function holdInk() {
     inkHeld = true;
@@ -288,7 +340,7 @@ function isNearBottom() {
  * Ritorna la funzione di pulizia. Usata da UiCountUp e vReveal.
  */
 export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false, onDefer = null } = {}) {
-    if (typeof window === 'undefined' || reduced() || typeof IntersectionObserver === 'undefined') {
+    if (typeof window === 'undefined' || motionStill() || typeof IntersectionObserver === 'undefined') {
         onEnter();
         return () => {};
     }
@@ -371,7 +423,7 @@ export function observeWakeLine(el, onEnter, threshold = 0.2, { syncWake = false
             return;
         }
         const r = el.getBoundingClientRect();
-        if (r.bottom > r.top && r.top < window.innerHeight && r.bottom > 0) {
+        if (motionMode() === 'open' || (r.bottom > r.top && r.top < window.innerHeight && r.bottom > 0)) {
             fire();
             return;
         }
@@ -449,7 +501,7 @@ function settleLater(el) {
 
 // .ui-wake-in dura 700ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
 const WAKE_IN_MAX = 1000;
-const wakeStill = () => reduced() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
+const wakeStill = () => motionStill() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
 
 export function watchWake() {
     if (typeof document === 'undefined') {
@@ -594,7 +646,7 @@ export function holdBelow(container = document) {
     const root = container || document;
     window.removeEventListener('scroll', wakeRest);
     root.querySelectorAll('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
-    if (reduced()) {
+    if (motionStill() || motionMode() === 'open') {
         return;
     }
     markHosts(root);
@@ -659,9 +711,6 @@ export function fallAsleep(scope = null) {
         return;
     }
     const root = document.documentElement;
-    if (root.dataset.uiWake === 'off') {
-        return;
-    }
     inkHeld = true; // la pagina che arriva aspetta il suo dato
     if (scope && scope !== root) {
         scopeWakeCleanup?.();
@@ -691,7 +740,7 @@ export function fallAsleep(scope = null) {
 
 /** Attende il completamento visivo di fallAsleep() (0ms se già trascorso o in reduced-motion). */
 export function waitForSleep(minMs = SLEEP_MS) {
-    if (typeof document === 'undefined' || wakeStill() || document.documentElement.dataset.uiWake === 'off') {
+    if (typeof document === 'undefined' || wakeStill()) {
         return Promise.resolve();
     }
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -705,7 +754,7 @@ function wakeScope(scope) {
     sleepStartedAt = 0;
     scope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
     scope.removeAttribute('data-ui-asleep');
-    if (wakeStill() || document.documentElement.dataset.uiWake === 'off') {
+    if (wakeStill()) {
         markHosts(scope);
         releaseInk();
         releaseWoke();
@@ -902,7 +951,7 @@ export function listenInertia() {
         if (!shouldWake) {
             return; // errore di validazione o reload parziale sulla stessa pagina
         }
-        if (!reduced() && !activeSleepScope) {
+        if (!wakeStill() && !activeSleepScope) {
             document.documentElement.classList.remove('ui-woke');
         }
         wakeLater();

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it" class="ui-woke" data-ui-wake="off" data-ui-theme="light" data-ui-stagione="inverno">
+<html lang="it" data-ui-theme="light" data-ui-stagione="inverno">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9 Montagna, progetti aperti</title>
 <link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
-<!-- Di Plancia si usano solo i token e i bottoni: niente risveglio, la pagina è già tutta visibile. -->
+<!-- Di Plancia si usano token, bottoni e movimento della pagina, con la modalità a scelta. -->
 <link rel="stylesheet" href="../../plancia/css/tokens.css">
 <link rel="stylesheet" href="../../plancia/css/components/buttons.css">
 <link rel="stylesheet" href="../../plancia/css/stagioni.css">
@@ -62,7 +62,7 @@ td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padd
 .note{font-size:14px;color:var(--ui-fg-muted);margin-top:16px;max-width:80ch}
 [data-ui-stagione]{--resto:color-mix(in srgb,var(--ui-roccia) 42%,var(--ui-bg));--ok:var(--ui-roccia-scura);--warn:var(--ui-fg);--over:var(--ui-danger)}
 /* avviso con annulla */
-#avviso{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--ui-fg);color:var(--ui-bg);border-radius:12px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100% - 24px);z-index:3}
+#avviso{position:fixed;left:50%;bottom:132px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--ui-fg);color:var(--ui-bg);border-radius:12px;padding:6px 8px 6px 18px;width:max-content;max-width:calc(100% - 24px);z-index:3}
 #avviso[hidden]{display:none}#avviso .ui-btn{--_btn-fg:var(--ui-bg);text-decoration:underline;text-underline-offset:4px}#avviso .ui-btn:hover{--_btn-fg:var(--ui-fg)}
 /* barra del mockup */
 .mk{position:fixed;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;background:#1b1d1c;border-radius:12px;padding:5px;width:max-content;max-width:calc(100% - 20px)}
@@ -71,10 +71,10 @@ td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padd
 .mk [aria-current]{background:#4a4d4b;color:#fff}.mk [aria-pressed=true]{background:#fff;color:#1b1d1c}.mk :focus-visible{outline-color:#fff;outline-offset:-4px}
 @media(max-width:1000px){.prima{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.prossima{grid-column:1/-1}}
 @media(max-width:760px){
- .pagina{padding:18px 18px 150px}.testa .quieto{order:3;width:100%;margin:0}.testa .ui-btn{margin-left:auto}
+ .pagina{padding:18px 18px 200px}.testa .quieto{order:3;width:100%;margin:0}.testa .ui-btn{margin-left:auto}
  .prima{grid-template-columns:1fr 1fr;gap:20px 16px}.num b{font-size:25px}.somma{grid-template-columns:1fr 1fr;gap:22px 16px}
  .lettura .ui-btn{margin-left:0}.lettura .ui-btn,.lettura div{width:100%}
- #avviso{bottom:122px}
+ #avviso{bottom:168px}
  thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border-top:1px solid var(--ui-line);padding:14px 0}
  tbody tr.su{background:color-mix(in srgb,var(--ui-roccia) 26%,transparent);box-shadow:-10px 0 0 color-mix(in srgb,var(--ui-roccia) 26%,transparent),10px 0 0 color-mix(in srgb,var(--ui-roccia) 26%,transparent)}
  tbody tr.su td{background:none}
@@ -88,15 +88,15 @@ td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padd
 <body>
 <main class="pagina">
 <header class="testa"><h1>Progetti aperti</h1><span class="quieto" id="fresco"></span><button class="ui-btn ui-btn-soft" id="aggiorna" type="button">Aggiorna</button></header>
-<section class="prima" id="prima" aria-label="Prossima consegna e fatturato"></section>
-<section class="blocco" aria-labelledby="h-o">
+<section class="prima" id="prima" data-ui-wake-scroll aria-label="Prossima consegna e fatturato"></section>
+<section class="blocco" data-ui-wake-scroll aria-labelledby="h-o">
  <div class="capo"><h2 id="h-o">Orizzonte</h2><ul class="legenda"><li><i style="background:var(--ok)"></i>ore usate fino al 50%</li><li><i style="background:var(--warn)"></i>fino al 75%</li><li><i style="background:var(--over)"></i>oltre, in perdita</li><li><i style="background:var(--resto)"></i>ore residue</li><li><i class="t"></i>consegna</li></ul></div>
  <p class="spiega">Ogni cima è un incasso legato a una consegna: più è alta, più vale.</p>
  <svg id="fig" role="group" aria-label="Orizzonte degli incassi e timeline dei progetti"></svg>
  <div class="lettura" id="lettura" aria-live="polite"></div>
 </section>
-<section class="somma" id="somma" aria-label="Riepilogo"></section>
-<section class="blocco" aria-labelledby="h-e">
+<section class="somma" id="somma" data-ui-wake-scroll aria-label="Riepilogo"></section>
+<section class="blocco" data-ui-wake-scroll aria-labelledby="h-e">
  <h2 id="h-e">Progetti per priorità</h2>
  <div class="filtri" id="filtri" role="group" aria-label="Filtra per stato"></div>
  <table><thead><tr><th>Prio</th><th>Cliente</th><th>Ore usate</th><th class="d">Residue / disp.</th><th class="d">Importo</th><th class="d">Consegna</th><th>Stato</th></tr></thead><tbody id="righe"></tbody></table>
@@ -104,7 +104,7 @@ td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padd
 </section>
 </main>
 <div id="avviso" role="status" hidden><span></span><button class="ui-btn ui-btn-ghost" type="button">Annulla</button></div>
-<div class="mk"><nav aria-label="Mockup"><a href="index.html">Tutte</a><a href="7_montagna.html">7</a><a href="8_montagna_cifra.html">8</a><a href="9_montagna_progetti.html" aria-current="page">9</a></nav><div role="group" aria-label="Stagione del mockup" id="prova"></div></div>
+<div class="mk"><div role="group" aria-label="Movimento della pagina"><button type="button" data-ui-motion-set="full">Completa</button><button type="button" data-ui-motion-set="open">Solo apertura</button><button type="button" data-ui-motion-set="off">Ferma</button></div><nav aria-label="Mockup"><a href="index.html">Tutte</a><a href="7_montagna.html">7</a><a href="8_montagna_cifra.html">8</a><a href="9_montagna_progetti.html" aria-current="page">9</a></nav><div role="group" aria-label="Stagione del mockup" id="prova"></div></div>
 <script>
 {
 const D=window.PA_DATA,PAREGGIO=.75,GIORNO=864e5,$=i=>document.getElementById(i),html=document.documentElement;
@@ -205,4 +205,5 @@ if(new URLSearchParams(location.search).has('nudo'))html.classList.add('nudo');
 stagioni();tutto();let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!==largo){largo=innerWidth;figura()}});document.fonts?.ready.then(figura);
 }
 </script>
+<script src="../../plancia/js/plancia.js"></script>
 </body></html>

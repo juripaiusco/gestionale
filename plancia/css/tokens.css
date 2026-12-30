@@ -56,7 +56,11 @@
   animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .06s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .34s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .38s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
+/* Modalità scelta da chi usa l'app (Plancia.setMotion): nessun attributo = completa,
+   "open" = tutta la pagina si forma all'apertura, niente attese allo scroll, "off" = ferma.
+   Attributo a parte da data-ui-wake, che wake() cancella dopo lo splash. */
 :root[data-ui-wake="manual"] { animation: none; --ui-depth: 0; --ui-depth-alert: 0; --ui-ink: 0; --ui-fill: 0; }
+:root[data-ui-motion="off"] { animation: none; --ui-depth: 1; --ui-depth-alert: 1; --ui-ink: 1; --ui-fill: 1; }
 @keyframes ui-sleep { to { --ui-depth: 0; --ui-depth-alert: 0; } }
 @keyframes ui-scope-sleep-ink  { from { --ui-ink: 1; } to { --ui-ink: 0; } }
 @keyframes ui-scope-sleep      { from { --ui-depth: 1; --ui-depth-alert: 1; } to { --ui-depth: 0; --ui-depth-alert: 0; } }

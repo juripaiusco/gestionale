@@ -593,6 +593,11 @@
     <section class="doc-sec" id="motion" data-group="Fondamenta" data-title="Movimento" data-keys="accensione spegnimento wake sleep animazione scroll rilievo dissolvenza">
       <h2>Movimento</h2>
       <p class="ui-lead">La plancia si <strong>accende</strong> quando la pagina si apre e si <strong>spegne</strong> quando la lasci. Il gesto è quello del bottone ghost: la superficie parte a filo e si stacca dal piano, nitida. Il CSS anima, il JS decide quando. Regole complete nel README, sezione «Movimento: accensione e spegnimento».</p>
+      <div class="ui-cluster ui-mb-5" role="group" aria-label="Modalità di movimento">
+        <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="full">Completa</button>
+        <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="open">Solo apertura</button>
+        <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="off">Ferma</button>
+      </div>
       <div class="ui-cluster ui-mb-5" role="group" aria-label="Simula accensione e spegnimento della plancia">
         <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Plancia.wake()">Simula l'accensione</button>
         <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Plancia.sleep(); setTimeout(Plancia.wake, 1400)">Simula lo spegnimento</button>
@@ -616,6 +621,7 @@
           </tbody>
         </table></div>
         <ul class="ui-stack ui-gap-2">
+          <li><strong>Tre modalità, a scelta di chi usa l'app.</strong> Completa: la pagina si forma all'apertura e mentre scorri. Solo apertura: si forma tutta subito, senza spazi vuoti scorrendo. Ferma: è già tutta visibile. I bottoni si muovono sempre. Si sceglie con <code>data-ui-motion-set="full | open | off"</code>, <code>Plancia.setMotion()</code> o <code>setMotion()</code> in Vue, e resta salvata nel browser.</li>
           <li><code>&lt;html data-ui-wake="off"&gt;</code> disattiva l'accensione; <code>data-ui-wake-scroll</code> aggiunge all'accensione allo scroll un elemento disegnato a mano.</li>
           <li>Ombre nuove: geometria per <code>var(--ui-depth)</code> (o <code>--ui-depth-alert</code>), spostamento e sfocatura in proporzione. Componenti nuovi: classe in <code>WAKE_SCROLL</code> di <code>plancia.js</code> e <code>useMotion.js</code> e tra le forme della regola del dato in <code>tokens.css</code>; anche tra i contenitori del dato se contiene testo da far comparire dopo il rilievo.</li>
           <li>Bottoni, badge, controlli dei form e componenti piatti senza rilievo partono tutti a filo in <code>--ui-bg</code>: prima sale l'eventuale rilievo o incasso (<code>--ui-depth</code>), poi si accendono insieme colori pieni, tinte, fili, testi e icone (<code>--ui-ink</code>).</li>

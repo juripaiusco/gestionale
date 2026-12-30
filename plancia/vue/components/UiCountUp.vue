@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { observeWakeLine } from './useMotion.js';
+import { motionStill, observeWakeLine } from './useMotion.js';
 
 // Numero che conta fino al valore quando entra in vista (formato italiano, cifre tabulari).
 const props = defineProps({
@@ -25,7 +25,7 @@ const formatter = computed(() => new Intl.NumberFormat(props.locale, {
 
 function run(from = props.from) {
     cancelAnimationFrame(raf);
-    if (typeof window === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window === 'undefined' || motionStill()) {
         shown.value = props.value;
         return;
     }
