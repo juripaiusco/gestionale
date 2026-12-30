@@ -655,7 +655,7 @@
   });
 
   /* ---------------- strumenti ----------------
-     Quadrante: <div class="ui-gauge" data-ui-gauge="14.4" data-max="20" data-redzone=".8" data-unit="h">
+     Quadrante: <div class="ui-gauge" data-ui-gauge="14.4" data-max="20" data-redzone=".8" data-unit="h" data-decimals="1">
      Valvole:   <div class="ui-nixie" data-ui-nixie="126" data-digits="4">
      Il markup lo scrive init(); per cambiare valore Montagna.gauge(el, v) e Montagna.nixie(el, v).
      Gemelli di quadrante() e contatore() in vue/components/strumenti.js. */
@@ -682,9 +682,12 @@
       + `<g class="ui-gauge-cast"><path class="ui-gauge-needle" d="M100,${punta}L102.5,92L102,115A4.4,4.4 0 1 1 98,115L97.5,92Z"/></g>`
       + `<g class="ui-gauge-needle"><path class="is-left" d="M100,${punta}L97.4,92L98,115A4.4,4.4 0 0 0 100,123.3Z"/><path class="is-right" d="M100,${punta}L102.6,92L102,115A4.4,4.4 0 0 1 100,123.3Z"/></g>`;
   }
-  /* rulli del contatore: una casella per cifra, i decimali su rullo chiaro */
-  function contatore(value) {
-    return NUM.format(value).split(',').flatMap((parte, i) => [...(i ? [{ c: ',', tipo: 'is-comma' }] : []), ...[...parte].map((c) => ({ c, tipo: c === '.' ? 'is-comma' : i ? 'is-dec' : '' }))]);
+  /* rulli del contatore, in numero fisso con gli zeri davanti: bastano fino al doppio del massimo.
+     I decimali stanno su rullo chiaro; se il valore ne ha di più si aggiunge un rullo, non si arrotonda */
+  function contatore(value, max, decimali) {
+    const testo = new Intl.NumberFormat('it-IT', { minimumIntegerDigits: String(Math.trunc(max * 2)).length, minimumFractionDigits: decimali, maximumFractionDigits: Math.max(decimali, 2), useGrouping: false }).format(value);
+    const virgola = testo.indexOf(',');
+    return [...testo].map((c, i) => ({ c, tipo: c === ',' ? 'is-comma' : virgola >= 0 && i > virgola ? 'is-dec' : '' }));
   }
   function gauge(el, value) {
     const max = parseFloat(el.dataset.max || 100), red = parseFloat(el.dataset.redzone || 0.8), unit = el.dataset.unit || '';
@@ -697,7 +700,7 @@
     const clamp = Math.max(0, Math.min(max, value));
     el.style.setProperty('--value', clamp / max);
     const rulli = el.querySelector('.ui-gauge-val');
-    rulli.innerHTML = contatore(value).map(({ c, tipo }) => `<i class="${tipo}">${c}</i>`).join('');
+    rulli.innerHTML = contatore(value, max, parseInt(el.dataset.decimals ?? 1, 10)).map(({ c, tipo }) => `<i class="${tipo}">${c}</i>`).join('');
     rulli.classList.toggle('is-over', value > max);
     el.setAttribute('role', 'meter'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', max); el.setAttribute('aria-valuenow', clamp);
     el.setAttribute('aria-valuetext', `${NUM.format(value)} su ${NUM.format(max)} ${unit}`.trim());
@@ -1236,5 +1239,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); initStrumenti(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); syncStagione(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Montagna = Object.assign(global.Montagna || {}, { version: '0.15.1', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Montagna = Object.assign(global.Montagna || {}, { version: '0.16.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

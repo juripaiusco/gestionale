@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.15.1</p>
+      <p class="ui-mt-3 ui-muted">V.0.16.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -329,7 +329,7 @@ Montagna.setTheme('dark')           // 'light' | null, resta salvato nel browser
           <tr><td><code>input[data-ui-datepicker]</code></td><td>calendario italiano; l'input conserva la data ISO</td></tr>
           <tr><td><code>data-ui-pressable</code></td><td>tessera che fa da interruttore</td></tr>
           <tr class="doc-tipo"><th colspan="2" scope="colgroup">Strumenti</th></tr>
-          <tr><td><code>data-ui-gauge="14.4"</code></td><td>quadrante, con <code>data-max</code>, <code>data-redzone</code> e <code>data-unit</code></td></tr>
+          <tr><td><code>data-ui-gauge="14.4"</code></td><td>quadrante, con <code>data-max</code>, <code>data-redzone</code>, <code>data-unit</code> e <code>data-decimals</code> (rulli dei decimali, di serie uno)</td></tr>
           <tr><td><code>data-ui-nixie="126"</code></td><td>valvole, con <code>data-digits</code> e <code>data-label</code></td></tr>
           <tr><td><code>data-ui-spark="4 6 5 7"</code></td><td>sparkline, con <code>data-ui-spark-base</code> e <code>data-ui-spark-area="off"</code></td></tr>
           <tr><td><code>data-ui-count="1380"</code></td><td>conta quando entra in vista, con <code>data-ui-from</code> e <code>data-ui-dec</code></td></tr>
@@ -352,7 +352,7 @@ Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
 Montagna.setStagione()  .setTheme()  .setMotion()
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.15.1'</pre>
+Montagna.version                   '0.16.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -968,7 +968,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: quadrante">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Voltmetro da pannello degli anni 60, fotografato di fronte in una stanza vera: finestra in alto a sinistra, pavimento scuro. Ghiera tornita in nichel, che lascia affiorare l'ottone dove si tocca. Gradino interno smaltato nero, disco avorio ingiallito ai bordi e qualche macchia, due viti a taglio. Di notte disco nero, stampa ambra e una lampada ad anello nascosta sotto la ghiera. Scala fine su 240°, numeri veri fuori dall'arco: l'ago non li copre. Ago brunito a due facce, che prendono luce secondo l'angolo; ombra sempre dalla stessa parte. Il valore esatto è in un contatore a rulli, decimali su rullo chiaro, rulli rossi oltre il massimo. Vetro bombato: la finestra si specchia fra perno e scala, mai sui numeri.</p>
+          <p>Voltmetro da pannello degli anni 60, fotografato di fronte in una stanza vera: finestra in alto a sinistra, pavimento scuro. Ghiera tornita in nichel, che lascia affiorare l'ottone dove si tocca. Gradino interno smaltato nero, disco avorio ingiallito ai bordi e qualche macchia, due viti a taglio. Di notte disco nero, stampa ambra e una lampada ad anello nascosta sotto la ghiera. Scala fine su 240°, numeri veri fuori dall'arco: l'ago non li copre. Ago brunito a due facce, che prendono luce secondo l'angolo; ombra sempre dalla stessa parte. Il valore esatto è in un contatore a rulli, sempre lo stesso numero di rulli con gli zeri davanti, come nei contatori veri: decimali su rullo chiaro, rulli rossi oltre il massimo. Vetro bombato: la finestra si specchia fra perno e scala, mai sui numeri.</p>
           <label class="doc-prova">Ore usate su 20<input class="ui-range" type="range" min="0" max="24" step=".1" value="14.4" data-prova="gauge"></label>
         </aside>
       </div>

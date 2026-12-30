@@ -28,7 +28,10 @@ export function quadrante(max, redzone) {
         + `<g class="ui-gauge-needle"><path class="is-left" d="M100,${punta}L97.4,92L98,115A4.4,4.4 0 0 0 100,123.3Z"/><path class="is-right" d="M100,${punta}L102.6,92L102,115A4.4,4.4 0 0 1 100,123.3Z"/></g>`;
 }
 
-/** Rulli del contatore: una casella per cifra, i decimali su rullo chiaro. */
-export function contatore(value) {
-    return NUM.format(value).split(',').flatMap((parte, i) => [...(i ? [{ c: ',', tipo: 'is-comma' }] : []), ...[...parte].map((c) => ({ c, tipo: c === '.' ? 'is-comma' : i ? 'is-dec' : '' }))]);
+/** Rulli del contatore, in numero fisso con gli zeri davanti: bastano fino al doppio del massimo.
+    I decimali stanno su rullo chiaro; se il valore ne ha di più si aggiunge un rullo, non si arrotonda. */
+export function contatore(value, max, decimali) {
+    const testo = new Intl.NumberFormat('it-IT', { minimumIntegerDigits: String(Math.trunc(max * 2)).length, minimumFractionDigits: decimali, maximumFractionDigits: Math.max(decimali, 2), useGrouping: false }).format(value);
+    const virgola = testo.indexOf(',');
+    return [...testo].map((c, i) => ({ c, tipo: c === ',' ? 'is-comma' : virgola >= 0 && i > virgola ? 'is-dec' : '' }));
 }

@@ -1,6 +1,6 @@
 # Montagna
 
-Versione **0.15.1** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.16.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -122,7 +122,7 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/montagna/vue';`
 | Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
 | Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
-| Strumenti | `UiGauge` (value, max, redzone, unit, label) · `UiNixie` (value, digits, label) · `UiSegBar` (value, max, unit, mark, tone, showValue, label) · `UiLed` (state, on, blink, label) · `UiSparkline` · `UiScramble` |
+| Strumenti | `UiGauge` (value, max, redzone, unit, decimals, label) · `UiNixie` (value, digits, label) · `UiSegBar` (value, max, unit, mark, tone, showValue, label) · `UiLed` (state, on, blink, label) · `UiSparkline` · `UiScramble` |
 | Landing | `UiWordFill` (`as`) · direttiva `v-reveal` |
 
 Prop rinominate (dicembre 2026): `label` → `ariaLabel` in `UiClose`, `UiSegmented`, `UiProgress`, `UiRing`, `UiSpinner`, `UiPagination`; `tag` → `as` in `UiCard`; l'evento `toggle` di `UiAccordionItem` diventa `update:open` (`v-model:open`).
@@ -179,7 +179,7 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `data-ui-wake-scroll` | aggiunge un elemento qualsiasi all'accensione allo scroll (vedi [Movimento](#movimento-accensione-e-spegnimento)) |
 | `data-ui-wordfill` (`data-ui-dim="8"`) | le parole si colorano scorrendo |
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
-| `data-ui-gauge="14.4"` (`data-max`, `data-redzone`, `data-unit`) | disegna il quadrante; per cambiare valore `Montagna.gauge(el, v)` |
+| `data-ui-gauge="14.4"` (`data-max`, `data-redzone`, `data-unit`, `data-decimals`) | disegna il quadrante; per cambiare valore `Montagna.gauge(el, v)` |
 | `data-ui-nixie="126"` (`data-digits`, `data-label`) | disegna le valvole; per cambiare numero `Montagna.nixie(el, v)` |
 | `data-ui-stagione-set="inverno\|primavera\|estate\|autunno\|auto"` | cambia stagione alla pagina |
 
@@ -347,6 +347,11 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.16.0 · 30 dicembre 2026
+
+- **`.ui-gauge`**: rulli del contatore in numero fisso, con gli zeri davanti («09,0», «14,5»): bastano fino al doppio del massimo. Nuova opzione `decimals` / `data-decimals` per i rulli dei decimali (di serie 1, 2 per i quarti d'ora, 0 per i numeri interi). Un valore più preciso aggiunge un rullo e non viene mai arrotondato.
+- **`UiSegBar`**: il valore accanto ha fino a due decimali; prima 7,25 diventava 7,3.
 
 ### 0.15.1 · 30 dicembre 2026
 

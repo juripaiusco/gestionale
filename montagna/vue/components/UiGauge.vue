@@ -10,11 +10,12 @@ const props = defineProps({
     redzone: { type: Number, default: 0.8 }, // frazione della scala da cui inizia il rosso; 1 = nessuna
     label: { type: String, default: 'Valore' }, // nome letto dagli screen reader
     unit: { type: String, default: '' },
+    decimals: { type: Number, default: 1 }, // rulli dei decimali: 2 per i quarti d'ora, 0 per i numeri interi
 });
 
 const fondo = computed(() => (props.max > 0 ? props.max : 1));
 const disegno = computed(() => quadrante(fondo.value, props.redzone)); // solo numeri formattati: nessun testo esterno
-const rulli = computed(() => contatore(props.value));
+const rulli = computed(() => contatore(props.value, fondo.value, props.decimals));
 const clamped = computed(() => Math.max(0, Math.min(fondo.value, props.value)));
 </script>
 
