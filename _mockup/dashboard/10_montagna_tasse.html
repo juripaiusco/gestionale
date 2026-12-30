@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Montagna, previsione tasse</title>
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../plancia/css/tokens.css">
+<link rel="stylesheet" href="../../plancia/css/components/buttons.css">
+<link rel="stylesheet" href="../../plancia/css/stagioni.css">
+<style>
+/* IBM Plex Sans, licenza SIL OFL 1.1, Copyright IBM Corp. */
+@font-face{font-family:"IBM Plex Sans";src:url(comune/font/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 var(--ui-font);background:var(--ui-bg);color:var(--ui-fg);font-variant-numeric:tabular-nums}
+.pagina{max-width:1240px;margin:0 auto;padding:28px 40px 130px}
+.quieto,.nota{color:var(--ui-fg-muted)}
+.testa{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+h1{font-size:24px;font-weight:600;letter-spacing:-.01em}h2{font-size:18px;font-weight:600}
+.scelte{display:flex;flex-wrap:wrap;gap:6px;margin-left:-12px}.scelte .ui-btn{--b-h:44px;padding:0 14px;font-size:15px}
+.spiega{font-size:15px;color:var(--ui-fg-muted);max-width:68ch;margin-top:4px}
+.prima{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;margin-top:22px;align-items:center}
+.scura{background:var(--ui-fg);color:var(--ui-bg);border-radius:14px;padding:20px 22px}
+.scura p{font-size:15px;opacity:.82}.scura b{display:block;font-size:38px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.num p,.num small{display:block;font-size:15px;color:var(--ui-fg-muted)}.num b{display:block;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+section{margin-top:44px}section.prima{margin-top:22px}
+#fig{display:block;width:100%;margin-top:14px}#fig text{font-size:14px;fill:var(--ui-fg-muted)}#fig .f{font-size:15px;font-weight:600;fill:var(--ui-fg)}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;padding:0;margin-top:8px;font-size:14px;color:var(--ui-fg-muted)}
+.legenda i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px}
+ul.fatture{list-style:none;padding:0;margin-top:12px}
+.fatture li{display:grid;grid-template-columns:minmax(0,1.3fr) 100px auto minmax(0,1.5fr);gap:8px 24px;align-items:center;border-top:1px solid var(--ui-line-strong);padding:12px 0}
+.fatture small{display:block;font-size:14px;color:var(--ui-fg-muted)}.fatture b,.fatture strong{font-weight:600}.fatture .e{text-align:right}
+.esito{border-block:1px solid var(--ui-line-strong);padding:16px 0;font-size:18px}.esito b{font-weight:600}.esito span{display:block;font-size:15px;color:var(--ui-fg-muted)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th{font-size:14px;font-weight:500;color:var(--ui-fg-muted);text-align:left}
+th,td{padding:9px 0;border-top:1px solid var(--ui-line)}thead th{border:0}th+th,td+td{text-align:right;padding-left:18px}td+td{white-space:nowrap}tr.tot td{font-weight:600;border-top-color:var(--ui-line-strong)}
+.nota{font-size:14px;margin-top:16px;max-width:82ch}
+:focus-visible{outline:3px solid var(--ui-focus);outline-offset:2px;border-radius:6px}
+.mk{position:fixed;z-index:2;bottom:16px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;background:#1b1d1c;border-radius:12px;padding:5px;width:max-content;max-width:calc(100% - 20px)}
+.nudo .mk{display:none}.mk div,.mk nav{display:flex}
+.mk a,.mk button{font:500 15px var(--ui-font);color:#d8d8d4;background:none;border:0;text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer}
+.mk [aria-current]{background:#4a4d4b;color:#fff}.mk [aria-pressed=true]{background:#fff;color:#1b1d1c}.mk :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(max-width:1000px){.prima{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.scura{grid-column:1/-1}}
+@media(max-width:760px){.pagina{padding:18px 18px 160px}.prima{grid-template-columns:1fr 1fr;gap:20px 16px}.num b{font-size:24px}
+.fatture li{grid-template-columns:minmax(0,1fr) auto}.fatture .scelte,.fatture .d{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="pagina">
+<header class="testa"><h1>Previsione tasse</h1><span class="quieto">12 dic 2026. Dati inventati.</span></header>
+<div style="margin-top:14px"><div class="scelte" id="scenari" role="group" aria-label="Scenario del 2027"></div><p class="spiega" id="sc-testo"></p></div>
+<section class="prima" id="prima" data-ui-wake-scroll aria-live="polite"></section>
+<section data-ui-wake-scroll><h2>Uscite del 2027</h2><p class="spiega">Ogni valle è un versamento: più è profonda, più esce.</p>
+<svg id="fig" role="img"></svg><ul class="legenda"><li><i style="background:var(--ui-roccia-scura)"></i>imposte e contributi</li><li><i style="background:var(--ui-roccia)"></i>IVA</li></ul></section>
+<section data-ui-wake-scroll><h2>Fatturo ora o a gennaio?</h2><p class="spiega">Conta la data della fattura, anche se il cliente non ha ancora pagato. Sposta una fattura e guarda che cosa cambia.</p>
+<ul class="fatture" id="fatture"></ul><div class="esito" id="esito" aria-live="polite"></div></section>
+<section data-ui-wake-scroll><h2>Dal fatturato alle tasse</h2><div class="scroll"><table id="conto"></table></div>
+<p class="nota">Stima semplificata per un commerciante, da confermare con il commercialista. Contributi 24,48% (25,48% oltre 56.224 €) con i valori 2026 anche per il 2027. IRPEF a scaglioni di ogni anno, detrazione per redditi d’impresa, addizionali al 2%. Acconti con metodo storico in due rate uguali. IVA al 22% più 1% di interessi trimestrali. Non considera altre detrazioni, altri redditi e ISA.</p></section>
+</main>
+<div class="mk"><div role="group" aria-label="Movimento della pagina"><button type="button" data-ui-motion-set="full">Completa</button><button type="button" data-ui-motion-set="open">Solo apertura</button><button type="button" data-ui-motion-set="off">Ferma</button></div><nav aria-label="Mockup"><a href="index.html">Tutte</a><a href="7_montagna.html">7</a><a href="8_montagna_cifra.html">8</a><a href="9_montagna_progetti.html">9</a><a href="10_montagna_tasse.html" aria-current="page">10</a></nav><div role="group" aria-label="Stagione del mockup" id="prova"></div></div>
+<script>
+{
+/* Regole con anno di validità: nel gestionale stanno in tabella, non nel codice. */
+const R={2026:{s2:50000},2027:{s2:55000}},INPS={min:18808,a:.2448,s:56224,b:.2548,max:122295,mat:7.44},ADD=.02;
+const D={emesso26:46000,q4:11000,spese:7500,reddito25:30000,accIva:1500};
+const SC={certo:['Certo',14000,'Solo abbonamenti e contratti già firmati per il 2027.'],prob:['Probabile',48000,'Più i progetti con una consegna in calendario.'],poss:['Possibile',64000,'Più i preventivi in attesa.']};
+const F=[['Osteria del Ponte','Nuovo sito',3200,1],['Studio Legale Ferri','Area riservata',4800,0],['Agriturismo Le Querce','Booking camere',2600,0]].map(([c,d,e,p])=>({c,d,e,p,poi:false}));
+let sc='prob';const $=i=>document.getElementById(i),eur=n=>(n<-.5?'−':'')+Math.round(Math.abs(n)).toLocaleString('it-IT',{useGrouping:'always'})+' €';
+const inps=r=>{const t=Math.min(Math.max(r,INPS.min),INPS.max);return Math.min(t,INPS.s)*INPS.a+Math.max(0,t-INPS.s)*INPS.b+INPS.mat},fissi=inps(0);
+const irpef=(r,a)=>{const s=R[a].s2,l=.23*Math.min(r,28000)+.33*Math.max(0,Math.min(r,s)-28000)+.43*Math.max(0,r-s),d=r<=5500?1265:r<=28000?500+765*(28000-r)/22500:r<=50000?500*(50000-r)/22000:0,n=Math.max(0,l-d);return n?n+r*ADD:0};
+const tasse=(fatt,a)=>{const reddito=Math.max(0,fatt-D.spese),i=inps(reddito),im=Math.max(0,reddito-i),p=irpef(im,a);return{fatt,reddito,inps:i,irpef:p,tot:i+p,saldo:i-fissi+p}};
+function calcola(poi){
+ const ora=F.filter((f,i)=>!poi[i]).reduce((a,f)=>a+f.e,0),dopo=F.reduce((a,f)=>a+f.e,0)-ora;
+ const x=tasse(D.emesso26+ora,2026),y=tasse(SC[sc][1]+dopo,2027),v=tasse(D.reddito25+D.spese,2026);
+ const q=SC[sc][1]/4,iva=n=>Math.max(0,(n-D.spese/4)*.22*1.01),acc=x.saldo/2;
+ const u=[['16 feb',1.5,fissi/4,0],['16 mar',2.5,0,Math.max(0,iva(D.q4+ora)-D.accIva)],['17 mag',4.52,fissi/4,iva(q+dopo)],['30 giu',5.97,x.saldo-v.saldo+acc,0],['20 ago',7.63,fissi/4,iva(q)],['16 nov',10.5,fissi/4,iva(q)],['30 nov',10.97,acc,0]];
+ return{x,y,u,giu:u[3][2],nov:u[6][2],fuori:u.reduce((a,b)=>a+b[2]+b[3],0),due:x.tot+y.tot};
+}
+function disegna(){
+ const p=F.map(f=>f.poi),r=calcola(p),tutte=calcola(F.map(()=>false)),mossi=F.filter(f=>f.poi),tot=mossi.reduce((a,f)=>a+f.e,0);
+ $('scenari').innerHTML=Object.entries(SC).map(([k,v])=>`<button type="button" class="ui-btn ui-btn-ghost${k===sc?' is-active':''}" data-s="${k}" aria-pressed="${k===sc}">${v[0]}</button>`).join('');
+ $('sc-testo').textContent=`${SC[sc][2]} Fatturato 2027 previsto: ${eur(SC[sc][1])}, senza IVA.`;
+ $('prima').innerHTML=`<div class="scura"><p>Il 30 giugno usciranno circa</p><b>${eur(r.giu)}</b><p>saldo 2026 più primo acconto 2027</p></div>`+[['Il 30 novembre',eur(r.nov),'secondo acconto 2027'],['Da mettere via',eur(r.fuori/12),'al mese, IVA compresa'],['Su 1.000 € in più nel 2026',eur(tasse(r.x.fatt+1000,2026).tot-r.x.tot),'di tasse e contributi']].map(([a,b,c])=>`<div class="num"><p>${a}</p><b>${b}</b><small>${c}</small></div>`).join('');
+ /* valli: profondità = euro, larghezza = mesi */
+ const W=$('fig').clientWidth,s=W<700,T=34,A=s?190:210,H=T+A+58,mx=Math.max(...r.u.map(u=>u[2]+u[3])),X=m=>m/12*W,l=s?.42:.36;
+ const valle=(m,h,c)=>h<1?'':`<path fill="${c}" d="M${X(m-l)},${T}L${X(m-l*.45)},${T+h*.46}L${X(m-l*.3)},${T+h*.58}L${X(m)},${T+h}L${X(m+l*.35)},${T+h*.52}L${X(m+l*.6)},${T+h*.4}L${X(m+l)},${T}Z"/>`;
+ let h='gen feb mar apr mag giu lug ago set ott nov dic'.split(' ').map((m,i)=>s&&i%2?'':`<text x="${X(i+.5)}" y="${T-12}" text-anchor="middle">${m}</text>`).join('');
+ r.u.forEach(([d,m,t,i],n)=>{const a=t+i,k=a/mx*A;if(a<1)return;
+  h+=valle(m,k,'var(--ui-roccia-scura)')+(i?valle(m,i/a*k,'var(--ui-roccia)'):'');
+  const fine=n===6,y=T+k+18,an=fine?'end':n===0&&s?'start':'middle',x=fine?W:n===0&&s?0:X(m);
+  if(!s||a/mx>.3)h+=`<text class="f" x="${x}" y="${y}" text-anchor="${an}">${eur(a)}</text><text x="${x}" y="${y+18}" text-anchor="${an}">${d}</text>`});
+ h+=`<line x2="${W}" y1="${T}" y2="${T}" stroke="var(--ui-fg)" stroke-width="1.5"/>`;
+ $('fig').setAttribute('viewBox',`0 0 ${W} ${H}`);$('fig').style.height=H+'px';$('fig').setAttribute('aria-label','Versamenti del 2027: '+r.u.map(u=>u[0]+' '+eur(u[2]+u[3])).join(', '));$('fig').innerHTML=h;
+ $('fatture').innerHTML=F.map((f,i)=>{const sola=calcola(p.map((v,j)=>j===i?true:v)).due-calcola(p.map((v,j)=>j===i?false:v)).due;
+  return`<li><div><strong>${f.c}</strong><small>${f.d}</small></div><b class="e">${eur(f.e)}</b>`+(f.p?`<span class="quieto">Dicembre</span><span class="d quieto">Già pagata dal cliente: va emessa.</span>`:`<div class="scelte" role="group" aria-label="Quando fatturare ${f.c}">${['Dicembre','Gennaio'].map((t,g)=>`<button type="button" class="ui-btn ui-btn-ghost${!!g===f.poi?' is-active':''}" data-f="${i}" data-g="${g}" aria-pressed="${!!g===f.poi}">${t}</button>`).join('')}</div><span class="d">${frase(sola,f.e)}</span>`)+'</li>'}).join('');
+ const dt=r.due-tutte.due,dg=tutte.giu-r.giu;
+ $('esito').innerHTML=tot?`${frase(dt,tot,1)}<span>Spostando ${eur(tot)} a gennaio, il 30 giugno escono ${eur(dg)} in meno. Quella parte si paga nel 2028.</span>`:`Tutto fatturato a dicembre.<span>Scegli «Gennaio» su una fattura per confrontare.</span>`;
+ $('conto').innerHTML=`<thead><tr><th>Voce</th><th>2026</th><th>2027, ${SC[sc][0].toLowerCase()}</th></tr></thead><tbody>`+[['Fatturato senza IVA','fatt'],['Reddito, tolte le spese','reddito'],['Contributi INPS','inps'],['IRPEF e addizionali','irpef'],['Tasse e contributi','tot',1]].map(([a,k,t])=>`<tr class="${t?'tot':''}"><td>${a}</td><td>${eur(r.x[k])}</td><td>${eur(r.y[k])}</td></tr>`).join('')+`<tr><td>Ogni 100 € di reddito</td><td>${eur(r.x.tot/r.x.reddito*100)}</td><td>${eur(r.y.tot/r.y.reddito*100)}</td></tr></tbody>`;
+ $('prova').innerHTML=['inverno','primavera','estate','autunno'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===document.documentElement.dataset.uiStagione}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+}
+/* sotto il 2% dell'importo la differenza non vale il rischio di incassare tardi */
+const frase=(d,e,b)=>{if(Math.abs(d)<1)return b?'Le tasse dei due anni, sommate, non cambiano.':'Le tasse non cambiano.';const t=Math.abs(d)<e*.02?`A gennaio cambia poco: ${eur(Math.abs(d))} ${d<0?'in meno':'in più'}`:`A gennaio paghi <b>${eur(Math.abs(d))} in ${d<0?'meno':'più'}</b>`;return t+(b?' di tasse, sommando i due anni.':'.')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-f],[data-k]');if(!b)return;const d={...b.dataset};
+ if(d.s)sc=d.s;else if(d.f)F[d.f].poi=d.g==='1';else document.documentElement.dataset.uiStagione=d.k;disegna();
+ document.querySelector(d.s?`[data-s="${d.s}"]`:d.f?`[data-f="${d.f}"][data-g="${d.g}"]`:`[data-k="${d.k}"]`)?.focus({preventScroll:true})});
+if(new URLSearchParams(location.search).has('nudo'))document.documentElement.classList.add('nudo');
+disegna();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;disegna()}});window._calc=(s,p)=>{const o=sc;sc=s;const r=calcola(p);sc=o;return r};
+}
+</script>
+<script src="../../plancia/js/plancia.js"></script>
+</body></html>
