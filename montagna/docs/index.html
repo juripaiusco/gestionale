@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plancia · documentazione</title>
+<title>Montagna · documentazione</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/plancia.css">
+<link rel="stylesheet" href="../css/montagna.css">
 <style>
   /* stili della sola documentazione */
   body { margin: 0; }
@@ -64,7 +64,7 @@
 <body class="ui-root">
 <div class="ui-app">
   <aside class="ui-sidebar doc-sidebar">
-    <a class="ui-brand" href="#top">Plancia</a>
+    <a class="ui-brand" href="#top">Montagna</a>
     <input class="ui-input ui-input-sm" type="search" id="doc-search" placeholder="Cerca un componente (/)" aria-label="Cerca un componente" aria-controls="doc-nav" autocomplete="off">
     <div class="ui-sidebar-body">
       <p id="doc-search-empty" class="ui-small ui-muted" hidden aria-live="polite">Nessuna voce trovata.</p>
@@ -79,9 +79,9 @@
   <main class="ui-app-main doc-main" id="top">
     <button class="ui-btn ui-btn-soft ui-btn-icon ui-btn-sm ui-app-menu ui-mb-5" data-ui-toggle="sidebar" aria-label="Apri il menu" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
-      <h1>Plancia</h1>
+      <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.14.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.15.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -90,11 +90,11 @@
       <h2>Installazione</h2>
       <p class="ui-lead">Un CSS e un JS per i comportamenti. Nessuna dipendenza, nessuna build.</p>
       <pre class="doc-code" id="doc-install-code">&lt;link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="plancia/css/plancia.css"&gt;
+&lt;link rel="stylesheet" href="montagna/css/montagna.css"&gt;
 
 &lt;body class="ui-root"&gt;  &lt;!-- oppure .ui-root su un singolo contenitore --&gt;
   …
-  &lt;script src="plancia/js/plancia.js"&gt;&lt;/script&gt;
+  &lt;script src="montagna/js/montagna.js"&gt;&lt;/script&gt;
 &lt;/body&gt;</pre>
       <div class="doc-code-bar"><button class="ui-btn ui-btn-soft ui-btn-sm doc-copy" id="doc-copy-install">Copia</button></div>
       <p class="doc-note ui-mt-4">Servono Chrome o Edge 123, Safari 17.5 oppure Firefox 120, per <code>light-dark()</code>.</p>
@@ -102,13 +102,13 @@
 
     <section class="doc-sec" id="vue" data-group="Inizio" data-title="Uso in Vue" data-keys="vue inertia plugin componenti import laravel">
       <h2>Uso in Vue</h2>
-      <p class="ui-lead">Gli stessi componenti sono pronti per Vue 3, con Inertia facoltativo. Serve solo il CSS: <code>plancia.js</code> non va caricato.</p>
+      <p class="ui-lead">Gli stessi componenti sono pronti per Vue 3, con Inertia facoltativo. Serve solo il CSS: <code>montagna.js</code> non va caricato.</p>
       <pre class="doc-code">// resources/js/app.js: registra tutti i componenti e le direttive v-tip e v-reveal
-import Plancia from '…/plancia/vue';
-createApp(…).use(Plancia);
+import Montagna from '…/montagna/vue';
+createApp(…).use(Montagna);
 
 // oppure solo quelli che servono
-import { UiButton, UiGauge, setStagione } from '…/plancia/vue';</pre>
+import { UiButton, UiGauge, setStagione } from '…/montagna/vue';</pre>
       <p class="doc-note ui-mt-4">Sotto ogni esempio, «Mostra codice» apre l'HTML e la versione Vue. Le proprietà di ogni componente sono nel <a class="ui-link" href="../README.md">README</a>.</p>
     </section>
 
@@ -202,10 +202,10 @@ import { UiButton, UiGauge, setStagione } from '…/plancia/vue';</pre>
 &lt;html data-ui-stagione="estate" data-ui-theme="dark"&gt;   fissate
 &lt;section data-ui-stagione="autunno"&gt;            solo su una parte
 
-Plancia.setStagione('estate')      // null torna alla data
-Plancia.stagioneDi('2027-06-30')   // 'estate': utile se la pagina segue un periodo
-Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser</pre>
-      <p class="doc-note ui-mt-4">Le stagioni iniziano il 1° dicembre, 1° marzo, 1° giugno e 1° settembre. In Vue: <code>import { setStagione, stagioneDi } from '…/plancia/vue'</code>.</p>
+Montagna.setStagione('estate')      // null torna alla data
+Montagna.stagioneDi('2027-06-30')   // 'estate': utile se la pagina segue un periodo
+Montagna.setTheme('dark')           // 'light' | null, resta salvato nel browser</pre>
+      <p class="doc-note ui-mt-4">Le stagioni iniziano il 1° dicembre, 1° marzo, 1° giugno e 1° settembre. In Vue: <code>import { setStagione, stagioneDi } from '…/montagna/vue'</code>.</p>
     </section>
 
     <section class="doc-sec" id="density" data-group="Personalizzare" data-title="Densità" data-keys="compatta compact altezza controlli">
@@ -274,15 +274,15 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
     <section class="doc-sec doc-group" id="motion" data-group="Movimento e JavaScript" data-title="Movimento" data-keys="accensione spegnimento wake sleep animazione scroll rilievo dissolvenza">
       <p class="doc-gruppo">Movimento e JavaScript</p>
       <h2>Movimento</h2>
-      <p class="ui-lead">La plancia si <strong>accende</strong> quando la pagina si apre e si <strong>spegne</strong> quando la lasci. Il gesto è quello del bottone ghost: la superficie parte a filo e si stacca dal piano, nitida. Il CSS anima, il JS decide quando. Regole complete nel README, sezione «Movimento: accensione e spegnimento».</p>
+      <p class="ui-lead">La pagina si <strong>accende</strong> quando la pagina si apre e si <strong>spegne</strong> quando la lasci. Il gesto è quello del bottone ghost: la superficie parte a filo e si stacca dal piano, nitida. Il CSS anima, il JS decide quando. Regole complete nel README, sezione «Movimento: accensione e spegnimento».</p>
       <div class="ui-cluster ui-mb-5" role="group" aria-label="Modalità di movimento">
         <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="full">Completa</button>
         <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="open">Solo apertura</button>
         <button class="ui-btn ui-btn-ghost" type="button" data-ui-motion-set="off">Ferma</button>
       </div>
-      <div class="ui-cluster ui-mb-5" role="group" aria-label="Simula accensione e spegnimento della plancia">
-        <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Plancia.wake()">Simula l'accensione</button>
-        <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Plancia.sleep(); setTimeout(Plancia.wake, 1400)">Simula lo spegnimento</button>
+      <div class="ui-cluster ui-mb-5" role="group" aria-label="Simula accensione e spegnimento della pagina">
+        <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Montagna.wake()">Simula l'accensione</button>
+        <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" onclick="Montagna.sleep(); setTimeout(Montagna.wake, 1400)">Simula lo spegnimento</button>
       </div>
       <div class="doc-example ui-stack">
         <ol class="ui-stack ui-gap-2">
@@ -303,9 +303,9 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
           </tbody>
         </table></div>
         <ul class="ui-stack ui-gap-2">
-          <li><strong>Tre modalità, a scelta di chi usa l'app.</strong> Completa: la pagina si forma all'apertura e mentre scorri. Solo apertura: si forma tutta subito, senza spazi vuoti scorrendo. Ferma: è già tutta visibile. I bottoni si muovono sempre. Si sceglie con <code>data-ui-motion-set="full | open | off"</code>, <code>Plancia.setMotion()</code> o <code>setMotion()</code> in Vue, e resta salvata nel browser.</li>
+          <li><strong>Tre modalità, a scelta di chi usa l'app.</strong> Completa: la pagina si forma all'apertura e mentre scorri. Solo apertura: si forma tutta subito, senza spazi vuoti scorrendo. Ferma: è già tutta visibile. I bottoni si muovono sempre. Si sceglie con <code>data-ui-motion-set="full | open | off"</code>, <code>Montagna.setMotion()</code> o <code>setMotion()</code> in Vue, e resta salvata nel browser.</li>
           <li><code>&lt;html data-ui-wake="off"&gt;</code> disattiva l'accensione; <code>data-ui-wake-scroll</code> aggiunge all'accensione allo scroll un elemento disegnato a mano.</li>
-          <li>Ombre nuove: geometria per <code>var(--ui-depth)</code> (o <code>--ui-depth-alert</code>), spostamento e sfocatura in proporzione. Componenti nuovi: classe in <code>WAKE_SCROLL</code> di <code>plancia.js</code> e <code>useMotion.js</code> e tra le forme della regola del dato in <code>movimento.css</code>; anche tra i contenitori del dato se contiene testo da far comparire dopo il rilievo.</li>
+          <li>Ombre nuove: geometria per <code>var(--ui-depth)</code> (o <code>--ui-depth-alert</code>), spostamento e sfocatura in proporzione. Componenti nuovi: classe in <code>WAKE_SCROLL</code> di <code>montagna.js</code> e <code>useMotion.js</code> e tra le forme della regola del dato in <code>movimento.css</code>; anche tra i contenitori del dato se contiene testo da far comparire dopo il rilievo.</li>
           <li>Bottoni, badge, controlli dei form e componenti piatti senza rilievo partono tutti a filo in <code>--ui-bg</code>: prima sale l'eventuale rilievo o incasso (<code>--ui-depth</code>), poi si accendono insieme colori pieni, tinte, fili, testi e icone (<code>--ui-ink</code>).</li>
           <li>I contatori già a schermo partono quando compare il dato della pagina, all'apertura e dopo ogni cambio di pagina: prima mostrano il valore di partenza.</li>
           <li>Con movimento ridotto, contrasto elevato di Windows e in stampa tutto è acceso dal primo fotogramma.</li>
@@ -313,9 +313,9 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
       </div>
     </section>
 
-    <section class="doc-sec" id="attributes" data-group="Movimento e JavaScript" data-title="Attributi e API" data-keys="javascript data-ui attributi api plancia init toast metodi eventi">
+    <section class="doc-sec" id="attributes" data-group="Movimento e JavaScript" data-title="Attributi e API" data-keys="javascript data-ui attributi api montagna init toast metodi eventi">
       <h2>Attributi e API</h2>
-      <p class="ui-lead">I comportamenti si accendono con attributi <code>data-ui-*</code>, senza scrivere JavaScript. L'oggetto <code>Plancia</code> serve per il contenuto aggiunto dopo o per comandare a mano.</p>
+      <p class="ui-lead">I comportamenti si accendono con attributi <code>data-ui-*</code>, senza scrivere JavaScript. L'oggetto <code>Montagna</code> serve per il contenuto aggiunto dopo o per comandare a mano.</p>
       <div class="ui-table-wrap"><table class="ui-table ui-table-sm doc-vars doc-attr">
         <thead><tr><th>Attributo</th><th>Effetto</th></tr></thead>
         <tbody>
@@ -344,15 +344,15 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
           <tr><td><code>data-ui-wordfill</code></td><td>le parole si colorano scorrendo</td></tr>
         </tbody>
       </table></div>
-      <pre class="doc-code ui-mt-6">Plancia.init(elemento)            accende gli attributi dentro HTML aggiunto dopo
-Plancia.toast('Ore salvate.')     avviso; con azione: { action: 'Annulla', onAction: fn }
-Plancia.open(el)  .close(el)      finestre e pannelli
-Plancia.gauge(el, 18)             cambia il valore di un quadrante
-Plancia.nixie(el, 127)            cambia il numero delle valvole
-Plancia.count(el)                 rilancia un conteggio
-Plancia.setStagione()  .setTheme()  .setMotion()
-Plancia.wake()  .sleep()          accende e spegne la pagina
-Plancia.version                   '0.14.0'</pre>
+      <pre class="doc-code ui-mt-6">Montagna.init(elemento)            accende gli attributi dentro HTML aggiunto dopo
+Montagna.toast('Ore salvate.')     avviso; con azione: { action: 'Annulla', onAction: fn }
+Montagna.open(el)  .close(el)      finestre e pannelli
+Montagna.gauge(el, 18)             cambia il valore di un quadrante
+Montagna.nixie(el, 127)            cambia il numero delle valvole
+Montagna.count(el)                 rilancia un conteggio
+Montagna.setStagione()  .setTheme()  .setMotion()
+Montagna.wake()  .sleep()          accende e spegne la pagina
+Montagna.version                   '0.15.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -361,7 +361,7 @@ Plancia.version                   '0.14.0'</pre>
       <h2>Campi</h2>
       <p class="ui-lead">I campi sono incassati nella superficie, senza bordi. Al focus compaiono il contorno e l'alone caldo.</p>
       <div class="doc-example">
-        <form class="ui-form-grid" onsubmit="Plancia.toast('Esempio inviato.'); return false">
+        <form class="ui-form-grid" onsubmit="Montagna.toast('Esempio inviato.'); return false">
           <label class="ui-field"><span class="ui-form-label">Ragione sociale<span class="ui-required" aria-hidden="true">*</span></span><input class="ui-input" placeholder="Studio Neri S.r.l." required></label>
           <label class="ui-field"><span class="ui-form-label">Codice cliente</span><input class="ui-input is-invalid" value="neri 01" aria-invalid="true" aria-describedby="doc-err-codice"><span class="ui-feedback" id="doc-err-codice">Solo maiuscole e numeri, senza spazi.</span></label>
           <label class="ui-field"><span class="ui-form-label">Tipo contenitore</span><select class="ui-select"><option>PKG · Pacchetto ore</option><option>PRJ · Progetto</option><option>ABB · Abbonamento</option><option>INV · Intervento</option><option>INT · Interno</option><option>MKT · Marketing</option></select></label>
@@ -648,11 +648,11 @@ Plancia.version                   '0.14.0'</pre>
         <div class="ui-alert ui-alert-warning ui-alert-visor" role="status"><div><span class="ui-alert-title">Visore incassato · .ui-alert-visor</span>Vetro retro-tinto soffuso, micro-reticolo 8px e tacca sinistra 3px: risalta senza appesantire il form.</div></div>
         <div class="ui-alert ui-alert-danger ui-alert-solid" role="alert"><div><span class="ui-alert-title">Non posso eliminare il cliente</span>Ha ancora due contenitori aperti.</div></div>
         <div class="ui-btn-group">
-          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
-          <button class="ui-btn ui-btn-soft" onclick="Plancia.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ Plancia.toast('Registrazione ripristinata.', {variant:'success'}) }})">Toast con azione</button>
-          <button class="ui-btn ui-btn-warning" onclick="Plancia.toast('Pacchetto al 90% delle ore.', {variant:'warning'})">Toast warning</button>
-          <button class="ui-btn ui-btn-danger" onclick="Plancia.toast('Impossibile eliminare: contenitori aperti.', {variant:'danger'})">Toast danger</button>
-          <button class="ui-btn ui-btn-dark" onclick="Plancia.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
+          <button class="ui-btn ui-btn-soft" onclick="Montagna.toast('Ore registrate: 1,5 h su PKG-2026-BIANCHI-01')">Toast</button>
+          <button class="ui-btn ui-btn-soft" onclick="Montagna.toast('Registrazione eliminata.', {action:'Annulla', onAction(){ Montagna.toast('Registrazione ripristinata.', {variant:'success'}) }})">Toast con azione</button>
+          <button class="ui-btn ui-btn-warning" onclick="Montagna.toast('Pacchetto al 90% delle ore.', {variant:'warning'})">Toast warning</button>
+          <button class="ui-btn ui-btn-danger" onclick="Montagna.toast('Impossibile eliminare: contenitori aperti.', {variant:'danger'})">Toast danger</button>
+          <button class="ui-btn ui-btn-dark" onclick="Montagna.toast('Salvato.', {variant:'dark'})">Toast scuro</button>
         </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiAlert variant="info" title="Pacchetto quasi esaurito" dismissible&gt;
@@ -691,7 +691,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     <section class="doc-sec" id="loading" data-group="Componenti" data-title="Caricamento e vuoti" data-keys="spinner skeleton loader vuoto empty">
       <h2>Caricamento e vuoti</h2>
-      <p class="ui-lead">Con «riduci movimento» gli spinner continuano a girare, più lenti: il caricamento resta visibile. Per un'attesa iniziale a schermo pieno prima del risveglio c'è <code>.ui-splash</code> abbinato a <code>data-ui-wake="manual"</code> su <code>&lt;html&gt;</code> e <code>Plancia.wake()</code>.</p>
+      <p class="ui-lead">Con «riduci movimento» gli spinner continuano a girare, più lenti: il caricamento resta visibile. Per un'attesa iniziale a schermo pieno prima del risveglio c'è <code>.ui-splash</code> abbinato a <code>data-ui-wake="manual"</code> su <code>&lt;html&gt;</code> e <code>Montagna.wake()</code>.</p>
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-4 ui-cluster" style="--ui-gap:26px"><span class="ui-spinner" role="status" aria-label="Caricamento"></span><span class="ui-spinner ui-spinner-lg" role="status" aria-label="Caricamento"></span><span class="ui-drop-loader" role="status" aria-label="Caricamento"></span></div>
         <div class="ui-col-md-8 ui-stack" style="--ui-gap:10px"><span class="ui-skeleton ui-skeleton-title"></span><span class="ui-skeleton"></span><span class="ui-skeleton" style="width:70%"></span></div>
@@ -724,12 +724,12 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <h3 class="doc-sub ui-h4">Marchio e icona quadrata</h3>
       <div class="doc-example ui-stack" style="--ui-gap:20px">
         <div class="ui-cluster" style="--ui-gap:28px">
-          <a class="ui-brand" href="#">Plancia</a>
-          <a class="ui-brand ui-brand-sm" href="#">Plancia</a>
+          <a class="ui-brand" href="#">Montagna</a>
+          <a class="ui-brand ui-brand-sm" href="#">Montagna</a>
           <span class="ui-vr"></span>
-          <span class="ui-mark ui-mark-sm" aria-label="Plancia">P</span>
-          <span class="ui-mark" aria-label="Plancia">P</span>
-          <span class="ui-mark ui-mark-lg" aria-label="Plancia">P</span>
+          <span class="ui-mark ui-mark-sm" aria-label="Montagna">P</span>
+          <span class="ui-mark" aria-label="Montagna">P</span>
+          <span class="ui-mark ui-mark-lg" aria-label="Montagna">P</span>
         </div>
         <div class="ui-brand-eva is-split" style="max-width:444px" aria-hidden="true">
           <span class="ui-engraved">GESTIONALE</span>
@@ -740,10 +740,10 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <span class="ui-brand-eva-meta ui-engraved ui-num">V.0.1.0</span>
         </div>
       </div>
-      <script type="text/plain" class="doc-vue">&lt;UiBrand name="Plancia" :as="Link" href="/" /&gt;
-&lt;UiBrand name="Plancia" small /&gt;
-&lt;UiBrand mark aria-label="Plancia" /&gt;
-&lt;UiBrand mark large aria-label="Plancia" /&gt;</script>
+      <script type="text/plain" class="doc-vue">&lt;UiBrand name="Montagna" :as="Link" href="/" /&gt;
+&lt;UiBrand name="Montagna" small /&gt;
+&lt;UiBrand mark aria-label="Montagna" /&gt;
+&lt;UiBrand mark large aria-label="Montagna" /&gt;</script>
       <h3 class="doc-sub ui-h4">Topbar</h3>
       <div class="doc-example">
         <header class="ui-topbar">
@@ -1087,8 +1087,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     </section>
 
     <!-- ===================================================== MONTAGNA -->
-    <section class="doc-sec doc-group" id="mountain" data-group="Montagna" data-title="Cime, valli e orizzonte" data-keys="montagna cima valle orizzonte grafico denaro tempo roccia neve grammatica segni">
-      <p class="doc-gruppo">Montagna</p>
+    <section class="doc-sec doc-group" id="mountain" data-group="Orizzonte" data-title="Cime, valli e orizzonte" data-keys="montagna cima valle orizzonte grafico denaro tempo roccia neve grammatica segni">
+      <p class="doc-gruppo">Orizzonte</p>
       <h2>Cime, valli e orizzonte</h2>
       <p class="ui-lead">Nei grafici la montagna misura sempre qualcosa. Ogni segno ha lo stesso significato in tutte le pagine e ha il numero scritto accanto: coperto il disegno, la pagina deve funzionare ancora.</p>
       <div class="doc-example">
@@ -1271,7 +1271,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     <section class="doc-sec" id="style-mode" data-group="Usura e stile EVA" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style eva-full bilanciamento">
       <h2>Stile: Minimale vs EVA</h2>
-      <p class="ui-lead">Plancia mantiene il <strong>design minimale</strong> di default e offre <code class="ui-mono">data-ui-style="eva"</code> (<strong>bilanciato</strong>: card, bottoni, alert, nav, tabelle e overlay in EVA, campi di inserimento leggeri nel loro incasso minimale) più <code class="ui-mono">data-ui-style="eva-full"</code> quando si vuole bordare anche gli input. <strong>Regola di bilanciamento</strong>: usa EVA dove serve accompagnare visivamente l'occhio (priorità, azioni, separazioni di zona); rendere tutto EVA appiattisce tutto sullo stesso piano.</p>
+      <p class="ui-lead">Montagna mantiene il <strong>design minimale</strong> di default e offre <code class="ui-mono">data-ui-style="eva"</code> (<strong>bilanciato</strong>: card, bottoni, alert, nav, tabelle e overlay in EVA, campi di inserimento leggeri nel loro incasso minimale) più <code class="ui-mono">data-ui-style="eva-full"</code> quando si vuole bordare anche gli input. <strong>Regola di bilanciamento</strong>: usa EVA dove serve accompagnare visivamente l'occhio (priorità, azioni, separazioni di zona); rendere tutto EVA appiattisce tutto sullo stesso piano.</p>
       <div class="doc-example ui-row">
         <div class="ui-col-lg-4 ui-stack">
           <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Minimale (default)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
@@ -1395,7 +1395,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         <div class="ui-device">
           <div class="ui-device-body ui-worn ui-bolts" data-ui-worn="2">
             <div class="ui-device-head">
-              <div class="ui-device-brand"><span class="ui-device-name">Plancia</span><span class="ui-device-ver">V.0.12.0</span></div>
+              <div class="ui-device-brand"><span class="ui-device-name">Montagna</span><span class="ui-device-ver">V.0.12.0</span></div>
               <div class="ui-device-bezel"><div class="ui-device-well"><div class="ui-device-glass">
                 <div class="ui-device-row"><span>mer 23 dic 2026</span><span>09:42:10</span></div>
                 <div class="ui-device-readout"><strong>Pronto</strong><span>Inserisci il codice</span></div>
@@ -1493,7 +1493,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
   </main>
 </div>
 
-<script src="../js/plancia.js"></script>
+<script src="../js/montagna.js"></script>
 <script>
   /* sola documentazione: indice e ricerca, ancore, densità, codice HTML/Vue con «Copia» */
   (() => {
@@ -1538,8 +1538,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     // copia blocco installazione
     document.getElementById('doc-copy-install')?.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(document.getElementById('doc-install-code').textContent); Plancia.toast('Codice copiato.'); }
-      catch (_) { Plancia.toast('Copia non riuscita: seleziona il codice a mano.'); }
+      try { await navigator.clipboard.writeText(document.getElementById('doc-install-code').textContent); Montagna.toast('Codice copiato.'); }
+      catch (_) { Montagna.toast('Copia non riuscita: seleziona il codice a mano.'); }
     });
 
     // voce attiva mentre si scorre
@@ -1564,7 +1564,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     });
 
     // stagione di prova e valori delle variabili, letti dalla pagina com'è adesso
-    document.getElementById('doc-stagione').addEventListener('change', (e) => Plancia.setStagione(e.target.value || null));
+    document.getElementById('doc-stagione').addEventListener('change', (e) => Montagna.setStagione(e.target.value || null));
     const tela = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const leggi = () => document.querySelectorAll('[data-doc-var]').forEach((el) => {
       const n = el.dataset.docVar;
@@ -1580,8 +1580,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     // strumenti: cursori di prova
     document.querySelectorAll('[data-prova]').forEach((c) => c.addEventListener(c.type === 'range' ? 'input' : 'click', () => {
       const v = Number(c.value), k = c.dataset.prova;
-      if (k === 'gauge') Plancia.gauge(document.getElementById('prova-gauge'), v);
-      else if (k === 'nixie') Plancia.nixie(document.getElementById('prova-nixie'), v);
+      if (k === 'gauge') Montagna.gauge(document.getElementById('prova-gauge'), v);
+      else if (k === 'nixie') Montagna.nixie(document.getElementById('prova-nixie'), v);
       else if (k === 'barra') {
         const [barra, testo] = document.getElementById('prova-barra').children, oltre = v > 20;
         barra.style.setProperty('--value', Math.min(1, v / 20)); barra.classList.toggle('is-danger', oltre); barra.setAttribute('aria-valuenow', Math.min(20, v));
@@ -1616,8 +1616,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       const copy = document.createElement('button'); copy.className = 'ui-btn ui-btn-soft ui-btn-sm doc-copy'; copy.textContent = 'Copia'; copy.hidden = true;
       copy.onclick = async () => {
         const shown = [...wrap.querySelectorAll('pre')].find((p) => !p.hidden);
-        try { await navigator.clipboard.writeText(shown.textContent); Plancia.toast('Codice copiato.'); }
-        catch (_) { Plancia.toast('Copia non riuscita: seleziona il codice a mano.'); }
+        try { await navigator.clipboard.writeText(shown.textContent); Montagna.toast('Codice copiato.'); }
+        catch (_) { Montagna.toast('Copia non riuscita: seleziona il codice a mano.'); }
       };
       bar.append(copy);
       ex.after(bar, wrap);

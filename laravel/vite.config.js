@@ -12,7 +12,7 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                // IBM Plex Sans = font UI del prodotto (Plancia 0.8.0, stile EVA).
+                // IBM Plex Sans = font UI del prodotto (Montagna 0.8.0, stile EVA).
                 bunny('IBM Plex Sans', {
                     weights: ['300..700'],
                 }),
@@ -28,7 +28,7 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
-            '@plancia': fileURLToPath(new URL('../plancia', import.meta.url)),
+            '@montagna': fileURLToPath(new URL('../montagna', import.meta.url)),
             'ziggy-js': fileURLToPath(new URL('./vendor/tightenco/ziggy', import.meta.url)),
         },
     },
@@ -36,7 +36,7 @@ export default defineConfig({
         fs: {
             allow: [
                 fileURLToPath(new URL('.', import.meta.url)),
-                fileURLToPath(new URL('../plancia', import.meta.url)),
+                fileURLToPath(new URL('../montagna', import.meta.url)),
             ],
         },
         watch: {

@@ -1,6 +1,6 @@
-# Plancia
+# Montagna
 
-Versione **0.14.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.15.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -9,9 +9,9 @@ CSS e JS puri, nessuna dipendenza e nessuna build: si usa nel gestionale (Larave
 ## Struttura
 
 ```
-plancia/
+montagna/
 ├─ css/
-│  ├─ plancia.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
+│  ├─ montagna.css        punto d'ingresso: importa tutto dentro il layer CSS `ui`
 │  ├─ stagioni.css            palette di base: quattro stagioni, giorno e notte, sette valori ciascuna
 │  ├─ tokens.css              variabili divise per tipo: colore, superficie, luce e ombra, tipografia, spazio, raggio, misura, livello, tempo; densità
 │  ├─ movimento.css           accensione e spegnimento della pagina
@@ -34,9 +34,9 @@ plancia/
 ├─ img/usura/                 vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
 ├─ img/strumenti/             foto degli strumenti (quadrante, vetro, valvole, LED, tubo) e genera.html che le produce
 ├─ js/
-│  └─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
+│  └─ montagna.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 ├─ vue/
-│  ├─ index.js                export di tutti i componenti + plugin app.use(Plancia)
+│  ├─ index.js                export di tutti i componenti + plugin app.use(Montagna)
 │  └─ components/             61 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, useStagione, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
@@ -49,11 +49,11 @@ Apri `docs/index.html` nel browser per vedere tutto: ogni esempio ha il suo "Mos
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="plancia/css/plancia.css">
+<link rel="stylesheet" href="montagna/css/montagna.css">
 
 <body class="ui-root">
   <button class="ui-btn ui-btn-primary">Salva</button>
-  <script src="plancia/js/plancia.js"></script>
+  <script src="montagna/js/montagna.js"></script>
 </body>
 ```
 
@@ -69,7 +69,7 @@ La cartella è alla radice del repo, fuori da `laravel/`. In `resources/css/app.
 
 ```css
 @layer theme, base, ui, components, utilities;
-@import '../../../plancia/css/plancia.css';
+@import '../../../montagna/css/montagna.css';
 @import 'tailwindcss';
 ```
 
@@ -78,22 +78,22 @@ La prima riga fissa l'ordine dei layer: il preflight di Tailwind (`base`) sta so
 e in `resources/js/app.js`:
 
 ```js
-import '../../../plancia/js/plancia.js';
+import '../../../montagna/js/montagna.js';
 ```
 
-Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `Plancia.init(el)` per tab, tooltip, dropdown, drop zone, combobox, date, conteggi e reveal. Modal, offcanvas, accordion e toast funzionano per delega e non hanno bisogno di init; i dropdown aprono anche senza, ma i ruoli ARIA arrivano con `init`. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
+Dopo aver montato HTML dinamico (in Vue: `onMounted`) chiama `Montagna.init(el)` per tab, tooltip, dropdown, drop zone, combobox, date, conteggi e reveal. Modal, offcanvas, accordion e toast funzionano per delega e non hanno bisogno di init; i dropdown aprono anche senza, ma i ruoli ARIA arrivano con `init`. Se Vite rifiuta il percorso fuori dalla root, aggiungi `server.fs.allow: ['..']` in `vite.config.js`.
 
 ## Componenti Vue
 
-Stessi componenti, pronti per Vue 3 (nessuna dipendenza oltre a `vue`; Inertia è opzionale). Richiedono comunque il CSS del framework; `plancia.js` non serve.
+Stessi componenti, pronti per Vue 3 (nessuna dipendenza oltre a `vue`; Inertia è opzionale). Richiedono comunque il CSS del framework; `montagna.js` non serve.
 
 ```js
 // resources/js/app.js
-import Plancia from '../../../plancia/vue/index.js';
-createApp({ render: () => h(App, props) }).use(plugin).use(Plancia).mount(el);
+import Montagna from '../../../montagna/vue/index.js';
+createApp({ render: () => h(App, props) }).use(plugin).use(Montagna).mount(el);
 ```
 
-oppure import puntuale: `import { UiButton, UiTable } from '…/plancia/vue';`
+oppure import puntuale: `import { UiButton, UiTable } from '…/montagna/vue';`
 
 ```vue
 <UiField label="Ragione sociale" :error="form.errors.ragione_sociale">
@@ -131,7 +131,7 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 
 ## Componenti (equivalenti Bootstrap)
 
-| Bootstrap | Plancia |
+| Bootstrap | Montagna |
 |---|---|
 | `.btn .btn-primary` / `-secondary` / `-outline-*` / `-link` | `.ui-btn .ui-btn-primary` / `-soft` / `-outline` / `-ghost` / `-link`; semantici `-success -warning -danger -info` (`.is-solid` per i pieni) |
 | `.btn-sm .btn-lg` · `.btn-close` | `.ui-btn-sm .ui-btn-lg .ui-btn-block .ui-btn-icon .ui-btn-xl` · `.ui-close` |
@@ -143,7 +143,7 @@ Link con Inertia: `UiButton`, `UiBrand`, `UiMenu`, `UiNavLink`, `UiBreadcrumb` e
 | `.list-group` | `.ui-list` (+`.ui-list-inset`) |
 | `.badge` | `.ui-badge` + `-primary -info -success -warning -danger -soft -inset -dot -code` · `.ui-chip` |
 | `.alert` | `.ui-alert` + `-info -success -warning -danger` (+`.ui-alert-solid`) |
-| `.toast` | `Plancia.toast('testo', { variant: 'dark', timeout: 5000, action: 'Annulla', onAction() {…} })` |
+| `.toast` | `Montagna.toast('testo', { variant: 'dark', timeout: 5000, action: 'Annulla', onAction() {…} })` |
 | `.progress` · `.spinner-border` · `.placeholder` | `.ui-progress` + `.ui-ring` · `.ui-spinner` + `.ui-drop-loader` · `.ui-skeleton` |
 | `.tooltip` / `.popover` | `data-ui-tip="…"` (`data-ui-tip-pos="bottom"`) · `.ui-popover` + `.ui-popover-title` |
 | `.navbar` | `.ui-topbar` con `.ui-brand .ui-status .ui-menu .ui-vr` |
@@ -179,17 +179,17 @@ Solo per le landing, da non usare nel gestionale: `.ui-pill-panel`, `.ui-logos`,
 | `data-ui-wake-scroll` | aggiunge un elemento qualsiasi all'accensione allo scroll (vedi [Movimento](#movimento-accensione-e-spegnimento)) |
 | `data-ui-wordfill` (`data-ui-dim="8"`) | le parole si colorano scorrendo |
 | `data-ui-theme-toggle` | alterna chiaro/scuro, lo ricorda e aggiorna `aria-pressed` |
-| `data-ui-gauge="14.4"` (`data-max`, `data-redzone`, `data-unit`) | disegna il quadrante; per cambiare valore `Plancia.gauge(el, v)` |
-| `data-ui-nixie="126"` (`data-digits`, `data-label`) | disegna le valvole; per cambiare numero `Plancia.nixie(el, v)` |
+| `data-ui-gauge="14.4"` (`data-max`, `data-redzone`, `data-unit`) | disegna il quadrante; per cambiare valore `Montagna.gauge(el, v)` |
+| `data-ui-nixie="126"` (`data-digits`, `data-label`) | disegna le valvole; per cambiare numero `Montagna.nixie(el, v)` |
 | `data-ui-stagione-set="inverno\|primavera\|estate\|autunno\|auto"` | cambia stagione alla pagina |
 
-API: `Plancia.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.setMotion('full'|'open'|'off')` (modalità di movimento), `.wake()` (accensione: superfici a rilievo, poi il contenuto), `.sleep()` (spegnimento: contenuto spento, poi tutto a filo), `.setStagione(nome)` (senza nome torna alla data), `.stagioneDi(data)`, `.gauge(el, v)`, `.nixie(el, v)`.
+API: `Montagna.init(root)`, `.toast(msg, opts)`, `.open(el)`, `.close(el)`, `.count(el)`, `.setTheme('dark'|'light'|null)`, `.setMotion('full'|'open'|'off')` (modalità di movimento), `.wake()` (accensione: superfici a rilievo, poi il contenuto), `.sleep()` (spegnimento: contenuto spento, poi tutto a filo), `.setStagione(nome)` (senza nome torna alla data), `.stagioneDi(data)`, `.gauge(el, v)`, `.nixie(el, v)`.
 
 ## Temi
 
 Tutto passa dalle variabili. La palette sta in `stagioni.css`: sette valori per stagione, scritti come `light-dark(giorno, notte)`. `tokens.css` ne ricava superfici, ombre, fili e stati, quindi una stagione nuova o un brand diverso si aggiunge con sette righe.
 
-- **Stagione**: la mette `plancia.js` (o il pacchetto Vue) secondo la data: 1° dicembre, 1° marzo, 1° giugno, 1° settembre. `data-ui-stagione` su `<html>` o su un contenitore la fissa. `stagioneDi(data)` serve quando la pagina segue un periodo scelto.
+- **Stagione**: la mette `montagna.js` (o il pacchetto Vue) secondo la data: 1° dicembre, 1° marzo, 1° giugno, 1° settembre. `data-ui-stagione` su `<html>` o su un contenitore la fissa. `stagioneDi(data)` serve quando la pagina segue un periodo scelto.
 - **Giorno e notte**: seguono il dispositivo; `data-ui-theme="dark"` o `"light"` li fissa.
 - **Significato dei colori**: roccia scura = già fatto, roccia = ciò che resta, neve = nessuna misura, rosso = ritardo, perdita, errore. `success` è roccia scura, `warning` è inchiostro: lo stato va sempre anche scritto.
 - **Luce ambra** (`--ui-lume*`): solo dentro gli strumenti.
@@ -218,7 +218,7 @@ Token da conoscere oltre a colori e ombre:
 
 ## Movimento: accensione e spegnimento
 
-La plancia si **accende** quando la pagina si apre e si **spegne** quando la si lascia. Nel codice i nomi sono `wake` e `sleep`. Il gesto è quello del bottone ghost all'hover: la superficie parte a filo della pagina e si stacca dal piano, nitida, con la curva `--ui-ease`. Il CSS anima, il JS decide quando.
+La pagina si **accende** quando la pagina si apre e si **spegne** quando la si lascia. Nel codice i nomi sono `wake` e `sleep`. Il gesto è quello del bottone ghost all'hover: la superficie parte a filo della pagina e si stacca dal piano, nitida, con la curva `--ui-ease`. Il CSS anima, il JS decide quando.
 
 ### Principi
 
@@ -252,20 +252,20 @@ Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnim
   - colori pieni, tinte, fili piatti, testi e icone dei controlli (bottoni primari/solid/outline/ghost/soft, badge, chip, pallini alert e alert solid, barre progress e anelli, spunte check, piste accese degli switch, segmented, combobox, datepicker, avatar, tab e paginazione) tramite `color-mix()` verso `--ui-bg` o `transparent` nel layer dei componenti; i bottoni `primary` e `.is-solid` salgono prima in puro rilievo perla e sfumano poi nella loro ombra finale.
   - Le luci superficiali dei rilievi chiari (`--ui-bg-raised`, `--ui-bg-raised-2`, `--ui-orb`) partono da `--ui-bg` e crescono insieme a `--ui-depth`, solo mentre l'accensione gira: a riposo valgono i colori pieni, senza `color-mix()`.
 - **Stati della pagina** su `<html>`: `.ui-waking` (accensione in corso: transizioni ferme, altrimenti ripartirebbero a ogni fotogramma), `.ui-woke` (accesa: le regole del dato si spengono), `.ui-asleep` (spenta). Sugli elementi: `[data-ui-asleep]` (in attesa sotto lo schermo), `.ui-wake-in` (si sta accendendo allo scroll).
-- **Elenchi del dato**: i contenitori del dato (`:is()` della regola in `movimento.css`, `CONTAINERS` in JS) e le forme (`:not()` della regola, `FORMS` in JS: `WAKE_SCROLL` più `.ui-tile` e `.ui-empty-mark`). Se ne cambi uno, cambia tutti i punti (`tokens.css`, `plancia.js`, `useMotion.js`).
+- **Elenchi del dato**: i contenitori del dato (`:is()` della regola in `movimento.css`, `CONTAINERS` in JS) e le forme (`:not()` della regola, `FORMS` in JS: `WAKE_SCROLL` più `.ui-tile` e `.ui-empty-mark`). Se ne cambi uno, cambia tutti i punti (`tokens.css`, `montagna.js`, `useMotion.js`).
 - **Senza JS** l'accensione all'apertura funziona comunque (è solo CSS); mancano attesa dei font, accensione allo scroll, spegnimento tra le pagine e i marcatori `data-ui-host`: un contenitore puro con bottoni dentro una card sfuma in blocco.
 
-### JS (`plancia.js`) e Vue (`useMotion.js`)
+### JS (`montagna.js`) e Vue (`useMotion.js`)
 
 Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e vanno tenuti allineati.
 
-- **Attesa del caricamento** (solo `plancia.js`, pagine statiche): mette in pausa a tempo 0 le animazioni di accensione finché DOM e font sono pronti, poi le fa partire; tetto 1,2 s, la pagina non resta mai ferma. Nel gestionale Inertia monta la pagina quando è pronta e non serve.
+- **Attesa del caricamento** (solo `montagna.js`, pagine statiche): mette in pausa a tempo 0 le animazioni di accensione finché DOM e font sono pronti, poi le fa partire; tetto 1,2 s, la pagina non resta mai ferma. Nel gestionale Inertia monta la pagina quando è pronta e non serve.
 - **`watchWake()`**: durante l'accensione mette `.ui-waking`; quando finisce l'ultima animazione (`ui-ink`) toglie `.ui-waking` e mette `.ui-woke`. Trattiene il dato della pagina fino all'avvio di `ui-ink` (vedi Conteggi).
 - **`markHosts()`**: segna con `data-ui-host` i contenitori puri dentro i contenitori del dato (contengono una forma e niente testo sciolto). Gira in `holdBelow()` su tutta la pagina e in `wakeIn()` sull'elemento che si accende.
 - **`holdBelow()`**: marca `data-ui-asleep` sugli elementi di `WAKE_SCROLL` sotto la linea di accensione (esclusa `.ui-sidebar` e solo il contenitore più esterno: ciò che sta dentro una card spenta segue la card; all'apertura resta acceso tutto ciò che è già interamente visibile nel primo schermo). La linea dipende dal viewport: **65% dall'alto** (`-35%` dal fondo) su desktop da `768px` in su, così il rilievo sale dove cade lo sguardo e non nella fascia bassa della finestra; **80% dall'alto** (`-20%` dal fondo) su mobile sotto i `768px`. Un `IntersectionObserver` (`wakeMargin()`, aggiornato se il viewport attraversa `768px`) passa gli elementi a `.ui-wake-in` quando superano la linea; a fine animazione restano accesi. Entro `48px` dal fondo pagina (`wakeRest()`) si accende ciò che resta in coda. `wakeIn()` segue solo gli eventi `animationstart`/`animationend` (tetto di 900 ms per ciò che non anima, per esempio un elemento nascosto) e toglie `.ui-wake-in` a tutti insieme in un frame: niente `getAnimations()` né ricalcoli forzati per elemento, così centinaia di righe si accendono a fondo pagina senza bloccare.
 - **`WAKE_SCROLL`**: superfici (card, rilievi, incassi, dish, orb, KPI, statistiche, tabelle, tessere, liste, pannelli, segmented), controlli dei form (fieldset, campi, gruppi, input, select, textarea, check, switch, range, file, combobox, datepicker, bottoni, gruppi di bottoni, chiudi), componenti (alert, accordion, timeline, step, stati vuoti, calendario, tab, paginazione, avanzamento, anelli, spinner, skeleton, drop-loader, quadranti, barre, badge, chip, avatar, marchi) e `[data-ui-wake-scroll]`.
-- **API**: `Plancia.wake()` / `wake()` riaccende la pagina; `Plancia.sleep()` / `fallAsleep()` la spegne (toglie `.ui-woke`, mette `.ui-asleep`).
-- **Inertia** (`listenInertia()`, chiamata dal plugin Vue): `inertia:start` spegne, `inertia:navigate` riaccende (anche avanti/indietro); una visita che finisce senza cambiare pagina (errori di validazione) riaccende la stessa. Ricaricamenti parziali, richieste asincrone e prefetch non toccano niente. Con `plancia.js` e plugin Vue insieme gli ascoltatori si registrano una volta sola.
+- **API**: `Montagna.wake()` / `wake()` riaccende la pagina; `Montagna.sleep()` / `fallAsleep()` la spegne (toglie `.ui-woke`, mette `.ui-asleep`).
+- **Inertia** (`listenInertia()`, chiamata dal plugin Vue): `inertia:start` spegne, `inertia:navigate` riaccende (anche avanti/indietro); una visita che finisce senza cambiare pagina (errori di validazione) riaccende la stessa. Ricaricamenti parziali, richieste asincrone e prefetch non toccano niente. Con `montagna.js` e plugin Vue insieme gli ascoltatori si registrano una volta sola.
 - **Conteggi** (`data-ui-count`, `UiCountUp`) e `data-ui-reveal` / `vReveal` partono alla stessa linea responsiva dell'accensione allo scroll (`observeWakeLine()` in Vue), con sblocco nella coda a fondo pagina (entro `48px`). Se sono già interamente nel primo schermo partono **quando compare il dato della pagina** (avvio di `ui-ink` su `:root`), all'apertura e dopo ogni cambio di pagina: fino ad allora il contatore mostra `from`, così si vede contare. Con `prefers-reduced-motion` partono subito. I conteggi dentro una superficie spenta partono sincronizzati con l'avvio di `ui-ink` del contenitore, senza consumare il conteggio a dato invisibile né ripartire allo scroll successivo.
 
 ### HTML
@@ -286,7 +286,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 1. Ombre scritte con i token o con la geometria moltiplicata per `var(--ui-depth)` (`--ui-depth-alert` se è in allarme), spostamento e sfocatura in proporzione. Un'ombra fissa resta fuori dall'accensione.
 2. Stati che cambiano (hover, attivo) con le liste a quattro posti `--ui-m-*`, così si interpolano.
-3. Aggiungi la classe radice a `WAKE_SCROLL` in `plancia.js` **e** `useMotion.js`, e all'elenco delle forme (`:not()`) della regola del dato in `movimento.css`.
+3. Aggiungi la classe radice a `WAKE_SCROLL` in `montagna.js` **e** `useMotion.js`, e all'elenco delle forme (`:not()`) della regola del dato in `movimento.css`.
 4. Se contiene dato da far comparire dopo il rilievo, aggiungila anche ai contenitori del dato (`movimento.css` e `CONTAINERS` nei due JS). Se ha forma propria ma anche un testo suo, accendi il testo con una regola `--ui-ink` nel layer dei componenti (come `.ui-dial-value`); se ha un valore digitato (come un campo), usa la regola sul colore in `forms.css`.
 5. Verifica a fotogrammi: a filo all'apertura, forma che sale, poi il dato, anche dentro una card; sotto lo schermo deve restare spento (anche le etichette) finché non ci arrivi; allo spegnimento prima il dato, poi la forma. Controlla anche la larghezza su mobile (`scrollWidth` uguale alla larghezza dello schermo).
 
@@ -317,13 +317,13 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - Accensione, spegnimento e accensione allo scroll seguono le regole di [Movimento: accensione e spegnimento](#movimento-accensione-e-spegnimento).
 - **Anti-slop** (da [unslop](https://github.com/heydamir/unslop)): niente gradienti viola, bagliori, emoji come etichette, testi urlati o spaziature irregolari. Una schermata nuova si controlla in quest'ordine: spazi, colore, icone, testi, tipografia, layout, dettagli, visual, movimento. I visual mostrano dati veri del gestionale (ore, contenitori, fatture), mai decorazioni generiche; una schermata già buona si rifinisce, non si ridisegna.
 - Grafici: tracce sottili in tinta unita (`.ui-spark`), un solo colore per serie, riferimento tratteggiato per obiettivi e budget; niente assi, griglie o legende dove basta un numero accanto.
-- Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `plancia.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
+- Chip, alert e toast entrano ed escono "a filo": lo spazio si apre e la superficie sale (l'alert sprofonda nel suo incasso); in uscita torna a filo e lo spazio si chiude, le vicine scorrono. In JS lo fa `montagna.js`, in Vue `useMotion.js` (`enterEl`, `leaveEl`).
 
 ## Come bilanciare Minimale ed EVA
 
 > La base è minimale. Lo stile EVA è un accento: un solo pezzo per vista.
 
-Plancia contiene insieme il **design minimale** (default) e la **modalità EVA** (`data-ui-style="eva"` e `data-ui-style="eva-full"`). Non sono due temi alternativi da applicare a tappeto: **EVA serve per accompagnare visivamente l'occhio** verso gerarchie, separazioni di zona e azioni. Se tutta la pagina è in EVA, ogni elemento torna sullo stesso piano e l'effetto guida si perde.
+Montagna contiene insieme il **design minimale** (default) e la **modalità EVA** (`data-ui-style="eva"` e `data-ui-style="eva-full"`). Non sono due temi alternativi da applicare a tappeto: **EVA serve per accompagnare visivamente l'occhio** verso gerarchie, separazioni di zona e azioni. Se tutta la pagina è in EVA, ogni elemento torna sullo stesso piano e l'effetto guida si perde.
 
 **Regole pratiche quando si crea una pagina:**
 1. **Parti dal Minimale come base calma**, poi porta in EVA solo i blocchi che devono guidare lo sguardo (fasce di priorità, card operative/allerta, barre d'azione, tabelle dense, overlay).
@@ -340,13 +340,17 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 
 - `.ui-worn` sta sulla singola card o su `.ui-device-body`. `data-ui-wear` sul contenitore porta solo grana, vetro e tasti vissuti: non consuma più le card al suo interno.
 - Livelli con `data-ui-worn` (`<UiCard :worn="n">`, `0` = nessuna): **1** leggera, **2** media (predefinita, `worn` senza valore), **3** forte, **4** estrema. Il disegno di partenza è lo stesso, quindi salendo di livello le schegge crescono invece di cambiare posto.
-- Il livello può seguire un dato, come una scadenza che si avvicina, a due condizioni: il dato è anche scritto, e le soglie stanno nella pagina, non in Plancia.
+- Il livello può seguire un dato, come una scadenza che si avvicina, a due condizioni: il dato è anche scritto, e le soglie stanno nella pagina, non in Montagna.
 - Una card usurata per vista, due al massimo: se tutto è consumato niente chiede attenzione.
 - `.ui-bolts` riserva 38px ai lati, così le viti non toccano il testo.
 - In `forced-colors` e in stampa usura e viti spariscono; al risveglio arrivano col dato (`--ui-ink`).
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.15.0 · 30 dicembre 2026
+
+**Plancia si chiama Montagna.** Cambiano la cartella (`montagna/`), i file d'ingresso (`css/montagna.css`, `js/montagna.js`), l'alias `@montagna` e l'oggetto globale `Montagna`. Classi `ui-*`, attributi `data-ui-*` e variabili `--ui-*` restano uguali. Le voci qui sotto usano il vecchio nome.
 
 ### 0.14.0 · 30 dicembre 2026
 

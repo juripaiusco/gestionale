@@ -1,6 +1,6 @@
 /**
  * Comparsa e uscita "a filo della pagina" per chip, alert e toast.
- * Gemello delle funzioni omonime in js/plancia.js: se cambi una, cambia l'altra.
+ * Gemello delle funzioni omonime in js/montagna.js: se cambi una, cambia l'altra.
  *
  * Comparsa: lo spazio si apre, poi la superficie lascia .is-flat e sale (o affonda
  * nel suo incasso). Uscita: torna a filo (.is-flat), poi lo spazio si chiude e le
@@ -142,7 +142,7 @@ export async function leaveEl(el, axis = 'y') {
 /**
  * Risveglio e addormentamento (animazioni CSS ui-wake / ui-sleep, vedi tokens.css):
  * mentre girano spengono le transizioni (.ui-waking / .ui-asleep), che altrimenti
- * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/plancia.js.
+ * ripartirebbero a ogni frame inseguendo la profondità. Gemello di js/montagna.js.
  * fallAsleep() (esportata come sleep) riporta tutto a filo insieme; wake() fa risvegliare la pagina; ciò che al
  * risveglio è sotto la linea di accensione resta a filo col dato spento e si accende (sale,
  * poi compare il dato) al 65% su desktop (≥ 768px) e all'80% su mobile (< 768px).
@@ -197,7 +197,7 @@ const wokeWaiters = new Set();
 /*
  * Modalità di movimento della pagina, scelta da chi usa l'app e salvata nel browser:
  * 'full' (completa) | 'open' (si forma tutta all'apertura, niente attese allo scroll) | 'off' (ferma).
- * prefers-reduced-motion vince sempre. Gemello di Plancia.setMotion() in js/plancia.js.
+ * prefers-reduced-motion vince sempre. Gemello di Montagna.setMotion() in js/montagna.js.
  */
 const MOTION_KEY = 'ui-motion';
 
@@ -903,7 +903,7 @@ export function releaseSplash(el, { minMs = 900 } = {}) {
  * alla partenza delle navigazioni GET verso una pagina diversa (in parallelo alla rete) e,
  * con withInertiaSleep(), completa lo spegnimento anche sui redirect POST (Login/Logout/form)
  * e su avanti/indietro del browser prima che la nuova pagina si risvegli.
- * Una sola volta anche con js/plancia.js.
+ * Una sola volta anche con js/montagna.js.
  */
 export function listenInertia() {
     if (typeof document === 'undefined' || globalThis.__uiPassaggi) {

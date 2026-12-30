@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia · utility (sottoinsieme volutamente piccolo, stile Bootstrap)
+   Montagna · utility (sottoinsieme volutamente piccolo, stile Bootstrap)
    Nel gestionale per le utility generiche si continua a usare Tailwind:
    queste servono quando il framework è usato da solo.
    Stanno nel layer ui.utilities, sopra i componenti: niente !important.
@@ -30,10 +30,10 @@
 [hidden]:not([hidden="until-found"]) { display: none; }
 .ui-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* animazione d'ingresso (attivata da plancia.js con data-ui-reveal) */
+/* animazione d'ingresso (attivata da montagna.js con data-ui-reveal) */
 [data-ui-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--ui-dur-slow) ease, transform var(--ui-dur-slow) var(--ui-ease); }
 [data-ui-reveal].is-in { opacity: 1; transform: none; }
-/* sequenza: plancia.js / vStagger danno a ogni figlio il suo indice --ui-i (max 12) */
+/* sequenza: montagna.js / vStagger danno a ogni figlio il suo indice --ui-i (max 12) */
 [data-ui-stagger] > [data-ui-reveal] { transition-delay: calc(var(--ui-i, 0) * var(--ui-stagger)); }
 
 /* decodifica da telemetria (data-ui-scramble / UiScramble): i caratteri ancora in decodifica sono attenuati */
@@ -160,7 +160,7 @@
 }
 
 /* durante il risveglio (tokens.css) le transizioni restano ferme: la profondità cambia
-   a ogni frame e altrimenti le ripartirebbe di continuo (plancia.js / useMotion.js)
+   a ogni frame e altrimenti le ripartirebbe di continuo (montagna.js / useMotion.js)
    (gli elementi data-ui-reveal tengono la loro entrata: muovono opacità e posizione, non ombre) */
 .ui-waking *:not([data-ui-reveal]), .ui-waking *::before, .ui-waking *::after,
 .ui-asleep *:not([data-ui-reveal]), .ui-asleep *::before, .ui-asleep *::after,

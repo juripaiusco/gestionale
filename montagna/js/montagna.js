@@ -1,6 +1,6 @@
 /* ==========================================================================
-   plancia.js 0.6.5 — comportamenti dei componenti, senza dipendenze.
-   Tutto si attiva con attributi data-ui-*; chiamare Plancia.init(root)
+   montagna.js 0.6.5 — comportamenti dei componenti, senza dipendenze.
+   Tutto si attiva con attributi data-ui-*; chiamare Montagna.init(root)
    dopo aver inserito HTML dinamico (in Vue: onMounted).
 
    data-ui-toggle="dropdown"                 apre/chiude il .ui-dropdown padre (frecce, Home/Fine, Esc)
@@ -17,14 +17,14 @@
    data-ui-theme-toggle                             alterna chiaro/scuro (salvato)
    data-ui-style-toggle                             alterna stile minimale/EVA (data-ui-style="eva")
    data-ui-wear-toggle                              alterna patina/usura EVA (off → subtle → heavy)
-   Plancia.wake()                                   accensione (a filo → rilievo, alert, poi il dato)
-   Plancia.sleep()                                  spegnimento (dato spento, poi tutto a filo); ai cambi di pagina Inertia è automatico
-   Plancia.version                                  versione del framework
+   Montagna.wake()                                   accensione (a filo → rilievo, alert, poi il dato)
+   Montagna.sleep()                                  spegnimento (dato spento, poi tutto a filo); ai cambi di pagina Inertia è automatico
+   Montagna.version                                  versione del framework
    data-ui-wake-scroll                              compare e si risveglia quando entra a schermo (card, kpi, tabelle… già incluse)
    ========================================================================== */
 (function (global) {
   'use strict';
-  if (typeof document === 'undefined' || global.Plancia?.init) return; // SSR o già caricato
+  if (typeof document === 'undefined' || global.Montagna?.init) return; // SSR o già caricato
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // modalità di movimento della pagina: 'full' (completa) | 'open' (solo apertura) | 'off' (ferma)
@@ -287,7 +287,7 @@
     return h;
   }
   function dismissToast(t) { clearTimeout(t._timer); leaveEl(t, 'y'); }
-  /** Plancia.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
+  /** Montagna.toast('Ore registrate', { variant:'dark', timeout:5000, action:'Annulla', onAction(){…} })
       Il timer si ferma con il mouse sopra o il focus dentro. */
   function toast(message, { variant = '', timeout = 5000, html = false, action = '', onAction = null } = {}) {
     const t = document.createElement('div');
@@ -657,7 +657,7 @@
   /* ---------------- strumenti ----------------
      Quadrante: <div class="ui-gauge" data-ui-gauge="14.4" data-max="20" data-redzone=".8" data-unit="h">
      Valvole:   <div class="ui-nixie" data-ui-nixie="126" data-digits="4">
-     Il markup lo scrive init(); per cambiare valore Plancia.gauge(el, v) e Plancia.nixie(el, v).
+     Il markup lo scrive init(); per cambiare valore Montagna.gauge(el, v) e Montagna.nixie(el, v).
      Gemelli di quadrante() e contatore() in vue/components/strumenti.js. */
   const NUM = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
   /* Contenuto dell'svg. Passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte;
@@ -992,7 +992,7 @@
      L'animazione è solo CSS (tokens.css, ui-wake su :root). Qui si spengono le transizioni
      mentre gira: la profondità cambia a ogni frame e farebbe ripartire le transizioni di
      box-shadow dei componenti, che inseguirebbero il valore in ritardo.
-     fallAsleep() (Plancia.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
+     fallAsleep() (Montagna.sleep) riporta tutto a filo insieme (.ui-asleep); wake() fa risvegliare la pagina.
      Ai cambi di pagina Inertia (eventi inertia:start / inertia:navigate su document)
      si addormenta e si risveglia da solo. Ciò che al risveglio è sotto la linea resta
      a filo e si accende (sale, poi compare il dato) al 65% su desktop e all'80% su mobile.
@@ -1236,5 +1236,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); initStrumenti(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); syncStagione(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.14.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Montagna = Object.assign(global.Montagna || {}, { version: '0.15.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

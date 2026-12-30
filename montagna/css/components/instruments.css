@@ -28,7 +28,7 @@
 }
 
 /* ---------- quadrante: strumento tondo da pannello, scala a 240° ----------
-   Stampa, ago e contatore li scrive plancia.js (data-ui-gauge) o UiGauge.
+   Stampa, ago e contatore li scrive montagna.js (data-ui-gauge) o UiGauge.
    --value 0–1 muove l'ago; --_gauge-w cambia la misura (fino a 264px resta nitido a 2x). */
 .ui-gauge {
   --value: 0;

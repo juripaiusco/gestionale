@@ -1,7 +1,7 @@
 <script setup>
 import Icon from '@/Components/Icon.vue';
 
-// Campo di ricerca Plancia incassato senza bordo (--ui-inset-field).
+// Campo di ricerca Montagna incassato senza bordo (--ui-inset-field).
 defineProps({
     modelValue: { type: String, default: '' },
     placeholder: { type: String, default: 'Cerca…' },

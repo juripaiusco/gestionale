@@ -1,8 +1,8 @@
 import '../css/app.css';
-import '@plancia/css/plancia.css';
+import '@montagna/css/montagna.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
-import Plancia, { withInertiaSleep } from '@plancia/vue';
+import Montagna, { withInertiaSleep } from '@montagna/vue';
 import { createApp, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
 import AppLayout from './Layouts/AppLayout.vue';
@@ -31,7 +31,7 @@ createInertiaApp({
         createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
-            .use(Plancia)
+            .use(Montagna)
             .mount(el);
     },
     progress: false,

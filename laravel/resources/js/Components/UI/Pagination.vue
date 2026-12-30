@@ -2,7 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import Icon from '@/Components/Icon.vue';
 
-// Paginazione Plancia (.ui-pagination / .ui-page) per il paginator Laravel + Inertia.
+// Paginazione Montagna (.ui-pagination / .ui-page) per il paginator Laravel + Inertia.
 const props = defineProps({
     links: { type: Array, required: true },
 });

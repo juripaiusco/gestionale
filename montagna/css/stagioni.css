@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Plancia · stagioni
+   Montagna · stagioni
    La palette di base: una montagna per stagione, di giorno e di notte.
      <html data-ui-stagione="inverno | primavera | estate | autunno">
-   Senza attributo la mette plancia.js (o il pacchetto Vue) secondo la data;
+   Senza attributo la mette montagna.js (o il pacchetto Vue) secondo la data;
    si può mettere anche su un contenitore. Sette valori per stagione:
      --ui-bg              fondo (il cielo)
      --ui-fg              inchiostro: testo, azioni

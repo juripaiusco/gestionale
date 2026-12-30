@@ -1,25 +1,25 @@
 /* ============================================================
-   App shell Plancia (AppLayout), testata pagina, liste e form CRUD.
-   Usa esclusivamente i token --ui-* di Plancia.
+   App shell Montagna (AppLayout), testata pagina, liste e form CRUD.
+   Usa esclusivamente i token --ui-* di Montagna.
    ============================================================ */
 
-/* ---------- AppLayout Plancia ---------- */
-.app-plancia {
+/* ---------- AppLayout Montagna ---------- */
+.app-montagna {
     --app-topbar-h: 58px;
     background: var(--ui-bg);
     color: var(--ui-fg-2);
 }
 
 /* Allinea il wordmark e il toggle di compressione al centro verticale della topbar (--app-topbar-h) */
-.app-plancia .ui-sidebar {
+.app-montagna .ui-sidebar {
     padding-top: calc((var(--app-topbar-h) - 36px) / 2);
 }
 
-.app-plancia .ui-sidebar-toggle {
+.app-montagna .ui-sidebar-toggle {
     top: calc((var(--app-topbar-h) - 26px) / 2);
 }
 
-/* Schermo «Progetti» nella sidebar (Plancia .ui-screen-panel): qui solo il layout */
+/* Schermo «Progetti» nella sidebar (Montagna .ui-screen-panel): qui solo il layout */
 .app-sb-screen-count {
     display: none;
 }
@@ -48,30 +48,30 @@
 }
 
 @media (min-width: 1024px) {
-    .app-plancia.is-collapsed .app-sb-screen {
+    .app-montagna.is-collapsed .app-sb-screen {
         align-items: center;
         justify-content: center;
         gap: 4px;
         padding: 10px 6px;
     }
-    .app-plancia.is-collapsed .app-sb-screen .ui-screen-head {
+    .app-montagna.is-collapsed .app-sb-screen .ui-screen-head {
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 5px;
         width: 100%;
     }
-    .app-plancia.is-collapsed .app-sb-screen .ui-screen-head > :first-child {
+    .app-montagna.is-collapsed .app-sb-screen .ui-screen-head > :first-child {
         gap: 0;
         justify-content: center;
     }
-    .app-plancia.is-collapsed .app-sb-screen .ui-screen-head .ui-sidebar-label {
+    .app-montagna.is-collapsed .app-sb-screen .ui-screen-head .ui-sidebar-label {
         display: none;
     }
-    .app-plancia.is-collapsed .app-sb-screen .ui-screen-cells {
+    .app-montagna.is-collapsed .app-sb-screen .ui-screen-cells {
         display: none;
     }
-    .app-plancia.is-collapsed .app-sb-screen-count {
+    .app-montagna.is-collapsed .app-sb-screen-count {
         display: block;
         text-align: center;
         letter-spacing: 0;
@@ -164,7 +164,7 @@
         justify-self: end;
         margin-left: 0;
     }
-    .app-plancia.is-collapsed .app-topbar-screen .ui-screen-seg-extra {
+    .app-montagna.is-collapsed .app-topbar-screen .ui-screen-seg-extra {
         display: inline-flex;
     }
 }
@@ -392,7 +392,7 @@
     margin: 0 auto;
 }
 
-.app-plancia-foot {
+.app-montagna-foot {
     max-width: 1320px;
     width: 100%;
     margin: 28px auto 0;
@@ -404,7 +404,7 @@
     font-family: var(--ui-font-mono);
 }
 
-/* ---------- Testata pagina e Tabelle CRUD Plancia (ResourceList) ---------- */
+/* ---------- Testata pagina e Tabelle CRUD Montagna (ResourceList) ---------- */
 .pl-page-head {
     display: flex;
     flex-wrap: wrap;
@@ -596,7 +596,7 @@
 }
 
 /* ============================================================
-   Form CRUD Plancia (ResourceForm, SectionCard, 8 Form.vue)
+   Form CRUD Montagna (ResourceForm, SectionCard, 8 Form.vue)
    ============================================================ */
 .pl-form-actions {
     display: inline-flex;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia · layout
+   Montagna · layout
    Container, griglia a 12 colonne (stessi nomi di Bootstrap con prefisso),
    stack/cluster e testata di sezione.
    Breakpoint: sm 576 · md 768 · lg 1024 · xl 1248
@@ -43,7 +43,7 @@
 
 /* ---------- testata di sezione: linea + etichette ai lati ---------- */
 .ui-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--ui-line); padding-top: 17.5px; }
-/* testata di sezione stile plancia EVA: codice + etichetta maiuscola + linea inline continua + meta opzionale */
+/* testata di sezione stile pannello EVA: codice + etichetta maiuscola + linea inline continua + meta opzionale */
 .ui-sec-head-eva { display: flex; align-items: center; gap: var(--ui-space-3); min-width: 0; }
 .ui-sec-code { flex: none; font-family: var(--ui-font-display); font-size: 14px; font-weight: 600; letter-spacing: .08em; color: var(--ui-fg-subtle); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ui-sec-line { flex: 1 1 24px; min-width: 16px; height: 1px; background: var(--ui-line-strong); }

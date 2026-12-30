@@ -1,5 +1,5 @@
 <script setup>
-// Guscio comune delle pagine di modifica in Plancia: header con breadcrumb, Annulla/Salva.
+// Guscio comune delle pagine di modifica in Montagna: header con breadcrumb, Annulla/Salva.
 import { computed } from 'vue';
 import { router } from '@inertiajs/vue3';
 import PageHeader from '@/Components/Layout/PageHeader.vue';

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { useToast } from '@plancia/vue';
+import { useToast } from '@montagna/vue';
 import Icon from '@/Components/Icon.vue';
 import GlobalSearch from '@/Components/Layout/GlobalSearch.vue';
 import NotificationsMenu from '@/Components/Layout/NotificationsMenu.vue';
@@ -235,7 +235,7 @@ function logout() {
 </script>
 
 <template>
-    <div class="ui-root ui-app app-plancia" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-style="eva" data-ui-density="compact">
+    <div class="ui-root ui-app app-montagna" :class="{ 'is-collapsed': sidebarCollapsed }" data-ui-style="eva" data-ui-density="compact">
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
                 <Link
@@ -484,7 +484,7 @@ function logout() {
                 <slot />
             </main>
 
-            <footer v-if="appVersion" class="app-plancia-foot">
+            <footer v-if="appVersion" class="app-montagna-foot">
                 {{ appName }} · V.{{ appVersion }}
             </footer>
         </div>

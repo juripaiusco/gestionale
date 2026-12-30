@@ -7,7 +7,7 @@ Gestionale per uno studio: clienti, contenitori di lavoro (pacchetti ore, proget
 | Cartella | Contenuto |
 |---|---|
 | [`laravel/`](laravel/) | applicazione: tutti i comandi si lanciano da qui |
-| [`plancia/`](plancia/) | Plancia, framework UI (CSS, JS e componenti Vue) usato dal gestionale: vedi [`plancia/README.md`](plancia/README.md) |
+| [`montagna/`](montagna/) | Montagna, framework UI (CSS, JS e componenti Vue) usato dal gestionale: vedi [`montagna/README.md`](montagna/README.md) |
 | [`_mockup/`](_mockup/) | prototipi HTML statici delle pagine |
 | `python/` | riservata a servizi futuri (vuota, non ancora versionata) |
 | [`.github/workflows/`](.github/workflows/) | CI: stile e test a ogni PR e push su `main` |

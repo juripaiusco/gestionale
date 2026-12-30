@@ -1,5 +1,5 @@
 <script setup>
-// Marchio: wordmark inciso (default) o logo quadrato P (prop mark). Con Inertia: <UiBrand :as="Link" href="/" name="Plancia" />.
+// Marchio: wordmark inciso (default) o logo quadrato P (prop mark). Con Inertia: <UiBrand :as="Link" href="/" name="Montagna" />.
 import { computed } from 'vue';
 
 const props = defineProps({

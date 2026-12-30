@@ -1,5 +1,5 @@
 <script setup>
-// Card di sezione Plancia (piatta con contorno sottile .ui-card-outline).
+// Card di sezione Montagna (piatta con contorno sottile .ui-card-outline).
 defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: null },

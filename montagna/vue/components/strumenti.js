@@ -1,7 +1,7 @@
 /*
  * Disegno degli strumenti: stampa e ago del quadrante, rulli del contatore.
  * Le foto (ghiera, vetro, valvole, LED, tubo) stanno in img/strumenti/ e le mette il CSS.
- * Gemello del blocco «strumenti» in js/plancia.js: se cambi uno, cambia l'altro.
+ * Gemello del blocco «strumenti» in js/montagna.js: se cambi uno, cambia l'altro.
  */
 export const NUM = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
 

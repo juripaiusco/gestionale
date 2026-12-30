@@ -3,7 +3,7 @@
    Ordine visivo quotidiano: prima consegna e progetti aperti (ogni giorno),
    poi ciò che serve solo in certi giorni (da gestire, in arrivo).
    Spaziatura su scala fissa (4 / 8 / 16 / 24 / 32).
-   Superfici, bordi e gerarchia L1/L2/L3 vivono in Plancia.
+   Superfici, bordi e gerarchia L1/L2/L3 vivono in Montagna.
    ============================================================ */
 
 /* ---------- Allineamenti ----------
@@ -289,7 +289,7 @@
     margin-bottom: 6px;
 }
 
-/* Tooltip HTML ECharts in stile Plancia */
+/* Tooltip HTML ECharts in stile Montagna */
 .dash-tip {
     width: 280px;
     padding: 14px 16px;

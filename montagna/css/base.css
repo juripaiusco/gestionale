@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia · base (reboot leggero + tipografia)
+   Montagna · base (reboot leggero + tipografia)
    Si applica solo dentro .ui-root (o a tutta la pagina se la classe è su
    <html>/<body>), così non tocca le parti dell'app che non lo usano.
    ========================================================================== */
@@ -89,7 +89,7 @@
 }
 /* titolo inciso: display maiuscolo, lettere spaziate (da combinare con .ui-engraved) */
 .ui-title-engraved { font-family: var(--ui-font-display); text-transform: uppercase; font-size: max(14px, 1em); font-weight: 600; letter-spacing: .18em; }
-/* wordmark inciso con guide di collimazione da plancia EVA */
+/* wordmark inciso con guide di collimazione da pannello EVA */
 .ui-brand-eva {
   display: flex; align-items: center; gap: 14px; width: 100%;
   font-family: var(--ui-font-display);

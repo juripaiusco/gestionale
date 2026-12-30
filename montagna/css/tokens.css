@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Plancia · variabili
+   Montagna · variabili
    Tutti i componenti usano SOLO queste variabili. Sono divise per tipo:
      1 colore · 2 superficie · 3 luce e ombra · 4 tipografia · 5 spazio ·
      6 raggio · 7 misura · 8 livello · 9 tempo
@@ -218,7 +218,7 @@
 /* Luci superficiali dei rilievi chiari e dei pomelli. A riposo i valori pieni: la quiete non
    dipende da color-mix() con calc(). Mentre il risveglio gira partono da --ui-bg e si
    accendono con --ui-depth (a profondità 1 il colore è lo stesso; il passaggio non transita:
-   settleClass / flushSettle in plancia.js e useMotion.js). */
+   settleClass / flushSettle in montagna.js e useMotion.js). */
 :root, [data-ui-stagione] {
   --ui-bg-raised:   var(--ui-bg-raised-full);
   --ui-bg-raised-2: var(--ui-bg-raised-2-full);

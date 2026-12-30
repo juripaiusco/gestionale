@@ -36,9 +36,9 @@ npm install && npm run dev                         # Vite
 - Rotte CRUD esplicite in `routes/web.php` con slug italiani: `/clienti`, `/clienti/crea`, `/clienti/{cliente}/modifica`; nomi `clienti`, `clienti.create`, `clienti.store`, ….
 - Controller: validazione in un metodo privato `validated()`, colonne ordinabili in whitelist (`SORTABLE`), eliminazione bloccata se esistono figli (errore sessione `delete`).
 - Frontend: pagine in `resources/js/Pages/<Modulo>/{Index,Form}.vue`; liste con `Components/ResourceList.vue`, form con `Components/ResourceForm.vue`, componenti UI in `Components/UI/`; voci di menu in `resources/js/lib/nav.js`.
-- **Plancia (`plancia/`)**: quando si lavora sul layout (pagine o mockup) e manca un elemento o una variante riutilizzabile, crearla prima in `plancia/` (CSS, regole di risveglio/accessibilità e esempio in `plancia/docs/index.html`) e usarla da lì, così resta sempre un riferimento unico e codice riutilizzabile senza stili locali paralleli.
-- **Titoli incisi**: i titoli in lettere incise usano sempre `.ui-engraved.ui-title-engraved` (font display maiuscolo, lettere spaziate `.18em`, vedi `plancia/README.md` › «Regole di stile»); mai tracking negativo, `ui-brand-word` solo per il wordmark della sidebar.
-- **Bilanciamento Minimale / EVA**: partire sempre dal design minimale come base calma e introdurre lo stile EVA (`data-ui-style="eva"`, `.ui-card-l1/l2/l3`, `.ui-sec-head-eva`) solo dove serve accompagnare visivamente l'occhio verso priorità, azioni o separazioni di zona — rendere tutto EVA appiattisce tutto sullo stesso piano. Nei form preferire `data-ui-style="eva"` bilanciato (bottoni/card/alert EVA, campi di inserimento leggeri nel loro incasso minimale) e riservare `data-ui-style="eva-full"` ai soli pannelli che richiedono campi bordati (vedi `plancia/README.md` › «Come bilanciare Minimale ed EVA»).
+- **Montagna (`montagna/`)**: quando si lavora sul layout (pagine o mockup) e manca un elemento o una variante riutilizzabile, crearla prima in `montagna/` (CSS, regole di risveglio/accessibilità e esempio in `montagna/docs/index.html`) e usarla da lì, così resta sempre un riferimento unico e codice riutilizzabile senza stili locali paralleli.
+- **Titoli incisi**: i titoli in lettere incise usano sempre `.ui-engraved.ui-title-engraved` (font display maiuscolo, lettere spaziate `.18em`, vedi `montagna/README.md` › «Regole di stile»); mai tracking negativo, `ui-brand-word` solo per il wordmark della sidebar.
+- **Bilanciamento Minimale / EVA**: partire sempre dal design minimale come base calma e introdurre lo stile EVA (`data-ui-style="eva"`, `.ui-card-l1/l2/l3`, `.ui-sec-head-eva`) solo dove serve accompagnare visivamente l'occhio verso priorità, azioni o separazioni di zona — rendere tutto EVA appiattisce tutto sullo stesso piano. Nei form preferire `data-ui-style="eva"` bilanciato (bottoni/card/alert EVA, campi di inserimento leggeri nel loro incasso minimale) e riservare `data-ui-style="eva-full"` ai soli pannelli che richiedono campi bordati (vedi `montagna/README.md` › «Come bilanciare Minimale ed EVA»).
 - Ogni modulo ha il suo test Feature Pest in `tests/Feature/<Modulo>Test.php`; ogni modifica di comportamento arriva con test.
 - Messaggi di validazione e testi in italiano (`lang/it`).
 - **Versione app**: scriverla sempre `V.0.1.0` (V maiuscola, punto, poi i numeri: es. `V.{{ appVersion }}`), mai `v0.1.0` né `// v0.1.0`.
@@ -62,7 +62,7 @@ Va aggiornato **nello stesso commit** della modifica quando cambia:
 
 Non va toccato per bugfix, stile, test o modifiche interne che non cambiano nessuna di queste voci.
 
-Plancia ha il suo `plancia/README.md`: le modifiche a Plancia si documentano lì (sezione «Versioni»); il README in radice cambia solo se cambia il ruolo della cartella.
+Montagna ha il suo `montagna/README.md`: le modifiche a Montagna si documentano lì (sezione «Versioni»); il README in radice cambia solo se cambia il ruolo della cartella.
 
 Non ci vanno: istruzioni per agenti (stanno in `CLAUDE.md`/`AGENTS.md`), note interne o strumenti di lavoro, configurazione dell'ambiente locale (container, porte, credenziali reali), dati o nomi di clienti reali.
 

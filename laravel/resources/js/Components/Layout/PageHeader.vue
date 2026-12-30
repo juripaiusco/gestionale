@@ -1,5 +1,5 @@
 <script setup>
-// Testata pagina Plancia: titolo pulito (il percorso breadcrumb vive nella topbar globale).
+// Testata pagina Montagna: titolo pulito (il percorso breadcrumb vive nella topbar globale).
 import { computed } from 'vue';
 
 const props = defineProps({

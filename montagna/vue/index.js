@@ -1,7 +1,7 @@
 /**
- * Plancia 0.14.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
- * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
- * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
+ * Montagna 0.15.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Uso puntuale:  import { UiButton, UiCard } from '…/montagna/vue';
+ * Uso globale:   app.use(Montagna)  → registra tutti i componenti e la direttiva v-reveal.
  */
 import UiAccordion from './components/UiAccordion.vue';
 import UiAccordionItem from './components/UiAccordionItem.vue';
@@ -149,7 +149,7 @@ export {
     withInertiaSleep,
 };
 
-export const version = '0.14.0';
+export const version = '0.15.0';
 
 export default {
     version,

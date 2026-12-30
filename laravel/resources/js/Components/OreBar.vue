@@ -1,5 +1,5 @@
 <script setup>
-// Ore usate su ore vendute in stile Plancia (UiProgress + ui-num).
+// Ore usate su ore vendute in stile Montagna (UiProgress + ui-num).
 import { computed } from 'vue';
 
 const props = defineProps({

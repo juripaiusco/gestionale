@@ -1,5 +1,5 @@
 <script setup>
-// Lista di tabella riusabile in Plancia: ricerca, ordinamento colonne,
+// Lista di tabella riusabile in Montagna: ricerca, ordinamento colonne,
 // paginazione, riga cliccabile per modificare, eliminazione con conferma.
 // Le celle si personalizzano con lo slot #cell-<chiave>.
 import { computed, ref } from 'vue';

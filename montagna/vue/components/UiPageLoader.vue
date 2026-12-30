@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
-// Indicatore di caricamento pagina Plancia (.ui-drop-loader pulsante) guidato dagli eventi Inertia.
+// Indicatore di caricamento pagina Montagna (.ui-drop-loader pulsante) guidato dagli eventi Inertia.
 // Compare solo se la navigazione supera `delay` ms, così i cambi immediati restano puliti.
 const props = defineProps({
     delay: { type: Number, default: 180 },

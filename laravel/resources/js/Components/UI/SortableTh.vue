@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 
-// <th> ordinabile Plancia (.ui-sort).
+// <th> ordinabile Montagna (.ui-sort).
 const props = defineProps({
     label: { type: String, required: true },
     column: { type: String, required: true },

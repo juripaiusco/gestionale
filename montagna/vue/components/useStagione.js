@@ -1,6 +1,6 @@
 /*
  * Stagione della palette (css/stagioni.css). Senza data-ui-stagione su <html> vale quella di oggi.
- * Gemello di Plancia.setStagione() in js/plancia.js.
+ * Gemello di Montagna.setStagione() in js/montagna.js.
  */
 const STAGIONI = ['inverno', 'primavera', 'estate', 'autunno'];
 

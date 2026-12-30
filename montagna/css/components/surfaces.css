@@ -9,7 +9,7 @@
 .ui-chart-well { position: relative; padding: 16px 20px 12px; border-radius: var(--ui-radius-panel); background: var(--ui-bg); box-shadow: var(--ui-inset-field); }
 @media (max-width: 575px) { .ui-chart-well { padding: 12px 12px 8px; } }
 
-/* pallino incassato / spia di plancia (status, indice statistiche, bottone soft) */
+/* pallino incassato / spia da pannello (status, indice statistiche, bottone soft) */
 .ui-dish {
   position: relative; display: inline-grid; place-items: center; flex: none; width: 14px; height: 14px; border-radius: 50%;
   background: var(--ui-bg); box-shadow: var(--ui-inset-sm);

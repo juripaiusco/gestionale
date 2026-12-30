@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Plancia · movimento
+   Montagna · movimento
    Accensione e spegnimento della pagina: proprietà registrate, keyframe e regole
    che dicono quando compaiono forma e dato. Durate e curve stanno in tokens.css
-   («Tempo»); chi mette e toglie le classi è plancia.js / useMotion.js.
+   («Tempo»); chi mette e toglie le classi è montagna.js / useMotion.js.
    ========================================================================== */
 /* capi dei gradienti di rilievo: registrati come colori, così si interpolano
    (un linear-gradient non si anima). Piatto = entrambi --ui-bg. */
@@ -27,7 +27,7 @@
    colore) per --ui-depth: a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
    usano --ui-depth-alert. Animazione CSS su :root all'apertura del documento;
    "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
-   Addormentamento (cambio di pagina Inertia, plancia.js / useMotion.js): .ui-asleep su
+   Addormentamento (cambio di pagina Inertia, montagna.js / useMotion.js): .ui-asleep su
    :root riporta tutto a filo insieme, poi la nuova pagina si risveglia come all'apertura.
    Allo scroll: ciò che al risveglio è sotto la linea resta a filo
    (data-ui-asleep) e si rivela da solo (.ui-wake-in) quando il bordo superiore
@@ -47,7 +47,7 @@
   animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .06s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .34s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .38s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
-/* Modalità scelta da chi usa l'app (Plancia.setMotion): nessun attributo = completa,
+/* Modalità scelta da chi usa l'app (Montagna.setMotion): nessun attributo = completa,
    "open" = tutta la pagina si forma all'apertura, niente attese allo scroll, "off" = ferma.
    Attributo a parte da data-ui-wake, che wake() cancella dopo lo splash. */
 :root[data-ui-wake="manual"] { animation: none; --ui-depth: 0; --ui-depth-alert: 0; --ui-ink: 0; --ui-fill: 0; }
@@ -67,11 +67,11 @@
    salgono in --ui-bg; colore e testo li accendono le regole dei componenti. Fondo e
    ombre non sfumano mai, così il rilievo si legge. Vale solo mentre il risveglio gira
    (:root senza .ui-woke), sotto data-ui-asleep e in .ui-wake-in.
-   [data-ui-host], messo da plancia.js / useMotion.js, segna i contenitori puri dentro
+   [data-ui-host], messo da montagna.js / useMotion.js, segna i contenitori puri dentro
    un contenitore del dato (contengono una forma e niente testo sciolto): anche lì sfuma
    solo ciò che non ha forma, così un bottone in una riga o in un piede di card sale
    invece di comparire in dissolvenza. Senza JS quei contenitori sfumano in blocco.
-   Contenitori del dato: l'elenco in :is() qui sotto (CONTAINERS in plancia.js / useMotion.js).
+   Contenitori del dato: l'elenco in :is() qui sotto (CONTAINERS in montagna.js / useMotion.js).
    Forme: l'elenco in :not() (WAKE_SCROLL più tessere e segno del vuoto: FORMS nel JS).
    Se cambi un elenco, cambia gli altri. Gli elementi data-ui-reveal tengono la loro entrata. */
 :root:not(.ui-woke) :is([data-ui-page-scope], [data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-field, .ui-fieldset, [data-ui-host]):not([data-ui-reveal]) > :not([data-ui-wake-scroll], .ui-card, .ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-dish, .ui-orb, .ui-kpi, .ui-stats, .ui-telemetry, .ui-telemetry-inline, .ui-screen, .ui-screen-keys, .ui-table-wrap, .ui-tiles, .ui-list, .ui-pill-panel, .ui-segmented, .ui-fieldset, .ui-field, .ui-input-group, .ui-input, .ui-select, .ui-textarea, .ui-check, .ui-switch, .ui-range, .ui-drop, .ui-combobox, .ui-datepicker, .ui-btn, .ui-btn-group, .ui-btn-niche, .ui-btn-cluster, .ui-close, .ui-alert, .ui-label-hazard, .ui-accordion, .ui-dataplate, .ui-group-frame, .ui-timeline, .ui-steps, .ui-empty, .ui-calendar, .ui-tabs, .ui-pagination, .ui-progress, .ui-tag, .ui-badge-round, .ui-satellite, .ui-hazard, .ui-ring, .ui-spinner, .ui-skeleton, .ui-drop-loader, .ui-dial, .ui-gauge, .ui-nixie, .ui-segbar, .ui-led, .ui-bars, .ui-badge, .ui-chip, .ui-avatar, .ui-brand:not(:has(img)), .ui-engraved, .ui-mark, .ui-tile, .ui-empty-mark, [data-ui-host], [data-ui-reveal]),

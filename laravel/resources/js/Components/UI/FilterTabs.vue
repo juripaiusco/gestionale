@@ -1,5 +1,5 @@
 <script setup>
-// Filtri segmentati Plancia (.ui-segmented) con eventuale conteggio.
+// Filtri segmentati Montagna (.ui-segmented) con eventuale conteggio.
 defineProps({
     modelValue: { type: [String, Number], required: true },
     // [{ id, label, count? }]

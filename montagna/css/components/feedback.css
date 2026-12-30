@@ -106,7 +106,7 @@
    .is-flat porta chip, alert e toast al piano della pagina (ombre a distanza zero,
    trasparenti). Comparsa: lo spazio si apre, poi la superficie sale (o, l'alert,
    sprofonda nel suo incasso). Uscita: torna a filo, poi lo spazio si chiude.
-   Lo spazio lo apre e chiude plancia.js / useMotion.js. */
+   Lo spazio lo apre e chiude montagna.js / useMotion.js. */
 :is(.ui-chip, .ui-alert, .ui-toast).is-flat { opacity: 0; pointer-events: none; transition-duration: var(--ui-dur-fast); transition-timing-function: ease-in; }
 .ui-chip.is-flat, .ui-alert.is-flat { box-shadow: var(--ui-m-flat); }
 .ui-alert-solid.is-flat { box-shadow: none; }

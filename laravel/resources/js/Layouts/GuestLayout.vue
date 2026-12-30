@@ -1,9 +1,9 @@
 <script setup>
 import { usePage } from '@inertiajs/vue3';
-import { releaseSplash } from '@plancia/vue';
+import { releaseSplash } from '@montagna/vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
-// Scocca dispositivo (Plancia .ui-device). Il visore mostra solo dati veri:
+// Scocca dispositivo (Montagna .ui-device). Il visore mostra solo dati veri:
 // data e ora, esito, campo attivo, stato di Maiusc.
 const props = defineProps({
     title: { type: String, default: 'Area riservata' },

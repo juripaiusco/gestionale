@@ -24,7 +24,7 @@ class DashboardController extends Controller
     private const ORE_GIORNO = 6.0;
 
     /**
-     * Cruscotto Plancia: vista completa Progetti aperti (KPI, Timeline ECharts,
+     * Cruscotto Montagna: vista completa Progetti aperti (KPI, Timeline ECharts,
      * riepilogo, elenco filtrabile/ordinabile) + blocchi operativi (scadenze,
      * fatture da incassare e spese in arrivo).
      */
