@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it" class="ui-root" data-ui-theme="light" data-ui-stagione="inverno">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tre caratteri per Plancia</title>
+<link rel="icon" href="../../plancia/docs/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<style>
+/* Tutti con licenza SIL OFL 1.1: testi in font/ e in ../dashboard/comune/font/ */
+@font-face{font-family:"IBM Plex Sans";src:url(../dashboard/comune/font/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700}
+@font-face{font-family:"B612";src:url(font/b612-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"B612";src:url(font/b612-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Barlow";src:url(font/barlow-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Barlow";src:url(font/barlow-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"DINish";src:url(font/dinish-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"DINish";src:url(font/dinish-latin-600-normal.woff2) format("woff2");font-weight:600}
+main{max-width:1440px;margin:0 auto;padding:36px 40px 120px}
+.capo h1{font-size:26px;font-weight:600}.capo p{max-width:72ch;margin-top:6px;color:var(--ui-fg-muted)}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px}
+.uno{padding:0 34px;border-left:1px solid var(--ui-line)}.uno:first-child{padding-left:0;border:0}.uno:last-child{padding-right:0}
+.uno>header{min-height:132px}.uno>header h2{font-size:17px;font-weight:600}.uno>header p{margin-top:4px;font-size:15px;line-height:1.5;color:var(--ui-fg-muted)}
+/* il carattere in prova: solo titoli, cifre e strumenti */
+.t{font-family:var(--prova);font-weight:var(--forte);letter-spacing:0;color:var(--ui-fg);font-variant-numeric:tabular-nums}
+.pag{font-size:30px;line-height:1.2}
+.scheda{margin-top:20px;background:var(--ui-fg);color:var(--ui-bg);border-radius:16px;padding:20px 22px}
+.scheda p{font-size:15px;opacity:.84}.scheda .t{display:block;color:inherit;font-size:23px;line-height:1.3}
+.cifre{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}.cifre p{font-size:15px;color:var(--ui-fg-muted)}.cifre .t{display:block;font-size:34px;line-height:1.2;white-space:nowrap}
+.sez{margin-top:34px;font-size:20px;line-height:1.3}
+table{width:100%;margin-top:8px;font-size:15px}th{font-size:14px;font-weight:500;text-align:left;color:var(--ui-fg-muted);padding:6px 0}td{border-top:1px solid var(--ui-line);padding:10px 0;vertical-align:top}
+td .t{font-weight:var(--medio)}td small{display:block;font-size:14px;color:var(--ui-fg-muted)}.d{text-align:right;padding-left:14px;white-space:nowrap}
+.rosso,.rosso .t{color:var(--ui-danger)}
+.strum{display:flex;align-items:center;gap:26px;margin-top:30px}.strum .ui-gauge-nums,.strum .ui-gauge-val{font-family:var(--prova);font-weight:var(--forte)}
+.strum p{font-size:15px;color:var(--ui-fg-muted)}.strum .t{display:block;font-size:22px;line-height:1.35}
+.prove{margin-top:30px;border-top:1px solid var(--ui-line);padding-top:16px;font-size:20px;line-height:1.6;font-weight:var(--medio)!important}
+.mk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:max-content;max-width:calc(100% - 24px);padding:6px;border-radius:12px;background:#262827;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.mk button{min-height:44px;padding:0 13px;border-radius:8px;font-size:15px;font-weight:500;color:#d8d8d4}.mk [aria-pressed=true]{background:#fff;color:#1b1d1c}.mk i{width:1px;margin:8px 6px;background:#50534f}
+@media(max-width:1080px){main{padding:24px 18px 190px}.tre{grid-template-columns:1fr;gap:52px}.uno{padding:0!important;border:0}.uno>header{min-height:0;margin-bottom:14px}}
+</style>
+<script src="../_test/progetti_aperti/data.js"></script>
+</head>
+<body>
+<main>
+ <header class="capo"><h1>Tre caratteri per titoli, cifre e strumenti</h1><p>Il testo corrente resta IBM Plex Sans in tutte e tre le prove. Cambia solo il carattere di titoli, importi, ore e quadranti.</p></header>
+ <div class="tre" id="tre"></div>
+</main>
+<div class="mk" role="group" aria-label="Stagione e luce">
+ <button type="button" data-ui-stagione-set="inverno">Inverno</button><button type="button" data-ui-stagione-set="primavera">Primavera</button><button type="button" data-ui-stagione-set="estate">Estate</button><button type="button" data-ui-stagione-set="autunno">Autunno</button><i></i>
+ <button type="button" id="notte" aria-pressed="false">Notte</button>
+</div>
+<script>
+const P=window.PA_DATA.progetti,eur=n=>n.toLocaleString('it-IT',{maximumFractionDigits:0,useGrouping:true})+' €',ore=n=>n.toLocaleString('it-IT',{maximumFractionDigits:1});
+const data=s=>new Date(s).toLocaleDateString('it-IT',{day:'numeric',month:'short'}),pr=P.filter(p=>p.tipo==='Progetto'),som=l=>l.reduce((a,p)=>a+p.importo,0),righe=P.slice(0,5),primo=P[0];
+const C=[
+ ['B612','"B612"',700,400,'Disegnato per le plance degli Airbus. Il più tecnico e largo. Ha solo normale e grassetto.'],
+ ['Barlow','"Barlow"',600,500,'Viene dai cartelli stradali e dalle targhe della California. Il più morbido, nove pesi.'],
+ ['DINish','"DINish"',600,500,'Il carattere dei cartelli e delle targhe tecniche europee (DIN&nbsp;1451), nella versione libera. Il più stretto, sette pesi.'],
+];
+document.getElementById('tre').innerHTML=C.map(([n,f,forte,medio,perche])=>`<article class="uno" style='--prova:${f},var(--ui-font);--forte:${forte};--medio:${medio}'>
+ <header><h2>${n}</h2><p>${perche}</p></header>
+ <h3 class="t pag">Progetti aperti</h3>
+ <div class="scheda"><p>Prossima consegna</p><b class="t">${primo.cliente}</b><p>In ritardo di ${-primo.giorni} giorni. Restano ${ore(primo.residue)} h.</p></div>
+ <div class="cifre"><div><p>Fatturato da sbloccare</p><b class="t">${eur(som(pr))}</b></div><div><p>Bloccato</p><b class="t rosso">${eur(som(pr.filter(p=>p.giorni<0)))}</b></div></div>
+ <h3 class="t sez">Progetti per priorità</h3>
+ <table><thead><tr><th>Cliente</th><th class="d">Residue</th><th class="d">Importo</th><th class="d">Consegna</th></tr></thead><tbody>${righe.map(p=>`<tr><td>${p.cliente}<small>${p.codice}</small></td><td class="d"><span class="t">${ore(p.residue)} h</span></td><td class="d"><span class="t">${eur(p.importo)}</span></td><td class="d ${p.giorni<0?'rosso':''}"><span class="t">${data(p.deadline)}</span></td></tr>`).join('')}</tbody></table>
+ <div class="strum"><div class="ui-gauge" data-ui-gauge="14.5" data-max="20" data-redzone=".75" data-unit="h" aria-label="Ore del pacchetto ${P[2].cliente}"></div><p>${P[2].cliente}<b class="t">14,5 di 20 ore</b>Pacchetto da rinnovare</p></div>
+ <p class="t prove">0123456789 · 1.284,50 €<br>Perché è già così? Più ore, metà città.<br>Il 1° e l'11 · O0 · V.0.1.0</p>
+</article>`).join('');
+document.getElementById('notte').onclick=e=>{const n=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',n);document.documentElement.dataset.uiTheme=n?'dark':'light'};
+</script>
+<script src="../../plancia/js/plancia.js"></script>
+</body></html>
