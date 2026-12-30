@@ -140,13 +140,15 @@
 .ui-segbar.is-success { --_segbar-on: var(--ui-success); }
 .ui-segbar.is-warn { --_segbar-on: var(--ui-warning); }
 .ui-segbar.is-danger { --_segbar-on: light-dark(var(--ui-danger), #e5383f); }   /* è una superficie: di notte resta rosso, non rosa */
-/* barra con il valore esatto accanto */
+/* barra con il valore esatto accanto. data-posto è il testo più lungo che può comparire:
+   tiene il posto, così al cambio del valore si muove il liquido e mai il tubo */
 .ui-segbar-box { display: flex; align-items: center; gap: 10px; }
 .ui-segbar-box > .ui-segbar { flex: 1 1 auto; min-width: 24px; }
 .ui-segbar-val {
-  flex: none; white-space: nowrap;
+  flex: none; white-space: nowrap; text-align: end;
   font-size: var(--ui-text-xs); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted);
 }
+.ui-segbar-box > .ui-segbar-val[data-posto]::after { content: attr(data-posto); display: block; height: 0; overflow: hidden; visibility: hidden; }
 .ui-segbar-val.is-over { color: var(--ui-danger); }
 
 /* ---------- LED da pannello: lente di resina in un portaled cromato ----------

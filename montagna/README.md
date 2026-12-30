@@ -1,6 +1,6 @@
 # Montagna
 
-Versione **0.15.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.15.1** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -347,6 +347,10 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.15.1 · 30 dicembre 2026
+
+- **`.ui-segbar`**: quando cambia il valore il tubo resta fermo e si muove solo il liquido. Prima la scritta accanto cambiava larghezza e lo spingeva. `UiSegBar` lo fa da solo; in HTML si scrive il testo più lungo possibile in `data-posto` su `.ui-segbar-val`.
 
 ### 0.15.0 · 30 dicembre 2026
 

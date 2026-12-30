@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.15.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.15.1</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -352,7 +352,7 @@ Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
 Montagna.setStagione()  .setTheme()  .setMotion()
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.15.0'</pre>
+Montagna.version                   '0.15.1'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -997,7 +997,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
               <span>Pacchetto ACME</span>
               <div class="ui-segbar-box" id="prova-barra">
                 <span class="ui-segbar has-mark" style="--value:.6;--mark:.75" role="meter" aria-label="Ore usate, ACME" aria-valuenow="12" aria-valuemin="0" aria-valuemax="20"></span>
-                <span class="ui-segbar-val">12 / 20 h</span>
+                <span class="ui-segbar-val" data-posto="99,9 / 20 h">12 / 20 h</span>
               </div>
             </div>
           </div>
@@ -1005,7 +1005,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: barra">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Tubo di vetro in un canale fresato, come un termometro da rifugio. Cornice sottile di metallo, fondo smaltato avorio di giorno e nero di notte. Lampada lunga sopra: una riga di riflesso in alto e la luce raccolta dal vetro in basso. Dentro, un liquido continuo, senza lineette, che riempie il tubo fino al vetro e finisce tondo: sta nel canale per forza. Il colore è la roccia della stagione, rosso solo oltre le ore vendute. Una sola tacca, fuori dal canale, segna il 75%. Valore esatto accanto.</p>
+          <p>Tubo di vetro in un canale fresato, come un termometro da rifugio. Cornice sottile di metallo, fondo smaltato avorio di giorno e nero di notte. Lampada lunga sopra: una riga di riflesso in alto e la luce raccolta dal vetro in basso. Dentro, un liquido continuo, senza lineette, che riempie il tubo fino al vetro e finisce tondo: sta nel canale per forza. Il colore è la roccia della stagione, rosso solo oltre le ore vendute. Una sola tacca, fuori dal canale, segna il 75%. Valore esatto accanto. Quando cambia si muove solo il liquido: il tubo resta fermo.</p>
           <label class="doc-prova">Ore usate su 20<input class="ui-range" type="range" min="0" max="24" step=".5" value="12" data-prova="barra"></label>
         </aside>
       </div>

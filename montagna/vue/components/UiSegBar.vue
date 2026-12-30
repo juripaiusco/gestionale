@@ -17,7 +17,10 @@ const style = computed(() => ({ '--value': ratio.value, '--mark': props.mark ?? 
 const clamped = computed(() => Math.max(0, Math.min(props.max, props.value)));
 const outOfScale = computed(() => props.value < 0 || props.value > props.max);
 const fmt = (n) => Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 });
-const testo = computed(() => `${fmt(props.value)} / ${fmt(props.max)}${props.unit ? ` ${props.unit}` : ''}`);
+const scrivi = (n) => `${fmt(n)} / ${fmt(props.max)}${props.unit ? ` ${props.unit}` : ''}`;
+const testo = computed(() => scrivi(props.value));
+// il testo più lungo, con un decimale e fino al doppio del massimo: tiene il posto e il tubo resta fermo
+const posto = computed(() => scrivi(10 ** String(Math.trunc(Math.max(props.max * 2, Math.abs(props.value)))).length - 0.1));
 </script>
 
 <template>
@@ -33,6 +36,6 @@ const testo = computed(() => `${fmt(props.value)} / ${fmt(props.max)}${props.uni
             aria-valuemin="0"
             :aria-valuemax="max"
         />
-        <span v-if="showValue" class="ui-segbar-val" :class="{ 'is-over': value > max }">{{ testo }}</span>
+        <span v-if="showValue" class="ui-segbar-val" :class="{ 'is-over': value > max }" :data-posto="posto">{{ testo }}</span>
     </div>
 </template>
