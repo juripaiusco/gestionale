@@ -1,5 +1,5 @@
 /**
- * Plancia 0.11.1 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Plancia 0.12.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/plancia/vue';
  * Uso globale:   app.use(Plancia)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -69,7 +69,7 @@ import { useToast } from './components/useToast.js';
 import { useField } from './components/useField.js';
 import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, releaseSplash, waitForSleep, wake, watchWake, whenWoke, withInertiaSleep } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, motionMode, releaseSplash, setMotion, waitForSleep, wake, watchWake, whenWoke, withInertiaSleep } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -138,7 +138,9 @@ export {
     useField,
     vFocusWake,
     vReveal,
+    motionMode,
     releaseSplash,
+    setMotion,
     sleep,
     waitForSleep,
     wake,
@@ -146,7 +148,7 @@ export {
     withInertiaSleep,
 };
 
-export const version = '0.11.1';
+export const version = '0.12.0';
 
 export default {
     version,

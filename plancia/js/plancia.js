@@ -27,6 +27,9 @@
   if (typeof document === 'undefined' || global.Plancia?.init) return; // SSR o già caricato
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // modalità di movimento della pagina: 'full' (completa) | 'open' (solo apertura) | 'off' (ferma)
+  const motionMode = () => { const d = document.documentElement.dataset; return d.uiWake === 'off' || d.uiMotion === 'off' ? 'off' : d.uiMotion === 'open' ? 'open' : 'full'; };
+  const still = () => reduce() || motionMode() === 'off';
   let uid = 0; // id univoci per aria-controls / aria-labelledby
 
   /* ---------------- comparsa e uscita "a filo della pagina" ----------------
@@ -392,7 +395,7 @@
     const to = parseFloat(el.dataset.uiCount), from = parseFloat(el.dataset.uiFrom || 0);
     const fmt = countFormat(el);
     el._uiCounted = true;
-    if (reduce()) { el.textContent = fmt.format(to); return; }
+    if (still()) { el.textContent = fmt.format(to); return; }
     const t0 = performance.now(); cancelAnimationFrame(el._raf);
     // il tempo del frame può precedere t0: senza il limite a 0 il primo frame mostrerebbe un numero negativo
     const f = (now) => { const p = Math.min(1, Math.max(0, (now - t0) / dur)); el.textContent = fmt.format(from + (to - from) * ease(p)); if (p < 1) el._raf = requestAnimationFrame(f); };
@@ -461,7 +464,7 @@
   function scramble(el, dur = 900) {
     const text = el.dataset.uiScrambleText ?? (el.dataset.uiScrambleText = el.textContent);
     el._uiScrambled = true;
-    if (reduce()) { el.textContent = text; return; }
+    if (still()) { el.textContent = text; return; }
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
     const chars = [...text], t0 = performance.now(); cancelAnimationFrame(el._raf);
     const esc = (c) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -488,11 +491,11 @@
     $$('[data-ui-reveal], [data-ui-count], [data-ui-spark], [data-ui-scramble]', root).forEach((el) => {
       if (el._uiObs) return;
       el._uiObs = true;
-      if (reduce()) { triggerObserved(el); return; }
+      if (still()) { triggerObserved(el); return; }
       // un contatore dentro una superficie spenta parte sincronizzato con l'ui-ink del contenitore (wakeIn)
       if (el.hasAttribute('data-ui-count') && el.closest('[data-ui-asleep]')) return;
       const r = el.getBoundingClientRect();
-      if (r.bottom > r.top && ((r.top >= 0 && r.bottom <= innerHeight) || (isNearBottom() && r.top < innerHeight && r.bottom > 0))) {
+      if (r.bottom > r.top && (motionMode() === 'open' || (r.top >= 0 && r.bottom <= innerHeight) || (isNearBottom() && r.top < innerHeight && r.bottom > 0))) {
         // già a schermo: parte col dato della pagina, non mentre è ancora invisibile
         if (inkHeld && el.hasAttribute('data-ui-count')) el.textContent = countFormat(el).format(parseFloat(el.dataset.uiFrom || 0));
         whenPageInked(() => {
@@ -566,6 +569,25 @@
     const cur = document.documentElement.dataset.uiTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     setTheme(cur === 'dark' ? 'light' : 'dark');
   });
+
+  /* ---------------- movimento (completa / solo apertura / ferma) ----------------
+     Bottoni: data-ui-motion-set="full | open | off". La scelta resta nel browser;
+     prefers-reduced-motion vince sempre. Gemello di setMotion() in vue/components/useMotion.js. */
+  const MOTION_KEY = 'ui-motion';
+  function syncMotionButtons() {
+    const cur = motionMode();
+    $$('[data-ui-motion-set]').forEach((b) => { const on = b.dataset.uiMotionSet === cur; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-active', on); });
+  }
+  function setMotion(m) {
+    const root = document.documentElement, keep = m === 'open' || m === 'off';
+    if (keep) root.dataset.uiMotion = m; else delete root.dataset.uiMotion;
+    try { keep ? localStorage.setItem(MOTION_KEY, m) : localStorage.removeItem(MOTION_KEY); } catch (_) { /* storage non disponibile */ }
+    syncMotionButtons();
+    wake(); // si vede subito com'è: la pagina si riforma, o resta ferma
+    if (m !== 'full') [...pendingObs].forEach(triggerObserved);
+  }
+  try { const m = localStorage.getItem(MOTION_KEY); if (m === 'open' || m === 'off') document.documentElement.dataset.uiMotion = m; } catch (_) { /* storage non disponibile */ }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ui-motion-set]'); if (b) setMotion(b.dataset.uiMotionSet); });
 
   /* ---------------- stile (minimale / EVA / EVA completo) ---------------- */
   function syncStyleToggles() {
@@ -937,7 +959,7 @@
   }
   // .ui-wake-in dura 650ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
   const WAKE_IN_MAX = 900;
-  const wakeStill = () => reduce() || matchMedia('(forced-colors: active)').matches;
+  const wakeStill = () => still() || matchMedia('(forced-colors: active)').matches;
   /* Il dato della pagina: contatori e reveal già a schermo aspettano che compaia il dato
      (animationstart di ui-ink su :root), altrimenti conterebbero mentre sono ancora
      invisibili. fallAsleep() e watchWake() trattengono, l'ui-ink del risveglio rilascia. */
@@ -1039,7 +1061,7 @@
     scrollIO?.disconnect();
     global.removeEventListener('scroll', wakeRest);
     $$('[data-ui-asleep]').forEach((el) => el.removeAttribute('data-ui-asleep'));
-    if (reduce()) return;
+    if (still() || motionMode() === 'open') return;
     markHosts();
     if (!('IntersectionObserver' in global)) return;
     const h = innerHeight;
@@ -1068,7 +1090,7 @@
     rebuildRevealIO();
   });
   function fallAsleep() {
-    if (reduce()) return;
+    if (wakeStill()) return;
     inkHeld = true; // la pagina che arriva aspetta il suo dato
     const root = document.documentElement;
     root.classList.remove('ui-waking');
@@ -1125,8 +1147,8 @@
   document.addEventListener('inertia:finish', (e) => { if (sleptFor && e.detail?.visit === sleptFor) { sleptFor = null; requestAnimationFrame(wake); } });
   }
 
-  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); } }
+  function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.11.1', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.12.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, setTheme, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

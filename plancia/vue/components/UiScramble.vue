@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { observeWakeLine } from './useMotion.js';
+import { motionStill, observeWakeLine } from './useMotion.js';
 
 // Testo che si "decodifica" come una telemetria quando entra in vista (codici, stati, numeri di pratica).
 // fromEmpty: parte vuoto e si forma carattere per carattere; erasing: si ritira a vuoto al cambio sezione.
@@ -12,7 +12,7 @@ const props = defineProps({
 });
 
 const GLYPHS = '0123456789ABCDEFHKLMNPRSTXZ#/+-';
-const reduced = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = () => typeof window !== 'undefined' && motionStill();
 const el = ref(null);
 const chars = ref(props.fromEmpty && !reduced() ? [] : [...props.text].map((c) => ({ c, scr: false })));
 let raf = 0;
