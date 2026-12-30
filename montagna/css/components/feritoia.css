@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Montagna · feritoia (.ui-feritoia)
+   La schermata da cui si entra. Dentro è notte a ogni ora; l'unica luce è una
+   fessura orizzontale verso la montagna della stagione. Per una sola schermata
+   focalizzata (accesso, blocco, conferma); mai due nella stessa vista.
+
+   <main class="ui-feritoia">
+     <div class="ui-feritoia-dentro" data-ui-theme="dark">
+       <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true"></div>
+       <header class="ui-feritoia-testa">
+         <h1 class="ui-engraved ui-title-engraved">…</h1>
+         <span class="ui-feritoia-ver">V.0.1.0</span>          facoltativa, accanto al nome dell'app
+         <p class="ui-feritoia-stato" role="status">…</p>      vuoto se non c'è niente da dire; esito buono: .is-done, errore: .is-fault
+       </header>
+       <form class="ui-feritoia-modulo">
+         .ui-field                 per primi, in riga a due a due (uno solo prende tutta la riga)
+         .ui-check | .ui-feritoia-nota   sotto i campi, a sinistra
+         .ui-feritoia-azioni       i bottoni, in linea con l'ultima riga di campi
+         .ui-feritoia-altro        i collegamenti, sotto a destra
+       </form>
+       <footer class="ui-feritoia-piede">…</footer>
+     </div>
+     <div class="ui-feritoia-fuori" aria-hidden="true"><svg viewBox="-800 0 4000 130" preserveAspectRatio="none">…</svg></div>
+   </main>
+
+   Tra testata e modulo non entra niente: messaggi nello stato, spiegazioni nella
+   nota. Così passando da una schermata all'altra i campi restano alla stessa altezza.
+
+   Fuori è grande quanto la pagina, ritagliato sulla fessura: si socchiude
+   all'accensione (--ui-depth) e si apre quando si entra nell'app.
+   ========================================================================== */
+.ui-feritoia {
+  --_f-y: var(--ui-feritoia-y, max(72px, calc(50svh - 215px)));   /* dove comincia la fessura */
+  --_f-h: 130px;                    /* altezza della fessura */
+  --_f-t: 16px;                     /* spessore del telaio */
+  --_f-m: min(360px, 50% - 32px);   /* mezza larghezza */
+  --_f-buio: color-mix(in srgb, var(--ui-bg) 96%, white);   /* un filo più chiaro dei campi, che si leggono incassati */
+  position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh;
+}
+.ui-feritoia-dentro {
+  display: grid; grid-template-columns: minmax(0, calc(720px + 2 * var(--_f-t))); row-gap: 22px; justify-content: center; align-content: start;
+  min-height: inherit; padding: calc(var(--_f-y) - var(--_f-t)) 16px 72px;
+  background: var(--_f-buio); color: var(--ui-fg-2);
+}
+.ui-feritoia-telaio {
+  height: calc(var(--_f-h) + 2 * var(--_f-t)); padding: 0;
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--ui-roccia-lontana) 60%, var(--ui-roccia)) calc(var(--ui-depth) * 100%), var(--_f-buio));
+}
+.ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 14px 0 4px; }
+.ui-feritoia-testa > .ui-title-engraved { font-size: var(--ui-text-lg); line-height: 1.2; }
+.ui-feritoia-ver { font-size: var(--ui-text-2xs); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
+.ui-feritoia-stato { min-height: 24px; margin-left: auto; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
+.ui-feritoia-stato::before { content: "\200b"; }   /* anche vuoto ha la sua linea di base: il titolo non si muove */
+.ui-feritoia-stato.is-done { color: var(--ui-fg); font-weight: 600; }
+.ui-feritoia-stato.is-fault { color: var(--ui-danger); font-weight: 600; }
+.ui-feritoia-piede { position: absolute; inset: auto 16px 18px; text-align: center; font-size: var(--ui-text-2xs); color: var(--ui-fg-muted); opacity: var(--ui-ink); }
+
+/* ---------- modulo ---------- */
+.ui-feritoia-modulo { display: grid; gap: 20px; }
+.ui-feritoia-modulo > .ui-check { justify-self: start; }
+.ui-feritoia-nota { font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); overflow-wrap: anywhere; opacity: var(--ui-ink); }
+.ui-feritoia-azioni { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.ui-feritoia-altro { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
+.ui-feritoia-altro a { text-underline-offset: 3px; }
+.ui-feritoia-altro a:hover { color: var(--ui-fg); text-decoration: underline; }
+
+@media (min-width: 761px) {
+  /* etichetta, controllo e messaggio su tre righe comuni: l'errore di un campo non sposta i vicini */
+  .ui-feritoia-modulo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px 16px; }
+  .ui-feritoia-modulo > :is(.ui-field, .ui-feritoia-azioni) { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  .ui-feritoia-modulo > .ui-field:nth-child(odd) { grid-column: 1; }
+  .ui-feritoia-modulo > .ui-field:nth-child(even) { grid-column: 2; }
+  .ui-feritoia-modulo > .ui-field:first-child:not(:has(+ .ui-field)) { grid-column: 1 / 3; }
+  .ui-feritoia-modulo > .ui-field:nth-child(n + 3) { margin-top: 8px; }
+  .ui-feritoia-modulo > .ui-feritoia-azioni { grid-column: 3; grid-auto-columns: auto; row-gap: normal; }   /* normal: lo stesso della griglia, o i bottoni scendono */
+  .ui-feritoia-azioni > * { grid-row: 2; }
+  .ui-feritoia-azioni > .ui-btn { --b-h: var(--ui-control-h); min-width: 156px; }   /* la scritta più lunga: le colonne non cambiano da una schermata all'altra */
+  .ui-feritoia-azioni > .ui-btn:not(:only-child) { min-width: 104px; padding-inline: 18px; }
+  /* casella e nota stanno sotto i campi, i bottoni che la seguono tornano in linea con loro */
+  .ui-feritoia-modulo > :is(.ui-check, .ui-feritoia-nota) + .ui-feritoia-azioni { grid-row: 1 / span 3; }
+  .ui-feritoia-modulo > .ui-check { grid-column: 1; margin-top: 6px; }
+  .ui-feritoia-modulo > .ui-feritoia-nota { grid-column: 1 / 3; margin-top: 6px; }
+  .ui-feritoia-modulo > .ui-feritoia-nota ~ .ui-feritoia-altro { grid-column: 3; }
+  .ui-feritoia-modulo > .ui-feritoia-altro { grid-column: 2 / -1; justify-content: flex-end; margin-top: 6px; }
+}
+@media (max-width: 760px) {
+  .ui-feritoia { --_f-y: var(--ui-feritoia-y, clamp(44px, 8svh, 72px)); --_f-h: 116px; --_f-t: 14px; }
+  .ui-feritoia-dentro { grid-template-columns: minmax(0, 1fr); }
+  /* lo stato ha sempre la sua riga: quando parla non sposta il modulo */
+  .ui-feritoia-testa { margin: 6px 0 -10px; }
+  .ui-feritoia-stato { flex-basis: 100%; margin-left: 0; }
+  .ui-feritoia-azioni:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}
+
+/* ---------- fuori ---------- */
+.ui-feritoia-fuori {
+  --_f-c: calc(var(--_f-h) / 2 * (1 - var(--ui-depth)));   /* a pagina spenta è chiusa */
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: var(--ui-bg);
+  clip-path: inset(calc(var(--_f-y) + var(--_f-c)) calc(50% - var(--_f-m)) calc(100% - var(--_f-y) - var(--_f-h) + var(--_f-c)) round 6px);
+}
+/* le cime sono posate su una riga: è l'orizzonte che resta quando la fessura si apre */
+.ui-feritoia-fuori > svg { position: absolute; top: var(--_f-y); left: calc(50% - max(2000px, 50%)); width: max(4000px, 100%); max-width: none; height: 130px; transform-origin: 50% 100%; }
+
+/* ---------- passaggio fuori ↔ dentro l'app (data-ui-passaggio: README, «Inertia») ----------
+   entra: la fessura si apre, il buio se ne va, le cime calano e la pagina è libera.
+   esce:  lo stesso gesto al contrario. Durate solo qui: useMotion.js le legge. */
+@keyframes ui-passaggio-apre { to { clip-path: inset(0 round 0); } }
+@keyframes ui-passaggio-cala { to { transform: scaleY(0); } }
+[data-ui-passaggio] .ui-feritoia-fuori { --_f-c: 0px; }
+[data-ui-passaggio="entra"] .ui-feritoia-fuori { animation: ui-passaggio-apre .5s cubic-bezier(.6, .04, .3, 1) forwards; }
+[data-ui-passaggio="entra"] .ui-feritoia-fuori > svg { animation: ui-passaggio-cala .22s cubic-bezier(.4, 0, 1, 1) .42s forwards; }
+[data-ui-passaggio="esce"] .ui-feritoia-fuori { animation: ui-passaggio-apre .5s cubic-bezier(.6, .04, .3, 1) reverse backwards; }
+[data-ui-passaggio="esce"] .ui-feritoia-fuori > svg { animation: ui-passaggio-cala .22s cubic-bezier(.4, 0, 1, 1) reverse backwards; }
+/* indicatore di attesa: durante l'invio parlano già il bottone e lo stato; durante il gesto non serve.
+   Se dopo il gesto la pagina tarda ancora, torna */
+@keyframes ui-attesa-tolta { from, to { opacity: 0; } }
+.ui-woke:has(.ui-feritoia-azioni > [aria-busy="true"]) .ui-page-loader { visibility: hidden; }
+[data-ui-passaggio="entra"]:has(.ui-feritoia) .ui-page-loader { animation: ui-attesa-tolta .64s; }

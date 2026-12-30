@@ -10,7 +10,6 @@ const props = defineProps({
 });
 
 const showPw = ref(false);
-const faultKey = ref(0);
 const formEl = ref(null);
 
 const form = useForm({
@@ -23,7 +22,6 @@ const form = useForm({
 const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('password.update'), {
         onError: () => {
-            faultKey.value++;
             nextTick(() => {
                 formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
             });
@@ -36,21 +34,13 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 <template>
     <GuestLayout
         title="Nuova password"
-        readout="Nuova chiave"
-        hint="Scegli una password nuova"
         :busy="form.processing"
         :fault="form.hasErrors"
-        :fault-key="faultKey"
-        fault-readout="Non salvata"
-        fault-hint="Controlla i campi segnati"
+        :fault-hint="form.errors.email || 'Controlla i campi segnati'"
     >
         <Head title="Nuova password" />
 
-        <form ref="formEl" class="ui-stack auth-form" novalidate @submit.prevent="runSubmit">
-            <p class="auth-note">Imposta una nuova password per <span class="ui-mono">{{ email }}</span>.</p>
-
-            <UiAlert v-if="form.errors.email" variant="danger" role="alert">{{ form.errors.email }}</UiAlert>
-
+        <form ref="formEl" class="ui-feritoia-modulo" novalidate @submit.prevent="runSubmit">
             <UiField id="password" label="Nuova password" :error="form.errors.password">
                 <UiInput
                     v-model="form.password"
@@ -94,13 +84,14 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                 />
             </UiField>
 
-            <div class="ui-device-keys auth-keys">
-                <div class="ui-device-niche">
-                    <button type="submit" class="ui-device-key is-ptt" :disabled="form.processing" :aria-busy="form.processing">Salva password</button>
-                </div>
-                <div class="ui-device-niche">
-                    <Link :href="route('login')" class="ui-device-key">Torna all’accesso</Link>
-                </div>
+            <p class="ui-feritoia-nota">Nuova password per <span class="ui-mono">{{ email }}</span></p>
+
+            <div class="ui-feritoia-azioni">
+                <UiButton type="submit" size="lg" :loading="form.processing">Salva password</UiButton>
+            </div>
+
+            <div class="ui-feritoia-altro">
+                <Link :href="route('login')">Torna all’accesso</Link>
             </div>
         </form>
     </GuestLayout>

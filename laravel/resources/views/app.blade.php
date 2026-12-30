@@ -10,6 +10,9 @@
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        @if($isAuthPage)
+            <meta name="theme-color" content="#1f252b" id="ui-theme-color-accesso">
+        @endif
         <meta name="theme-color" content="#eae6df" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
 

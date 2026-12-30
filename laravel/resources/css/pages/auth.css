@@ -1,6 +1,6 @@
 /* ============================================================
    Auth (Login / ForgotPassword / ResetPassword / Register)
-   Scocca dispositivo di Montagna (.ui-device): qui solo la pagina intorno.
+   La pagina è la feritoia di Montagna (.ui-feritoia): qui solo ciò che le sta intorno.
    ============================================================ */
 
 html:has(.ui-root, .ui-splash),
@@ -9,88 +9,42 @@ body:has(.ui-root, .ui-splash) {
     color: var(--ui-fg-2);
 }
 
-.auth-shell {
-    box-sizing: border-box;
-    min-height: 100dvh;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    justify-items: center;
-    align-items: center;
-    padding: 24px 20px 18px;
-    gap: 18px;
+/* Dentro è sempre notte: la seguono attesa iniziale, barra di scorrimento, rimbalzo e indicatore di
+   caricamento. Fuori dalla fessura resta il giorno o la notte di chi usa l'app. */
+html:has(#ui-app-splash, .ui-feritoia) {
+    color-scheme: dark;
+    scrollbar-gutter: auto; /* la fessura si apre fino al bordo: niente corsia vuota a destra */
 }
 
-.auth-form {
-    --ui-gap: 15px;
+html:has(#ui-app-splash, .ui-feritoia),
+html:has(#ui-app-splash, .ui-feritoia) body,
+#ui-app-splash {
+    background: color-mix(in srgb, var(--ui-bg) 96%, white); /* come .ui-feritoia-dentro */
 }
 
-/* tasti: Accedi più largo, i servizi ai lati */
-.auth-keys {
-    grid-auto-flow: row;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    margin-top: 5px;
+.ui-feritoia-fuori,
+[data-ui-passaggio='entra'] .ui-page-loader {
+    color-scheme: light dark;
 }
 
-.auth-keys.has-passkey {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+[data-ui-theme='light'] :is(.ui-feritoia-fuori, .ui-page-loader) {
+    color-scheme: light;
 }
 
-.auth-note {
-    margin: 0;
-    font-size: var(--ui-text-sm);
-    color: var(--ui-fg-muted);
-    line-height: 1.5;
+[data-ui-theme='dark'] :is(.ui-feritoia-fuori, .ui-page-loader) {
+    color-scheme: dark;
 }
 
 .auth-pw-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    margin: -4px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-right: -8px;
     border-radius: var(--ui-radius-xs);
-    color: inherit;
+    color: var(--ui-fg-muted);
 }
 
 .auth-pw-toggle:hover {
     color: var(--ui-fg);
-}
-
-.auth-secondary {
-    text-align: center;
-}
-
-.auth-credit {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ui-fg-subtle);
-    text-align: center;
-    opacity: var(--ui-ink);
-}
-
-@media (max-width: 479px) {
-    .auth-shell {
-        padding: 14px 12px;
-    }
-
-    /* con passkey: Accedi a tutta larghezza, i due servizi sotto */
-    .auth-keys.has-passkey {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .auth-keys.has-passkey > :has(.is-ptt) {
-        grid-column: 1 / -1;
-        order: -1;
-    }
-}
-
-@media (max-height: 719px) {
-    .auth-shell {
-        padding-block: 10px;
-        gap: 12px;
-    }
-
-    .auth-form {
-        --ui-gap: 11px;
-    }
 }

@@ -1239,5 +1239,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); initStrumenti(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); syncStagione(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Montagna = Object.assign(global.Montagna || {}, { version: '0.16.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Montagna = Object.assign(global.Montagna || {}, { version: '0.17.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

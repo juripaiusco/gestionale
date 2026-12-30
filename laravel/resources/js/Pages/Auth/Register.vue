@@ -5,7 +5,6 @@ import { useAuthEnterSubmit } from '../../Composables/useAuthEnterSubmit';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 
 const showPw = ref(false);
-const faultKey = ref(0);
 const formEl = ref(null);
 
 const form = useForm({
@@ -18,7 +17,6 @@ const form = useForm({
 const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('register.store'), {
         onError: () => {
-            faultKey.value++;
             nextTick(() => {
                 formEl.value?.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true });
             });
@@ -31,17 +29,13 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 <template>
     <GuestLayout
         title="Primo accesso"
-        readout="Benvenuto"
-        hint="Crea il primo account"
         :busy="form.processing"
         :fault="form.hasErrors"
-        :fault-key="faultKey"
-        fault-readout="Non creato"
         fault-hint="Controlla i campi segnati"
     >
         <Head title="Primo accesso" />
 
-        <form ref="formEl" class="ui-stack auth-form" novalidate @submit.prevent="runSubmit">
+        <form ref="formEl" class="ui-feritoia-modulo" novalidate @submit.prevent="runSubmit">
             <UiField id="name" label="Nome" :error="form.errors.name">
                 <UiInput
                     v-model="form.name"
@@ -107,13 +101,12 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
                 />
             </UiField>
 
-            <div class="ui-device-keys auth-keys">
-                <div class="ui-device-niche">
-                    <button type="submit" class="ui-device-key is-ptt" :disabled="form.processing" :aria-busy="form.processing">Crea account</button>
-                </div>
-                <div class="ui-device-niche">
-                    <Link :href="route('login')" class="ui-device-key">Torna all’accesso</Link>
-                </div>
+            <div class="ui-feritoia-azioni">
+                <UiButton type="submit" size="lg" :loading="form.processing">Crea account</UiButton>
+            </div>
+
+            <div class="ui-feritoia-altro">
+                <Link :href="route('login')">Torna all’accesso</Link>
             </div>
         </form>
     </GuestLayout>

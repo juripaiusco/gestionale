@@ -1,118 +1,86 @@
 <script setup>
 import { usePage } from '@inertiajs/vue3';
 import { releaseSplash } from '@montagna/vue';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
-// Scocca dispositivo (Montagna .ui-device). Il visore mostra solo dati veri:
-// data e ora, esito, campo attivo, stato di Maiusc.
+// Feritoia (Montagna .ui-feritoia). Lo stato compare solo quando c'è qualcosa da dire:
+// verifica in corso, esito, Maiusc attivo. Mai avvisi tra titolo e campi: li sposterebbero.
 const props = defineProps({
-    title: { type: String, default: 'Area riservata' },
-    readout: { type: String, default: 'Pronto' },
-    hint: { type: String, default: '' },
+    title: { type: String, default: '' }, // senza titolo proprio: nome dell'app e versione
     busy: { type: Boolean, default: false },
     fault: { type: Boolean, default: false },
-    faultKey: { type: Number, default: 0 },
-    faultReadout: { type: String, default: 'Accesso negato' },
     faultHint: { type: String, default: 'Email o password non corrette' },
+    done: { type: String, default: '' },
 });
 
 const page = usePage();
 const appVersion = computed(() => page.props.app?.version);
-const now = ref(null);
-const activeField = ref('');
 const capsLock = ref(false);
-const jolting = ref(false);
-let clockTimer = null;
-let joltTimer = null;
 
-const dateLabel = computed(() => now.value?.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) ?? '');
-const timeLabel = computed(() => now.value?.toLocaleTimeString('it-IT') ?? '');
-
-const display = computed(() => {
+const isFault = computed(() => props.fault && !props.busy);
+const status = computed(() => {
     if (props.busy) {
-        return { title: 'Verifica', text: 'Attendi un momento' };
+        return 'Verifica in corso';
     }
-    return props.fault
-        ? { title: props.faultReadout, text: props.faultHint }
-        : { title: props.readout, text: props.hint };
+    return capsLock.value ? 'Maiusc attivo' : props.done;
 });
-
-function onFocusIn(e) {
-    const label = e.target.id && document.querySelector(`label[for="${CSS.escape(e.target.id)}"]`);
-    activeField.value = label ? `Campo: ${label.textContent.trim()}` : '';
-}
 
 function onKey(e) {
     capsLock.value = Boolean(e.getModifierState?.('CapsLock'));
 }
 
-watch(() => props.faultKey, (key) => {
-    if (!key) {
-        return;
-    }
-    clearTimeout(joltTimer);
-    jolting.value = false;
-    requestAnimationFrame(() => {
-        jolting.value = true;
-        joltTimer = setTimeout(() => {
-            jolting.value = false;
-        }, 360);
-    });
-});
+// La barra del browser prende il buio di questa pagina: il primo theme-color vince su quelli dell'app.
+let themeColor = null;
+
+function darkenBrowserBar() {
+    themeColor = document.getElementById('ui-theme-color-accesso') ?? document.createElement('meta');
+    themeColor.id = 'ui-theme-color-accesso';
+    themeColor.name = 'theme-color';
+    themeColor.content = getComputedStyle(document.documentElement).backgroundColor;
+    document.head.prepend(themeColor);
+}
 
 onMounted(() => {
-    now.value = new Date();
-    clockTimer = setInterval(() => {
-        now.value = new Date();
-    }, 1000);
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
+    darkenBrowserBar();
     releaseSplash('#ui-app-splash', { minMs: 900 });
 });
 
 onBeforeUnmount(() => {
-    clearInterval(clockTimer);
-    clearTimeout(joltTimer);
     window.removeEventListener('keydown', onKey);
     window.removeEventListener('keyup', onKey);
+    themeColor?.remove();
 });
 </script>
 
 <template>
-    <div class="auth-shell ui-root" data-ui-style="eva">
-        <main class="ui-device" :class="{ 'is-fault': fault && !busy, 'is-fault-jolt': jolting }">
-            <div class="ui-device-body ui-worn ui-bolts" data-ui-worn="2">
-                <header class="ui-device-head">
-                    <div class="ui-device-brand">
-                        <span class="ui-device-name">Gestionale</span>
-                        <span v-if="appVersion" class="ui-device-ver">V.{{ appVersion }}</span>
-                    </div>
+    <main class="ui-root ui-feritoia">
+        <div class="ui-feritoia-dentro" data-ui-theme="dark">
+            <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true" />
 
-                    <div class="ui-device-bezel">
-                        <div class="ui-device-well">
-                            <div class="ui-device-glass">
-                                <div class="ui-device-row"><span>{{ dateLabel }}</span><span>{{ timeLabel }}</span></div>
-                                <div class="ui-device-readout"><strong>{{ display.title }}</strong><span>{{ display.text }}</span></div>
-                                <div class="ui-device-row is-foot">
-                                    <span>{{ activeField || 'Accesso' }}</span>
-                                    <span>Maiusc {{ capsLock ? 'attivo' : 'off' }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <header class="ui-feritoia-testa">
+                <h1 class="ui-engraved ui-title-engraved">{{ title || 'Gestionale' }}</h1>
+                <span v-if="!title && appVersion" class="ui-feritoia-ver">V.{{ appVersion }}</span>
+                <p v-if="isFault" class="ui-feritoia-stato is-fault" role="alert">{{ faultHint }}</p>
+                <p v-else class="ui-feritoia-stato" :class="{ 'is-done': done && status === done }" role="status">{{ status }}</p>
+            </header>
 
-                    <h1 class="ui-device-zone">{{ title }}</h1>
-                </header>
+            <slot />
 
-                <section class="ui-device-base">
-                    <div class="ui-device-panel" @focusin="onFocusIn" @focusout="activeField = ''">
-                        <slot />
-                    </div>
-                </section>
-            </div>
-        </main>
+            <footer class="ui-feritoia-piede">Paiusco Studio</footer>
+        </div>
 
-        <footer class="auth-credit">Paiusco Studio</footer>
+        <!-- cime della stagione: catena lontana, catena vicina, cima, neve -->
+        <div class="ui-feritoia-fuori" aria-hidden="true">
+            <svg viewBox="-800 0 4000 130" preserveAspectRatio="none">
+                <path fill="var(--ui-roccia-lontana)" d="M-900,130L-923,92L-831,62L-738,97L-646,61L-554,98L-462,69L-369,98L-277,60L-185,103L-92,73L0,101L92,59L185,97L277,54L369,98L462,59L554,91L646,70L738,98L831,56L923,93L1015,67L1108,94L1200,55L1292,98L1385,72L1477,96L1569,54L1661,91L1754,58L1846,102L1938,67L2031,102L2123,72L2215,96L2308,60L2400,95L2492,59L2584,103L2677,73L2769,93L2861,72L2954,92L3046,55L3138,101L3231,72L3300,130Z" />
+                <path fill="var(--ui-roccia)" d="M-900,130L-918,100L-847,120L-777,99L-706,121L-635,105L-565,125L-494,104L-424,124L-353,90L-282,126L-212,97L-141,123L-71,93L0,119L71,92L141,124L212,100L282,125L353,93L424,120L494,98L565,126L635,97L706,128L777,98L847,125L918,98L988,119L1059,104L1130,126L1200,103L1271,120L1341,94L1412,121L1483,97L1553,119L1624,89L1694,121L1765,86L1836,123L1906,101L1977,127L2047,90L2118,126L2189,87L2259,124L2330,91L2400,127L2471,104L2542,126L2612,87L2683,127L2753,93L2824,122L2895,95L2965,124L3036,95L3106,120L3177,92L3248,127L3300,130Z" />
+                <path fill="var(--ui-roccia-scura)" d="M1151,130L1186,96L1206,99L1290,18L1332,62L1370,104L1390,101L1417,130Z" />
+                <path fill="var(--ui-neve)" d="M1290,18L1249,58L1262,55L1272,70L1286,57L1301,75L1314,60L1331,61Z" />
+            </svg>
+        </div>
+
         <UiPageLoader />
-    </div>
+    </main>
 </template>

@@ -27,7 +27,8 @@ montagna/
 │     ├─ pickers.css          combobox e datepicker (pannello, lista opzioni, calendario)
 │     ├─ feedback.css         badge, chip, alert, toast, progress, anello, spinner, skeleton, tooltip, popover, empty
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
-│     ├─ device.css           scocca dispositivo .ui-device (schermata di accesso)
+│     ├─ device.css           scocca dispositivo .ui-device
+│     ├─ feritoia.css         schermata di accesso .ui-feritoia e passaggio verso l'app
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     ├─ instruments.css      strumenti: quadrante, valvole, barra, LED
 │     └─ overlays.css         backdrop, modal, offcanvas
@@ -266,6 +267,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - **`WAKE_SCROLL`**: superfici (card, rilievi, incassi, dish, orb, KPI, statistiche, tabelle, tessere, liste, pannelli, segmented), controlli dei form (fieldset, campi, gruppi, input, select, textarea, check, switch, range, file, combobox, datepicker, bottoni, gruppi di bottoni, chiudi), componenti (alert, accordion, timeline, step, stati vuoti, calendario, tab, paginazione, avanzamento, anelli, spinner, skeleton, drop-loader, quadranti, barre, badge, chip, avatar, marchi) e `[data-ui-wake-scroll]`.
 - **API**: `Montagna.wake()` / `wake()` riaccende la pagina; `Montagna.sleep()` / `fallAsleep()` la spegne (toglie `.ui-woke`, mette `.ui-asleep`).
 - **Inertia** (`listenInertia()`, chiamata dal plugin Vue): `inertia:start` spegne, `inertia:navigate` riaccende (anche avanti/indietro); una visita che finisce senza cambiare pagina (errori di validazione) riaccende la stessa. Ricaricamenti parziali, richieste asincrone e prefetch non toccano niente. Con `montagna.js` e plugin Vue insieme gli ascoltatori si registrano una volta sola.
+- **Passaggio** (`withInertiaSleep()` con `isShellPage`): tra una pagina senza cornice e una con la cornice `<html>` prende `data-ui-passaggio="entra | esce"` finché la pagina nuova è accesa. Il gesto è nei keyframe `ui-passaggio-*` del CSS: il cambio ne aspetta la durata. Con movimento ridotto o fermo non c'è.
 - **Conteggi** (`data-ui-count`, `UiCountUp`) e `data-ui-reveal` / `vReveal` partono alla stessa linea responsiva dell'accensione allo scroll (`observeWakeLine()` in Vue), con sblocco nella coda a fondo pagina (entro `48px`). Se sono già interamente nel primo schermo partono **quando compare il dato della pagina** (avvio di `ui-ink` su `:root`), all'apertura e dopo ogni cambio di pagina: fino ad allora il contatore mostra `from`, così si vede contare. Con `prefers-reduced-motion` partono subito. I conteggi dentro una superficie spenta partono sincronizzati con l'avvio di `ui-ink` del contenitore, senza consumare il conteggio a dato invisibile né ripartire allo scroll successivo.
 
 ### HTML
@@ -347,6 +349,13 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.17.0 · 30 dicembre 2026
+
+- **Nuovo `.ui-feritoia`** (`components/feritoia.css`): schermata di accesso buia con una fessura sulla montagna della stagione. Campi alla stessa altezza in tutte le schermate che la usano.
+- **Passaggio** fuori ↔ dentro l'app: `data-ui-passaggio`, vedi «Inertia».
+- **Campi compilati dal browser** (`:autofill`): tengono fondo e testo di Montagna.
+- **`.ui-page-loader`**: si vede anche quando tutta la pagina è spenta; prima spariva con lei.
 
 ### 0.16.0 · 30 dicembre 2026
 

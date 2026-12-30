@@ -12,7 +12,6 @@ defineProps({
 });
 
 const showPw = ref(false);
-const faultKey = ref(0);
 const formEl = ref(null);
 
 const form = useForm({
@@ -31,7 +30,6 @@ function focusAfterError() {
 const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
     form.post(route('login'), {
         onError: () => {
-            faultKey.value++;
             focusAfterError();
         },
         onFinish: () => form.reset('password'),
@@ -41,24 +39,14 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 
 <template>
     <GuestLayout
-        title="Area riservata"
-        readout="Pronto"
-        hint="Inserisci email e password"
         :busy="form.processing"
         :fault="form.hasErrors"
-        :fault-key="faultKey"
-        fault-readout="Accesso negato"
         fault-hint="Email o password non corrette"
+        :done="status ?? ''"
     >
         <Head title="Area riservata" />
 
-        <form ref="formEl" class="ui-stack auth-form" novalidate @submit.prevent="runSubmit">
-            <span class="ui-sr-only" role="alert" aria-live="assertive">
-                {{ form.hasErrors ? 'Accesso negato. Verifica le credenziali.' : '' }}
-            </span>
-
-            <UiAlert v-if="status" variant="success" role="status">{{ status }}</UiAlert>
-
+        <form ref="formEl" class="ui-feritoia-modulo" novalidate @submit.prevent="runSubmit">
             <UiField id="email" label="Email">
                 <UiInput
                     v-model="form.email"
@@ -107,20 +95,14 @@ const { runSubmit } = useAuthEnterSubmit(formEl, form, () => {
 
             <UiCheckbox v-model="form.remember">Ricordami</UiCheckbox>
 
-            <div class="ui-device-keys auth-keys" :class="{ 'has-passkey': canPasskey }">
-                <div v-if="canPasskey" class="ui-device-niche">
-                    <button type="button" class="ui-device-key" aria-label="Accedi con passkey">Passkey</button>
-                </div>
-                <div class="ui-device-niche">
-                    <button type="submit" class="ui-device-key is-ptt" :disabled="form.processing" :aria-busy="form.processing">Accedi</button>
-                </div>
-                <div v-if="canResetPassword" class="ui-device-niche">
-                    <Link :href="route('password.request')" class="ui-device-key">Password dimenticata?</Link>
-                </div>
+            <div class="ui-feritoia-azioni">
+                <UiButton type="submit" size="lg" :loading="form.processing">Accedi</UiButton>
+                <UiButton v-if="canPasskey" variant="soft" size="lg" aria-label="Accedi con passkey">Passkey</UiButton>
             </div>
 
-            <div v-if="canRegister" class="auth-secondary">
-                <Link :href="route('register')" class="ui-link ui-small">Crea il primo account</Link>
+            <div v-if="canRegister || canResetPassword" class="ui-feritoia-altro">
+                <Link v-if="canRegister" :href="route('register')">Crea il primo account</Link>
+                <Link v-if="canResetPassword" :href="route('password.request')">Password dimenticata?</Link>
             </div>
         </form>
     </GuestLayout>

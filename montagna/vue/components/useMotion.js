@@ -835,11 +835,30 @@ export function wake(scope = null) {
 }
 
 /**
+ * Passaggio tra una pagina fuori dall'app (accesso) e una con la cornice: data-ui-passaggio="entra | esce"
+ * su <html>, finché la pagina nuova non è accesa. Il gesto lo disegna il CSS nei keyframe ui-passaggio-*
+ * (components/feritoia.css): qui se ne legge la durata, 0 se la pagina che si lascia non ne ha uno.
+ */
+function markPassage(direction) {
+    if (wakeStill()) {
+        return 0;
+    }
+    const root = document.documentElement;
+    root.dataset.uiPassaggio = direction;
+    whenWoke(() => {
+        delete root.dataset.uiPassaggio;
+    });
+    const gestures = document.getAnimations().filter((a) => a.animationName?.startsWith('ui-passaggio'));
+    return Math.max(0, ...gestures.map((a) => a.effect.getComputedTiming().endTime));
+}
+
+/**
  * Avvolge il resolver di createInertiaApp({ resolve }) per garantire lo spegnimento completo
  * (fallAsleep → attesa 280ms → swap DOM → wake) ad ogni cambio di pagina, inclusi redirect
  * da form POST (es. Login → Dashboard, Logout → Login, salvataggi) e avanti/indietro.
  * Se isShellPage(current) && isShellPage(next) e esiste [data-ui-page-scope] (<main>),
  * spegne e risveglia solo il contenuto di <main> lasciando fissa e accesa la cornice (sidebar).
+ * Tra una pagina con la cornice e una senza segna il passaggio e ne aspetta il gesto (markPassage).
  */
 export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS, isShellPage = null } = {}) {
     shellClassifier = isShellPage;
@@ -856,10 +875,12 @@ export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS, isShellPage = nu
             return resolve(name, page);
         }
         const pageScope = getPageScope();
-        const stayInShell = Boolean(isShellPage?.(currentComponent) && isShellPage?.(name) && pageScope);
+        const fromShell = Boolean(isShellPage?.(currentComponent));
+        const toShell = Boolean(isShellPage?.(name));
         sleptInResolve = true;
-        fallAsleep(stayInShell ? pageScope : null);
-        return Promise.all([Promise.resolve(resolve(name, page)), waitForSleep(sleepMs)]).then(([mod]) => mod);
+        fallAsleep(fromShell && toShell && pageScope ? pageScope : null);
+        const passageMs = fromShell === toShell ? 0 : markPassage(toShell ? 'entra' : 'esce');
+        return Promise.all([Promise.resolve(resolve(name, page)), waitForSleep(sleepMs), sleep(passageMs)]).then(([mod]) => mod);
     };
 }
 
