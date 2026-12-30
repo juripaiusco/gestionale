@@ -1,0 +1,528 @@
+/* ==========================================================================
+   Dati: tabella, statistiche (righe numeriche), KPI, quadrante, avatar,
+   timeline, accordion, barre baseline
+   ========================================================================== */
+
+/* ---------- tabella ---------- */
+.ui-table-wrap { position: relative; overflow-x: auto; border-radius: var(--ui-radius-panel); }
+.ui-table { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); color: var(--ui-fg-2); }
+.ui-table th {
+  text-align: left; padding: 0 var(--ui-cell-px) calc(var(--ui-cell-py) - 2px); white-space: nowrap; vertical-align: middle;
+  font-size: var(--ui-text-2xs); font-weight: 600; letter-spacing: var(--ui-track-label); text-transform: uppercase; color: var(--ui-fg-subtle);
+  border-bottom: 1px solid var(--ui-line);
+}
+.ui-table td { padding: var(--ui-cell-py) var(--ui-cell-px); border-bottom: 1px solid var(--ui-line); vertical-align: middle; }
+.ui-table tbody tr { transition: background var(--ui-dur); }
+.ui-table-hover tbody tr:hover { background: linear-gradient(90deg, var(--ui-row-hover), color-mix(in srgb, var(--ui-row-hover) 25%, transparent)); }
+.ui-table .is-num, .ui-table td.is-num, .ui-table th.is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-table .is-strong { color: var(--ui-fg); font-weight: 500; }
+.ui-table-sm td { padding: 10px 14px; } .ui-table-sm th { padding: 0 14px 10px; }
+.ui-table tr.is-selected td, .ui-table tr[aria-selected="true"] td { background: var(--ui-row-selected); color: var(--ui-fg); }
+/* intestazione ordinabile */
+.ui-sort { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.ui-sort::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-2px); opacity: .65; }
+.ui-sort.is-asc::after { transform: rotate(-135deg) translateY(-1px); opacity: 1; }
+.ui-sort.is-desc::after { opacity: 1; }
+/* tabella dentro una conca */
+.ui-table-inset { box-shadow: var(--ui-inset-field); padding: 18px 8px 4px; }
+.ui-table-inset tr:last-child td { border-bottom: 0; }
+
+/* ---------- righe statistiche (94% · 1,380 · 3.1M · 0) ---------- */
+.ui-stats { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ui-line); }
+.ui-stat-row { display: grid; grid-template-columns: 47px 160px 1fr; align-items: center; min-height: 96px; border-bottom: 1px solid var(--ui-line); }
+.ui-stat-row p { font-size: var(--ui-text-base); line-height: 25px; color: var(--ui-fg-muted); max-width: 310px; }
+@media (max-width: 575px) {
+  .ui-stat-row { grid-template-columns: 36px 1fr; gap: 6px 12px; padding: 14px 0; }
+  .ui-stat-row p { grid-column: 2; }
+  .ui-stat-row .ui-stat-value { font-size: clamp(32px, 8vw, 48px); }
+}
+
+/* numero grande */
+.ui-stat-value {
+  font-size: 48px; line-height: 1; font-weight: 300; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--ui-fg); white-space: nowrap;
+}
+.ui-stat-value small { font-size: .44em; margin-left: 4px; letter-spacing: 0; color: var(--ui-fg-muted); }
+.ui-stat-value.is-accent { color: var(--ui-accent); }
+.ui-stat-value-sm { font-size: 34px; } .ui-stat-value-lg { font-size: 68px; letter-spacing: -.02em; }
+
+/* KPI in card */
+.ui-kpi { display: flex; flex-direction: column; gap: 10px; }
+.ui-kpi-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--ui-fg-muted); }
+.ui-kpi-delta.is-up { color: var(--ui-success); } .ui-kpi-delta.is-down { color: var(--ui-danger); }
+/* scala graduata discreta sotto un KPI (righello analogico) */
+.ui-kpi-scale {
+  height: 14px; width: 100%; border-top: 1px solid var(--ui-line);
+  background: repeating-linear-gradient(90deg, var(--ui-line-strong) 0 1px, transparent 1px 8px);
+}
+
+/* ---------- blocco metrico tabellare (etichetta sopra, valore grande, unità attenuata) ---------- */
+.ui-metric { display: flex; flex-direction: column; gap: var(--ui-space-1); min-width: 0; }
+.ui-metric.ui-text-center, .ui-metric.text-center { align-items: center; text-align: center; }
+.ui-metric.ui-text-end, .ui-metric.text-right { align-items: flex-end; text-align: right; }
+.ui-metric .ui-label { white-space: normal; }
+.ui-metric-val {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  font-size: 1.875rem; line-height: 1.1; font-weight: 400; letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums; color: var(--ui-fg); white-space: nowrap;
+}
+.ui-metric-val.ui-text-center, .ui-metric-val.text-center { justify-content: center; }
+.ui-metric-val.ui-text-end, .ui-metric-val.text-right { justify-content: flex-end; }
+.ui-metric-unit { font-size: .56em; font-weight: 400; letter-spacing: 0; color: var(--ui-fg-subtle); }
+.ui-metric-note { font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-fg-muted); }
+.ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
+
+/* ---------- lista con colonne numeriche/date allineate verticalmente tra card ----------
+   Ordine nel markup: main, act, date, amount, status. L'azione sta prima della data:
+   data, importo e stato hanno così gli stessi bordi con e senza azione. */
+.ui-list-aligned { container-type: inline-size; }
+.ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-act-w, var(--ui-control-h-sm)) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px);
+  align-items: center;
+  gap: var(--ui-space-2);
+}
+.ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item {
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-amount-w, 84px) var(--ui-col-status-w, 118px);
+}
+.ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+  grid-template-columns: minmax(0, 1fr) var(--ui-col-date-w, 52px) var(--ui-col-status-w, 118px);
+}
+.ui-col-main { min-width: 0; }
+.ui-col-date { font-size: var(--ui-text-xs); color: var(--ui-fg-muted); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ui-col-amount { font-size: var(--ui-text-sm); font-weight: 600; color: var(--ui-fg); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ui-col-status { display: flex; justify-content: flex-end; min-width: 0; }
+.ui-col-act { display: flex; justify-content: flex-end; width: var(--ui-control-h-sm); flex-shrink: 0; }
+@container (max-width: 440px) {
+  .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item,
+  .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
+  .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-main { grid-column: 1 / 3; }
+  .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-amount { grid-column: 3; }
+  .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
+  .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act ~ .ui-col-status { grid-column: 3; }
+  .ui-list-aligned .ui-col-act:empty { display: none; }
+  .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
+}
+@media (max-width: 639px) {
+  .ui-list-aligned > li, .ui-list-aligned .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned.is-no-act > li, .ui-list-aligned.is-no-act .ui-list-item,
+  .ui-list-aligned.is-no-amount > li, .ui-list-aligned.is-no-amount .ui-list-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .ui-list-aligned .ui-col-main { grid-column: 1; grid-row: 1; }
+  .ui-list-aligned.is-no-amount .ui-col-main { grid-column: 1 / -1; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-main { grid-column: 1 / 3; }
+  .ui-list-aligned .ui-col-amount { grid-column: 2 / -1; grid-row: 1; justify-self: end; }
+  .ui-list-aligned:not(.is-no-act, .is-no-amount) .ui-col-amount { grid-column: 3; }
+  .ui-list-aligned .ui-col-date { grid-column: 1; grid-row: 2; text-align: left; }
+  .ui-list-aligned .ui-col-status { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .ui-list-aligned .ui-col-act ~ .ui-col-status { grid-column: 3; }
+  .ui-list-aligned .ui-col-act:empty { display: none; }
+  .ui-list-aligned > :has(.ui-col-act:empty) .ui-col-status { grid-column: 2 / -1; }
+}
+
+/* ---------- quadrante (6 min): anelli concentrici in CSS ---------- */
+.ui-dial { --size: 320px; position: relative; width: min(var(--size), 100%); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; }
+.ui-dial::before, .ui-dial::after, .ui-dial > i {
+  content: ""; position: absolute; border-radius: 50%; inset: 0;
+}
+.ui-dial::before { box-shadow: calc(-10px * var(--ui-depth)) calc(-10px * var(--ui-depth)) calc(22px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(12px * var(--ui-depth)) calc(26px * var(--ui-depth)) var(--ui-lo); }
+/* anello interno con corona graduata analogica (60 tacche, visibile con --ui-ink) */
+.ui-dial::after {
+  inset: 9%; box-shadow: var(--ui-inset);
+  background:
+    radial-gradient(circle, var(--ui-bg) 0 65%, transparent 66%),
+    repeating-conic-gradient(from -1deg, color-mix(in srgb, var(--ui-line-strong) calc(var(--ui-ink) * 100%), transparent) 0 1.4deg, transparent 1.4deg 6deg);
+}
+.ui-dial > i:nth-of-type(1) { inset: 18%; box-shadow: calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(7px * var(--ui-depth)) calc(9px * var(--ui-depth)) calc(16px * var(--ui-depth)) var(--ui-lo); }
+.ui-dial > i:nth-of-type(2) { inset: 27%; box-shadow: var(--ui-inset); }
+.ui-dial.is-alive > i { animation: ui-dial-breathe 6s ease-in-out infinite; }
+.ui-dial.is-alive > i:nth-of-type(2) { animation-delay: -3s; }
+@keyframes ui-dial-breathe { 50% { transform: scale(1.025); } }
+.ui-dial-value { position: relative; z-index: 1; text-align: center; }
+.ui-dial-value b { display: block; font-size: calc(var(--size) * .2); line-height: 1; font-weight: 300; letter-spacing: -.02em; color: var(--ui-fg); font-variant-numeric: tabular-nums; }
+.ui-dial-value b small { font-size: .47em; margin-left: 6px; color: var(--ui-fg-muted); }
+.ui-dial-value .ui-label { margin-top: 12px; white-space: normal; line-height: 1.3; }
+
+/* ---------- avatar ---------- */
+.ui-avatar {
+  --size: 40px; width: var(--size); height: var(--size); border-radius: 50%; flex: none; display: inline-grid; place-items: center; overflow: hidden;
+  background: linear-gradient(150deg, var(--ui-bg-raised-2), var(--ui-bg-raised)); box-shadow: var(--ui-raise-xs);
+  font-size: calc(var(--size) * .36); font-weight: 600; color: var(--ui-fg-muted); text-transform: uppercase;
+}
+.ui-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ui-avatar-sm { --size: 30px; } .ui-avatar-lg { --size: 56px; }
+.ui-avatars { display: flex; } .ui-avatars > .ui-avatar + .ui-avatar { margin-left: -10px; box-shadow: 0 0 0 3px var(--ui-bg), var(--ui-raise-xs); }
+
+/* ---------- timeline ---------- */
+.ui-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.ui-timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--ui-line-strong); }
+.ui-timeline > li { position: relative; padding: 0 0 22px 34px; }
+.ui-timeline > li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--ui-bg); box-shadow: var(--ui-raise-xs); }
+.ui-timeline > li.is-active::before { background: var(--ui-signal); box-shadow: 0 0 0 4px var(--ui-accent-soft); }
+.ui-timeline time { display: block; font-size: 12px; color: var(--ui-fg-subtle); margin-bottom: 2px; }
+
+/* ---------- accordion: <details>/<summary> nativi ----------
+   Nessun JavaScript. Stesso attributo name su più <details> = una sola voce
+   aperta alla volta (comportamento nativo del browser). */
+.ui-accordion { border-top: 1px solid var(--ui-line); interpolate-size: allow-keywords; }
+.ui-accordion-item { border-bottom: 1px solid var(--ui-line); }
+.ui-accordion-head {
+  display: flex; width: 100%; align-items: center; gap: 16px; padding: 22px 0; text-align: left; cursor: pointer; list-style: none;
+  font-size: var(--ui-text-lg); font-weight: 300; letter-spacing: -.02em; color: var(--ui-fg);
+}
+.ui-accordion-head::-webkit-details-marker { display: none; }
+.ui-accordion-head::marker { content: ""; }
+.ui-accordion-head:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 4px; }
+.ui-accordion-head::after {
+  content: ""; margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; box-shadow: var(--ui-raise-xs);
+  background:
+    linear-gradient(var(--ui-fg-subtle), var(--ui-fg-subtle)) center / 11px 1.6px no-repeat,
+    linear-gradient(var(--ui-fg-subtle), var(--ui-fg-subtle)) center / 1.6px 11px no-repeat,
+    var(--ui-bg);
+  transition: transform var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur);
+}
+.ui-accordion-item[open] > .ui-accordion-head::after { transform: rotate(45deg); box-shadow: var(--ui-inset-sm); }
+.ui-accordion-body { color: var(--ui-fg-muted); padding-bottom: 22px; }
+/* apertura animata dove il browser lo consente (Chrome 131+, Safari 26+) */
+.ui-accordion-item::details-content { block-size: 0; overflow: hidden; transition: block-size var(--ui-dur) var(--ui-ease), content-visibility var(--ui-dur) allow-discrete; }
+.ui-accordion-item[open]::details-content { block-size: auto; }
+
+/* ---------- barre (card Baseline): mini grafico in rilievo ---------- */
+.ui-bars { position: relative; display: flex; align-items: flex-end; gap: 15px; height: 150px; padding-top: 2px; max-width: 100%; }
+.ui-bars.has-baseline::before { content: ""; position: absolute; left: -16px; right: -16px; top: 0; border-top: 1.5px dashed var(--ui-line-strong); }
+.ui-bar {
+  /* su spazi stretti le barre si assottigliano invece di far scorrere (lo scroll tagliava ombre e linea di base) */
+  width: 27px; height: var(--h, 100%); border-radius: var(--ui-radius-xs); flex: 0 1 auto; min-width: 6px;
+  background: linear-gradient(90deg, var(--ui-bg-raised), var(--ui-bg)); box-shadow: calc(-3px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(6px * var(--ui-depth)) var(--ui-hi), calc(4px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-lo), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-hi);
+  transition: height 1.2s var(--ui-ease);
+}
+.ui-bar.is-track { background: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
+.ui-bar.is-signal { background: var(--ui-signal); box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) color-mix(in srgb, var(--ui-signal) 36%, transparent); }
+.ui-bar.is-hatch { background-image: var(--ui-hatch-signal); background-color: var(--ui-bg); box-shadow: var(--ui-inset-sm); }
+.ui-bars-top { align-items: flex-start; }
+
+/* ---------- tessere (card Monitors) ---------- */
+.ui-tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), var(--tile, 96px)); gap: calc(var(--tile, 96px) * .24); }
+.ui-tile {
+  /* accesa = in rilievo, spenta = incassata. Le due liste hanno la stessa struttura
+     (vedi --ui-m-* in tokens.css): al clic la tessera affonda attraverso il piano
+     della pagina e risale, senza scatti. Il gradiente si spegne via --ui-g-*. */
+  --ui-g-top: var(--ui-bg-raised-2); --ui-g-bot: var(--ui-bg);
+  position: relative; width: var(--tile, 96px); aspect-ratio: 1; border-radius: 30%; cursor: pointer;
+  background: linear-gradient(150deg, var(--ui-g-top) 0%, var(--ui-g-bot) 100%);
+  box-shadow: calc(-6px * var(--ui-depth)) calc(-6px * var(--ui-depth)) calc(14px * var(--ui-depth)) var(--ui-hi), calc(8px * var(--ui-depth)) calc(14px * var(--ui-depth)) calc(22px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) var(--ui-hi);
+  transition: box-shadow .45s var(--ui-ease), --ui-g-top .45s var(--ui-ease), --ui-g-bot .45s var(--ui-ease);
+}
+.ui-tile:hover { box-shadow: calc(-8px * var(--ui-depth)) calc(-8px * var(--ui-depth)) calc(18px * var(--ui-depth)) var(--ui-hi), calc(10px * var(--ui-depth)) calc(17px * var(--ui-depth)) calc(26px * var(--ui-depth)) var(--ui-lo), inset 0 0 0 var(--ui-lo-in), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) var(--ui-hi); }
+/* premuta (accesa): affonda già sotto il dito, poi il cambio di stato la porta all'incasso pieno */
+.ui-tile:not(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(2px * var(--ui-depth)) calc(2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-lo-in), inset calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi); transition-duration: var(--ui-dur-press); }
+/* premuta (spenta): l'incasso si fa più profondo */
+.ui-tile:is(.is-off, [aria-pressed="false"]):active { box-shadow: 0 0 0 var(--ui-hi), 0 0 0 var(--ui-lo), inset calc(5px * var(--ui-depth)) calc(6px * var(--ui-depth)) calc(11px * var(--ui-depth)) var(--ui-lo-in), inset calc(-4px * var(--ui-depth)) calc(-4px * var(--ui-depth)) calc(9px * var(--ui-depth)) var(--ui-hi); transition-duration: var(--ui-dur-press); }
+.ui-tile::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ui-orb); box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo); opacity: 0; scale: .6; transition: opacity .45s var(--ui-ease), scale .45s var(--ui-ease); }
+.ui-tile.is-off, .ui-tile[aria-pressed="false"] { --ui-g-top: var(--ui-bg); --ui-g-bot: var(--ui-bg); box-shadow: var(--ui-m-inset); }
+.ui-tile.is-off::after, .ui-tile[aria-pressed="false"]::after { opacity: 1; scale: 1; }
+
+/* ---------- pannello telemetria incassato (stato + sparkline + metadati) ---------- */
+.ui-telemetry {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px; border-radius: var(--ui-radius-panel);
+  background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
+}
+.ui-telemetry-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2;
+  letter-spacing: .04em; color: var(--ui-fg-muted); text-transform: uppercase;
+}
+.ui-telemetry-id { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-telemetry-val { color: var(--ui-fg-2); font-weight: 500; white-space: nowrap; }
+.ui-telemetry-spark { padding: 4px 0 2px; }
+.ui-telemetry-spark .ui-spark { --h: 26px; }
+.ui-telemetry-foot { padding-top: 8px; border-top: 1px solid var(--ui-line); color: var(--ui-fg-subtle); }
+/* variante discreta / opaca in secondo piano (es. login, footer di stato) */
+.ui-telemetry-quiet {
+  gap: 6px; padding: 14px 0 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+  border-top: 1px solid color-mix(in srgb, var(--ui-line) 70%, transparent);
+}
+.ui-telemetry-quiet .ui-telemetry-row { font-size: 10px; color: color-mix(in srgb, var(--ui-fg-subtle) 70%, var(--ui-bg)); }
+.ui-telemetry-quiet .ui-telemetry-val { color: color-mix(in srgb, var(--ui-fg-subtle) 80%, var(--ui-bg)); font-weight: 400; }
+.ui-telemetry-quiet .ui-telemetry-spark { padding: 2px 0; filter: saturate(.65); }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark { --h: 15px; color: color-mix(in srgb, var(--ui-signal) 26%, var(--ui-fg-faint)); }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-line { stroke-width: 1.15; opacity: .78; }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark.is-in .ui-spark-area { opacity: .05; }
+.ui-telemetry-quiet .ui-telemetry-spark .ui-spark-dot { stroke-width: 3; opacity: .75; }
+.ui-telemetry-quiet .ui-telemetry-foot { padding-top: 0; border-top: 0; color: color-mix(in srgb, var(--ui-fg-subtle) 56%, var(--ui-bg)); }
+.ui-telemetry-quiet .ui-dish { width: 12px; height: 12px; opacity: .82; filter: saturate(.78); }
+/* variante inline compatta (es. topbar accanto ai breadcrumb) */
+.ui-telemetry-inline {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  height: var(--ui-control-h-sm); padding: 0 11px; border-radius: var(--ui-radius-field-sm);
+  background: var(--ui-bg); box-shadow: var(--ui-inset-sm);
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2;
+  letter-spacing: .04em; color: var(--ui-fg-muted);
+  overflow: hidden;
+}
+.ui-telemetry-inline .ui-dish { width: 9px; height: 9px; flex: none; }
+.ui-telemetry-inline .ui-spark { --w: 64px; --h: 16px; flex: none; }
+.ui-telemetry-inline .ui-spark-dot { stroke-width: 3.5; }
+.ui-telemetry-inline .ui-telemetry-val { font-size: 11px; color: var(--ui-fg-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* visore / schermo strumento: LCD ambra retroilluminato in una cornice scura incassata.
+   È una sorgente di luce: stessa resa in chiaro e in scuro (in scuro appena più bassa).
+   Inchiostro scuro per testo, spia e traccia; il valore critico si inverte (.is-alert). */
+.ui-screen {
+  --_screen-bezel: light-dark(#2a2723, #0f0e0d);
+  --_screen-bg: light-dark(#f39a4c, #e0843a);
+  --_screen-glow: light-dark(#ffc27e, #f5a25a);
+  --_screen-fg: #2b1608;
+  --_screen-muted: rgba(43, 22, 8, .62);
+  --_screen-grid: rgba(43, 22, 8, .07);
+  position: relative;
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  height: var(--ui-control-h-sm); padding: 0 12px; border-radius: var(--ui-radius-field-sm);
+  background-color: var(--_screen-bg);
+  background-image:
+    radial-gradient(120% 140% at 50% 50%, color-mix(in srgb, var(--_screen-glow) 70%, transparent) 0%, transparent 62%),
+    linear-gradient(var(--_screen-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_screen-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 6px 6px, 6px 6px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 3px var(--_screen-bezel),
+    inset 0 0 0 4px rgba(0, 0, 0, .28),
+    inset 0 2px 7px 3px rgba(90, 30, 0, .3);
+  color: var(--_screen-fg);
+  font-family: var(--ui-font-mono); font-size: 11px; line-height: 1.2; letter-spacing: .04em;
+  overflow: hidden;
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
+}
+a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
+:is(a, button).ui-screen:hover { --_screen-bg: light-dark(#f7a85e, #e8904a); }
+:is(a, button).ui-screen:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+/* ---------- fosfori: stessa famiglia .ui-screen, altra luce ----------
+   Verde fosforo (grafici e andamenti): reticolo più marcato e passo largo.
+   Ciano CRT (una sola traccia in evidenza). Un solo fosforo per area.
+   Contrasto testo/fondo ≥ 4.5:1 in chiaro e in scuro. */
+.ui-screen-green {
+  --_screen-bg: light-dark(#a6dca8, #86c98a);
+  --_screen-glow: light-dark(#ccf5cd, #a6e6aa);
+  --_screen-fg: #0b2a10;
+  --_screen-muted: rgba(11, 42, 16, .62);
+  --_screen-grid: rgba(11, 42, 16, .14);
+  background-size: 100% 100%, 12px 12px, 12px 12px;
+}
+.ui-screen-cyan {
+  --_screen-bg: light-dark(#94dce2, #70c8d1);
+  --_screen-glow: light-dark(#c4f2f7, #9fe4ec);
+  --_screen-fg: #05292d;
+  --_screen-muted: rgba(5, 41, 45, .62);
+  --_screen-grid: rgba(5, 41, 45, .14);
+}
+
+/* riga di stato monospace in fondo al visore: >>> MESSAGGIO <<< */
+.ui-screen-status {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: auto; padding-top: 5px;
+  border-top: 1px solid var(--_screen-grid);
+  font-family: var(--ui-font-mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  color: var(--_screen-muted);
+}
+.ui-screen-status::before { content: ">>>"; }
+.ui-screen-status::after { content: "<<<"; }
+
+/* soft-key sotto il visore: tasti scuri compatti ed etichettati */
+.ui-screen-keys { display: flex; gap: 4px; margin-top: 6px; }
+.ui-screen-keys > * {
+  flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 4px 8px; border-radius: var(--ui-radius-xs);
+  background: light-dark(#2a2723, #0f0e0d);
+  box-shadow: var(--ui-raise-xs);
+  color: light-dark(#e7dccb, #cfc5b6);
+  font-family: var(--ui-font-mono); font-size: 10px; font-weight: 600; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ui-screen .ui-dish {
+  width: 7px; height: 7px; flex: none; box-shadow: none;
+  background: var(--_screen-fg); opacity: .75;
+}
+.ui-screen-label {
+  font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--_screen-muted); white-space: nowrap;
+}
+.ui-screen-val {
+  font-size: 12px; font-weight: 700; color: var(--_screen-fg);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* dato critico: il valore si accende in negativo, come un segmento LCD invertito
+   (sullo schermo inline tutto il valore; sul pannello e sugli schermi multi-segmento solo la spia, i valori scelgono da sé) */
+.ui-screen:not(.ui-screen-panel, .ui-screen-segments).is-alert .ui-screen-val,
+.ui-screen-val.is-alert {
+  padding: 1px 4px; border-radius: 2px;
+  background: var(--_screen-fg); color: var(--_screen-bg);
+}
+.ui-screen.is-alert .ui-dish { animation: ui-screen-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes ui-screen-blink { 50% { opacity: .15; } }
+/* valore da tenere d'occhio: segmento bordato */
+.ui-screen-val.is-warn { padding: 1px 4px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--_screen-fg); }
+
+/* schermo a pannello: stesso vetro su più righe (es. riepilogo in sidebar) */
+.ui-screen.ui-screen-panel {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8px;
+  height: auto; padding: 11px 14px 12px; border-radius: var(--ui-radius-panel);
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 4px var(--_screen-bezel),
+    inset 0 0 0 5px rgba(0, 0, 0, .28),
+    inset 0 2px 9px 4px rgba(90, 30, 0, .3);
+}
+.ui-screen-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.ui-screen-head > :first-child { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ui-screen-cells { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
+.ui-screen-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.ui-screen-cells.is-centered .ui-screen-cell { align-items: center; text-align: center; }
+.ui-screen-cell .ui-screen-label { font-size: 9.5px; }
+.ui-screen-cell .ui-screen-val { font-size: 15px; line-height: 1.15; }
+.ui-screen .ui-spark { --w: 60px; --h: 16px; --c: var(--_screen-fg); flex: none; }
+.ui-screen .ui-spark-dot { stroke-width: 3.5; }
+.ui-screen-panel .ui-screen-spark { padding: 2px 0; }
+.ui-screen-panel .ui-screen-spark .ui-spark { --w: 100%; --h: 18px; width: 100%; }
+.ui-screen-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--_screen-fg) 18%, transparent);
+  font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--_screen-muted);
+}
+/* variante compatta del pannello LCD (~1/3 più bassa) */
+.ui-screen.ui-screen-panel.ui-screen-sm {
+  gap: 4px; padding: 7px 12px 8px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 3px var(--_screen-bezel),
+    inset 0 0 0 4px rgba(0, 0, 0, .28),
+    inset 0 2px 7px 3px rgba(90, 30, 0, .3);
+}
+.ui-screen-panel.ui-screen-sm .ui-screen-val { font-size: 11px; }
+.ui-screen-panel.ui-screen-sm .ui-screen-spark { padding: 0; }
+.ui-screen-panel.ui-screen-sm .ui-screen-spark .ui-spark { --h: 11px; }
+.ui-screen-panel.ui-screen-sm .ui-screen-foot { padding-top: 4px; font-size: 9px; }
+/* cornice a gradini: due gradini in più verso il vetro (inline, pannello, pannello compatto) */
+.ui-screen.is-stepped {
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 3px var(--_screen-bezel),
+    inset 0 0 0 5px rgba(0, 0, 0, .22),
+    inset 0 0 0 6px var(--_screen-bezel),
+    inset 0 0 0 8px rgba(0, 0, 0, .28),
+    inset 0 2px 7px 3px rgba(90, 30, 0, .3);
+}
+.ui-screen.ui-screen-panel.is-stepped { padding: 13px 16px 14px; }
+.ui-screen.ui-screen-panel.ui-screen-sm.is-stepped { padding: 9px 14px 10px; }
+/* barra schermo compatta a tutta larghezza (50px): 2 micro-righe ai lati (e sparkline opzionale al centro) */
+.ui-screen.ui-screen-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; height: 50px; padding: 0 14px; border-radius: var(--ui-radius-field-sm);
+}
+/* con riga di stato in coda la barra cresce e la riga occupa tutto il fondo */
+.ui-screen.ui-screen-bar:has(> .ui-screen-status) {
+  flex-wrap: wrap;
+  height: auto; min-height: 68px;
+  padding: 10px 14px 9px;
+  row-gap: 6px;
+}
+.ui-screen.ui-screen-bar > .ui-screen-status { flex: 0 0 100%; }
+.ui-screen-bar .ui-screen-stack { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ui-screen-bar .ui-screen-stack.is-end { flex: none; align-items: flex-end; text-align: right; }
+.ui-screen-bar .ui-screen-row { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.ui-screen-bar .ui-dish { width: 6px; height: 6px; }
+.ui-screen-bar .ui-screen-label { font-size: 9.5px; line-height: 1.15; }
+.ui-screen-bar .ui-screen-val { font-size: 11px; line-height: 1.15; }
+.ui-screen-bar .ui-screen-meta {
+  font-size: 8.5px; line-height: 1.15; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--_screen-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ui-screen-bar .ui-spark { --w: 76px; --h: 22px; display: block; flex: none; }
+@media (max-width: 419px) {
+  .ui-screen.ui-screen-bar { gap: 10px; padding: 0 11px; }
+  .ui-screen-bar .ui-spark { --w: 44px; --h: 18px; }
+}
+/* schermo LCD multi-segmento (es. topbar performance con 3–4 KPI cliccabili affiancati) */
+.ui-screen.ui-screen-segments { gap: 0; padding: 0 6px 0 10px; }
+.ui-screen.ui-screen-segments > .ui-dish { margin-right: 4px; }
+.ui-screen-seg {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: 100%; padding: 0 10px; color: inherit; text-decoration: none;
+  transition: background-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is(a, button).ui-screen-seg { cursor: pointer; }
+:is(a, button).ui-screen-seg:hover { background: color-mix(in srgb, var(--_screen-fg) 9%, transparent); }
+:is(a, button).ui-screen-seg:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -2px; border-radius: 2px; }
+.ui-screen-seg + .ui-screen-seg::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 16px;
+  background: color-mix(in srgb, var(--_screen-fg) 22%, transparent);
+  pointer-events: none;
+}
+.ui-screen-seg-extra { display: none; }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
+:where([data-ui-asleep], .ui-wake-in).ui-screen {
+  background-color: color-mix(in srgb, var(--_screen-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+
+/* Accensione e spegnimento: prima i volumi in --ui-bg (avatar, barre, tessere usano --ui-bg-raised
+   legato a --ui-depth), poi iniziali/foto, linee di base, filetti e valore del quadrante (--ui-ink) */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar,
+:where([data-ui-asleep], .ui-wake-in).ui-avatar {
+  color: color-mix(in srgb, var(--ui-fg-muted) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bar.is-signal,
+:where([data-ui-asleep], .ui-wake-in).ui-bars .ui-bar.is-signal {
+  background: color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bar.is-hatch,
+:where([data-ui-asleep], .ui-wake-in).ui-bars .ui-bar.is-hatch {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 34%), transparent) 4px 5.5px);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline > li.is-active::before,
+:where([data-ui-asleep], .ui-wake-in).ui-timeline > li.is-active::before {
+  background: color-mix(in srgb, var(--ui-signal) calc(var(--ui-ink) * 100%), var(--ui-bg));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent-soft) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-kpi-scale,
+:where([data-ui-asleep], .ui-wake-in).ui-kpi .ui-kpi-scale { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-avatar img,
+:where([data-ui-asleep], .ui-wake-in).ui-avatar img,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-bars.has-baseline::before,
+:where([data-ui-asleep], .ui-wake-in).ui-bars.has-baseline::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-timeline::before,
+:where([data-ui-asleep], .ui-wake-in).ui-timeline::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-dial-value { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stats, .ui-accordion, .ui-telemetry-foot, .ui-telemetry-quiet),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-stats, .ui-accordion, .ui-telemetry-foot, .ui-telemetry-quiet) {
+  border-top-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}
+/* Righe che ospitano un controllo (data-ui-host): non sfumano, quindi il loro filetto segue
+   il dato a parte. I bordi di una tabella li disegna la tabella: valgono per tutte le celle */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-stat-row, .ui-accordion-item)[data-ui-host],
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-table[data-ui-host] :is(th, td) {
+  border-bottom-color: color-mix(in srgb, var(--ui-line) calc(var(--ui-ink) * 100%), transparent);
+}

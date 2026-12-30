@@ -3,7 +3,7 @@
    Un foglio di lamiera: lo stampo lo preme (--ui-depth), arriva la vernice
    (--ui-coat), si accende il dato (--ui-ink). Autonomo da plancia.css.
    ========================================================================== */
-@font-face { font-family: "Oxanium"; src: url("../../plancia/fonts/oxanium-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Oxanium"; src: url("../_plancia-0.12/fonts/oxanium-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 /* i tre tempi, da 0 (foglio liscio) a 1 */
 @property --ui-depth { syntax: "<number>"; inherits: true; initial-value: 1; }
@@ -286,10 +286,10 @@ a { color: inherit; }
   clip-path: polygon(var(--_cut) 0, calc(100% - var(--_cut)) 0, 100% var(--_cut), 100% calc(100% - var(--_cut)), calc(100% - var(--_cut)) 100%, var(--_cut) 100%, 0 calc(100% - var(--_cut)), 0 var(--_cut));
 }
 .ui-plate-body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--ui-coat); border: 60px solid transparent; border-image: var(--_worn, none) 120 / 60px / 0 round; }
-[data-ui-worn="1"] { --_worn: url("../../plancia/img/usura/scocca-1.webp"); }
-[data-ui-worn="2"] { --_worn: url("../../plancia/img/usura/scocca-2.webp"); }
-[data-ui-worn="3"] { --_worn: url("../../plancia/img/usura/scocca-3.webp"); }
-[data-ui-worn="4"] { --_worn: url("../../plancia/img/usura/scocca-4.webp"); }
+[data-ui-worn="1"] { --_worn: url("../_plancia-0.12/img/usura/scocca-1.webp"); }
+[data-ui-worn="2"] { --_worn: url("../_plancia-0.12/img/usura/scocca-2.webp"); }
+[data-ui-worn="3"] { --_worn: url("../_plancia-0.12/img/usura/scocca-3.webp"); }
+[data-ui-worn="4"] { --_worn: url("../_plancia-0.12/img/usura/scocca-4.webp"); }
 .ui-bolt { position: absolute; z-index: 2; width: 16px; height: 16px; border-radius: 50%; opacity: var(--ui-coat); background: #1b1917; box-shadow: inset 0 2px 3px #000, 0 1px 0 rgba(255, 255, 255, .28); display: grid; place-items: center; }
 .ui-bolt::before { content: ""; grid-area: 1 / 1; width: 11px; height: 11px; border-radius: 50%; background: conic-gradient(from 40deg, #d5d1c7, #8a867d 20%, #b9b5ab 38%, #6d6961 55%, #c6c2b8 75%, #8f8b82 90%, #d5d1c7); }
 .ui-bolt::after { content: ""; grid-area: 1 / 1; width: 6px; height: 6px; background: #24211e; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); transform: rotate(var(--r, 12deg)); }

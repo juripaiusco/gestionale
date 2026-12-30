@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../plancia/css/plancia.css">
+<link rel="stylesheet" href="../_plancia-0.12/css/plancia.css">
 <title>Login 3 · Console a passi (passkey + 2FA)</title>
 <style>
   body{min-height:100dvh;display:grid;place-items:center;padding:24px}
@@ -59,7 +59,7 @@
   </div>
   <p class="ui-small ui-dim ui-text-center ui-mt-6">Mockup: i passi si attraversano senza verifiche reali.</p>
 </main>
-<script src="../../plancia/js/plancia.js"></script>
+<script src="../_plancia-0.12/js/plancia.js"></script>
 <script>document.querySelectorAll("[data-pw]").forEach(b=>b.addEventListener("click",()=>{const i=document.getElementById(b.dataset.pw);const s=i.type==="password";i.type=s?"text":"password";b.setAttribute("aria-pressed",s);b.setAttribute("aria-label",s?"Nascondi password":"Mostra password")}));document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>e.preventDefault()));</script>
 <script>
 const show=s=>document.querySelectorAll("[data-step]").forEach(el=>el.hidden=el.dataset.step!==s);

@@ -1,0 +1,413 @@
+/* ==========================================================================
+   Feedback: badge, alert, toast, progress, anello, spinner, skeleton,
+   tooltip, popover, empty state
+   ========================================================================== */
+
+/* ---------- badge / pill / chip ---------- */
+.ui-badge {
+  --_badge-bg: var(--ui-neutral-bg); --_badge-fg: var(--ui-neutral-fg);
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--ui-radius-pill);
+  font-size: 11.5px; font-weight: 600; line-height: 1; white-space: nowrap;
+  background: var(--_badge-bg); color: var(--_badge-fg);
+}
+.ui-badge-primary { --_badge-bg: var(--ui-surface-ink); --_badge-fg: var(--ui-fg-on-ink); }
+.ui-badge-info    { --_badge-bg: var(--ui-info-bg);     --_badge-fg: var(--ui-info-fg); }
+.ui-badge-success { --_badge-bg: var(--ui-success-bg);  --_badge-fg: var(--ui-success-fg); }
+.ui-badge-warning { --_badge-bg: var(--ui-warning-bg);  --_badge-fg: var(--ui-warning-fg); }
+.ui-badge-danger  { --_badge-bg: var(--ui-danger-bg);   --_badge-fg: var(--ui-danger-fg); }
+.ui-badge-soft    { --_badge-bg: var(--ui-bg); --_badge-fg: var(--ui-fg-muted); box-shadow: var(--ui-raise-xs); }
+.ui-badge-inset   { --_badge-bg: var(--ui-bg); --_badge-fg: var(--ui-fg-muted); box-shadow: var(--ui-inset-sm); }
+.ui-badge-lg { height: 30px; padding: 0 14px; font-size: 13px; }
+/* puntino di stato */
+.ui-badge-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* variante quadrata per stati scaduti o esauriti (distinzione anche per forma, non solo colore) */
+.ui-badge-dot.is-square::before { border-radius: 1.5px; }
+/* codice (es. PKG-2026-BIANCHI-01): targhetta tecnica rettangolare in mono */
+.ui-badge-code { font-family: var(--ui-font-mono); font-size: 11px; font-weight: 500; letter-spacing: .01em; border-radius: var(--ui-radius-xs); }
+
+/* chip rimovibile */
+.ui-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 14px; border-radius: var(--ui-radius-pill); font-size: 13px; background: var(--ui-bg); box-shadow: var(--ui-m-raise-xs); color: var(--ui-fg-2); transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease); }
+.ui-chip button { width: 24px; height: 24px; margin-right: -4px; border-radius: 50%; display: grid; place-items: center; color: var(--ui-fg-subtle); box-shadow: var(--ui-inset-sm); }
+.ui-chip button svg { width: 9px; height: 9px; }
+
+/* ---------- alert ---------- */
+.ui-alert {
+  position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--ui-radius-pop);
+  background: var(--ui-bg); box-shadow: var(--ui-m-inset-sm); color: var(--ui-fg-2); font-size: var(--ui-text-sm); line-height: 1.55;
+  transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease);
+}
+.ui-alert::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--a-c, var(--ui-fg-subtle)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 18%, transparent); }
+.ui-alert-title { display: block; font-weight: 600; color: var(--ui-fg); margin-bottom: 2px; }
+.ui-alert-info    { --a-c: var(--ui-info); }
+.ui-alert-success { --a-c: var(--ui-success); }
+.ui-alert-warning { --a-c: var(--ui-warning); }
+.ui-alert-danger  {
+  --a-c: var(--ui-danger);
+  background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-danger) 32%, transparent), var(--ui-m-inset-sm);
+}
+.ui-alert-danger::before { animation: ui-err-lamp .7s var(--ui-ease) 1; }
+.ui-alert .ui-close { margin-left: auto; margin-top: -4px; }
+.ui-alert-solid { box-shadow: none; background: var(--a-bg, var(--ui-neutral-bg)); }
+.ui-alert-solid.ui-alert-info { --a-bg: var(--ui-info-bg); } .ui-alert-solid.ui-alert-success { --a-bg: var(--ui-success-bg); }
+.ui-alert-solid.ui-alert-warning { --a-bg: var(--ui-warning-bg); } .ui-alert-solid.ui-alert-danger { --a-bg: var(--ui-danger-bg); }
+/* visore incassato: ibrido tra schermo strumentale e alert minimale (vetro retro-tinto + micro-reticolo 8px + tacca 3px) */
+.ui-alert-visor {
+  --_v-bg: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 12%, var(--ui-surface-l3));
+  --_v-grid: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 6%, transparent);
+  --_v-edge: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 36%, var(--ui-line));
+  --_v-glow: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 14%, transparent);
+  overflow: hidden;
+  padding-left: calc(20px + var(--ui-card-accent-w));
+  background-color: var(--_v-bg);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 7%, transparent), transparent 68%),
+    linear-gradient(var(--_v-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_v-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 1px var(--_v-edge),
+    inset 0 2px 10px var(--_v-glow);
+}
+.ui-alert-visor::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--ui-card-accent-w); background: var(--a-c, var(--ui-fg-subtle)); pointer-events: none;
+}
+.ui-alert-visor .ui-alert-title { color: var(--ui-fg); letter-spacing: -.01em; }
+
+/* ---------- toast ---------- */
+.ui-toasts { position: fixed; z-index: var(--ui-z-toast); right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 12px; width: min(380px, calc(100vw - 48px)); pointer-events: none; font-family: var(--ui-font); }
+.ui-toast {
+  pointer-events: auto; display: flex; gap: 12px; align-items: center; padding: 14px 14px 14px 18px; border-radius: var(--ui-radius-pop);
+  background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi); font-size: var(--ui-text-sm); color: var(--ui-fg-2);
+  transition: opacity var(--ui-dur) var(--ui-ease), box-shadow var(--ui-dur) var(--ui-ease), scale var(--ui-dur) var(--ui-ease);
+}
+.ui-toast-dark { background: var(--ui-surface-ink); color: var(--ui-fg-on-ink); box-shadow: var(--ui-shadow-pop); }
+/* varianti semantiche del toast: spia di stato coerente con .ui-alert */
+.ui-toast:is(.ui-toast-info, .ui-toast-success, .ui-toast-warning, .ui-toast-danger)::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--_t-c, var(--ui-signal));
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--_t-c, var(--ui-signal)) 20%, transparent);
+}
+.ui-toast-info    { --_t-c: var(--ui-info); }
+.ui-toast-success { --_t-c: var(--ui-success); }
+.ui-toast-warning { --_t-c: var(--ui-warning); box-shadow: var(--ui-shadow-pop), inset 0 0 0 1px color-mix(in srgb, var(--ui-warning) 32%, transparent); }
+.ui-toast-danger  { --_t-c: var(--ui-danger);  box-shadow: var(--ui-shadow-pop), inset 0 0 0 1px color-mix(in srgb, var(--ui-danger) 36%, transparent); }
+.ui-toast .ui-close { margin-left: auto; flex: none; }
+.ui-toast .ui-btn { flex: none; margin-left: auto; }
+.ui-toast .ui-btn + .ui-close { margin-left: 0; }
+.ui-toast-dark .ui-btn-ghost { --_btn-fg: var(--ui-fg-on-ink); box-shadow: none; }
+.ui-toast-dark .ui-btn-ghost:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); box-shadow: none; }
+.ui-toast-dark .ui-close { background: color-mix(in srgb, var(--ui-fg-on-ink) 12%, transparent); color: var(--ui-fg-on-ink); box-shadow: none; }
+.ui-toast-dark .ui-close:hover { background: color-mix(in srgb, var(--ui-fg-on-ink) 20%, transparent); color: var(--ui-fg-on-ink); }
+
+/* ---------- a filo della pagina: comparsa e uscita ----------
+   .is-flat porta chip, alert e toast al piano della pagina (ombre a distanza zero,
+   trasparenti). Comparsa: lo spazio si apre, poi la superficie sale (o, l'alert,
+   sprofonda nel suo incasso). Uscita: torna a filo, poi lo spazio si chiude.
+   Lo spazio lo apre e chiude plancia.js / useMotion.js. */
+:is(.ui-chip, .ui-alert, .ui-toast).is-flat { opacity: 0; pointer-events: none; transition-duration: var(--ui-dur-fast); transition-timing-function: ease-in; }
+.ui-chip.is-flat, .ui-alert.is-flat { box-shadow: var(--ui-m-flat); }
+.ui-alert-solid.is-flat { box-shadow: none; }
+.ui-alert-visor.is-flat { box-shadow: var(--ui-m-flat); }
+.ui-toast.is-flat { scale: .98; box-shadow: 0 0 0 0 light-dark(rgba(40, 40, 60, .38), rgba(0, 0, 0, .7)), 0 0 0 light-dark(rgba(40, 40, 60, .12), rgba(0, 0, 0, .4)), inset 0 0 0 var(--ui-edge-hi); }
+
+/* ---------- progress ---------- */
+.ui-progress { position: relative; height: 12px; padding: 3px; border-radius: var(--ui-radius-xs); background: var(--ui-bg); box-shadow: var(--ui-inset-sm); overflow: hidden; }
+.ui-progress-bar {
+  position: relative; z-index: 1; height: 100%; width: calc(var(--v, 0%) * var(--ui-fill)); border-radius: calc(var(--ui-radius-xs) - 1px); min-width: 0;
+  background: var(--p-c, var(--ui-signal));
+  animation: ui-gauge-fill .85s var(--ui-ease) .42s backwards;
+  transition: width var(--ui-dur-slow) var(--ui-ease);
+}
+/* traccia residua con tratteggio diagonale tecnico (ore/budget residui) */
+.ui-progress-hatch::before {
+  --_hc: light-dark(rgba(45, 38, 28, .12), rgba(255, 246, 232, .11));
+  content: ""; position: absolute; inset: 3px; border-radius: calc(var(--ui-radius-xs) - 1px);
+  background-image: linear-gradient(-45deg, transparent 25%, var(--_hc) 25% 37%, transparent 37% 75%, var(--_hc) 75% 87%, transparent 87%);
+  background-size: 12px 12px; pointer-events: none;
+}
+.ui-progress-hatch.is-danger::before, .ui-progress-hatch.is-warning::before { --_hc: color-mix(in srgb, var(--ui-signal) 34%, transparent); }
+/* flusso continuo discreto sulle barre attive (es. avanzamento in corso) */
+.ui-progress-hatch.is-live::before { animation: ui-hatch-flow 1.8s linear infinite; }
+@keyframes ui-hatch-flow { from { background-position: 0 0; } to { background-position: 24px 0; } }
+/* tacche graduate analogiche ogni 10% sopra la traccia */
+.ui-progress-ticks::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), light-dark(rgba(45, 38, 28, .16), rgba(255, 246, 232, .14)) calc(10% - 1px) 10%);
+}
+.ui-progress-sm { height: 8px; padding: 2px; }
+.ui-progress-sm.ui-progress-hatch::before { inset: 2px; }
+.ui-progress.is-success { --p-c: var(--ui-success); } .ui-progress.is-warning { --p-c: var(--ui-warning); } .ui-progress.is-danger { --p-c: var(--ui-danger); }
+.ui-progress.is-ink { --p-c: var(--ui-surface-ink); }
+.ui-progress.is-info { --p-c: var(--ui-info); }
+
+/* ---------- barra warning / area riservata (stile EVA) ---------- */
+.ui-hazard {
+  --_hz: var(--ui-signal);
+  position: relative; height: 11px; border-radius: var(--ui-radius-xs);
+  background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm); overflow: hidden;
+}
+.ui-hazard::before {
+  content: ""; position: absolute; inset: 2px; border-radius: calc(var(--ui-radius-xs) - 1px);
+  background: repeating-linear-gradient(-45deg, var(--_hz) 0 7px, transparent 7px 14px);
+  opacity: .9; pointer-events: none;
+}
+.ui-hazard-xs { height: 4px; border-radius: 2px; box-shadow: none; background: color-mix(in srgb, var(--ui-fg) 6%, transparent); }
+.ui-hazard-xs::before { inset: 0; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--_hz) 0 4px, transparent 4px 8px); }
+.ui-hazard-sm { height: 7px; }
+.ui-hazard-sm::before { inset: 1.5px; }
+.ui-hazard-lg { height: 16px; }
+.ui-hazard-lg::before { inset: 3px; background: repeating-linear-gradient(-45deg, var(--_hz) 0 9px, transparent 9px 18px); }
+.ui-hazard.is-warning { --_hz: var(--ui-warning); }
+.ui-hazard.is-danger  { --_hz: var(--ui-danger); }
+/* variante opaca / vissuta (serigrafia attenuata) */
+.ui-hazard.is-muted {
+  background: color-mix(in srgb, var(--ui-fg) 4%, transparent);
+  filter: saturate(.62) contrast(.88);
+}
+.ui-hazard.is-muted::before {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--_hz) 64%, var(--ui-fg-subtle)) 0 4px, transparent 4px 8px);
+  opacity: .52;
+}
+.ui-hazard.is-live::before,
+.is-fault .ui-hazard::before {
+  background-image: linear-gradient(-45deg, transparent 25%, var(--_hz) 25% 50%, transparent 50% 75%, var(--_hz) 75%);
+  background-size: 20px 20px; animation: ui-hazard-flow 2.4s linear infinite;
+}
+.is-fault .ui-hazard {
+  --_hz: var(--ui-danger);
+  filter: none;
+  background: color-mix(in srgb, var(--ui-danger) 12%, transparent);
+}
+.is-fault .ui-hazard::before { opacity: .88; }
+@keyframes ui-hazard-flow { from { background-position: 0 0; } to { background-position: 20px 0; } }
+
+/* ---------- segnaletica: etichetta hazard, tag, badge circolare ----------
+   Solo per avvisi veri (scadenza superata, ore esaurite, errore bloccante).
+   Angoli tagliati a 45°, fascia a strisce sul solo bordo sinistro, mai
+   dietro al testo. Giallo attenzione ≠ arancio azione; cremisi solo pericolo.
+   Sempre icona + testo: mai il solo colore. */
+.ui-label-hazard {
+  --chamfer: 8px;
+  --_hzl: var(--ui-hazard-yellow);
+  --_hzl-ink: var(--ui-hazard-ink);
+  position: relative;
+  display: inline-flex; flex-direction: column; gap: 1px;
+  padding: 7px 12px 8px 21px;
+  background: var(--_hzl);
+  color: var(--_hzl-ink);
+  clip-path: polygon(
+    var(--chamfer) 0, 100% 0,
+    100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%,
+    0 100%, 0 var(--chamfer));
+}
+/* fascia a strisce diagonali: vive solo sul bordo sinistro */
+.ui-label-hazard::before {
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+  background: repeating-linear-gradient(-45deg, currentColor 0 4px, transparent 4px 8px);
+  opacity: .85;
+  pointer-events: none;
+}
+.ui-label-hazard-title {
+  font-size: var(--ui-text-xs); font-weight: 700; line-height: 1.2;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.ui-label-hazard-sub { font-size: 12px; line-height: 1.3; }
+.ui-label-hazard-code {
+  font-family: var(--ui-font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .06em; opacity: .85;
+}
+.ui-label-hazard.is-danger { --_hzl: var(--ui-danger-solid); --_hzl-ink: var(--ui-on-solid); }
+/* compatta: una riga sola, per tabelle ed elenchi */
+.ui-label-hazard.is-compact {
+  --chamfer: 6px;
+  flex-direction: row; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 5px 8px 5px 15px;
+}
+.ui-label-hazard.is-compact::before { width: 5px; }
+.ui-label-hazard.is-compact .ui-label-hazard-title { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+.ui-label-hazard.is-compact .ui-label-hazard-title svg { flex: none; }
+.ui-label-hazard.is-compact .ui-label-hazard-sub { font-size: 11px; }
+
+/* tag sagomato con punta a sinistra */
+.ui-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px 3px 14px;
+  background: var(--ui-neutral-bg);
+  color: var(--ui-neutral-fg);
+  font-size: var(--ui-text-2xs); font-weight: 600; line-height: 1.4;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+}
+
+/* badge circolare per stati compatti (accompagnato da testo o aria-label) */
+.ui-badge-round {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; flex: none;
+  border-radius: 50%;
+  background: var(--ui-bg-raised-full);
+  box-shadow: var(--ui-raise-xs);
+  font-family: var(--ui-font-mono); font-size: 11px; font-weight: 600; line-height: 1;
+  color: var(--ui-fg);
+}
+
+/* anello di avanzamento: <div class="ui-ring" style="--v:64"><b>64%</b></div>
+   ::before disegna la scanalatura incassata sotto; ::after l'arco a tinta piena nitida sopra (zero sfumatura sul colore) */
+.ui-ring {
+  --size: 120px; --t: 12px; position: relative; width: var(--size); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ui-bg); box-shadow: var(--ui-raise-sm);
+}
+.ui-ring::before { content: ""; position: absolute; inset: 10px; border-radius: 50%; box-shadow: var(--ui-inset-sm); pointer-events: none; }
+.ui-ring::after {
+  content: ""; position: absolute; inset: 10px; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: conic-gradient(var(--r-c, var(--ui-signal)) calc(var(--v, 0) * var(--ui-fill) * 1%), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--t) - .5px), #000 calc(100% - var(--t) + .5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--t) - .5px), #000 calc(100% - var(--t) + .5px));
+  animation: ui-gauge-fill .85s var(--ui-ease) .42s backwards;
+}
+.ui-ring > * { position: relative; z-index: 2; font-size: 24px; font-weight: 300; letter-spacing: -.04em; color: var(--ui-fg); font-variant-numeric: tabular-nums; }
+
+/* ---------- spinner ---------- */
+.ui-spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ui-line-strong); border-top-color: var(--ui-fg); animation: ui-spin .8s linear infinite; display: inline-block; }
+.ui-spinner-lg { width: 36px; height: 36px; border-width: 3px; }
+/* goccia che pulsa: attesa "silenziosa" */
+.ui-drop-loader { position: relative; width: 44px; height: 44px; display: inline-block; }
+.ui-drop-loader::before, .ui-drop-loader::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: var(--ui-raise-xs), var(--ui-inset-sm);
+  animation: ui-ripple-ring 1.8s var(--ui-ease) infinite;
+}
+.ui-drop-loader::after { animation-delay: .9s; }
+@keyframes ui-ripple-ring { from { transform: scale(.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+
+/* attesa iniziale a schermo pieno: superficie liscia con loader centrale che si appiattisce a filo prima del risveglio */
+.ui-splash {
+  position: fixed; inset: 0; z-index: var(--ui-z-modal);
+  display: grid; place-items: center; background: var(--ui-bg);
+  --ui-depth: 1; --ui-ink: 1;
+  transition: --ui-depth .38s var(--ui-ease), opacity .38s var(--ui-ease), visibility 0s linear .38s;
+}
+.ui-splash.is-flat { --ui-depth: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.ui-splash .ui-drop-loader { transition: transform .38s var(--ui-ease); }
+.ui-splash.is-flat .ui-drop-loader { transform: scale(.88); }
+
+/* indicatore di caricamento pagina non bloccante (sostituisce barre di progresso in alto) */
+.ui-page-loader {
+  position: fixed; inset: 0; z-index: var(--ui-z-toast);
+  display: grid; place-items: center; pointer-events: none;
+  --ui-depth: 1; --ui-ink: 1;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s var(--ui-ease), visibility 0s linear .2s;
+}
+.ui-page-loader.is-on { opacity: 1; visibility: visible; transition: opacity .2s var(--ui-ease), visibility 0s; }
+
+/* ---------- skeleton ---------- */
+.ui-skeleton {
+  display: block; height: 14px; border-radius: var(--ui-radius-xs); background: var(--ui-bg-sunken); box-shadow: var(--ui-inset-sm);
+  background-image: linear-gradient(90deg, transparent 10%, var(--ui-shimmer) 50%, transparent 90%);
+  background-size: 200% 100%; background-repeat: no-repeat; animation: ui-shimmer 1.8s linear infinite;
+}
+.ui-skeleton-title { height: 26px; width: 60%; }
+.ui-skeleton-circle { width: 44px; height: 44px; border-radius: 50%; }
+@keyframes ui-shimmer { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+
+/* ---------- tooltip (CSS, attributo data-ui-tip) ---------- */
+[data-ui-tip] { position: relative; }
+[data-ui-tip]::after {
+  content: attr(data-ui-tip); position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+  padding: 7px 11px; border-radius: 10px; background: var(--ui-surface-ink); color: var(--ui-fg-on-ink);
+  font: 500 12px/1.3 var(--ui-font); letter-spacing: 0; text-transform: none;
+  width: max-content; max-width: min(260px, calc(100vw - 32px)); white-space: normal; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity var(--ui-dur-fast), transform var(--ui-dur-fast); z-index: var(--ui-z-tooltip); box-shadow: var(--ui-shadow-ink);
+}
+[data-ui-tip]:is(:hover, :focus-visible, :focus-within)::after { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* ponte trasparente: il puntatore passa dal bersaglio al tooltip senza chiuderlo (WCAG 1.4.13) */
+[data-ui-tip]:hover::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; }
+[data-ui-tip-pos="bottom"]:hover::before { bottom: auto; top: 100%; }
+[data-ui-tip][data-ui-tip-hidden]::after { opacity: 0; pointer-events: none; }
+[data-ui-tip-pos="bottom"]::after { bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -4px); }
+
+/* ---------- popover ---------- */
+.ui-popover {
+  position: absolute; z-index: var(--ui-z-popover); min-width: 240px; max-width: min(320px, calc(100vw - 24px)); padding: 18px 20px; border-radius: var(--ui-radius-pop);
+  background: var(--ui-bg); box-shadow: var(--ui-shadow-pop), inset 1px 1px 0 var(--ui-edge-hi);
+  font-size: var(--ui-text-sm); color: var(--ui-fg-2);
+}
+.ui-popover-title { display: block; font-weight: 600; color: var(--ui-fg); margin-bottom: 4px; }
+
+/* ---------- empty state ---------- */
+.ui-empty { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 56px 24px; color: var(--ui-fg-muted); }
+.ui-empty-mark { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; box-shadow: var(--ui-inset); margin-bottom: 8px; }
+.ui-empty-mark::before { content: ""; width: 30px; height: 30px; border-radius: 50%; box-shadow: var(--ui-raise-sm); }
+.ui-empty h4, .ui-empty .ui-h4 { color: var(--ui-fg); }
+/* vuoto compatto: dentro card e pannelli, senza sbilanciare le card vicine */
+.ui-empty-sm { gap: 6px; padding: 28px 16px; font-size: var(--ui-text-sm); }
+.ui-empty-sm .ui-empty-mark { width: 44px; height: 44px; margin-bottom: 4px; }
+.ui-empty-sm .ui-empty-mark::before { width: 14px; height: 14px; }
+.ui-empty-sm h4, .ui-empty-sm .ui-h4 { font-size: var(--ui-text-md); }
+
+/* Accensione e spegnimento: prima la forma in --ui-bg (rilievi e incassi), poi tinte, pallini, barre e testo (--ui-ink) */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-badge,
+:where([data-ui-asleep], .ui-wake-in).ui-badge {
+  background: color-mix(in srgb, var(--_badge-bg) calc(var(--ui-ink) * 100%), transparent);
+  color: color-mix(in srgb, var(--_badge-fg) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) :is(.ui-badge-soft, .ui-badge-inset),
+:where([data-ui-asleep], .ui-wake-in):is(.ui-badge-soft, .ui-badge-inset) { background: var(--ui-bg); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-chip,
+:where([data-ui-asleep], .ui-wake-in).ui-chip {
+  color: color-mix(in srgb, var(--ui-fg-2) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-chip button,
+:where([data-ui-asleep], .ui-wake-in).ui-chip button {
+  color: color-mix(in srgb, var(--ui-fg-subtle) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert::before,
+:where([data-ui-asleep], .ui-wake-in).ui-alert::before { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-solid,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-solid {
+  background: color-mix(in srgb, var(--a-bg, var(--ui-neutral-bg)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-visor,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-visor {
+  background-color: color-mix(in srgb, var(--_v-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-alert-visor::after,
+:where([data-ui-asleep], .ui-wake-in).ui-alert-visor::after { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-bar,
+:where([data-ui-asleep], .ui-wake-in).ui-progress .ui-progress-bar,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-hatch::before,
+:where([data-ui-asleep], .ui-wake-in).ui-progress-hatch::before,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-progress-ticks::after,
+:where([data-ui-asleep], .ui-wake-in).ui-progress-ticks::after { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-hazard::before,
+:where([data-ui-asleep], .ui-wake-in).ui-hazard::before { opacity: calc(.9 * var(--ui-ink)); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-hazard.is-muted::before,
+:where([data-ui-asleep], .ui-wake-in).ui-hazard.is-muted::before { opacity: calc(.52 * var(--ui-ink)); }
+/* attesa sotto lo schermo: barre e anelli restano scarichi (0) finché non si rivelano */
+:is([data-ui-asleep], [data-ui-asleep] .ui-progress) .ui-progress-bar,
+:is([data-ui-asleep], [data-ui-asleep] .ui-ring).ui-ring::after { animation: none; --ui-fill: 0; }
+:root[data-ui-wake="off"] :is(.ui-progress-bar, .ui-ring::after) { animation: none; --ui-fill: 1; }
+:root.ui-asleep :is(.ui-progress-bar, .ui-ring::after) { animation: ui-gauge-drain .14s ease-in forwards; }
+.ui-spinner.ui-wake-in {
+  animation: ui-spin .8s linear infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
+}
+.ui-skeleton.ui-wake-in {
+  animation: ui-shimmer 1.8s linear infinite, ui-wake .4s var(--ui-ease) backwards, ui-wake-alert .35s var(--ui-ease) .3s backwards, ui-ink .22s ease-out .4s backwards;
+}
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-ring::after,
+:where([data-ui-asleep], .ui-wake-in).ui-ring::after,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-ring > *,
+:where([data-ui-asleep], .ui-wake-in).ui-ring > *,
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-spinner,
+:where([data-ui-asleep], .ui-wake-in).ui-spinner { opacity: var(--ui-ink); }
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-skeleton,
+:where([data-ui-asleep], .ui-wake-in).ui-skeleton {
+  background-color: color-mix(in srgb, var(--ui-bg-sunken) calc(var(--ui-depth) * 100%), var(--ui-bg));
+  background-image: linear-gradient(90deg, transparent 10%, color-mix(in srgb, var(--ui-shimmer) calc(var(--ui-ink) * 100%), transparent) 50%, transparent 90%);
+}
+/* etichetta hazard: il giallo arriva col dato, mai prima */
+:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-label-hazard,
+:where([data-ui-asleep], .ui-wake-in).ui-label-hazard { background: color-mix(in srgb, var(--_hzl) calc(var(--ui-ink) * 100%), transparent); color: color-mix(in srgb, var(--_hzl-ink) calc(var(--ui-ink) * 100%), transparent); }

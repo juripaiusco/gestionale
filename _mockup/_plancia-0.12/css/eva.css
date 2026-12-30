@@ -1,0 +1,603 @@
+/* ==========================================================================
+   Plancia · modalità EVA ([data-ui-style="eva"] · [data-ui-style="eva-full"])
+   Estende la gerarchia a 3 livelli, la separazione superficie + bordo 1px
+   (leggibile anche con ombre disattivate) e la disciplina dell'arancio
+   segnale ai componenti di Plancia, mantenendo intatto il design minimale
+   di default.
+
+   Due gradi di intensità:
+   · data-ui-style="eva" (bilanciato, consigliato): applica EVA a card,
+     superfici, bottoni, segmented, feedback, navigazione, tabelle e overlay,
+     lasciando i campi di inserimento leggeri nel loro incasso minimale.
+   · data-ui-style="eva-full" (tutto EVA): estende superficie + bordo 1px
+     anche ai campi form (o solo sui campi con data-ui-fields="eva").
+
+   Attivabile su <html> o su un singolo contenitore (<section>).
+   Vive nel layer ui.style (sopra ui.components, sotto ui.utilities).
+   ========================================================================== */
+
+/* ---------- 1. Superfici e card (L1 azione · L2 operativo · L3 contesto) ----------
+   In data-ui-style="eva" (bilanciato) le card standard dei form restano piatte senza
+   riquadro; entrano in evidenza solo .is-alert (L1) e i livelli espliciti .ui-card-l1/l2/l3.
+   In data-ui-style="eva-full" anche le card standard ricevono superficie + bordo 1px. */
+[data-ui-style="eva-full"] .ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3, .ui-card-inset, .is-alert) {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+  box-shadow: var(--ui-raise-xs);
+}
+[data-ui-style="eva-full"] .ui-card.ui-card-outline:not(.ui-card-l1, .ui-card-l2, .ui-card-l3) {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+  box-shadow: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert:not(.ui-card-l1) {
+  overflow: hidden;
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+  box-shadow: var(--ui-raise-lg-alert);
+  padding-left: calc(var(--ui-card-pad) + var(--ui-card-accent-w));
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-sm.is-alert:not(.ui-card-l1) {
+  padding-left: calc(22px + var(--ui-card-accent-w));
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert:not(.ui-card-l1)::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--ui-card-accent-w); background: var(--ui-signal); pointer-events: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-inset:not(.ui-card-l3) {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+  box-shadow: var(--ui-inset-field);
+  color: var(--ui-fg-muted);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card-inset:not(.ui-card-l3) .ui-card-title { color: var(--ui-fg-muted); }
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) a.ui-card.ui-card-inset:hover,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-hoverable.ui-card-inset:hover {
+  z-index: auto;
+  box-shadow: var(--ui-inset-field);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-raised, .ui-raised-sm) {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset) {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dish {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-screen .ui-dish {
+  background: var(--_screen-fg);
+  border: 0;
+}
+
+/* ---------- 2. Testate di sezione ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sec-head {
+  border-top-color: var(--ui-surface-border-l1);
+}
+
+/* ---------- 3. Bottoni (L1 primario · L2 operativi · L3 ghost tattile su hover) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-primary {
+  border: 1px solid color-mix(in srgb, var(--ui-primary) 72%, var(--ui-fg));
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-dark {
+  border: 1px solid color-mix(in srgb, var(--ui-surface-ink) 80%, var(--ui-fg));
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-danger.is-solid {
+  border: 1px solid color-mix(in srgb, var(--ui-danger-solid) 75%, #000);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-success.is-solid {
+  border: 1px solid color-mix(in srgb, var(--ui-success-solid) 75%, #000);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info) {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):hover {
+  border-color: var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is(.ui-btn-soft, .ui-btn-secondary, .ui-btn-light, .ui-btn-success:not(.is-solid), .ui-btn-danger:not(.is-solid), .ui-btn-warning, .ui-btn-info):active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-soft.is-active {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+}
+/* ghost in EVA: invisibile a riposo, all'hover si rivela e clicca come il pulsante normale */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost {
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid transparent;
+  box-shadow: var(--ui-m-flat);
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast), -webkit-text-fill-color var(--ui-dur-fast);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost:hover {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-soft);
+  transition-duration: var(--ui-dur);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-ghost:active {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset);
+  transition-duration: var(--ui-dur-press);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline {
+  border: 1px solid var(--ui-surface-border-l1);
+  box-shadow: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline:hover {
+  background-color: var(--ui-surface-l2);
+  border-color: var(--ui-fg-subtle);
+  box-shadow: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-btn-outline:active {
+  background-color: var(--ui-surface-l3);
+  border-color: var(--ui-fg-subtle);
+  box-shadow: var(--ui-inset-sm);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-close {
+  border: 1px solid var(--ui-surface-border);
+  background: var(--ui-surface-l2);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-close:hover {
+  border-color: var(--ui-surface-border-l1);
+}
+
+/* ---------- 4. Popup picker (in eva ed eva-full) e filtri segmented (solo eva-full) ---------- */
+[data-ui-style="eva-full"] .ui-segmented {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+}
+[data-ui-style="eva-full"] .ui-segmented > button,
+[data-ui-style="eva-full"] .ui-segmented > a,
+[data-ui-style="eva-full"] .ui-segmented label {
+  border: 1px solid transparent;
+}
+[data-ui-style="eva-full"] .ui-segmented > .is-active,
+[data-ui-style="eva-full"] .ui-segmented input:checked + label,
+[data-ui-style="eva-full"] .ui-segmented > [aria-selected="true"],
+[data-ui-style="eva-full"] .ui-segmented > [aria-checked="true"] {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l1);
+  border-color: var(--ui-surface-border-l1);
+  box-shadow: var(--ui-m-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-popup {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-datepicker-toggle,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-calendar-nav {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+
+/* ---------- 5. Campi form (solo in data-ui-style="eva-full" o data-ui-fields="eva") ----------
+   In data-ui-style="eva" (bilanciato) i campi di inserimento restano nel loro incasso
+   minimale senza bordo, così i form restano leggeri e i pulsanti/card EVA guidano l'occhio. */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea) {
+  background-color: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+  transition: box-shadow var(--ui-dur) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):hover:not(:disabled, [readonly], .is-invalid, [aria-invalid="true"], .is-valid) {
+  border-color: var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):focus:not(.is-invalid, [aria-invalid="true"]) {
+  border-color: var(--ui-focus);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]) {
+  background-color: color-mix(in srgb, var(--ui-danger) 6%, var(--ui-surface-l3));
+  border-color: var(--ui-danger);
+  box-shadow: var(--ui-inset-field);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea):is(.is-invalid, [aria-invalid="true"]):focus {
+  box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-select, .ui-textarea).is-valid {
+  border-color: var(--ui-success);
+  box-shadow: var(--ui-inset-field);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is(.ui-input, .ui-textarea)[readonly] {
+  background-color: transparent;
+  border: 1px dashed var(--ui-surface-border-l1);
+  box-shadow: none;
+}
+
+/* input-group: bordo sul gruppo, mai doppio bordo sull'input interno */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group {
+  background-color: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+  transition: box-shadow var(--ui-dur), border-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group:hover:not(.is-disabled, .is-invalid, .is-valid) {
+  border-color: var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group:has(.ui-input:focus):not(.is-invalid) {
+  border-color: var(--ui-focus);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-invalid {
+  background-color: color-mix(in srgb, var(--ui-danger) 6%, var(--ui-surface-l3));
+  border-color: var(--ui-danger);
+  box-shadow: var(--ui-inset-field);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-invalid:has(.ui-input:focus) {
+  box-shadow: var(--ui-inset-field), var(--ui-focus-halo);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group.is-valid {
+  border-color: var(--ui-success);
+  box-shadow: var(--ui-inset-field);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input:focus,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-input-group .ui-input:focus-visible {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* checkbox e radio */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-check-box {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-check input:checked + .ui-check-box {
+  background: var(--ui-surface-l2);
+  border-color: var(--ui-fg);
+}
+
+/* switch: filo interno via box-shadow (mai border, che riduce il padding-box e sposta il pomello) */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-switch-track {
+  background: var(--ui-surface-l3);
+  box-shadow: inset 0 0 0 1px var(--ui-surface-border), var(--ui-inset-field-sm);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-switch-lg .ui-switch-track {
+  box-shadow: inset 0 0 0 1px var(--ui-surface-border), var(--ui-inset-field);
+}
+
+/* range */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range::-webkit-slider-thumb {
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-range::-moz-range-thumb {
+  border: 1px solid var(--ui-surface-border-l1);
+}
+
+/* file drop */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop {
+  background: var(--ui-surface-l3);
+  border: 1px dashed var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop.is-over,
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop:hover:not(.is-disabled) {
+  border-color: var(--ui-signal);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-drop.is-invalid {
+  border-color: var(--ui-danger);
+  border-style: solid;
+  box-shadow: var(--ui-inset-field);
+}
+
+/* combobox control */
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox-control {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox:has(.ui-combobox-input:focus) .ui-combobox-control {
+  border-color: var(--ui-focus);
+}
+:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) .ui-combobox.is-invalid .ui-combobox-control {
+  border-color: var(--ui-danger);
+  box-shadow: var(--ui-inset-field);
+}
+
+/* ---------- 6. Feedback (badge, chip, alert, toast, progress, popover) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-badge {
+  border: 1px solid color-mix(in srgb, var(--_badge-fg) 26%, transparent);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-badge-code {
+  background: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-chip {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-chip button {
+  border: 1px solid var(--ui-line);
+}
+/* alert in eva (bilanciato): stile visore incassato (vetro retro-tinto soffuso + micro-reticolo 8px + tacca 3px) */
+[data-ui-style="eva"] .ui-alert:not(.ui-alert-solid) {
+  --_v-bg: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 12%, var(--ui-surface-l3));
+  --_v-grid: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 6%, transparent);
+  --_v-edge: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 36%, var(--ui-line));
+  --_v-glow: color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 14%, transparent);
+  overflow: hidden;
+  border: 0;
+  padding-left: calc(20px + var(--ui-card-accent-w));
+  background-color: var(--_v-bg);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--a-c, var(--ui-fg-subtle)) 7%, transparent), transparent 68%),
+    linear-gradient(var(--_v-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--_v-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  box-shadow:
+    var(--ui-inset-sm),
+    inset 0 0 0 1px var(--_v-edge),
+    inset 0 2px 10px var(--_v-glow);
+}
+[data-ui-style="eva"] .ui-alert:not(.ui-alert-solid)::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--ui-card-accent-w); background: var(--a-c, var(--ui-fg-subtle)); pointer-events: none;
+}
+[data-ui-style="eva"] .ui-alert:not(.ui-alert-solid) .ui-alert-title { color: var(--ui-fg); letter-spacing: -.01em; }
+[data-ui-style="eva"] .ui-alert:not(.ui-alert-solid).is-flat { box-shadow: var(--ui-m-flat); }
+/* alert in eva-full: superficie dedicata + bordo completo + barra sinistra 3px */
+[data-ui-style="eva-full"] .ui-alert {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+  border-left: var(--ui-card-accent-w) solid var(--a-c, var(--ui-surface-border-l1));
+  box-shadow: var(--ui-raise-xs);
+}
+[data-ui-style="eva-full"] .ui-alert-danger {
+  background: color-mix(in srgb, var(--ui-danger) 5%, var(--ui-surface-l1));
+  border-color: color-mix(in srgb, var(--ui-danger) 30%, var(--ui-surface-border));
+  border-left-color: var(--ui-danger);
+  box-shadow: var(--ui-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-alert-solid {
+  background: var(--a-bg, var(--ui-neutral-bg));
+  box-shadow: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-toast:not(.ui-toast-dark) {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+  border-left: var(--ui-card-accent-w) solid var(--_t-c, var(--ui-surface-border-l1));
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-progress {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-line);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-popover {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+
+/* ---------- 7. Navigazione (topbar, sidebar, nav attiva, tabs, pagination, dropdown, stepper) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-topbar {
+  border-bottom-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar {
+  border-right-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link {
+  position: relative;
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  padding-inline: 12px;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid transparent;
+  box-shadow: var(--ui-m-flat);
+  transition: color var(--ui-dur-fast), font-weight var(--ui-dur-fast) var(--ui-ease), box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:hover:not(.is-active, [aria-current="page"]) {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xxs);
+  transition-duration: var(--ui-dur);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link:active:not(.is-active, [aria-current="page"]) {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
+  transition-duration: var(--ui-dur-press);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"] {
+  background: var(--ui-surface-l1);
+  border-color: var(--ui-surface-border-l1);
+  box-shadow: var(--ui-raise-xs);
+  overflow: hidden;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active::before,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: var(--ui-card-accent-w); background: var(--ui-signal); pointer-events: none;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user {
+  --ui-g-top: transparent;
+  --ui-g-bot: transparent;
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid transparent;
+  transition: box-shadow var(--ui-dur-fast) var(--ui-ease), --ui-g-top var(--ui-dur-fast) var(--ui-ease), --ui-g-bot var(--ui-dur-fast) var(--ui-ease), border-color var(--ui-dur-fast) var(--ui-ease);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user:hover {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xxs);
+  transition-duration: var(--ui-dur);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-user:active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dropdown.is-open > .ui-sidebar-user {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
+  transition-duration: var(--ui-dur-press);
+}
+@media (min-width: 1024px) {
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]).ui-app.is-collapsed .ui-sidebar-user,
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-app.is-collapsed .ui-sidebar-user {
+    padding: 6px;
+  }
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle {
+  --ui-g-top: var(--ui-surface-l1);
+  --ui-g-bot: var(--ui-surface-l2);
+  background: linear-gradient(180deg, var(--ui-g-top), var(--ui-g-bot));
+  border: 1px solid var(--ui-surface-border);
+  box-shadow: var(--ui-m-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle:hover {
+  border-color: var(--ui-surface-border-l1);
+  box-shadow: var(--ui-m-raise-soft);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-sidebar-toggle:active {
+  --ui-g-top: var(--ui-surface-l3);
+  --ui-g-bot: var(--ui-surface-l3);
+  border-color: var(--ui-surface-border);
+  box-shadow: var(--ui-m-inset-sm);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-tabs {
+  border-bottom-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page:hover {
+  border-color: var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page.is-active,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-page[aria-current="page"] {
+  background: var(--ui-surface-l1);
+  border-color: var(--ui-signal);
+  box-shadow: var(--ui-raise-xs);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-dropdown-menu {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step::before {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step.is-done::before {
+  background: var(--ui-surface-l2);
+  border-color: var(--ui-fg);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-step.is-current::before {
+  background: var(--ui-surface-l1);
+  border-color: var(--ui-signal);
+}
+
+/* ---------- 8. Dati (tabelle, telemetry, accordion, avatar) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table-wrap {
+  background: var(--ui-surface-l2);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table thead th {
+  background: var(--ui-surface-l3);
+  padding-top: var(--ui-cell-py);
+  padding-bottom: var(--ui-cell-py);
+  border-bottom: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-table-inset {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+  padding: 0;
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-telemetry:not(.ui-telemetry-quiet) {
+  background: var(--ui-surface-l3);
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion {
+  border-top-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion-item {
+  border-bottom-color: var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-accordion-head::after {
+  border: 1px solid var(--ui-surface-border);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-avatar {
+  border: 1px solid var(--ui-surface-border-l1);
+}
+
+/* ---------- 9. Overlay (modal e offcanvas) ---------- */
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal,
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-offcanvas {
+  background: var(--ui-surface-l1);
+  border: 1px solid var(--ui-surface-border-l1);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ui-line);
+}
+:is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-modal-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-line);
+}
+
+/* ---------- 10. Accensione e spegnimento (--ui-ink): nessun flash al primo frame ----------
+   Prima della forma non si vede niente: bordi e tinte partono trasparenti e arrivano col dato.
+   Ogni regola vale sia quando si accende un antenato sia quando si accende l'elemento stesso.
+   :not(#_) alza la specificità sopra le regole base di questo file, che hanno sempre un attributo in più. */
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge-code, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle, .ui-dish, .ui-btn:not(.ui-btn-primary, .ui-btn-dark, .is-solid, .ui-btn-ghost), .ui-nav-link:is(.is-active, [aria-current="page"])):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-raised, .ui-raised-sm, .ui-sunken, .ui-sunken-lg, .ui-chart-well, .ui-pill-panel, .ui-list-inset, .ui-badge-code, .ui-chip, .ui-progress, .ui-page, .ui-table-wrap, .ui-telemetry:not(.ui-telemetry-quiet), .ui-avatar, .ui-sidebar-toggle, .ui-dish, .ui-btn:not(.ui-btn-primary, .ui-btn-dark, .is-solid, .ui-btn-ghost), .ui-nav-link:is(.is-active, [aria-current="page"])):not(#_) {
+  border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-badge:not(.ui-badge-code):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-badge:not(.ui-badge-code):not(#_) {
+  border-color: color-mix(in srgb, var(--_badge-fg) calc(var(--ui-ink) * 26%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-btn-primary:not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-btn-primary:not(#_) {
+  border-color: color-mix(in srgb, color-mix(in srgb, var(--ui-primary) 72%, var(--ui-fg)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) .ui-btn:is(.ui-btn-dark, .is-solid):not(#_),
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in).ui-btn:is(.ui-btn-dark, .is-solid):not(#_) {
+  border-color: color-mix(in srgb, var(--ui-surface-border-l1) calc(var(--ui-ink) * 100%), transparent);
+}
+:where([data-ui-style="eva"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva"], [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], :root:not(.ui-woke)[data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid):not(#_),
+:where([data-ui-style="eva"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(.ui-alert-solid):not(#_) {
+  background-color: color-mix(in srgb, var(--_v-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));
+}
+:where([data-ui-style="eva"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva"], [data-ui-style="eva"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva"], :root:not(.ui-woke)[data-ui-style="eva"]) .ui-alert:not(.ui-alert-solid):not(#_)::after,
+:where([data-ui-style="eva"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(.ui-alert-solid):not(#_)::after {
+  opacity: var(--ui-ink);
+}
+:where([data-ui-style="eva-full"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva-full"], [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], :root:not(.ui-woke)[data-ui-style="eva-full"]) .ui-alert:not(#_),
+:where([data-ui-style="eva-full"]) :where([data-ui-asleep], .ui-wake-in).ui-alert:not(#_) {
+  border-left-color: color-mix(in srgb, var(--a-c, var(--ui-surface-border-l1)) calc(var(--ui-ink) * 100%), transparent);
+}
+:where([data-ui-style="eva-full"] :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) [data-ui-style="eva-full"], [data-ui-style="eva-full"]:is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) [data-ui-style="eva-full"], :root:not(.ui-woke)[data-ui-style="eva-full"]) :is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-segmented):not(#_),
+:where([data-ui-style="eva-full"]) :where([data-ui-asleep], .ui-wake-in):is(.ui-card:not(.ui-card-l1, .ui-card-l2, .ui-card-l3), .ui-segmented):not(#_) {
+  border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:is([data-ui-style="eva-full"], [data-ui-fields="eva"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), :is([data-ui-style="eva-full"], [data-ui-fields="eva"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva-full"], [data-ui-fields="eva"]), :root:not(.ui-woke):is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control):not(#_),
+:where(:is([data-ui-style="eva-full"], [data-ui-fields="eva"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-input, .ui-select, .ui-textarea, .ui-input-group, .ui-check-box, .ui-drop, .ui-combobox-control):not(#_) {
+  border-color: color-mix(in srgb, var(--ui-surface-border) calc(var(--ui-ink) * 100%), transparent);
+}
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"]) :is([data-ui-asleep], .ui-wake-in), :is([data-ui-asleep], .ui-wake-in) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :is([data-ui-style="eva"], [data-ui-style="eva-full"]):is([data-ui-asleep], .ui-wake-in), :root:not(.ui-woke) :is([data-ui-style="eva"], [data-ui-style="eva-full"]), :root:not(.ui-woke):is([data-ui-style="eva"], [data-ui-style="eva-full"])) :is(.ui-card.is-alert, .ui-nav-link.is-active, .ui-nav-link[aria-current="page"]):not(#_)::before,
+:where(:is([data-ui-style="eva"], [data-ui-style="eva-full"])) :where([data-ui-asleep], .ui-wake-in):is(.ui-card.is-alert, .ui-nav-link.is-active, .ui-nav-link[aria-current="page"]):not(#_)::before {
+  opacity: var(--ui-ink);
+}
+
+/* ---------- 11. Contrasto elevato di sistema (forced-colors) ---------- */
+@media (forced-colors: active) {
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-card.is-alert::before,
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link.is-active::before,
+  :is([data-ui-style="eva"], [data-ui-style="eva-full"]) .ui-nav-link[aria-current="page"]::before,
+  [data-ui-style="eva"] .ui-alert:not(.ui-alert-solid)::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
