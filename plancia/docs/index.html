@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Plancia</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.13.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.14.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -225,7 +225,7 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
     </section>
 
     <!-- ===================================================== FONDAMENTA -->
-    <section class="doc-sec doc-group" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font ibm plex sans display oxanium timbro inciso engraved">
+    <section class="doc-sec doc-group" id="type" data-group="Fondamenta" data-title="Tipografia" data-keys="titoli etichette numeri font ibm plex sans display dinish din targa timbro inciso engraved">
       <p class="doc-gruppo">Fondamenta</p>
       <h2>Tipografia</h2>
       <p class="ui-lead">IBM Plex Sans per l'interfaccia, numeri a larghezza fissa, JetBrains Mono per i codici. Con la densità compatta i titoli passano alla scala da applicazione.</p>
@@ -238,7 +238,7 @@ Plancia.setTheme('dark')           // 'light' | null, resta salvato nel browser<
         <p>Testo corrente, 15px. <a class="ui-link" href="#">Link con freccia <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
         <div class="ui-cluster"><span class="ui-label">Etichetta</span><span class="ui-num ui-text-lg">1.380<span class="ui-num-dec">,50</span></span><span class="ui-mono">PKG-2026-ACME-01</span><span class="ui-kbd">⌘</span><span class="ui-kbd">K</span></div>
       </div>
-      <p class="doc-note ui-mt-5">Il carattere di titoli, cifre e strumenti è in scelta tra B612, Barlow e DINish: <a class="ui-link" href="../../_mockup/plancia/caratteri.html">confronto</a>. Fino ad allora <code>.ui-display</code> usa Oxanium.</p>
+      <p class="doc-note ui-mt-5">Titoli, cifre e strumenti usano <strong>DINish</strong>, il disegno dei cartelli e delle targhe tecniche; i testi IBM Plex Sans. File e licenza OFL in <code>fonts/</code>.</p>
     </section>
 
     <section class="doc-sec" id="layout" data-group="Fondamenta" data-title="Layout e griglia" data-keys="griglia row col stack cluster bento container">
@@ -352,7 +352,7 @@ Plancia.nixie(el, 127)            cambia il numero delle valvole
 Plancia.count(el)                 rilancia un conteggio
 Plancia.setStagione()  .setTheme()  .setMotion()
 Plancia.wake()  .sleep()          accende e spegne la pagina
-Plancia.version                   '0.13.0'</pre>
+Plancia.version                   '0.14.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -957,7 +957,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     <section class="doc-sec doc-group" id="instruments" data-group="Strumenti" data-title="Quadrante, valvole, barra, LED" data-keys="strumenti analogici manometro gauge nixie valvole contatore odometer barra segbar pacchetto ore led spia">
       <p class="doc-gruppo">Strumenti</p>
       <h2>Quadrante, valvole, barra, LED</h2>
-      <p class="ui-lead">Pochi e veri: uno strumento mostra una misura che si legge a colpo d'occhio e porta sempre il valore esatto. La luce ambra vive solo qui. Accanto a ogni esempio c'è il prompt con cui è stato disegnato: per cambiarlo si parte da lì.</p>
+      <p class="ui-lead">Pochi e veri: uno strumento mostra una misura che si legge a colpo d'occhio e porta sempre il valore esatto. La luce ambra vive solo qui. Accanto a ogni esempio c'è il prompt con cui è stato disegnato: per cambiarlo si parte da lì. Ghiera, vetri, valvole e lenti sono foto di modelli 3D nostri, rifatte da <code>img/strumenti/genera.html</code>.</p>
       <h3 class="doc-sub ui-h4">Quadrante</h3>
       <div class="doc-coppia">
         <div>
@@ -968,7 +968,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: quadrante">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Voltmetro da pannello degli anni 60, visto di fronte e senza prospettiva. Ghiera tonda in metallo spazzolato, luce dall'alto a sinistra, bordo interno in ombra. Quadrante avorio di giorno, nero con stampa ambra di notte. Scala a doppio filo su 240°, cinque tacche fini ogni tacca lunga, numeri veri dell'unità fuori dall'arco: l'ago non deve mai coprirli. Zona rossa stampata dentro la scala, dal limite in poi. Ago a lancia con contrappeso, ombra propria e perno: supera di poco il valore e si assesta. Valore esatto stampato in basso, rosso solo oltre il massimo. Vetro con un solo riflesso, che non sbiadisce i numeri.</p>
+          <p>Voltmetro da pannello degli anni 60, fotografato di fronte in una stanza vera: finestra in alto a sinistra, pavimento scuro. Ghiera tornita in nichel, che lascia affiorare l'ottone dove si tocca. Gradino interno smaltato nero, disco avorio ingiallito ai bordi e qualche macchia, due viti a taglio. Di notte disco nero, stampa ambra e una lampada ad anello nascosta sotto la ghiera. Scala fine su 240°, numeri veri fuori dall'arco: l'ago non li copre. Ago brunito a due facce, che prendono luce secondo l'angolo; ombra sempre dalla stessa parte. Il valore esatto è in un contatore a rulli, decimali su rullo chiaro, rulli rossi oltre il massimo. Vetro bombato: la finestra si specchia fra perno e scala, mai sui numeri.</p>
           <label class="doc-prova">Ore usate su 20<input class="ui-range" type="range" min="0" max="24" step=".1" value="14.4" data-prova="gauge"></label>
         </aside>
       </div>
@@ -985,7 +985,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: valvole">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Fila di valvole Nixie come su un amplificatore: pannello scuro, una valvola per cifra. Bulbo di vetro a cupola con un riflesso in alto, griglia fine, zoccolo scuro. Dietro la cifra accesa si intravedono spente le altre. La cifra accesa è un filo sottile: nucleo quasi bianco, bordo ambra, alone corto che resta nel bulbo. Quando il numero cambia, la vecchia cifra si spegne e la nuova si accende, una valvola dopo l'altra partendo dalle unità. Gli zeri iniziali restano spenti. Stessa luce di giorno e di notte.</p>
+          <p>Fila di valvole Nixie su un piano di metallo spazzolato, fotografate da poco sopra. Bulbo di vetro soffiato con cupola e codino, zoccolo nero con ghiera d'ottone. Dentro: rete anodica a nido d'ape, due dischi di ceramica, montanti e dieci catodi di filo in fila, uno dietro l'altro. La cifra accesa è gas al neon attorno al filo: cuore giallo, bordo arancio. La sua luce prende la rete, la ceramica, il piano e i vetri vicini. Quando il numero cambia, la vecchia si spegne e la nuova si accende, dalle unità in su. Zeri iniziali spenti.</p>
           <label class="doc-prova">Ore del mese<input class="ui-range" type="range" min="0" max="220" step="1" value="126" data-prova="nixie"></label>
         </aside>
       </div>
@@ -1005,7 +1005,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: barra">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Canale fresato nel pannello, a sezione tonda, con dentro una colonna continua: nessuna lineetta. La colonna sta 2 px sotto il bordo, ha gli stessi angoli del canale e riceve l'ombra del bordo superiore, quindi è appoggiata sul fondo e non incollata sopra. Una sola tacca, fuori dal canale, segna il 75%. Il colore è la roccia della stagione; diventa rosso solo quando le ore superano quelle vendute. Valore esatto accanto.</p>
+          <p>Tubo di vetro in un canale fresato, come un termometro da rifugio. Cornice sottile di metallo, fondo smaltato avorio di giorno e nero di notte. Lampada lunga sopra: una riga di riflesso in alto e la luce raccolta dal vetro in basso. Dentro, un liquido continuo, senza lineette, che riempie il tubo fino al vetro e finisce tondo: sta nel canale per forza. Il colore è la roccia della stagione, rosso solo oltre le ore vendute. Una sola tacca, fuori dal canale, segna il 75%. Valore esatto accanto.</p>
           <label class="doc-prova">Ore usate su 20<input class="ui-range" type="range" min="0" max="24" step=".5" value="12" data-prova="barra"></label>
         </aside>
       </div>
@@ -1027,7 +1027,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         </div>
         <aside class="doc-prompt" aria-label="Prompt: LED">
           <h4 class="ui-h6">Prompt</h4>
-          <p>Diodo da 12 px in una ghiera di metallo. Spento: lente colorata scura, si capisce già di che colore sarà. Acceso: centro quasi bianco, colore saturo, bordo più scuro, riflesso in alto a sinistra e luce che cade sul pannello attorno. Lampeggia spegnendosi piano; con «riduci movimento» resta fisso. Lo stato si capisce anche senza colore: c'è sempre una scritta accanto.</p>
+          <p>LED da 5 mm in un portaled cromato, visto di fronte. Lente di resina colorata e lattiginosa: la luce ci cammina dentro prima di uscire. Spento: colore profondo, la finestra riflessa in alto a sinistra. Acceso: tutta la lente si illumina, più chiara al centro, e il colore cade sul cromo e sul pannello. Si accende e si spegne piano; con «riduci movimento» resta fisso. Lo stato si capisce anche senza colore: c'è sempre una scritta accanto.</p>
           <button class="ui-btn ui-btn-soft ui-btn-sm" type="button" data-prova="led" aria-pressed="false">Spegni tutto</button>
         </aside>
       </div>
@@ -1124,104 +1124,14 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <script type="text/plain" class="doc-vue">&lt;UiWordFill text="Ore, fatture e scadenze in un posto solo. …" :dim="6" /&gt;</script>
     </section>
 
-    <!-- ===================================================== IN USCITA CON LA 1.0 -->
-    <section class="doc-sec doc-group" id="uscita" data-group="In uscita con la 1.0" data-title="Cosa esce" data-keys="eva deprecato rimosso 1.0">
-      <p class="doc-gruppo">In uscita con la 1.0</p>
-      <h2>Cosa esce</h2>
-      <p class="ui-lead">Stile EVA, usura, segnaletica, scocca e viti restano solo finché il gestionale li usa. Non vanno usati in pagine nuove: spariscono con la 1.0.</p>
-      <div class="ui-btn-group"><button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle aria-pressed="false">Stile EVA</button><button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-wear-toggle aria-pressed="false">Patina EVA</button></div>
+    <!-- ===================================================== STILE EVA E USURA -->
+    <section class="doc-sec doc-group" id="officina" data-group="Usura e stile EVA" data-title="Quando usarlo" data-keys="eva usura patina quando accento">
+      <p class="doc-gruppo">Usura e stile EVA</p>
+      <h2>Quando usarlo</h2>
+      <p class="ui-lead">Metallo vissuto, viti, segnaletica e scocca sono un accento, non la base. La pagina resta minimale; un solo pezzo per vista può portare i segni del tempo, e solo se quel tempo significa qualcosa: una scadenza, un ingresso, uno strumento.</p>
     </section>
 
-    <section class="doc-sec" id="style-mode" data-group="In uscita con la 1.0" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style eva-full bilanciamento">
-      <h2>Stile: Minimale vs EVA</h2>
-      <p class="ui-lead">Plancia mantiene il <strong>design minimale</strong> di default e offre <code class="ui-mono">data-ui-style="eva"</code> (<strong>bilanciato</strong>: card, bottoni, alert, nav, tabelle e overlay in EVA, campi di inserimento leggeri nel loro incasso minimale) più <code class="ui-mono">data-ui-style="eva-full"</code> quando si vuole bordare anche gli input. <strong>Regola di bilanciamento</strong>: usa EVA dove serve accompagnare visivamente l'occhio (priorità, azioni, separazioni di zona); rendere tutto EVA appiattisce tutto sullo stesso piano.</p>
-      <div class="doc-example ui-row">
-        <div class="ui-col-lg-4 ui-stack">
-          <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Minimale (default)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
-          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
-            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
-            <div class="ui-field">
-              <label class="ui-form-label" for="cmp-min-in">Ragione sociale</label>
-              <input class="ui-input ui-input-sm" id="cmp-min-in" value="Osteria del Ponte Srl">
-            </div>
-            <div class="ui-cluster" style="--ui-gap:16px">
-              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
-              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
-            </div>
-            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista minimale">
-              <button type="button" class="is-active">Aperti</button>
-              <button type="button">Chiusi</button>
-            </div>
-            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
-            <div class="ui-cluster">
-              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
-              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
-              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
-            </div>
-          </article>
-        </div>
-        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva">
-          <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">EVA bilanciato</span><span class="ui-sec-line" aria-hidden="true"></span></div>
-          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
-            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
-            <div class="ui-field">
-              <label class="ui-form-label" for="cmp-eva-in">Ragione sociale</label>
-              <input class="ui-input ui-input-sm" id="cmp-eva-in" value="Osteria del Ponte Srl">
-            </div>
-            <div class="ui-cluster" style="--ui-gap:16px">
-              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
-              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
-            </div>
-            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA bilanciata">
-              <button type="button" class="is-active">Aperti</button>
-              <button type="button">Chiusi</button>
-            </div>
-            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
-            <div class="ui-cluster">
-              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
-              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
-              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
-            </div>
-          </article>
-        </div>
-        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva-full">
-          <div class="ui-sec-head-eva"><span class="ui-sec-code">03 /</span><span class="ui-label">EVA completo</span><span class="ui-sec-line" aria-hidden="true"></span></div>
-          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
-            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
-            <div class="ui-field">
-              <label class="ui-form-label" for="cmp-full-in">Ragione sociale</label>
-              <input class="ui-input ui-input-sm" id="cmp-full-in" value="Osteria del Ponte Srl">
-            </div>
-            <div class="ui-cluster" style="--ui-gap:16px">
-              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
-              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
-            </div>
-            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA completa">
-              <button type="button" class="is-active">Aperti</button>
-              <button type="button">Chiusi</button>
-            </div>
-            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
-            <div class="ui-cluster">
-              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
-              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
-              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
-            </div>
-          </article>
-        </div>
-      </div>
-      <script type="text/plain" class="doc-vue">&lt;!-- bilanciato (consigliato): card/bottoni/alert EVA, campi leggeri minimali --&gt;
-&lt;section data-ui-style="eva"&gt;
-    &lt;UiCard size="sm"&gt;…&lt;/UiCard&gt;
-&lt;/section&gt;
-
-&lt;!-- tutto EVA, inclusi i campi di inserimento --&gt;
-&lt;section data-ui-style="eva-full"&gt;…&lt;/section&gt;
-
-&lt;!-- toggle in JS --&gt;
-&lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle&gt;Stile EVA&lt;/button&gt;</script>
-    </section>
-
-    <section class="doc-sec" id="wear-mode" data-group="In uscita con la 1.0" data-title="Patina e usura EVA" data-keys="eva consumato vintage patina usura ruggine viti bolts seam plate stamp targhetta data-ui-wear worn data-ui-worn livelli vernice scheggiata scadenza">
+    <section class="doc-sec" id="wear-mode" data-group="Usura e stile EVA" data-title="Patina e usura EVA" data-keys="eva consumato vintage patina usura ruggine viti bolts seam plate stamp targhetta data-ui-wear worn data-ui-worn livelli vernice scheggiata scadenza">
       <h2>Patina e usura EVA</h2>
       <p class="ui-lead">Strato opt-in (<code class="ui-mono">data-ui-wear="subtle"</code> o <code class="ui-mono">"heavy"</code>) che porta il carattere <em>vissuto ma affidabile</em> della strumentazione industriale: micro-grana opaca, 4 viti incassate (<code class="ui-mono">.ui-bolts</code>), cornice/vetro LCD vissuti, solchi tra pannelli (<code class="ui-mono">.ui-seam</code>), targhette (<code class="ui-mono">.ui-plate</code>) e timbri (<code class="ui-mono">.ui-stamp</code>). I campi form restano sempre puliti nel loro incasso senza bordi né ruggine.</p>
       <div class="doc-example ui-row" data-ui-style="eva">
@@ -1359,7 +1269,97 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 &lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-wear-toggle&gt;Patina EVA&lt;/button&gt;</script>
     </section>
 
-    <section class="doc-sec" id="signage" data-group="In uscita con la 1.0" data-title="Segnaletica hazard" data-keys="hazard warning pericolo scadenza etichetta tag badge circolare angoli tagliati strisce giallo attenzione">
+    <section class="doc-sec" id="style-mode" data-group="Usura e stile EVA" data-title="Stile: Minimale vs EVA" data-keys="eva minimale stile gerarchia bordi superfici convivenza data-ui-style eva-full bilanciamento">
+      <h2>Stile: Minimale vs EVA</h2>
+      <p class="ui-lead">Plancia mantiene il <strong>design minimale</strong> di default e offre <code class="ui-mono">data-ui-style="eva"</code> (<strong>bilanciato</strong>: card, bottoni, alert, nav, tabelle e overlay in EVA, campi di inserimento leggeri nel loro incasso minimale) più <code class="ui-mono">data-ui-style="eva-full"</code> quando si vuole bordare anche gli input. <strong>Regola di bilanciamento</strong>: usa EVA dove serve accompagnare visivamente l'occhio (priorità, azioni, separazioni di zona); rendere tutto EVA appiattisce tutto sullo stesso piano.</p>
+      <div class="doc-example ui-row">
+        <div class="ui-col-lg-4 ui-stack">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">01 /</span><span class="ui-label">Minimale (default)</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
+            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="cmp-min-in">Ragione sociale</label>
+              <input class="ui-input ui-input-sm" id="cmp-min-in" value="Osteria del Ponte Srl">
+            </div>
+            <div class="ui-cluster" style="--ui-gap:16px">
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
+              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
+            </div>
+            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista minimale">
+              <button type="button" class="is-active">Aperti</button>
+              <button type="button">Chiusi</button>
+            </div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
+              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">02 /</span><span class="ui-label">EVA bilanciato</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
+            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="cmp-eva-in">Ragione sociale</label>
+              <input class="ui-input ui-input-sm" id="cmp-eva-in" value="Osteria del Ponte Srl">
+            </div>
+            <div class="ui-cluster" style="--ui-gap:16px">
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
+              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
+            </div>
+            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA bilanciata">
+              <button type="button" class="is-active">Aperti</button>
+              <button type="button">Chiusi</button>
+            </div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
+              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
+            </div>
+          </article>
+        </div>
+        <div class="ui-col-lg-4 ui-stack" data-ui-style="eva-full">
+          <div class="ui-sec-head-eva"><span class="ui-sec-code">03 /</span><span class="ui-label">EVA completo</span><span class="ui-sec-line" aria-hidden="true"></span></div>
+          <article class="ui-card ui-card-sm ui-stack" style="--ui-gap:12px">
+            <div class="ui-split"><strong class="ui-text-fg">Scheda cliente</strong><span class="ui-badge ui-badge-success ui-badge-dot">Attivo</span></div>
+            <div class="ui-field">
+              <label class="ui-form-label" for="cmp-full-in">Ragione sociale</label>
+              <input class="ui-input ui-input-sm" id="cmp-full-in" value="Osteria del Ponte Srl">
+            </div>
+            <div class="ui-cluster" style="--ui-gap:16px">
+              <label class="ui-check"><input type="checkbox" checked><span class="ui-check-box"></span>Fattura e.</label>
+              <label class="ui-switch"><input type="checkbox" checked><span class="ui-switch-track"></span>Attivo</label>
+            </div>
+            <div class="ui-segmented ui-segmented-sm" role="group" aria-label="Vista EVA completa">
+              <button type="button" class="is-active">Aperti</button>
+              <button type="button">Chiusi</button>
+            </div>
+            <div class="ui-alert ui-alert-warning" role="status"><div><span class="ui-alert-title">Scadenza vicina</span>Rinnovo tra 4 giorni.</div></div>
+            <div class="ui-cluster">
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-sm">Salva</button>
+              <button type="button" class="ui-btn ui-btn-soft ui-btn-sm">Duplica</button>
+              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm">Annulla</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;!-- bilanciato (consigliato): card/bottoni/alert EVA, campi leggeri minimali --&gt;
+&lt;section data-ui-style="eva"&gt;
+    &lt;UiCard size="sm"&gt;…&lt;/UiCard&gt;
+&lt;/section&gt;
+
+&lt;!-- tutto EVA, inclusi i campi di inserimento --&gt;
+&lt;section data-ui-style="eva-full"&gt;…&lt;/section&gt;
+
+&lt;!-- toggle in JS --&gt;
+&lt;button class="ui-btn ui-btn-soft ui-btn-sm" data-ui-style-toggle&gt;Stile EVA&lt;/button&gt;</script>
+    </section>
+
+
+    <section class="doc-sec" id="signage" data-group="Usura e stile EVA" data-title="Segnaletica hazard" data-keys="hazard warning pericolo scadenza etichetta tag badge circolare angoli tagliati strisce giallo attenzione">
       <h2>Segnaletica hazard</h2>
       <p class="ui-lead">Solo per avvisi veri: scadenza superata, ore del pacchetto esaurite, errore bloccante. Angoli tagliati a 45°, strisce diagonali sul solo bordo sinistro, titolo + sottotitolo + codice. Il giallo è attenzione e non arancio azione, il cremisi è riservato al pericolo. Sempre icona + testo, massimo un'etichetta per area.</p>
       <div class="doc-example ui-cluster" style="--ui-gap:24px;align-items:flex-start">
@@ -1388,7 +1388,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       </div>
     </section>
 
-    <section class="doc-sec" id="device" data-group="In uscita con la 1.0" data-title="Scocca dispositivo" data-keys="device dispositivo scocca login accesso visore giunzione ptt nicchia tasto">
+    <section class="doc-sec" id="device" data-group="Usura e stile EVA" data-title="Scocca dispositivo" data-keys="device dispositivo scocca login accesso visore giunzione ptt nicchia tasto">
       <div class="ui-sec-head"><span class="ui-label">Scocca dispositivo</span><span class="ui-sec-index">.ui-device</span></div>
       <p class="ui-lead">Un apparecchio intero per una sola schermata focalizzata: zona grafite col visore, giunzione sagomata, comandi in nicchia. Mai due nella stessa vista. In errore: <code class="ui-mono">.is-fault</code>. Usura e viti con le stesse classi delle card.</p>
       <div class="doc-example" style="display:grid;place-items:center">
@@ -1415,7 +1415,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       </div>
     </section>
 
-    <section class="doc-sec" id="hardware" data-group="In uscita con la 1.0" data-title="Hardware e raggruppamenti" data-keys="smusso chamfer targhetta dataplate cornice group-frame module-id feritoie vents fori holes griglia grille viti bolts slot cross nicchia rec cluster satellite giunzione">
+    <section class="doc-sec" id="hardware" data-group="Usura e stile EVA" data-title="Hardware e raggruppamenti" data-keys="smusso chamfer targhetta dataplate cornice group-frame module-id feritoie vents fori holes griglia grille viti bolts slot cross nicchia rec cluster satellite giunzione">
       <h2>Hardware e raggruppamenti</h2>
       <p class="ui-lead">Targhette, smussi e raggruppamenti raccontano la materia senza aggiungere un'altra card: la targhetta dati per i metadati tecnici, la cornice con titolo per i controlli correlati, la targhetta di identità in piede. Feritoie e griglie sono solo incisioni decorative (<code class="ui-mono">aria-hidden</code>), mai dietro al testo.</p>
       <div class="doc-example ui-stack" style="--ui-gap:28px">

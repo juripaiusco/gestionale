@@ -1,6 +1,6 @@
 # Plancia
 
-Versione **0.13.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.14.0** (`Plancia.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -17,8 +17,8 @@ plancia/
 │  ├─ movimento.css           accensione e spegnimento della pagina
 │  ├─ base.css                reboot dentro .ui-root, titoli, testo, etichette, numeri
 │  ├─ layout.css              container, griglia 12 colonne, bento, stack, testata di sezione
-│  ├─ eva.css                 in uscita con la 1.0 · modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
-│  ├─ wear.css                in uscita con la 1.0 · patina e usura industriale opt-in data-ui-wear="subtle|heavy" (layer ui.style)
+│  ├─ eva.css                 modalità opt-in data-ui-style="eva" su tutti i componenti (layer ui.style)
+│  ├─ wear.css                patina e usura industriale opt-in data-ui-wear="subtle|heavy" (layer ui.style)
 │  ├─ utilities.css           utility minime + reveal / wordfill / reduced motion / forced-colors
 │  └─ components/
 │     ├─ buttons.css          bottoni, gruppi, icona, chiusura, caricamento
@@ -27,11 +27,12 @@ plancia/
 │     ├─ pickers.css          combobox e datepicker (pannello, lista opzioni, calendario)
 │     ├─ feedback.css         badge, chip, alert, toast, progress, anello, spinner, skeleton, tooltip, popover, empty
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
-│     ├─ device.css           in uscita con la 1.0 · scocca dispositivo .ui-device (schermata di accesso)
+│     ├─ device.css           scocca dispositivo .ui-device (schermata di accesso)
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     ├─ instruments.css      strumenti: quadrante, valvole, barra, LED
 │     └─ overlays.css         backdrop, modal, offcanvas
-├─ img/usura/                 in uscita con la 1.0 · vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
+├─ img/usura/                 vernice scheggiata a 9 sezioni (card-1…4, scocca-1…4) e genera.js che le produce
+├─ img/strumenti/             foto degli strumenti (quadrante, vetro, valvole, LED, tubo) e genera.html che le produce
 ├─ js/
 │  └─ plancia.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 ├─ vue/
@@ -308,7 +309,8 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - **Un solo rosso** (`--ui-danger`): ritardo, perdita, errore. Tutto il resto è roccia o inchiostro della stagione. L'ambra sta solo dentro gli strumenti.
 - **Strumenti**: pochi per pagina, ognuno mostra una misura vera con il valore esatto scritto. Il prompt con cui sono stati disegnati è nelle docs, accanto agli esempi: per cambiarli si parte da lì.
 - **Montagna nei grafici**: altezza = denaro, larghezza = tempo, cima = traguardo, valle = denaro che esce, linea tratteggiata = oggi. Ogni forma ha il numero accanto (docs, sezione «Cime, valli e orizzonte»).
-- *In uscita con la 1.0*: carattere display Oxanium (`.ui-display`) e titoli incisi, sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`), mai tracking negativo.
+- Carattere display **DINish** (`--ui-font-display`, `.ui-display`) per titoli, cifre e strumenti. Titoli incisi sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`), mai tracking negativo.
+- **Usura e stile EVA** sono un accento: un solo pezzo per vista, e solo se il segno del tempo significa qualcosa (una scadenza, un ingresso, uno strumento).
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
 - Il movimento è materia, un solo piano: la pagina. All'hover una superficie **sale** (crescono distanza e sfocatura dell'ombra, il colore è già pieno), al clic **affonda** passando dal piano, e non si sposta mai. Per questo ogni stato che cambia usa le liste d'ombra a quattro posti `--ui-m-*` (rilievo e incasso hanno la stessa struttura, quindi si interpolano invece di scattare) e i gradienti passano da `--ui-g-top`/`--ui-g-bot`, registrati con `@property`.
@@ -319,7 +321,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ## Come bilanciare Minimale ed EVA
 
-> In uscita con la 1.0. Vale solo per le pagine che usano ancora lo stile EVA; le pagine nuove non lo usano.
+> La base è minimale. Lo stile EVA è un accento: un solo pezzo per vista.
 
 Plancia contiene insieme il **design minimale** (default) e la **modalità EVA** (`data-ui-style="eva"` e `data-ui-style="eva-full"`). Non sono due temi alternativi da applicare a tappeto: **EVA serve per accompagnare visivamente l'occhio** verso gerarchie, separazioni di zona e azioni. Se tutta la pagina è in EVA, ogni elemento torna sullo stesso piano e l'effetto guida si perde.
 
@@ -336,8 +338,6 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 
 ## Usura: quando e quanta
 
-> In uscita con la 1.0.
-
 - `.ui-worn` sta sulla singola card o su `.ui-device-body`. `data-ui-wear` sul contenitore porta solo grana, vetro e tasti vissuti: non consuma più le card al suo interno.
 - Livelli con `data-ui-worn` (`<UiCard :worn="n">`, `0` = nessuna): **1** leggera, **2** media (predefinita, `worn` senza valore), **3** forte, **4** estrema. Il disegno di partenza è lo stesso, quindi salendo di livello le schegge crescono invece di cambiare posto.
 - Il livello può seguire un dato, come una scadenza che si avvicina, a due condizioni: il dato è anche scritto, e le soglie stanno nella pagina, non in Plancia.
@@ -347,6 +347,20 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.14.0 · 30 dicembre 2026
+
+**Strumenti veri**
+- Ghiera, vetro, valvole, LED e tubo sono **foto di modelli 3D nostri** in `img/strumenti/`: si rifanno aprendo `genera.html` in un browser con scheda grafica. Il CSS mette sopra solo ciò che cambia. Le foto seguono giorno e notte con `--ui-foto-*`.
+- **`.ui-gauge`**: valore esatto in un contatore a rulli (`.ui-gauge-val`) e massimo stampato sotto (`.ui-gauge-of`); ago a due facce. Misura di serie 200px.
+- **`.ui-nixie`**: ogni tubo contiene dieci `<i style="--n">`, uno per cifra, al posto dell'svg.
+- **`.ui-segbar`**: tubo di vetro con il liquido dentro, alto 16px. **`.ui-led`**: 18px compreso il portaled, senza più margine.
+
+**Carattere**
+- **DINish** (OFL) al posto di Oxanium per `--ui-font-display`, anche nei titoli incisi.
+
+**Usura e stile EVA restano**
+- `eva.css`, `wear.css`, `device.css` e `img/usura/` non escono più con la 1.0: diventano un gruppo stabile delle docs, con «Patina e usura» per prima.
 
 ### 0.13.0 · 30 dicembre 2026
 
@@ -365,7 +379,6 @@ Plancia contiene insieme il **design minimale** (default) e la **modalità EVA**
 **Altro**
 - **Tolta l'acqua**: `js/effects.js`, `UiWater`, `data-ui-water`, `.ui-water`.
 - **Docs riordinate** in gruppi come Bootstrap, con le variabili per tipo e un'unica sezione «Strumenti».
-- **In uscita con la 1.0**: `eva.css`, `wear.css`, `device.css`, `img/usura/`, titoli incisi, Oxanium. Non vanno usati in pagine nuove.
 - **Correzione**: i decimali attenuati (`.ui-num-dec`) sono più scuri, ora si leggono.
 
 ### 0.12.0 · 29 dicembre 2026

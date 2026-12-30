@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { FILI, NUM } from './strumenti.js';
+import { NUM } from './strumenti.js';
 
 // Valvole Nixie per i totali interi e non negativi (ore del mese, numero di fatture).
 const props = defineProps({
@@ -14,12 +14,10 @@ const tubi = computed(() => String(totale.value).padStart(Math.max(1, props.digi
 </script>
 
 <template>
-    <div class="ui-nixie" role="img" :aria-label="`${label}: ${NUM.format(totale)}`">
+    <div class="ui-nixie" role="img" :aria-label="`${label}: ${NUM.format(totale)}`" :data-testo="NUM.format(totale)">
         <!-- chiave dalle unità: se si aggiunge un tubo, gli altri restano gli stessi e la cifra cambia sul posto -->
         <span v-for="(cifra, i) in tubi" :key="tubi.length - i" class="ui-nixie-tube" :style="{ '--i': tubi.length - 1 - i }">
-            <svg viewBox="-2 0 44 64" aria-hidden="true" focusable="false">
-                <path v-for="(d, n) in FILI" :key="n" :d="d" :class="{ 'is-on': cifra === String(n) }" />
-            </svg>
+            <i v-for="n in 10" :key="n" :style="{ '--n': n - 1 }" :class="{ 'is-on': cifra === String(n - 1) }" />
         </span>
     </div>
 </template>

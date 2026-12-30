@@ -111,17 +111,20 @@
   .ui-btn, .ui-close, .ui-page, .ui-calendar-nav, .ui-datepicker-toggle, .ui-chip button, .ui-accordion-head::after { border: 1px solid ButtonText; }
   .ui-btn-primary, .ui-btn-dark, .ui-btn.is-solid { border: 2px solid ButtonText; }
   .ui-btn-link, .ui-input-group .ui-input { border: 0; }
-  /* strumenti: la spia accesa si riempie, la barra usa il colore di sistema, quadrante e valvole restano solo segno */
+  /* strumenti: via le foto; la spia accesa si riempie, la barra usa il colore di sistema, le valvole scrivono il totale */
+  .ui-gauge, .ui-nixie, .ui-led { background: Canvas; }
   .ui-led.is-on { background: CanvasText; }
-  .ui-led::before, .ui-led::after, .ui-gauge::after, .ui-gauge-needle.is-shadow, .ui-nixie-tube::before, .ui-nixie-tube::after { display: none; }
+  .ui-led::before, .ui-led::after, .ui-gauge::after, .ui-gauge-cast, .ui-nixie-tube, .ui-nixie::after { display: none; }
+  .ui-segbar, .ui-segbar::before { border-image: none; }
+  .ui-segbar { border-radius: 99px; }
   .ui-segbar::before { forced-color-adjust: none; background: Highlight; }
   .ui-segbar.has-mark::after { forced-color-adjust: none; background: CanvasText; }
-  .ui-gauge { --_print: CanvasText; --_needle: CanvasText; }
-  .ui-gauge > svg { background: Canvas; }   /* gli svg non si adattano da soli */
+  .ui-gauge { --_print: CanvasText; --ui-stampa: normal; }
+  .ui-gauge-print { filter: none; }
+  .ui-gauge-needle > path { fill: CanvasText !important; }
   .ui-gauge-red { stroke: Highlight; }
-  .ui-gauge-hub { fill: CanvasText; stroke: Canvas; }
-  .ui-nixie path { stroke: none; }
-  .ui-nixie path.is-on { stroke: CanvasText; filter: none; }
+  .ui-gauge-val > i { background: Canvas !important; color: CanvasText !important; }
+  .ui-nixie::before { content: attr(data-testo); padding: 4px 10px; font: 600 1.5rem / 1.2 var(--ui-font-display); color: CanvasText; }
 
   /* errori e validazione: bordo spesso e tratteggiato, riconoscibile senza colore (Mark non ha contrasto garantito su Canvas) */
   .ui-input.is-invalid, .ui-select.is-invalid, .ui-textarea.is-invalid,

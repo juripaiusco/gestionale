@@ -658,54 +658,52 @@
      Quadrante: <div class="ui-gauge" data-ui-gauge="14.4" data-max="20" data-redzone=".8" data-unit="h">
      Valvole:   <div class="ui-nixie" data-ui-nixie="126" data-digits="4">
      Il markup lo scrive init(); per cambiare valore Plancia.gauge(el, v) e Plancia.nixie(el, v).
-     Gemelli di quadrante() e VALVOLA in vue/components/strumenti.js. */
+     Gemelli di quadrante() e contatore() in vue/components/strumenti.js. */
   const NUM = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
-  /* passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte.
-     I numeri stanno fuori dall'arco, come sui voltmetri da pannello: l'ago non li copre mai.
-     Più sono lunghi, più la scala rientra (r) per lasciargli posto. */
+  /* Contenuto dell'svg. Passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte;
+     numeri fuori dall'arco, come sui voltmetri da pannello: l'ago non li copre mai. */
   function quadrante(max, redzone) {
     const grezzo = max / 5, base = 10 ** Math.floor(Math.log10(grezzo));
     const passo = [1, 2, 2.5, 5, 10].map((k) => k * base).find((k) => k >= grezzo * 0.99);
     const numeri = Array.from({ length: Math.floor(max / passo + 1e-6) + 1 }, (_, i) => NUM.format(i * passo));
-    const r = 88 - 8 * Math.max(...numeri.map((t) => t.length));
-    const pt = (v, d) => { const a = ((v / max) * 240 - 120) * Math.PI / 180; return [100 + d * Math.sin(a), 100 - d * Math.cos(a)].map((n) => n.toFixed(2)); };
+    const ang = (v) => ((v / max) * 240 - 120) * Math.PI / 180;
+    const pt = (v, d) => [100 + d * Math.sin(ang(v)), 100 - d * Math.cos(ang(v))].map((n) => n.toFixed(2));
+    /* ingombro del numero verso il centro: ognuno tocca lo stesso cerchio esterno (84), la scala parte sotto il più largo */
+    const mezzo = (t, i) => Math.abs(Math.sin(ang(i * passo))) * t.length * 4.1 + Math.abs(Math.cos(ang(i * passo))) * 5.3;
+    const r = Math.min(...numeri.map((t, i) => 84 - 2 * mezzo(t, i))) - 2.5, punta = 104 - r;
     const arco = (a, b, d) => `M${pt(a, d)}A${d},${d} 0 ${((b - a) / max) * 240 > 180 ? 1 : 0} 1 ${pt(b, d)}`;
     const tacche = (quali, da, a) => Array.from({ length: Math.floor((max / passo) * 5 + 1e-6) + 1 }, (_, i) => i).filter((i) => (i % 5 === 0) === quali)
       .map((i) => `M${pt((i * passo) / 5, da)}L${pt((i * passo) / 5, a)}`).join('');
-    return {
-      scala: arco(0, max, r) + arco(0, max, r - 7),
-      rossa: redzone < 1 ? arco(max * redzone, max, r - 3.5) : '',
-      fini: tacche(false, r, r - 7),
-      lunghe: tacche(true, r, r - 10),
-      numeri: numeri.map((t, i) => { const [x, y] = pt(i * passo, (r + 96) / 2); return `<text x="${x}" y="${y}">${t}</text>`; }).join(''),
-      /* ago a lancia con contrappeso: la punta arriva dentro la scala */
-      ago: `M100,${105 - r}L102.8,90L102.4,121Q100,127 97.6,121L97.2,90Z`,
-    };
+    return '<g class="ui-gauge-print">'
+      + (redzone < 1 ? `<path class="ui-gauge-red" d="${arco(max * redzone, max, r - 4.4)}"/>` : '')
+      + `<path class="ui-gauge-scale" d="${arco(0, max, r)}"/><path class="ui-gauge-ticks" d="${tacche(false, r, r - 6.5)}"/><path class="ui-gauge-ticks is-major" d="${tacche(true, r + 0.5, r - 10)}"/>`
+      + numeri.map((t, i) => { const [x, y] = pt(i * passo, 84 - mezzo(t, i)); return `<text x="${x}" y="${y}">${t}</text>`; }).join('') + '</g>'
+      /* ombra ferma dalla parte della luce, poi l'ago a due facce con il contrappeso */
+      + `<g class="ui-gauge-cast"><path class="ui-gauge-needle" d="M100,${punta}L102.5,92L102,115A4.4,4.4 0 1 1 98,115L97.5,92Z"/></g>`
+      + `<g class="ui-gauge-needle"><path class="is-left" d="M100,${punta}L97.4,92L98,115A4.4,4.4 0 0 0 100,123.3Z"/><path class="is-right" d="M100,${punta}L102.6,92L102,115A4.4,4.4 0 0 1 100,123.3Z"/></g>`;
+  }
+  /* rulli del contatore: una casella per cifra, i decimali su rullo chiaro */
+  function contatore(value) {
+    return NUM.format(value).split(',').flatMap((parte, i) => [...(i ? [{ c: ',', tipo: 'is-comma' }] : []), ...[...parte].map((c) => ({ c, tipo: c === '.' ? 'is-comma' : i ? 'is-dec' : '' }))]);
   }
   function gauge(el, value) {
     const max = parseFloat(el.dataset.max || 100), red = parseFloat(el.dataset.redzone || 0.8), unit = el.dataset.unit || '';
     if (!(max > 0)) return;
     if (value === undefined) value = parseFloat(el.dataset.uiGauge) || 0;
     if (!el.querySelector('svg')) {
-      const q = quadrante(max, red);
-      el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="ui-gauge-red" d="${q.rossa}"/><path class="ui-gauge-scale" d="${q.scala}"/><path class="ui-gauge-ticks" d="${q.fini}"/><path class="ui-gauge-ticks is-major" d="${q.lunghe}"/><g class="ui-gauge-nums">${q.numeri}</g><path class="ui-gauge-needle is-shadow" d="${q.ago}"/><path class="ui-gauge-needle" d="${q.ago}"/><circle class="ui-gauge-hub" cx="100" cy="100" r="8.5"/></svg><span class="ui-gauge-val"></span>`;
+      el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">${quadrante(max, red)}</svg><span class="ui-gauge-val" aria-hidden="true"></span><span class="ui-gauge-of" aria-hidden="true"></span>`;
+      el.querySelector('.ui-gauge-of').textContent = `su ${NUM.format(max)} ${unit}`.trim();
     }
     const clamp = Math.max(0, Math.min(max, value));
     el.style.setProperty('--value', clamp / max);
-    const testo = el.querySelector('.ui-gauge-val');
-    testo.textContent = `${NUM.format(value)} / ${NUM.format(max)}${unit ? ' ' + unit : ''}`;
-    testo.classList.toggle('is-over', value > max);
+    const rulli = el.querySelector('.ui-gauge-val');
+    rulli.innerHTML = contatore(value).map(({ c, tipo }) => `<i class="${tipo}">${c}</i>`).join('');
+    rulli.classList.toggle('is-over', value > max);
     el.setAttribute('role', 'meter'); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', max); el.setAttribute('aria-valuenow', clamp);
     el.setAttribute('aria-valuetext', `${NUM.format(value)} su ${NUM.format(max)} ${unit}`.trim());
   }
-  /* le cifre sono fili: un tratto solo per numero, estremi tondi */
-  const FILI = [
-    'M20,6C9,6 7,18 7,32S9,58 20,58S33,46 33,32S31,6 20,6Z', 'M11,15L21,6V58', 'M8,18C8,2 32,2 32,18C32,32 8,42 8,58H33',
-    'M8,8H32L18,27C38,26 38,58 19,58C12,58 8,54 7,48', 'M27,58V6L6,42H35', 'M31,6H11L9,29C18,21 34,27 34,42C34,62 10,62 7,48',
-    'M29,6C16,14 7,28 7,42C7,63 34,63 34,42C34,25 12,25 8,38', 'M7,6H33L16,58', 'M20,6C6,6 6,29 20,29S34,6 20,6ZM20,29C3,29 3,58 20,58S37,29 20,29Z',
-    'M11,58C24,50 33,36 33,22C33,1 6,1 6,22C6,39 28,39 32,26',
-  ];
-  const VALVOLA = `<span class="ui-nixie-tube"><svg viewBox="-2 0 44 64" aria-hidden="true" focusable="false">${FILI.map((d) => `<path d="${d}"/>`).join('')}</svg></span>`;
+  /* dentro ogni tubo le dieci cifre accese: se ne vede una */
+  const VALVOLA = `<span class="ui-nixie-tube">${Array.from({ length: 10 }, (_, n) => `<i style="--n:${n}"></i>`).join('')}</span>`;
   function nixie(el, value) {
     if (value === undefined) value = parseFloat(el.dataset.uiNixie) || 0;
     const v = Math.max(0, Math.round(value)), cifre = String(v), n = Math.max(1, parseInt(el.dataset.digits || 4, 10), cifre.length);
@@ -713,8 +711,9 @@
     const off = el.children.length - cifre.length; // zeri iniziali spenti
     [...el.children].forEach((t, i) => {
       t.style.setProperty('--i', el.children.length - 1 - i);
-      [...t.querySelectorAll('path')].forEach((p, d) => p.classList.toggle('is-on', i >= off && +cifre[i - off] === d));
+      [...t.children].forEach((c, d) => c.classList.toggle('is-on', i >= off && +cifre[i - off] === d));
     });
+    el.dataset.testo = NUM.format(v);
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', `${el.dataset.label || el.getAttribute('aria-label') || 'Totale'}: ${NUM.format(v)}`);
   }
@@ -1237,5 +1236,5 @@
   function init(root = document) { initTips(root); initDropdowns(root); initTabs(root); initDrop(root); initCombobox(root); initDatepicker(root); initObserve(root); initWordfill(root); initStrumenti(root); if (root === document) { toastHost(); syncThemeToggles(); syncStyleToggles(); syncWearToggles(); syncMotionButtons(); syncStagione(); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 
-  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.13.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
+  global.Plancia = Object.assign(global.Plancia || {}, { version: '0.14.0', init, toast, open: openOverlay, close: closeOverlay, count, scramble, sparkSVG, gauge, nixie, setTheme, setStagione, stagioneDi, setMotion, motionMode, setStyle, setWear, wake, sleep: fallAsleep });
 })(typeof window !== 'undefined' ? window : globalThis);

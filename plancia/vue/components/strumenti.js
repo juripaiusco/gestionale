@@ -1,36 +1,34 @@
 /*
- * Disegno degli strumenti: scala del quadrante, ago e fili delle valvole.
+ * Disegno degli strumenti: stampa e ago del quadrante, rulli del contatore.
+ * Le foto (ghiera, vetro, valvole, LED, tubo) stanno in img/strumenti/ e le mette il CSS.
  * Gemello del blocco «strumenti» in js/plancia.js: se cambi uno, cambia l'altro.
  */
 export const NUM = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 });
 
-/* passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte.
-   I numeri stanno fuori dall'arco, come sui voltmetri da pannello: l'ago non li copre mai.
-   Più sono lunghi, più la scala rientra (r) per lasciargli posto. */
+/* Contenuto dell'svg. Passo «tondo» che divide la scala in 4-6 parti, con cinque tacche fini per parte;
+   numeri fuori dall'arco, come sui voltmetri da pannello: l'ago non li copre mai. */
 export function quadrante(max, redzone) {
     const grezzo = max / 5, base = 10 ** Math.floor(Math.log10(grezzo));
     const passo = [1, 2, 2.5, 5, 10].map((k) => k * base).find((k) => k >= grezzo * 0.99);
     const numeri = Array.from({ length: Math.floor(max / passo + 1e-6) + 1 }, (_, i) => NUM.format(i * passo));
-    const r = 88 - 8 * Math.max(...numeri.map((t) => t.length));
-    const pt = (v, d) => { const a = ((v / max) * 240 - 120) * Math.PI / 180; return [100 + d * Math.sin(a), 100 - d * Math.cos(a)].map((n) => n.toFixed(2)); };
+    const ang = (v) => ((v / max) * 240 - 120) * Math.PI / 180;
+    const pt = (v, d) => [100 + d * Math.sin(ang(v)), 100 - d * Math.cos(ang(v))].map((n) => n.toFixed(2));
+    /* ingombro del numero verso il centro: ognuno tocca lo stesso cerchio esterno (84), la scala parte sotto il più largo */
+    const mezzo = (t, i) => Math.abs(Math.sin(ang(i * passo))) * t.length * 4.1 + Math.abs(Math.cos(ang(i * passo))) * 5.3;
+    const r = Math.min(...numeri.map((t, i) => 84 - 2 * mezzo(t, i))) - 2.5, punta = 104 - r;
     const arco = (a, b, d) => `M${pt(a, d)}A${d},${d} 0 ${((b - a) / max) * 240 > 180 ? 1 : 0} 1 ${pt(b, d)}`;
     const tacche = (quali, da, a) => Array.from({ length: Math.floor((max / passo) * 5 + 1e-6) + 1 }, (_, i) => i).filter((i) => (i % 5 === 0) === quali)
         .map((i) => `M${pt((i * passo) / 5, da)}L${pt((i * passo) / 5, a)}`).join('');
-    return {
-        scala: arco(0, max, r) + arco(0, max, r - 7),
-        rossa: redzone < 1 ? arco(max * redzone, max, r - 3.5) : '',
-        fini: tacche(false, r, r - 7),
-        lunghe: tacche(true, r, r - 10),
-        numeri: numeri.map((t, i) => { const [x, y] = pt(i * passo, (r + 96) / 2); return `<text x="${x}" y="${y}">${t}</text>`; }).join(''),
-        /* ago a lancia con contrappeso: la punta arriva dentro la scala */
-        ago: `M100,${105 - r}L102.8,90L102.4,121Q100,127 97.6,121L97.2,90Z`,
-    };
+    return '<g class="ui-gauge-print">'
+        + (redzone < 1 ? `<path class="ui-gauge-red" d="${arco(max * redzone, max, r - 4.4)}"/>` : '')
+        + `<path class="ui-gauge-scale" d="${arco(0, max, r)}"/><path class="ui-gauge-ticks" d="${tacche(false, r, r - 6.5)}"/><path class="ui-gauge-ticks is-major" d="${tacche(true, r + 0.5, r - 10)}"/>`
+        + numeri.map((t, i) => { const [x, y] = pt(i * passo, 84 - mezzo(t, i)); return `<text x="${x}" y="${y}">${t}</text>`; }).join('') + '</g>'
+        /* ombra ferma dalla parte della luce, poi l'ago a due facce con il contrappeso */
+        + `<g class="ui-gauge-cast"><path class="ui-gauge-needle" d="M100,${punta}L102.5,92L102,115A4.4,4.4 0 1 1 98,115L97.5,92Z"/></g>`
+        + `<g class="ui-gauge-needle"><path class="is-left" d="M100,${punta}L97.4,92L98,115A4.4,4.4 0 0 0 100,123.3Z"/><path class="is-right" d="M100,${punta}L102.6,92L102,115A4.4,4.4 0 0 1 100,123.3Z"/></g>`;
 }
 
-/** Cifre delle valvole: un filo per numero, da 0 a 9. */
-export const FILI = [
-    'M20,6C9,6 7,18 7,32S9,58 20,58S33,46 33,32S31,6 20,6Z', 'M11,15L21,6V58', 'M8,18C8,2 32,2 32,18C32,32 8,42 8,58H33',
-    'M8,8H32L18,27C38,26 38,58 19,58C12,58 8,54 7,48', 'M27,58V6L6,42H35', 'M31,6H11L9,29C18,21 34,27 34,42C34,62 10,62 7,48',
-    'M29,6C16,14 7,28 7,42C7,63 34,63 34,42C34,25 12,25 8,38', 'M7,6H33L16,58', 'M20,6C6,6 6,29 20,29S34,6 20,6ZM20,29C3,29 3,58 20,58S37,29 20,29Z',
-    'M11,58C24,50 33,36 33,22C33,1 6,1 6,22C6,39 28,39 32,26',
-];
+/** Rulli del contatore: una casella per cifra, i decimali su rullo chiaro. */
+export function contatore(value) {
+    return NUM.format(value).split(',').flatMap((parte, i) => [...(i ? [{ c: ',', tipo: 'is-comma' }] : []), ...[...parte].map((c) => ({ c, tipo: c === '.' ? 'is-comma' : i ? 'is-dec' : '' }))]);
+}
