@@ -69,6 +69,21 @@
 .ui-metric-val.ui-text-end, .ui-metric-val.text-right { justify-content: flex-end; }
 .ui-metric-unit { font-size: .56em; font-weight: 400; letter-spacing: 0; color: var(--ui-fg-subtle); }
 .ui-metric-note { font-size: var(--ui-text-xs); line-height: 1.4; color: var(--ui-fg-muted); }
+
+/* ---------- importo: una cifra sola al centro, unità piccola ----------
+   <div class="ui-card ui-card-surface ui-amount">
+     <p class="ui-amount-label">…</p><b class="ui-amount-val">12.400<i>€</i></b><small class="ui-amount-note">…</small>
+   </div>
+   Da sola la cifra è media; in una card si allarga con la card, fino a 50px. */
+.ui-amount { min-width: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.ui-amount-label, .ui-amount-note { display: block; font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--ui-fg-muted); }
+.ui-amount-val { display: block; font: 600 28px/1.25 var(--ui-font-display); white-space: nowrap; color: var(--ui-fg); }
+.ui-amount-val i { margin-left: .18em; font-style: normal; font-weight: 500; font-size: .6em; color: var(--ui-fg-muted); }
+.ui-amount-val.is-danger, .ui-amount-val.is-danger i { color: var(--ui-danger); }
+.ui-card.ui-amount { container-type: inline-size; justify-content: center; gap: 0; padding: 20px 16px; }
+.ui-card.ui-amount .ui-amount-label { font-size: 15px; font-weight: 500; color: var(--ui-fg); }
+.ui-card.ui-amount .ui-amount-val { margin: 8px 0 6px; font-size: clamp(28px, 23cqi, 50px); line-height: 1.05; }
+.ui-card.ui-amount .ui-amount-val i { font-size: .5em; }
 .ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
 
 /* ---------- lista con colonne numeriche/date allineate verticalmente tra card ----------
@@ -368,7 +383,7 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
 }
 .ui-screen-label {
   font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--_screen-muted); white-space: nowrap;
+  color: color-mix(in srgb, var(--_screen-fg) 86%, var(--_screen-bg)); white-space: nowrap;   /* ≥ 4.5:1 sul vetro */
 }
 .ui-screen-val {
   font-size: 12px; font-weight: 700; color: var(--_screen-fg);
@@ -483,6 +498,11 @@ a.ui-screen, button.ui-screen { cursor: pointer; text-decoration: none; }
   pointer-events: none;
 }
 .ui-screen-seg-extra { display: none; }
+/* misura fissa: ogni casella è larga quanto il suo valore più lungo (--n caratteri), in allarme o no.
+   Quando i valori cambiano il visore non si muove. Nel pannello le celle riempiono la colonna. */
+.ui-screen.is-fixed .ui-screen-val { box-sizing: border-box; padding: 1px 4px; text-align: center; }
+.ui-screen-segments.is-fixed .ui-screen-val { width: calc(var(--n, 3) * 1ch + 12px); }
+.ui-screen-panel.is-fixed .ui-screen-val { width: 100%; padding-inline: 0; }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-screen,
 :where([data-ui-asleep], .ui-wake-in).ui-screen {
   background-color: color-mix(in srgb, var(--_screen-bg) calc(var(--ui-ink) * 100%), var(--ui-bg));

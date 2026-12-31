@@ -55,6 +55,7 @@
   --ui-success-bg: color-mix(in srgb, var(--ui-roccia) 26%, var(--ui-bg));  --ui-success-fg: var(--ui-fg);
   --ui-warning-bg: color-mix(in srgb, var(--ui-roccia) 52%, var(--ui-bg));  --ui-warning-fg: var(--ui-fg);
   --ui-info-bg:    var(--ui-roccia-lontana);                                --ui-info-fg:    var(--ui-fg);
+  --ui-resto:      color-mix(in srgb, var(--ui-roccia) 42%, var(--ui-bg));   /* ciò che manca: traccia delle barre di ore e attese */
   --ui-neutral-bg: var(--ui-roccia-lontana);                                --ui-neutral-fg: var(--ui-fg-muted);
 
   --ui-line:        color-mix(in srgb, var(--ui-fg) 14%, transparent);

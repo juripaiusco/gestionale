@@ -80,6 +80,10 @@
 .ui-link:hover svg { transform: translateX(3px); }
 .ui-hr { border: 0; border-top: 1px solid var(--ui-line); margin: var(--ui-space-5) 0; }
 
+/* titolo di pagina: IBM Plex Sans in inchiostro pieno, diverso dal marchio (DINish) */
+.ui-page-title { font: 600 26px/1.25 var(--ui-font); letter-spacing: -.015em; color: var(--ui-fg); }
+@media (max-width: 760px) { .ui-page-title { font-size: 22px; } }
+
 /* testo inciso (wordmark e titoli scolpiti nella superficie) */
 .ui-engraved {
   color: color-mix(in srgb, var(--ui-engraved-floor) calc(var(--ui-depth) * 100%), var(--ui-bg)); font-weight: 700; letter-spacing: -.04em; line-height: 1;

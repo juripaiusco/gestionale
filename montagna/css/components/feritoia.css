@@ -8,7 +8,7 @@
      <div class="ui-feritoia-dentro" data-ui-theme="dark">
        <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true"></div>
        <header class="ui-feritoia-testa">
-         <h1 class="ui-engraved ui-title-engraved">…</h1>
+         <h1 class="ui-marchio">…</h1>                          il marchio, oppure <h1 class="ui-page-title"> con il titolo del passaggio
          <span class="ui-feritoia-ver">V.0.1.0</span>          facoltativa, accanto al nome dell'app
          <p class="ui-feritoia-stato" role="status">…</p>      vuoto se non c'è niente da dire; esito buono: .is-done, errore: .is-fault
        </header>
@@ -46,11 +46,11 @@
   height: calc(var(--_f-h) + 2 * var(--_f-t)); padding: 0;
   background-color: color-mix(in srgb, color-mix(in srgb, var(--ui-roccia-lontana) 60%, var(--ui-roccia)) calc(var(--ui-depth) * 100%), var(--_f-buio));
 }
-.ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 14px 0 4px; }
-.ui-feritoia-testa > .ui-title-engraved { font-size: var(--ui-text-lg); line-height: 1.2; }
+.ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; margin: 14px 0 4px; }
+.ui-feritoia-testa > :is(.ui-title-engraved, .ui-page-title) { font-size: var(--ui-text-lg); line-height: 1.2; }
+.ui-feritoia-testa > .ui-marchio { height: calc(var(--ui-text-lg) * 1.2); padding: 0; }   /* alto come la riga: marchio o titolo, i campi non si muovono */
 .ui-feritoia-ver { font-size: var(--ui-text-2xs); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato { min-height: 24px; margin-left: auto; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
-.ui-feritoia-stato::before { content: "\200b"; }   /* anche vuoto ha la sua linea di base: il titolo non si muove */
 .ui-feritoia-stato.is-done { color: var(--ui-fg); font-weight: 600; }
 .ui-feritoia-stato.is-fault { color: var(--ui-danger); font-weight: 600; }
 .ui-feritoia-piede { position: absolute; inset: auto 16px 18px; text-align: center; font-size: var(--ui-text-2xs); color: var(--ui-fg-muted); opacity: var(--ui-ink); }

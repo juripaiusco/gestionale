@@ -1,11 +1,12 @@
 /**
- * Montagna 0.17.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Montagna 0.18.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/montagna/vue';
  * Uso globale:   app.use(Montagna)  → registra tutti i componenti e la direttiva v-reveal.
  */
 import UiAccordion from './components/UiAccordion.vue';
 import UiAccordionItem from './components/UiAccordionItem.vue';
 import UiAlert from './components/UiAlert.vue';
+import UiAmount from './components/UiAmount.vue';
 import UiAvatar from './components/UiAvatar.vue';
 import UiBadge from './components/UiBadge.vue';
 import UiBars from './components/UiBars.vue';
@@ -32,12 +33,14 @@ import UiGauge from './components/UiGauge.vue';
 import UiInput from './components/UiInput.vue';
 import UiKpi from './components/UiKpi.vue';
 import UiLed from './components/UiLed.vue';
+import UiMarchio from './components/UiMarchio.vue';
 import UiMenu from './components/UiMenu.vue';
 import UiModal from './components/UiModal.vue';
 import UiNavGroup from './components/UiNavGroup.vue';
 import UiNavLink from './components/UiNavLink.vue';
 import UiNixie from './components/UiNixie.vue';
 import UiOffcanvas from './components/UiOffcanvas.vue';
+import UiOrizzonte from './components/UiOrizzonte.vue';
 import UiPageLoader from './components/UiPageLoader.vue';
 import UiPagination from './components/UiPagination.vue';
 import UiProgress from './components/UiProgress.vue';
@@ -66,6 +69,8 @@ import UiVr from './components/UiVr.vue';
 import UiWordFill from './components/UiWordFill.vue';
 import { useToast } from './components/useToast.js';
 import { setStagione, stagioneDi } from './components/useStagione.js';
+import { setTheme, tema } from './components/useTema.js';
+import { profilo } from './components/orizzonte.js';
 import { useField } from './components/useField.js';
 import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
@@ -75,6 +80,7 @@ export {
     UiAccordion,
     UiAccordionItem,
     UiAlert,
+    UiAmount,
     UiAvatar,
     UiBadge,
     UiBars,
@@ -101,12 +107,14 @@ export {
     UiInput,
     UiKpi,
     UiLed,
+    UiMarchio,
     UiMenu,
     UiModal,
     UiNavGroup,
     UiNavLink,
     UiNixie,
     UiOffcanvas,
+    UiOrizzonte,
     UiPageLoader,
     UiPagination,
     UiProgress,
@@ -141,7 +149,10 @@ export {
     releaseSplash,
     setMotion,
     setStagione,
+    setTheme,
+    profilo,
     stagioneDi,
+    tema,
     sleep,
     waitForSleep,
     wake,
@@ -149,7 +160,7 @@ export {
     withInertiaSleep,
 };
 
-export const version = '0.17.0';
+export const version = '0.18.0';
 
 export default {
     version,
@@ -177,6 +188,7 @@ export default {
         app.component('UiAccordion', UiAccordion);
         app.component('UiAccordionItem', UiAccordionItem);
         app.component('UiAlert', UiAlert);
+        app.component('UiAmount', UiAmount);
         app.component('UiAvatar', UiAvatar);
         app.component('UiBadge', UiBadge);
         app.component('UiBars', UiBars);
@@ -203,12 +215,14 @@ export default {
         app.component('UiInput', UiInput);
         app.component('UiKpi', UiKpi);
         app.component('UiLed', UiLed);
+        app.component('UiMarchio', UiMarchio);
         app.component('UiMenu', UiMenu);
         app.component('UiModal', UiModal);
         app.component('UiNavGroup', UiNavGroup);
         app.component('UiNavLink', UiNavLink);
         app.component('UiNixie', UiNixie);
         app.component('UiOffcanvas', UiOffcanvas);
+        app.component('UiOrizzonte', UiOrizzonte);
         app.component('UiPageLoader', UiPageLoader);
         app.component('UiPagination', UiPagination);
         app.component('UiProgress', UiProgress);

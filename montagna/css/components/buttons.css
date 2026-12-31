@@ -26,6 +26,8 @@
 .ui-btn svg { width: 14px; height: 14px; flex: none; }
 /* icone a tratto: stesso motivo del testo, il tratto segue --_btn-ink invece di currentColor */
 .ui-btn svg[stroke="currentColor"], .ui-btn svg [stroke="currentColor"] { stroke: var(--_btn-ink); }
+/* con i colori di sistema il testo lo decide il browser: il tratto deve seguirlo, o sul fondo nuovo sparisce */
+@media (forced-colors: active) { .ui-btn svg[stroke="currentColor"], .ui-btn svg [stroke="currentColor"] { stroke: currentColor; } }
 .ui-btn:disabled, .ui-btn.is-disabled, a.ui-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .ui-btn.is-loading:disabled { opacity: 1; }
 

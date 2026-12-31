@@ -19,6 +19,22 @@
 .ui-brand-word > .ui-sidebar-label { padding: 2px 3px 2px 0; margin: -2px -3px -2px 0; }
 .ui-brand:has(img) { color: var(--ui-fg); font-family: var(--ui-font); font-size: 20px; font-weight: 500; letter-spacing: -.015em; text-shadow: none; }
 
+/* marchio piatto: cima innevata e nome in inchiostro pieno, versione piccola; nella sidebar compressa resta la cima */
+.ui-marchio { display: flex; align-items: center; gap: 11px; height: 36px; padding: 0 5px; flex: none; color: var(--ui-fg); }
+.ui-marchio svg { width: 34px; height: 25px; flex: none; }
+.ui-marchio-roccia { fill: var(--ui-roccia); }
+.ui-marchio-neve { fill: var(--ui-neve); }
+.ui-marchio-filo { fill: none; stroke: var(--ui-roccia-scura); stroke-width: 1.5; stroke-linejoin: round; }
+.ui-marchio > .ui-marchio-testo { display: flex; align-items: baseline; gap: 12px; }
+.ui-marchio b { font: 700 18px/1 var(--ui-font-display); letter-spacing: .045em; text-transform: uppercase; }
+.ui-marchio small { font: 400 11px/1 var(--ui-font); font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); }
+.ui-sidebar .ui-marchio > .ui-marchio-testo { flex: 1; justify-content: space-between; padding-right: 10px; }
+@media (min-width: 1024px) {
+  .ui-app.is-collapsed .ui-marchio { gap: 0; }
+  .ui-app.is-collapsed .ui-marchio > .ui-marchio-testo { flex: none; padding-right: 0; }
+}
+@media (forced-colors: active) { .ui-marchio-roccia { fill: Canvas; } .ui-marchio-neve { fill: CanvasText; } .ui-marchio-filo { stroke: CanvasText; } }
+
 /* logo quadrato / icona quadrata con P incisa (mostra "P" di default se vuoto) */
 .ui-mark {
   position: relative; flex: none; display: inline-grid; place-items: center;

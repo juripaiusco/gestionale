@@ -1,6 +1,6 @@
 # Montagna
 
-Versione **0.16.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.18.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -29,6 +29,7 @@ montagna/
 │     ├─ navigation.css       brand, topbar, status, menu, sidebar, tabs, breadcrumb, pagination, stepper, dropdown
 │     ├─ device.css           scocca dispositivo .ui-device
 │     ├─ feritoia.css         schermata di accesso .ui-feritoia e passaggio verso l'app
+│     ├─ orizzonte.css        incassi e uscite nel tempo .ui-orizzonte
 │     ├─ data.css             tabelle, righe statistiche, KPI, quadrante, avatar, timeline, accordion, barre, tessere
 │     ├─ instruments.css      strumenti: quadrante, valvole, barra, LED
 │     └─ overlays.css         backdrop, modal, offcanvas
@@ -38,7 +39,7 @@ montagna/
 │  └─ montagna.js         comportamenti con attributi data-ui-* (dropdown, modal, tab, toast, combobox, date, conteggi…)
 ├─ vue/
 │  ├─ index.js                export di tutti i componenti + plugin app.use(Montagna)
-│  └─ components/             61 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, useStagione, vReveal
+│  └─ components/             64 componenti Vue 3 (<script setup>), più useToast, useField, useMotion, useStagione, useTema, orizzonte.js, vReveal
 └─ docs/index.html            documentazione con tutti i componenti, esempi e codice
 ```
 
@@ -120,9 +121,9 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/montagna/vue';`
 | Form | `UiField` (label, help, error, `required` con asterisco, `group` per più controlli: collega id, `aria-describedby`, `aria-invalid`) · `UiInput` (size, pill, valid, invalid, disabled, slot `#prefix` `#suffix`) · `UiTextarea` · `UiSelect` · `UiCombobox` (multiple, creatable, disabled, evento `create`/`search`) · `UiDatepicker` (v-model ISO, min, max, disabled; una data scritta male mostra l'errore invece di sparire) · `UiCheckbox` (anche `radio` e array, `ariaLabel`) · `UiSwitch` (`ariaLabel`) · `UiRange` · `UiFileDrop` (`disabled`, `invalid`) · `UiSegmented` (radiogroup con frecce, `disabled`, `ariaLabel`) |
 | Superfici | `UiCard` (label, index, caption, art, `worn` 0–4, `bolts`, `as`, slot `#foot`) · `UiSecHead` |
 | Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` (`ariaLabel`) · `UiRing` (`ariaLabel`) · `UiSpinner` (`ariaLabel`) · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
-| Navigazione | `UiTopbar` · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
+| Navigazione | `UiTopbar` · `UiMarchio` (name, version, `as`) · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
-| Dati | `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
+| Dati | `UiOrizzonte` (cime, uscite, righe; evento `apri`, slot `#dati`) · `UiAmount` (label, value, unit, note, card, alert) · `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
 | Strumenti | `UiGauge` (value, max, redzone, unit, decimals, label) · `UiNixie` (value, digits, label) · `UiSegBar` (value, max, unit, mark, tone, showValue, label) · `UiLed` (state, on, blink, label) · `UiSparkline` · `UiScramble` |
 | Landing | `UiWordFill` (`as`) · direttiva `v-reveal` |
 
@@ -311,7 +312,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - **Un solo rosso** (`--ui-danger`): ritardo, perdita, errore. Tutto il resto è roccia o inchiostro della stagione. L'ambra sta solo dentro gli strumenti.
 - **Strumenti**: pochi per pagina, ognuno mostra una misura vera con il valore esatto scritto. Il prompt con cui sono stati disegnati è nelle docs, accanto agli esempi: per cambiarli si parte da lì.
 - **Montagna nei grafici**: altezza = denaro, larghezza = tempo, cima = traguardo, valle = denaro che esce, linea tratteggiata = oggi. Ogni forma ha il numero accanto (docs, sezione «Cime, valli e orizzonte»).
-- Carattere display **DINish** (`--ui-font-display`, `.ui-display`) per titoli, cifre e strumenti. Titoli incisi sempre `.ui-engraved.ui-title-engraved` (display maiuscolo, lettere spaziate `.18em`), mai tracking negativo.
+- Carattere display **DINish** (`--ui-font-display`, `.ui-display`) per titoli, cifre e strumenti. **Niente testo in rilievo o inciso** per marchio, versione e titoli del gestionale: marchio piatto (`.ui-marchio`), titoli di pagina in IBM Plex Sans (`.ui-page-title`), un carattere diverso dal marchio. `.ui-engraved` resta nel framework per altri usi; se serve un titolo inciso è sempre `.ui-engraved.ui-title-engraved`.
 - **Usura e stile EVA** sono un accento: un solo pezzo per vista, e solo se il segno del tempo significa qualcosa (una scadenza, un ingresso, uno strumento).
 - Titoli leggeri (300) con tracking negativo; etichette maiuscole 11px spaziate; numeri sempre tabulari (con `.ui-num-dec` per decimali attenuati); `JetBrains Mono` per codici (`.ui-badge-code`), scorciatoie (`.ui-kbd`) e indici tecnici (`.ui-sec-index`).
 - Movimento lento e con una causa; tutto rispetta `prefers-reduced-motion`.
@@ -349,6 +350,19 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.18.0 · 31 dicembre 2026
+
+- **Nuovo `UiOrizzonte`** (`components/orizzonte.css`, geometria in `vue/components/orizzonte.js`): incassi come cime, uscite come valli e una riga per lavoro, sullo stesso asse del tempo e con la stessa scala in euro. Si legge con mouse, tastiera e dito (primo tocco legge, secondo apre).
+- **Nuovo `.ui-marchio` / `UiMarchio`**: marchio piatto con la cima innevata. Sostituisce il nome inciso nel gestionale; `.ui-brand` e `.ui-engraved` restano.
+- **Nuovo `.ui-page-title`**: titolo di pagina in IBM Plex Sans.
+- **Nuovo `.ui-amount` / `UiAmount`**: una cifra grande al centro con l'unità piccola.
+- **Visori**: `.is-fixed` dà misura fissa alle caselle (`--n` caratteri), così il visore non si sposta quando cambiano i valori. Etichette più scure: il contrasto passa da circa 3,5:1 a oltre 4,5:1.
+- **`setTheme()` e `tema` in Vue** (`useTema.js`), gemelli di `Montagna.setTheme()`.
+- **`UiDropdown`**: le frecce raggiungono anche le scelte `role="menuitemradio"`, che non chiudono il menu.
+- **Feritoia**: in testata sta il marchio (`UiMarchio`) o il titolo di pagina; hanno la stessa altezza, quindi i campi non si spostano passando da un passaggio all'altro.
+- **`--ui-resto`**: il colore di ciò che manca nelle barre di ore e attese.
+- **Colori forzati**: le icone dei bottoni pieni seguono il testo; prima sparivano sul fondo.
 
 ### 0.17.0 · 30 dicembre 2026
 

@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.17.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.18.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -231,6 +231,7 @@ Montagna.setTheme('dark')           // 'light' | null, resta salvato nel browser
       <p class="ui-lead">IBM Plex Sans per l'interfaccia, numeri a larghezza fissa, JetBrains Mono per i codici. Con la densità compatta i titoli passano alla scala da applicazione.</p>
       <div class="doc-example ui-stack" style="--ui-gap:16px">
         <h1>Titolo h1 · Clienti</h1>
+        <p class="ui-page-title">Titolo di pagina, .ui-page-title</p>
         <h2>Titolo h2 · Contenitori aperti</h2>
         <h3>Titolo h3</h3><h4>Titolo h4</h4><h5>Titolo h5</h5><h6>Titolo h6</h6>
         <p class="ui-big">Paragrafo grande: 18,5 ore usate su 20 del pacchetto.</p>
@@ -350,9 +351,9 @@ Montagna.open(el)  .close(el)      finestre e pannelli
 Montagna.gauge(el, 18)             cambia il valore di un quadrante
 Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
-Montagna.setStagione()  .setTheme()  .setMotion()
+Montagna.setStagione()  .setTheme()  .setMotion()      in Vue: import { setTheme, tema } from '@montagna/vue'
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.17.0'</pre>
+Montagna.version                   '0.18.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -720,8 +721,13 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     <section class="doc-sec" id="nav" data-group="Componenti" data-title="Topbar e sidebar" data-keys="topbar navbar menu sidebar brand logo marchio mark p inciso status mobile">
       <h2>Topbar e sidebar</h2>
-      <p class="ui-lead">Il marchio usa il testo inciso (<span class="ui-mono">.ui-brand</span>) per il nome esteso e la <span class="ui-mono">P</span> incisa nel quadrato (<span class="ui-mono">.ui-mark</span>) per icone quadrate e favicon. Sotto i 1024px la sidebar dell'app diventa un pannello laterale, aperto dal bottone <span class="ui-mono">.ui-app-menu</span>.</p>
-      <h3 class="doc-sub ui-h4">Marchio e icona quadrata</h3>
+      <p class="ui-lead">Il marchio del gestionale è piatto (<span class="ui-mono">.ui-marchio</span>): una cima innevata e il nome in inchiostro pieno. Nella sidebar compressa resta la sola cima. Il testo inciso (<span class="ui-mono">.ui-brand</span>, <span class="ui-mono">.ui-mark</span>) resta disponibile per altri progetti. Sotto i 1024px la sidebar dell'app diventa un pannello laterale, aperto dal bottone <span class="ui-mono">.ui-app-menu</span>.</p>
+      <h3 class="doc-sub ui-h4">Marchio</h3>
+      <div class="doc-example">
+        <a class="ui-marchio" href="#nav"><svg viewBox="0 0 38 28" aria-hidden="true"><path class="ui-marchio-roccia" d="M1.5 26.5 10 14.5l3.4 2.9L21 2.5l7 11.7 3 2.3 5.5 10Z"/><path class="ui-marchio-neve" d="m21 2.5 5.2 8.7-2.9-1.1-2.1 3.3-2.9-2.6-3.1 2.3Z"/><path class="ui-marchio-filo" d="M1.5 26.5 10 14.5l3.4 2.9L21 2.5l7 11.7 3 2.3 5.5 10Z"/></svg><span class="ui-marchio-testo ui-sidebar-label"><b>Gestionale</b><small>V.0.1.0</small></span></a>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiMarchio :as="Link" href="/" name="Gestionale" version="0.1.0" /&gt;</script>
+      <h3 class="doc-sub ui-h4">Testo inciso e icona quadrata</h3>
       <div class="doc-example ui-stack" style="--ui-gap:20px">
         <div class="ui-cluster" style="--ui-gap:28px">
           <a class="ui-brand" href="#">Montagna</a>
@@ -933,6 +939,18 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     { value: 94, suffix: '%', text: 'scadenze gestite prima del sollecito del cliente' },
     { value: 1380, text: 'ore registrate quest\'anno' },
 ]" /&gt;</script>
+      <h3 class="doc-sub ui-h4">Importo</h3>
+      <p class="doc-note">Una cifra sola al centro, la più grande che entra nella card, con l'unità piccola accanto. La card si alza e la cifra diventa rossa solo per ritardo, perdita o errore.</p>
+      <div class="doc-example">
+        <div class="ui-row" style="--ui-gap:16px">
+          <div class="ui-col-md-4"><div class="ui-card ui-card-surface ui-amount"><p class="ui-amount-label">Fatturato da sbloccare</p><b class="ui-amount-val">18.400<i>€</i></b><small class="ui-amount-note">chiudendo 6 progetti</small></div></div>
+          <div class="ui-col-md-4"><div class="ui-card ui-card-surface ui-amount is-alert"><p class="ui-amount-label">Progetti bloccati</p><b class="ui-amount-val is-danger">4.800<i>€</i></b><small class="ui-amount-note">1 su 6, in ritardo</small></div></div>
+          <div class="ui-col-md-4"><div class="ui-amount"><p class="ui-amount-label">Ore residue</p><b class="ui-amount-val">112,5<i>h</i></b><small class="ui-amount-note">su 260 h vendute</small></div></div>
+        </div>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiAmount card label="Fatturato da sbloccare" value="18.400" unit="€" note="chiudendo 6 progetti" /&gt;
+&lt;UiAmount card alert label="Progetti bloccati" value="4.800" unit="€" note="1 su 6, in ritardo" /&gt;
+&lt;UiAmount label="Ore residue" value="112,5" unit="h" note="su 260 h vendute" /&gt;</script>
     </section>
 
     <section class="doc-sec" id="accordion" data-group="Dati" data-title="Accordion e timeline" data-keys="accordion details faq timeline cronologia">
@@ -1035,7 +1053,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
 
     <section class="doc-sec" id="screens" data-group="Strumenti" data-title="Visori" data-keys="visore schermo screen lcd ambra fosfori verde ciano riga di stato soft-key segmenti telemetria">
       <h2>Visori</h2>
-      <p class="ui-lead">Un valore breve in una finestra illuminata da dietro, leggibile anche da lontano. Ambra di serie; verde per un andamento, ciano per una sola traccia in evidenza. Mai due colori nella stessa area.</p>
+      <p class="ui-lead">Un valore breve in una finestra illuminata da dietro, leggibile anche da lontano. Ambra di serie; verde per un andamento, ciano per una sola traccia in evidenza. Mai due colori nella stessa area. Se i valori cambiano mentre lo si guarda, <span class="ui-mono">.is-fixed</span> gli dà una misura fissa: <span class="ui-mono">--n</span> è il numero di caratteri del valore più lungo.</p>
       <div class="doc-example ui-stack" style="--ui-gap:20px">
         <div class="ui-cluster" style="--ui-gap:16px">
           <div class="ui-screen"><span class="ui-screen-label">Ore, 7 giorni</span><span data-ui-spark="4 6 5 7 3 8 6 5 7 6 4 5 6 7"></span><span class="ui-screen-val">28,5 h</span></div>
@@ -1047,6 +1065,11 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">Progetti</span><span class="ui-screen-val">9</span></a>
           <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">In ritardo</span><span class="ui-screen-val is-danger">3</span></a>
           <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">Scadenza</span><span class="ui-screen-val is-warn">Domani</span></a>
+        </div>
+        <div class="ui-screen ui-screen-segments is-fixed" aria-label="Visore a misura fissa">
+          <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">Fatture scadute</span><span class="ui-screen-val is-alert" style="--n:9">6.100 €</span></a>
+          <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">A rischio</span><span class="ui-screen-val" style="--n:2">0</span></a>
+          <a class="ui-screen-seg" href="#screens"><span class="ui-screen-label">Scadenza</span><span class="ui-screen-val" style="--n:6">9 dic</span></a>
         </div>
         <div class="ui-screen ui-screen-panel" style="max-width:320px">
           <div class="ui-screen-head"><span class="ui-screen-label">Backup</span><span class="ui-screen-val ui-num">02:00</span></div>
@@ -1119,7 +1142,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         <div class="ui-feritoia" style="--ui-feritoia-y:48px;min-height:450px">
           <div class="ui-feritoia-dentro" data-ui-theme="dark">
             <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true"></div>
-            <div class="ui-feritoia-testa"><h3 class="ui-engraved ui-title-engraved">Montagna</h3><span class="ui-feritoia-ver">V.0.17.0</span><p class="ui-feritoia-stato" role="status">Verifica in corso</p></div>
+            <div class="ui-feritoia-testa"><h3 class="ui-engraved ui-title-engraved">Montagna</h3><span class="ui-feritoia-ver">V.0.18.0</span><p class="ui-feritoia-stato" role="status">Verifica in corso</p></div>
             <form class="ui-feritoia-modulo" onsubmit="return false">
               <div class="ui-field"><label class="ui-form-label" for="fer-email">Email</label><input class="ui-input" id="fer-email" type="email" placeholder="nome@dominio.it"></div>
               <div class="ui-field"><label class="ui-form-label" for="fer-codice">Codice</label><input class="ui-input" id="fer-codice"></div>

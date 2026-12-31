@@ -16,7 +16,8 @@ const menu = ref(null);
 const menuId = `ui-dd-${useId()}`;
 const triggerId = `ui-dd-t-${useId()}`;
 
-const items = () => [...(menu.value?.querySelectorAll('.ui-dropdown-item:not(:disabled):not([aria-disabled="true"])') ?? [])];
+// le scelte dentro il menu (role="menuitemradio") si raggiungono con le frecce ma non lo chiudono
+const items = () => [...(menu.value?.querySelectorAll(':is(.ui-dropdown-item, [role="menuitemradio"]):not(:disabled):not([aria-disabled="true"])') ?? [])];
 const trigger = () => root.value?.querySelector('button, a[href], [tabindex]:not([tabindex="-1"])');
 
 function syncTrigger() {
