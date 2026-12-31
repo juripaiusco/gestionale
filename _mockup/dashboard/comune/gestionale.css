@@ -44,9 +44,8 @@ body { margin: 0; }
 
 /* prima riga: una lastra avvitata, tre importi */
 .gs-prima { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 20px; }
-.gs-prossima { overflow: hidden; padding-block: 32px 30px; background-color: var(--ui-bg); color: var(--ui-fg); }
+.gs-prossima { overflow: hidden; justify-content: center; min-height: 200px; padding-block: 32px; background-color: var(--ui-bg); color: var(--ui-fg); }
 .gs-prossima p { font-size: 15px; color: var(--ui-fg-muted); } .gs-prossima b { display: block; margin: 2px 0 4px; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; } .gs-prossima strong { color: var(--ui-fg); font-weight: 600; }
-.gs-prossima .ui-btn { margin-top: auto; align-self: flex-start; } .gs-prossima p:last-of-type { margin-bottom: 18px; }
 .gs-num p, .gs-num small { display: block; font-size: 14px; line-height: 1.45; color: var(--ui-fg-muted); }
 .gs-num b { display: block; font: 600 28px/1.25 var(--ui-font-display); white-space: nowrap; } .gs-num b i { margin-left: .18em; font-style: normal; font-weight: 500; font-size: .5em; color: var(--ui-fg-muted); } .gs-num .rosso i { color: inherit; }
 .gs-pagina .gs-num.ui-card { container-type: inline-size; justify-content: center; text-align: center; padding: 20px 16px; } .gs-num.ui-card p { font-size: 15px; font-weight: 500; color: var(--ui-fg); } .gs-num.ui-card b { margin: 8px 0 6px; font-size: clamp(28px, 23cqi, 50px); line-height: 1.05; }
@@ -89,8 +88,7 @@ body { margin: 0; }
 
 /* larghezza media: la lastra sopra, i tre importi sotto; l'elenco a tutta larghezza */
 @media (max-width: 1359px) { .gs-due { grid-template-columns: minmax(0, 1fr); } .gs-gruppi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; } }
-@media (max-width: 1279px) { .gs-prima { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gs-prossima { grid-column: 1 / -1; } .gs-testata { gap: 12px; } }
-@media (min-width: 761px) and (max-width: 1279px) { .gs-prossima { padding-block: 26px; } .gs-prossima p:last-of-type { margin: 0; } .gs-prossima .ui-btn { position: absolute; right: 42px; top: calc(50% - 22px); margin: 0; } }
+@media (max-width: 1279px) { .gs-prima { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gs-prossima { grid-column: 1 / -1; min-height: 0; } .gs-testata { gap: 12px; } }
 @media (max-width: 760px) {
   .gs { --alta: 58px; } .gs-letture, .gs-cerca .ui-kbd { display: none; } .gs-letture-menu { display: block; } .gs-cerca { max-width: none; } .gs-testata { gap: 10px; padding-inline: 14px; }
   .gs-pagina { padding: 16px 14px 40px; } .gs-pagina > * + * { margin-top: 14px; } .gs-pagina .ui-card-surface { padding: 18px; } .gs-prima, .gs-coppia { grid-template-columns: 1fr; gap: 14px; }
