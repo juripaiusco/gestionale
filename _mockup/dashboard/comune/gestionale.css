@@ -49,7 +49,7 @@ body { margin: 0; }
 .gs-num p, .gs-num small { display: block; font-size: 14px; line-height: 1.45; color: var(--ui-fg-muted); }
 .gs-num b { display: block; font: 600 28px/1.25 var(--ui-font-display); white-space: nowrap; } .gs-num b i { margin-left: .18em; font-style: normal; font-weight: 500; font-size: .5em; color: var(--ui-fg-muted); } .gs-num .rosso i { color: inherit; }
 .gs-pagina .gs-num.ui-card { container-type: inline-size; justify-content: center; text-align: center; padding: 20px 16px; } .gs-num.ui-card p { font-size: 15px; font-weight: 500; color: var(--ui-fg); } .gs-num.ui-card b { margin: 8px 0 6px; font-size: clamp(28px, 23cqi, 50px); line-height: 1.05; }
-.gs-pagina .gs-somma { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 0; } .gs-somma .gs-num { padding: 2px 26px; } .gs-somma b i { font-size: .64em; } .gs-somma .gs-num + .gs-num { border-left: 1px solid var(--ui-line); }
+.gs-pagina .gs-somma { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 0; } .gs-somma .gs-num { padding: 2px 16px; text-align: center; } .gs-somma b i { font-size: .64em; } .gs-somma .gs-num + .gs-num { border-left: 1px solid var(--ui-line); }
 
 /* orizzonte */
 .gs-orizzonte { padding: 16px 26px 24px; }
@@ -67,14 +67,32 @@ body { margin: 0; }
 #fig .forma { transition: opacity .15s; } #fig.scelta .forma:not(.su) { opacity: .4; }
 
 /* tabelle ed elenchi */
-.gs-filtri { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px -12px; } .gs-filtri .ui-btn { padding: 0 13px; } .gs-filtri span { font-weight: 400; }
+.gs-filtri { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; } .gs-filtri .ui-btn { padding: 0 13px; } .gs-filtri span { font-weight: 400; }
 .gs-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
 .gs-tab th { padding: 8px 28px 8px 0; font-size: 13.5px; font-weight: 500; text-align: left; color: var(--ui-fg-muted); }
 .gs-tab td { padding: 13px 28px 13px 0; border-top: 1px solid var(--ui-line); vertical-align: top; }
 .gs-tab :is(th, td).d { text-align: right; white-space: nowrap; } .gs-tab :is(th, td):last-child { padding-right: 0; }
 .gs-tab small { display: block; font-size: 13.5px; color: var(--ui-fg-muted); } .gs-tab a { font-weight: 600; color: var(--ui-fg); } .gs-tab a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .gs-ore { max-width: 190px; height: 7px; margin: 6px 0 4px; border-radius: 4px; background: var(--resto); overflow: hidden; } .gs-ore i { display: block; height: 100%; }
-.gs-due { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; } .gs-gruppi { display: grid; gap: 20px; } .gs-coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.gs-coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.gs-pagina li small, .gs-pagina li p small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--ui-fg-muted); } .gs-pagina li a { font-weight: 600; color: var(--ui-fg); } .gs-pagina li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* pacchetti a consumo: solo ore, nessun asse del tempo */
+.gs-pacchetti { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px 52px; margin-top: 16px; } .gs-pacchetti li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px 20px; font-size: 15px; } .gs-pacchetti div p { color: var(--ui-fg-muted); } .gs-pacchetti div b { font-weight: 600; color: var(--ui-fg); }
+.gs-pacchetti .gs-ore { position: relative; max-width: none; height: 10px; border-radius: 5px; } .gs-ore s { position: absolute; left: 75%; top: 0; width: 2px; height: 100%; background: var(--ui-bg); }
+
+/* elenco dei progetti: chiuso, il dato è già nell'orizzonte */
+.gs-pagina .gs-elenco { padding-block: 0; } .gs-elenco .ui-accordion-item { border: 0; } .gs-elenco .ui-accordion-head { padding-block: 16px; font-size: 15px; font-weight: 400; letter-spacing: 0; } .gs-elenco summary span { color: var(--ui-fg-muted); } .gs-elenco summary b { margin-left: auto; font-weight: 600; } .gs-elenco .ui-accordion-head::after { margin-left: 4px; } .gs-elenco details > div { padding-bottom: 20px; }
+
+/* denaro: il totale al centro, accanto ciò che lo compone */
+.gs-pagina .gs-fascia { display: grid; grid-template-columns: 250px minmax(0, 1fr); padding-left: 0; } .gs-fascia > :last-child { padding-left: 26px; border-left: 1px solid var(--ui-line); }
+.gs-totale { align-self: center; padding: 0 16px; text-align: center; } .gs-totale b { margin: 6px 0 4px; font-size: 44px; line-height: 1.05; }
+.gs-fatture li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 84px auto; align-items: center; gap: 4px 24px; padding: 12px 0; font-size: 15px; } .gs-fatture li + li { border-top: 1px solid var(--ui-line); } .gs-fatture b { font-weight: 600; text-align: right; white-space: nowrap; }
+.gs-attesa > i { display: block; height: 6px; margin-top: 5px; border-radius: 3px; background: var(--resto); } .gs-attesa i i { display: block; height: 100%; border-radius: 3px; background: var(--ui-danger); }
+.gs-giorni { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; } .gs-giorni li { display: flex; align-items: center; gap: 16px; padding-top: 16px; font-size: 15px; } .gs-giorni p { flex: 1; min-width: 0; } .gs-giorni span { color: var(--ui-fg-muted); white-space: nowrap; } .gs-giorni time { flex: none; width: 60px; padding: 8px 0 7px; border-radius: 10px; text-align: center; font-size: 13px; line-height: 1.2; color: var(--ui-fg-muted); } .gs-giorni time b { display: block; font: 600 26px/1 var(--ui-font-display); color: var(--ui-fg); }
+.gs-quote { display: flex; gap: 3px; margin: 18px 0 8px; } .gs-quote > div { min-width: 104px; } .gs-quote i { display: block; height: 10px; margin-bottom: 8px; } .gs-quote > :first-child i { border-radius: 5px 0 0 5px; } .gs-quote > :last-child i { border-radius: 0 5px 5px 0; } .gs-quote small { display: block; font-size: 13.5px; color: var(--ui-fg-muted); } .gs-quote b { font: 600 20px/1.25 var(--ui-font-display); }
+.gs-valli { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); border-top: 1.5px solid var(--ui-roccia-scura); margin-top: 6px; } .gs-valli li { text-align: center; font-size: 15px; } .gs-valli svg { display: block; width: min(100%, 160px); margin: 0 auto 6px; } .gs-valli b { display: block; font: 600 26px/1.2 var(--ui-font-display); } .gs-valli b i { margin-left: .18em; font-style: normal; font-weight: 500; font-size: .6em; color: var(--ui-fg-muted); }
+.gs-altre { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ui-line); font-size: 14px; } .gs-altre > p { color: var(--ui-fg-muted); } .gs-altre b { font-weight: 600; color: var(--ui-fg); } .gs-altre ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px 18px; margin-top: 8px; } .gs-altre li :is(span, b) { display: block; }
 .gs-lista { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14.5px; } .gs-lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 10px 0; border-top: 1px solid var(--ui-line); }
 .gs-lista small { font-size: 13.5px; color: var(--ui-fg-muted); } .gs-lista li > :nth-child(even) { text-align: right; }
 
@@ -87,7 +105,7 @@ body { margin: 0; }
 .nudo .gs-prova { display: none; }
 
 /* larghezza media: la lastra sopra, i tre importi sotto; l'elenco a tutta larghezza */
-@media (max-width: 1359px) { .gs-due { grid-template-columns: minmax(0, 1fr); } .gs-gruppi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: start; } }
+@media (max-width: 1359px) { .gs-fatture li { grid-template-columns: minmax(0, 1fr) auto; } .gs-fatture li b { grid-area: 1 / 2; } .gs-attesa { grid-area: 2 / 1; } }
 @media (max-width: 1279px) { .gs-prima { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gs-prossima { grid-column: 1 / -1; min-height: 0; } .gs-testata { gap: 12px; } }
 @media (max-width: 760px) {
   .gs { --alta: 58px; } .gs-letture, .gs-cerca .ui-kbd { display: none; } .gs-letture-menu { display: block; } .gs-cerca { max-width: none; } .gs-testata { gap: 10px; padding-inline: 14px; }
@@ -97,10 +115,13 @@ body { margin: 0; }
   .gs-filtri .ui-btn, .gs-testata .ui-btn-icon, .gs-dati .ui-btn-icon { --b-h: 44px; } .gs-lettura { min-height: 48px; }
   .gs-tab thead { display: none; } .gs-tab, .gs-tab tbody { display: block; } .gs-tab tr { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 14px; padding: 13px 0; border-top: 1px solid var(--ui-line); }
   .gs-tab td, .gs-tab td:last-child { padding: 0; border: 0; } .gs-tab td:nth-child(even) { text-align: right; } .gs-tab td[data-l]::before { content: attr(data-l) " "; color: var(--ui-fg-muted); } .gs-ore { max-width: none; }
+  .gs-pagina .gs-fascia { grid-template-columns: minmax(0, 1fr); padding: 18px; } .gs-fascia > :last-child { margin-top: 16px; padding: 14px 0 0; border: 0; border-top: 1px solid var(--ui-line); } .gs-fascia > :last-child:has(.gs-valli) { border-top: 0; padding-top: 0; }
+  .gs-pacchetti li { grid-template-columns: 1fr; } .gs-fatture .ui-btn { --b-h: 44px; }
+  .gs-pagina .gs-elenco { padding-block: 0; } .gs-elenco .ui-accordion-head { flex-wrap: wrap; gap: 0 12px; } .gs-elenco h2 { flex: 1; } .gs-elenco summary span { order: 3; width: 100%; } .gs-valli b { font-size: 21px; }
   .gs-sotto { display: none; } .gs-capo h1 { font-size: 22px; }
   .gs-modulo { grid-template-columns: 1fr; } .gs-prova { position: static; }
 }
 @media (max-width: 1023px) { .gs { display: block; } }
-@media (max-width: 359px) { .gs-tab tr { grid-template-columns: minmax(0, 1fr) 116px; } }
-@media (forced-colors: active) { .gs-ore { border: 1px solid; } .gs-ore i { background: Highlight !important; forced-color-adjust: none; } #fig .forma path { stroke: CanvasText; } #fig .forma rect { stroke: none; } .gs-legenda i { forced-color-adjust: none; } }
+@media (max-width: 359px) { .gs-giorni li { flex-wrap: wrap; gap: 0 14px; } .gs-giorni p { flex-basis: 60%; } .gs-giorni span { width: 100%; padding-left: 74px; font-size: 13.5px; } .gs-valli li { font-size: 13.5px; } .gs-tab tr { grid-template-columns: minmax(0, 1fr) 116px; } }
+@media (forced-colors: active) { .gs-ore { border: 1px solid; } .gs-ore i { background: Highlight !important; forced-color-adjust: none; } #fig .forma path { stroke: CanvasText; } #fig .forma rect { stroke: none; } .gs-attesa i, .gs-quote i { forced-color-adjust: none; } .gs-legenda i { forced-color-adjust: none; } }
 @media (prefers-reduced-motion: reduce) { #fig .forma { transition: none; } }

@@ -22,6 +22,7 @@
   /* ---------- dati ---------- */
   const D = window.PA_DATA, GIORNO = 864e5, PAREGGIO = .75, iso = (s) => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const oggi = iso(D.oggi), P = D.progetti.map((p) => ({ ...p, s: p.stato[1], da: iso(p.inizio), al: iso(p.deadline) }));
+  P.push({ codice: 'PKG-2026-OFFICINA-02', cliente: 'Officina Marani', tipo: 'Pacchetto ore', descrizione: 'Assistenza sito e newsletter', ore: 10, usate: 7, residue: 3, importo: 500, s: 'pkg', da: null, al: null, giorni: null });
   const U = [['Telefono e fibra', 45, '2026-11-28'], ['Hosting e domini', 180, '2026-12-10'], ['F24 contributi', 1240, '2026-12-16', 1], ['Commercialista', 610, '2026-12-21'], ['Acconto IVA', 1480, '2026-12-28', 1], ['Licenze software', 290, '2027-01-08'], ['F24 ritenute', 980, '2027-01-18', 1], ['Assicurazione', 420, '2027-01-29']].map(([nome, e, d, tassa]) => ({ nome, e, al: iso(d), tassa: !!tassa }));
   const g = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }), ore = (n) => (Math.round(n * 100) / 100).toLocaleString('it-IT') + ' h';
   const eur = (n) => (n < 0 ? '−' : '') + Math.round(Math.abs(n)).toLocaleString('it-IT', { useGrouping: 'always' }) + ' €';
@@ -30,6 +31,9 @@
   const margine = (p) => (PAREGGIO * p.ore - p.usate) * p.importo / p.ore, testoM = (p) => (margine(p) < 0 ? `In perdita di ${eur(-margine(p))}` : `Margine ${eur(margine(p))}`);
   const rischio = (p) => p.s === 'late' || p.s === 'risk', somma = (l, f) => l.reduce((a, x) => a + f(x), 0), pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
   const consegne = () => P.filter((p) => p.al).sort((a, b) => a.al - b.al), cime = () => consegne().filter((p) => p.tipo === 'Progetto');
+
+  /* ruggine: nessuna finché il progetto è in linea. Cresce con la data o con il budget, vale il peggiore dei due */
+  const usura = (p) => Math.max(p.giorni < -7 ? 4 : p.giorni < 0 ? 3 : p.giorni <= 3 ? 2 : p.giorni <= 7 ? 1 : 0, quota(p) > 1 ? 3 : quota(p) > .9 ? 2 : quota(p) > PAREGGIO ? 1 : 0, p.s === 'risk' ? 1 : 0);
 
   /* ---------- parti ferme ---------- */
   const VOCI = [['dashboard', 'Dashboard'], 0, ['clienti', 'Clienti'], ['contenitori', 'Contenitori'], ['ore', 'Ore'], ['preventivi', 'Preventivi', 2], 0, ['fatture', 'Fatture', 3, 1], ['spese', 'Spese'], ['scadenze', 'Scadenze'], ['servizi', 'Servizi']];
@@ -60,9 +64,19 @@
   document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); cerca.focus(); } });
 
   /* ---------- dashboard ---------- */
-  const moneta = (t) => String(t).replace(/ €$/, '<i>€</i>');
+  const moneta = (t) => String(t).replace(/ (€|h)$/, '<i>$1</i>');
   const num = (a, b, c, r, card) => `<div class="gs-num${card ? ` ui-card ui-card-surface${r ? ' is-alert' : ''}` : ''}"><p>${a}</p><b class="${r ? 'rosso' : ''}">${moneta(b)}</b><small>${c}</small></div>`;
-  const lista = (t, tot, l) => `<section class="ui-card ui-card-surface"><div class="gs-testa"><h2>${t}</h2><span>${tot}</span></div><ul class="gs-lista">${l.map(([a, b, c, d, r]) => `<li><span>${a}</span><span>${b}</span><small>${c}</small><small class="${r ? 'rosso' : ''}">${d}</small></li>`).join('')}</ul></section>`;
+  const testa = (id, t, tot) => `<div class="gs-testa"><h2 id="${id}">${t}</h2><span>${tot}</span></div>`;
+  const FATTURE = [['Studio Legale Ferri', 41, 2400, 22], ['Cantina Valbruna', 43, 1900, 9], ['Palestra Kinetic', 44, 1800, 4]], SCADENZE = [['Dominio palestrakinetic', 'Palestra Kinetic', '2026-12-09'], ['Certificato SSL', 'Emporio Sette', '2026-12-14']], PREVENTIVI = [['Da fare', 'var(--ui-roccia-scura)', [['Ferramenta Bassi', 'Catalogo online', 3400], ['Farmacia Centrale', 'Prenotazione visite', 1200]]], ['Da confermare', 'var(--ui-roccia)', [['Cooperativa Il Faro', 'Area soci', 2100]]]];
+  /* il totale al centro a sinistra, a destra ciò che lo compone */
+  const fascia = (id, t, tot, nota, corpo) => `<section class="ui-card ui-card-surface gs-fascia" aria-labelledby="${id}"><div class="gs-num gs-totale"><h2 id="${id}">${t}</h2><b>${moneta(tot)}</b><small>${nota}</small></div><div>${corpo}</div></section>`;
+  const fatture = () => { const max = Math.max(30, ...FATTURE.map((f) => f[3])); return fascia('h-f', 'Fatture da incassare', eur(somma(FATTURE, (f) => f[2])), `${pl(FATTURE.length, 'fattura', 'fatture')}, tutte in ritardo`, `<ul class="gs-fatture">${FATTURE.map(([c, n, e, d]) => `<li><p><a href="#fatture">${c}</a><small>Fattura ${n}</small></p><p class="gs-attesa"><small>${d} giorni di ritardo</small><i><i style="width:${d / max * 100}%"></i></i></p><b>${eur(e)}</b><button class="ui-btn ui-btn-soft ui-btn-sm" type="button" data-sollecita="${c}" aria-label="Sollecita ${c}, fattura ${n}">Sollecita</button></li>`).join('')}</ul>`); };
+  const scadenze = () => `<section class="ui-card ui-card-surface" aria-labelledby="h-s">${testa('h-s', 'Scadenze', SCADENZE.length)}<ul class="gs-giorni">${SCADENZE.map(([a, c, d]) => { const q = iso(d); return `<li><time class="ui-sunken" datetime="${d}"><b>${q.getDate()}</b>${q.toLocaleDateString('it-IT', { month: 'short' })}</time><p><a href="#scadenze">${a}</a><small>${c}</small></p><span>${quando(fra(q))}</span></li>`; }).join('')}</ul></section>`;
+  const preventivi = () => `<section class="ui-card ui-card-surface" aria-labelledby="h-p">${testa('h-p', 'Preventivi', eur(somma(PREVENTIVI, (q) => somma(q[2], (x) => x[2]))))}<div class="gs-quote">${PREVENTIVI.map(([t, c, l]) => { const e = somma(l, (x) => x[2]); return `<div style="flex:${e} 1 0"><i style="background:${c}"></i><small>${t}</small><b>${eur(e)}</b></div>`; }).join('')}</div><ul class="gs-lista">${PREVENTIVI.map(([t, , l]) => l.map(([c, d, e]) => `<li><a href="#preventivi">${c}</a><span>${eur(e)}</span><small>${d}</small><small>${t.toLowerCase()}</small></li>`).join('')).join('')}</ul></section>`;
+  const uscita = () => { const tasse = U.filter((u) => u.tassa), altre = U.filter((u) => !u.tassa), max = Math.max(...tasse.map((u) => u.e)), costo = (l) => eur(somma(l, (u) => u.e)), al = (u) => `<small class="${fra(u.al) < 0 ? 'rosso' : ''}">${g(u.al)}, ${quando(fra(u.al))}</small>`;
+    return fascia('h-t', 'Tasse in arrivo', costo(tasse), `${pl(tasse.length, 'versamento', 'versamenti')}, il primo il ${g(tasse[0].al)}`, `<ul class="gs-valli">${tasse.map((u, i) => `<li><svg viewBox="0 0 160 66" aria-hidden="true"><path d="${profilo(80, 0, u.e / max * 62, i, 1)}" fill="var(--ui-roccia-scura)"/></svg><b>${moneta(eur(u.e))}</b><span>${u.nome}</span>${al(u)}</li>`).join('')}</ul><div class="gs-altre"><p>Altre spese <b>${costo(altre)}</b></p><ul>${altre.map((u) => `<li><span>${u.nome}</span><b>${eur(u.e)}</b>${al(u)}</li>`).join('')}</ul></div>`); };
+  const pacchetti = () => { const l = P.filter((p) => p.s === 'pkg'); return l.length ? `<section class="ui-card ui-card-surface" aria-labelledby="h-k">${testa('h-k', 'Pacchetti a consumo', `${ore(somma(l, (p) => p.residue))} residue`)}<ul class="gs-pacchetti">${l.map((p) => `<li><p><a href="#contenitori">${p.cliente}</a><small>${p.descrizione}</small></p><div><p><b>${ore(p.usate)}</b> di ${ore(p.ore)}</p><div class="gs-ore"><i style="width:${Math.min(100, quota(p) * 100)}%;background:${tinta(p)}"></i><s></s></div><small class="${margine(p) < 0 ? 'rosso' : ''}">${quota(p) >= PAREGGIO ? 'Da rinnovare' : `Rinnovo tra ${ore(PAREGGIO * p.ore - p.usate)}`}, ${testoM(p).toLowerCase()}</small></div></li>`).join('')}</ul></section>` : ''; };
+  let aperto = matchMedia('(max-width: 760px)').matches;
   const FILTRI = [['Tutti', () => 1], ['A rischio', rischio], ['In scadenza', (p) => p.s === 'soon'], ['In linea', (p) => p.s === 'ok'], ['A consumo', (p) => p.s === 'pkg'], ['Senza data', (p) => p.s === 'none']];
   let filtro = 0;
   const elenco = () => {
@@ -73,20 +87,19 @@
       <td class="d"><b>${eur(p.importo)}</b></td></tr>`).join('');
   };
   function dashboard() {
-    const n = consegne()[0], pr = P.filter((p) => p.tipo === 'Progetto'), fine = new Date(oggi.getFullYear(), oggi.getMonth() + 1, 0), mese = pr.filter((p) => p.al && p.al <= fine), bl = pr.filter(rischio), tot = (l) => eur(somma(l, (p) => p.importo)), persi = P.filter((p) => margine(p) < 0), critici = P.filter(rischio).length;
-    const usura = n.giorni < -7 ? 4 : n.giorni < 0 ? 3 : n.giorni <= 7 ? 2 : 1;
-    const f = (u) => [u.nome, eur(u.e), g(u.al), quando(fra(u.al)), fra(u.al) < 0];
-    const tasse = U.filter((u) => u.tassa), altre = U.filter((u) => !u.tassa), costo = (l) => eur(somma(l, (u) => u.e));
+    const n = consegne()[0], pr = P.filter((p) => p.tipo === 'Progetto'), fine = new Date(oggi.getFullYear(), oggi.getMonth() + 1, 0), mese = pr.filter((p) => p.al && p.al <= fine), bl = pr.filter(rischio), tot = (l) => eur(somma(l, (p) => p.importo)), persi = P.filter((p) => margine(p) < 0), critici = P.filter(rischio).length, ruggine = usura(n);
     return `<h1 class="gs-nascosto">Progetti aperti</h1>
     <section class="gs-prima" aria-label="Prossima consegna e importi">
-      <div class="ui-card ui-worn ui-bolts gs-prossima" data-ui-theme="dark" data-ui-worn="${usura}"><p>Prossima consegna</p><b>${n.cliente}</b><p><strong>${g(n.al)}, ${quando(n.giorni)}</strong></p><p>Restano ${ore(n.residue)}</p></div>
+      <div class="ui-card ui-bolts gs-prossima${ruggine ? ' ui-worn' : ''}" data-ui-theme="dark"${ruggine ? ` data-ui-worn="${ruggine}"` : ''}><p>Prossima consegna</p><b>${n.cliente}</b><p><strong>${g(n.al)}, ${quando(n.giorni)}</strong></p><p>${n.residue < 0 ? `Superate di ${ore(-n.residue)}` : `Restano ${ore(n.residue)}`}${quota(n) > PAREGGIO ? ', oltre il pareggio' : ruggine ? '' : ', in linea'}</p></div>
       ${num('Fatturato da sbloccare', tot(pr), `chiudendo ${pl(pr.length, 'progetto', 'progetti')}`, 0, 1)}${num(`Entro fine ${fine.toLocaleDateString('it-IT', { month: 'long' })}`, tot(mese), pl(mese.length, 'consegna', 'consegne'), 0, 1)}${num('Progetti bloccati', tot(bl), bl.length ? `${bl.length} su ${pr.length}, a rischio o in ritardo` : 'nessuno a rischio', bl.length, 1)}
     </section>
     <section class="ui-chart-well gs-orizzonte" aria-labelledby="h-o"><div class="gs-testo"><h2 id="h-o">Orizzonte</h2><p class="gs-lettura" id="lettura"></p><div class="gs-dati"><span>Dati del ${g(oggi)}, ${D.aggiornato.slice(11)}</span><button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm" type="button" id="aggiorna" aria-label="Aggiorna i dati">${icona('refresh')}</button></div></div><svg id="fig" role="group" aria-label="Incassi, uscite e avanzamento dei progetti nel tempo"></svg><ul class="gs-legenda gs-stretta"><li><i class="su" style="background:var(--ui-roccia)"></i>incasso alla consegna</li><li><i style="background:var(--ui-roccia-scura)"></i>tasse</li><li><i style="background:var(--ui-roccia)"></i>altre spese</li></ul><ul class="gs-legenda gs-sotto"><li><i class="barra" style="background:var(--ui-roccia-scura)"></i>ore usate</li><li><i class="barra" style="background:var(--ui-fg)"></i>oltre metà</li><li><i class="barra" style="background:var(--ui-danger)"></i>oltre il pareggio, 75%</li><li><i class="barra" style="background:var(--resto)"></i>ore residue</li><li><i class="tacca"></i>consegna</li></ul></section>
+    ${pacchetti()}
     <section class="ui-card ui-card-surface gs-somma" aria-label="Riepilogo">${num('Contenitori aperti', P.length, `di cui ${pl(P.filter((p) => p.tipo === 'Progetto').length, 'progetto', 'progetti')}`)}${num('A rischio o in ritardo', critici, critici ? `di cui ${P.filter((p) => p.s === 'late').length} in ritardo` : 'tutto in linea', critici)}${num('Ore residue', ore(somma(P, (p) => p.residue)), `su ${ore(somma(P, (p) => p.ore))} vendute`)}${num('Margine', eur(somma(P, margine)), persi.length ? `${persi.length} in perdita, ${eur(somma(persi, margine))}` : 'nessuno in perdita')}</section>
-    <div class="gs-due"><section class="ui-card ui-card-surface" aria-labelledby="h-e"><div class="gs-testa"><h2 id="h-e">Progetti per priorità</h2><span>${eur(somma(P, (p) => p.importo))}</span></div><div class="gs-filtri" id="filtri" role="group" aria-label="Filtra per stato"></div><table class="gs-tab"><thead><tr><th>Cliente</th><th>Consegna</th><th>Ore usate</th><th class="d">Importo</th></tr></thead><tbody id="righe"></tbody></table></section>
-    <div class="gs-gruppi">${lista('Fatture da incassare', '6.100 €', [['Studio Legale Ferri', '2.400 €', 'Fattura 41', 'in ritardo di 22 giorni', 1], ['Cantina Valbruna', '1.900 €', 'Fattura 43', 'in ritardo di 9 giorni', 1], ['Palestra Kinetic', '1.800 €', 'Fattura 44', 'in ritardo di 4 giorni', 1]])}${lista('Scadenze', '2', [['Dominio palestrakinetic', '9 dic', 'Palestra Kinetic', 'tra 8 giorni'], ['Certificato SSL', '14 dic', 'Emporio Sette', 'tra 13 giorni']])}${lista('Preventivi', '6.700 €', [['Catalogo online', '3.400 €', 'Ferramenta Bassi', 'da fare'], ['Prenotazione visite', '1.200 €', 'Farmacia Centrale', 'da fare'], ['Area soci', '2.100 €', 'Cooperativa Il Faro', 'da confermare']])}</div></div>
-    <div class="gs-coppia">${lista('Tasse in arrivo', costo(tasse), tasse.map(f))}${lista('Altre spese in arrivo', costo(altre), altre.map(f))}</div>`;
+    <section class="ui-card ui-card-surface gs-elenco"><details class="ui-accordion-item" id="elenco"${aperto ? ' open' : ''}><summary class="ui-accordion-head"><h2>Progetti per priorità</h2><span>${P.length} aperti${critici ? `, ${critici} a rischio` : ''}</span><b>${eur(somma(P, (p) => p.importo))}</b></summary><div><div class="gs-filtri" id="filtri" role="group" aria-label="Filtra per stato"></div><table class="gs-tab"><thead><tr><th>Cliente</th><th>Consegna</th><th>Ore usate</th><th class="d">Importo</th></tr></thead><tbody id="righe"></tbody></table></div></details></section>
+    ${fatture()}
+    <div class="gs-coppia">${scadenze()}${preventivi()}</div>
+    ${uscita()}`;
   }
 
   /* cime e valli: stessa pendenza e stessa scala in euro, così le altezze si confrontano */
@@ -113,10 +126,10 @@
   let info = {};
   function figura() {
     const fig = $('#fig'); if (!fig) return;
-    const W = fig.clientWidth, s = W < 640, L = s ? 0 : 230, R = s ? 0 : 54, l = consegne(), pk = P.filter((p) => !p.al), C = cime(), E = uscite(), A = s ? Math.min(120, W * .3) : Math.min(200, W * .17), max = Math.max(...C.map((p) => p.importo), ...E.map((u) => u.e));
+    const W = fig.clientWidth, s = W < 640, L = s ? 0 : 230, R = s ? 0 : 54, l = consegne(), pk = P.filter((p) => p.s === 'none'), C = cime(), E = uscite(), A = s ? Math.min(120, W * .3) : Math.min(200, W * .17), max = Math.max(...C.map((p) => p.importo), ...E.map((u) => u.e));
     const t0 = new Date(Math.min(oggi, ...(s ? C.map((p) => +p.al) : l.map((p) => +p.da))) - (s ? 26 : 1) * GIORNO), t1 = new Date(Math.max(...l.map((p) => +p.al), +oggi + 60 * GIORNO) + 3 * GIORNO), x = (d) => L + (d - t0) / (t1 - t0) * (W - L - R), xo = x(oggi);
     const M = cartelli(C.map((p, i) => ({ p, i, X: x(p.al), a: p.importo / max * A, t: eur(p.importo) })), xo, W), B = Math.max(...M.map((m) => m.su)) + 24;
-    const V = Math.max(...E.map((u) => u.e)) / max * A, asse = B + V + 58, rh = 46, top = asse + 14, hp = top + l.length * rh, hk = hp + 34, H = s ? asse + 4 : hk + pk.length * rh, neve = NEVE[html.dataset.uiStagione || window.Montagna.stagioneDi()];
+    const V = Math.max(...E.map((u) => u.e)) / max * A, asse = B + V + 58, rh = 46, top = asse + 14, hp = top + (l.length + pk.length) * rh, H = s ? asse + 4 : hp, neve = NEVE[html.dataset.uiStagione || window.Montagna.stagioneDi()];
     info = {}; const segni = []; let testi = '', h = `<defs>${C.map((p, i) => `<clipPath id="cp${i}"><path d="${profilo(x(p.al), B, p.importo / max * A, i, -1)}"/></clipPath>`).join('')}</defs>`;
     if (!s) for (let d = new Date(t0.getFullYear(), t0.getMonth(), 1); d < t1; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() < 15 ? 15 : 32 - new Date(d.getFullYear(), d.getMonth(), 32).getDate() + 1)) if (d > t0) { const X = x(d); h += `<line x1="${X}" x2="${X}" y1="${asse}" y2="${hp - 8}" stroke="var(--ui-line)" stroke-opacity=".7"/>`; if (Math.abs(X - xo) > 46) h += `<text class="q" x="${X}" y="${asse - 6}" text-anchor="middle">${g(d)}</text>`; }
     M.forEach(({ p, i, X, a, t, x0, x1, su }) => {
@@ -142,17 +155,18 @@
     if (!s) h += [['incasso alla consegna', -14, 'var(--ui-roccia)', 'M0,0h11l-5.5,-8z'], ['tasse', 22, 'var(--ui-roccia-scura)', 'M0,-8h11l-5.5,8z'], ['altre spese', 41, 'var(--ui-roccia)', 'M0,-8h11l-5.5,8z']].map(([t, y, c, d]) => `<path class="chiave" transform="translate(0 ${B + y})" d="${d}" fill="${c}"/><text class="q" x="18" y="${B + y}">${t}</text>`).join('');
     h += `<line class="terra" x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="var(--ui-roccia-scura)" stroke-width="1.5" pointer-events="none"/><path d="M${xo},16V${asse - 20}${s ? '' : `M${xo},${asse}V${hp - 8}`}" stroke="var(--ui-fg)" stroke-dasharray="3 4" fill="none" pointer-events="none"/><g pointer-events="none">${testi}</g><text class="f alone" x="${xo}" y="${asse - 6}" text-anchor="middle">oggi</text>`;
     const riga = (p, y) => {
-      const a = p.al ? x(p.da) : L, b = p.al ? x(p.al) : W - R, w = Math.max(6, b - a), by = y + 14, tardi = p.giorni < 0 && p.al, data = p.al ? g(p.al) : Math.round(quota(p) * 100) + '%', cl = margine(p) < 0 ? 'r' : '';
+      const a = p.al ? x(p.da) : xo, b = p.al ? x(p.al) : W - R, w = Math.max(6, b - a), by = y + 14, tardi = p.giorni < 0 && p.al, data = p.al ? g(p.al) : 'data da inserire', cl = margine(p) < 0 ? 'r' : '';
       info['r' + p.codice] = `<b>${p.cliente}</b>, ${p.descrizione}. ${ore(p.usate)} di ${ore(p.ore)}, ${testoM(p).toLowerCase()}.`;
       h += `<a class="riga" href="#contenitori" data-h="r${p.codice}" data-p="${p.codice}" aria-label="${p.cliente}, ${p.descrizione}. ${testoM(p)}. ${data}"><rect class="presa" x="-12" y="${y - 4}" width="${W + 24}" height="${rh - 2}" rx="8"/><text class="n" x="0" y="${y + 14}">${p.cliente}</text>`;
-      h += `<text class="${cl}" x="0" y="${y + 32}">${p.s === 'none' ? `${eur(p.importo)}, data da inserire` : testoM(p)}</text>`;
-      h += `<rect x="${a}" y="${by}" width="${w}" height="10" rx="5" fill="var(--resto)"/>${p.usate ? `<rect x="${a}" y="${by}" width="${Math.max(6, w * Math.min(1, quota(p)))}" height="10" rx="5" fill="${tinta(p)}"/>` : ''}`;
-      if (w > 60) h += `<rect x="${a + w * PAREGGIO - 1}" y="${by}" width="2" height="10" fill="var(--ui-bg)"/>`;
-      if (p.al) h += `<rect x="${b - 1}" y="${by - 5}" width="2" height="20" fill="var(--ui-fg)"/>`;
-      h += `<text class="alone ${tardi ? 'r' : ''}" x="${tardi ? Math.max(b, xo) + 9 : b + 9}" y="${by + 10}">${data}</text>`;
-      h += '</a>';
+      h += `<text class="${cl}" x="0" y="${y + 32}">${testoM(p)}</text>`;
+      if (p.al) {
+        h += `<rect x="${a}" y="${by}" width="${w}" height="10" rx="5" fill="var(--resto)"/>${p.usate ? `<rect x="${a}" y="${by}" width="${Math.max(6, w * Math.min(1, quota(p)))}" height="10" rx="5" fill="${tinta(p)}"/>` : ''}`;
+        if (w > 60) h += `<rect x="${a + w * PAREGGIO - 1}" y="${by}" width="2" height="10" fill="var(--ui-bg)"/>`;
+        h += `<rect x="${b - 1}" y="${by - 5}" width="2" height="20" fill="var(--ui-fg)"/>`;
+      } else h += `<path d="M${xo + 116},${by + 5}H${b}" stroke="var(--ui-roccia)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+      h += `<text class="alone ${tardi ? 'r' : ''}" x="${tardi ? Math.max(b, xo) + 9 : (p.al ? b : xo) + 9}" y="${by + 10}">${data}</text></a>`;
     };
-    if (!s) { l.forEach((p, i) => riga(p, top + i * rh)); h += `<text class="f" x="0" y="${hp + 16}">Senza data di consegna</text>`; pk.forEach((p, i) => riga(p, hk + i * rh)); }
+    if (!s) [...l, ...pk].forEach((p, i) => riga(p, top + i * rh));
     fig.setAttribute('viewBox', `0 0 ${W} ${H}`); fig.style.height = H + 'px'; fig.innerHTML = h;
     const q = $('#lettura'); q.style.minHeight = ''; q.style.minHeight = Math.max(...[riposo(), ...Object.values(info).map((t) => t + ' Apri')].map((t) => { q.innerHTML = t; return q.offsetHeight; })) + 'px'; leggi(null);
   }
@@ -192,7 +206,7 @@
     if (muovi) { pagina.classList.add('ui-wake-in'); await attesa(1000); if (n === giro) pagina.classList.remove('ui-wake-in'); }
   }
   addEventListener('hashchange', () => apri());
-  pagina.addEventListener('click', (e) => { const f = e.target.closest('[data-f]'); if (f) { filtro = +f.dataset.f; elenco(); $(`[data-f="${filtro}"]`).focus(); } else if (e.target.closest('#aggiorna')) window.Montagna.toast('Dati aggiornati.'); });
+  pagina.addEventListener('click', (e) => { const f = e.target.closest('[data-f]'); if (f) { filtro = +f.dataset.f; elenco(); $(`[data-f="${filtro}"]`).focus(); } else if (e.target.closest('[data-sollecita]')) window.Montagna.toast(`Sollecito per ${e.target.closest('[data-sollecita]').dataset.sollecita} pronto da inviare.`); else if (e.target.closest('#aggiorna')) window.Montagna.toast('Dati aggiornati.'); });
   /* mouse e tastiera leggono passando. Il dito non passa: il primo tocco legge, il secondo apre */
   const segno = (e) => e.target.closest?.('#fig [data-h]') || null; let dito = false;
   pagina.addEventListener('pointerdown', (e) => { dito = e.pointerType === 'touch'; });
@@ -210,9 +224,16 @@
     if ($('#f3', f)) { const p = P.find((q) => q.codice === $('#f1', f).value), n = +$('#f3', f).value, cambia = (v) => { p.usate += v; p.residue = p.ore - p.usate; }; cambia(n); const nuova = [p.cliente, ore(n), $('#f4', f).value.trim() || p.descrizione, g(iso($('#f2', f).value) || oggi)], l = EL.ore[3]; l.unshift(nuova); testo = `${ore(n)} su ${p.cliente}.`; opz = { action: 'Annulla', onAction: () => { cambia(-n); l.splice(l.indexOf(nuova), 1); if (location.hash === '#ore') pagina.innerHTML = sezione('ore'); rifai(); } }; }
     location.hash = f.dataset.torna; window.Montagna.toast(testo, opz);
   });
+  pagina.addEventListener('toggle', (e) => { if (e.target.id === 'elenco') aperto = e.target.open; }, true);
   const rifai = () => { letture(); if ($('#fig')) { pagina.innerHTML = dashboard(); elenco(); figura(); } };
   $('#valori').onclick = () => { giroL = (giroL + 1) % 3; letture(); };
-  $('#regola').onclick = (e) => { const ok = e.currentTarget.getAttribute('aria-pressed') !== 'true', p = P[0]; e.currentTarget.setAttribute('aria-pressed', ok); Object.assign(p, ok ? { usate: 14, residue: 10, al: iso('2026-12-04'), giorni: 3, s: 'soon' } : { usate: 21.5, residue: 2.5, al: iso('2026-11-28'), giorni: -3, s: 'late' }); Object.assign(P[2], ok ? { usate: 9, residue: 11, s: 'soon' } : { usate: 14.5, residue: 5.5, s: 'risk' }); rifai(); };
+  /* stati della prossima consegna: le date slittano tutte insieme, le ore sono quelle del primo progetto */
+  const P0 = P.map((p) => ({ ...p })), CASI = [['in ritardo'], ['in linea', 14, 10], ['si avvicina', 9, 10], ['oltre il budget', 14, 19], ['ore finite', 14, 25]]; let caso = 0;
+  $('#regola').onclick = (e) => {
+    caso = (caso + 1) % CASI.length; const [t, k, u] = CASI[caso]; e.currentTarget.textContent = `Consegna ${t}`;
+    P.forEach((p, i) => { const o = P0[i]; Object.assign(p, o); if (!k) return; if (!i) p.usate = u; if (i === 2) p.usate = 9; p.residue = p.ore - p.usate; if (!o.al) return; p.al = new Date(o.al.getFullYear(), o.al.getMonth(), o.al.getDate() + k); p.giorni = fra(p.al); p.s = p.giorni < 0 ? 'late' : p.giorni <= 7 ? 'soon' : 'ok'; });
+    rifai();
+  };
   let largo = 0; new ResizeObserver(() => { const w = pagina.clientWidth; if (w !== largo) { largo = w; figura(); } }).observe(pagina);
   if (new URLSearchParams(location.search).has('nudo')) html.classList.add('nudo');
   apri(true); document.fonts?.ready.then(figura);
