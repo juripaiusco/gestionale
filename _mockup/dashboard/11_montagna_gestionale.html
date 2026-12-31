@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="../../montagna/css/montagna.css">
 <link rel="stylesheet" href="comune/gestionale.css">
 <!-- PROMPT
-Uno strumento che si apre trenta volte al giorno. Due pezzi restano fermi, uno cambia. A sinistra la barra: nome, un solo tasto scuro «Registra ore», nove voci, l'utente in fondo. In alto la testata: ricerca, un solo visore ambra con tre letture, notifiche. Stesso fondo della pagina, separati da un filetto. A ogni clic si spegne e si riaccende solo la pagina: titolo inciso, contenuto, piè di pagina. La dashboard risponde in un minuto: su quale consegna lavoro oggi? In cima una lastra di notte con la prossima consegna: più la data è vicina, più la vernice è scheggiata. Accanto tre cifre senza cornice. Poi l'orizzonte: una linea a terra, sopra le cime che entrano, sotto le valli che escono, stessa scala in euro e stesso tempo dei progetti sotto. Rosso solo ritardo e perdita. Il resto è testo e filetti.
+Uno strumento che si apre trenta volte al giorno. Barra e testata restano ferme, a ogni clic cambia solo la pagina. Il marchio è una cima innevata e un nome in inchiostro pieno, senza ombre. In alto un solo visore ambra, sempre della stessa misura.
+Nella dashboard tre livelli, riconoscibili a colpo d'occhio. Primo: una lastra scura avvitata al muro, con la prossima consegna; più la data è vicina, più la vernice è scheggiata. Secondo: tre card chiare e uguali, una cifra enorme al centro di ognuna, l'euro piccolo accanto. Terzo: un pannello incassato, largo quanto la pagina, dove la montagna è la cosa più grande di tutte. La linea di terra lo attraversa per intero, da sotto i nomi dei progetti fino al bordo destro. Titolo, legenda e date sono sussurrati: si leggono solo se li cerchi. Sotto, ogni gruppo sta nella sua card con il suo titolo. Card piatte con un bordo sottile; si alza solo ciò che è in allarme. Rosso solo ritardo e perdita.
 -->
 <script src="../_test/progetti_aperti/data.js"></script>
 </head>
@@ -15,14 +16,13 @@ Uno strumento che si apre trenta volte al giorno. Due pezzi restano fermi, uno c
 <button class="ui-btn ui-btn-primary gs-salta" type="button" id="salta">Vai al contenuto</button>
 <div class="ui-app gs" id="app">
   <aside class="ui-sidebar" id="barra" aria-label="Menu principale">
-    <a class="ui-brand-eva is-split is-sidebar" href="#dashboard" aria-label="Gestionale">
-      <span class="ui-engraved ui-brand-word" aria-hidden="true"><span>G</span><span class="ui-sidebar-label">ESTIONALE</span></span>
-      <span class="ui-brand-eva-meta ui-engraved ui-num ui-sidebar-label" aria-hidden="true">V.0.1.0</span>
+    <a class="gs-marchio" href="#dashboard" aria-label="Gestionale, versione 0.1.0">
+      <svg viewBox="0 0 38 28" aria-hidden="true"><path class="roccia" d="M1.5 26.5 10 14.5l3.4 2.9L21 2.5l7 11.7 3 2.3 5.5 10Z"/><path class="neve" d="m21 2.5 5.2 8.7-2.9-1.1-2.1 3.3-2.9-2.6-3.1 2.3Z"/><path class="filo" d="M1.5 26.5 10 14.5l3.4 2.9L21 2.5l7 11.7 3 2.3 5.5 10Z"/></svg>
+      <span class="ui-sidebar-label" aria-hidden="true"><b>GESTIONALE</b><small>V.0.1.0</small></span>
     </a>
     <button class="ui-btn ui-btn-ghost ui-btn-icon ui-btn-sm ui-sidebar-toggle" type="button" id="comprimi" aria-label="Comprimi menu" aria-expanded="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></button>
     <div class="ui-sidebar-body">
       <div class="gs-letture-menu" data-letture></div>
-      <a class="ui-btn ui-btn-primary gs-registra" href="#registra" aria-label="Registra ore"><span data-i="plus"></span><span class="ui-sidebar-label">Registra ore</span></a>
       <nav class="ui-nav-group" id="voci" aria-label="Sezioni"></nav>
     </div>
     <div class="ui-sidebar-foot">
@@ -56,7 +56,7 @@ Uno strumento che si apre trenta volte al giorno. Due pezzi restano fermi, uno c
   </div>
 </div>
 
-<nav class="gs-prova" aria-label="Comandi del mockup"><button data-ui-stagione-set="inverno">Inverno</button><button data-ui-stagione-set="primavera">Primavera</button><button data-ui-stagione-set="estate">Estate</button><button data-ui-stagione-set="autunno">Autunno</button><i></i><button data-ui-theme-toggle>Notte</button><i></i><button id="regola" aria-pressed="false">Nessun ritardo</button><i></i><a href="index.html">Tutti i mockup</a></nav>
+<nav class="gs-prova" aria-label="Comandi del mockup"><button data-ui-stagione-set="inverno">Inverno</button><button data-ui-stagione-set="primavera">Primavera</button><button data-ui-stagione-set="estate">Estate</button><button data-ui-stagione-set="autunno">Autunno</button><i></i><button data-ui-theme-toggle>Notte</button><i></i><button id="regola" aria-pressed="false">Nessun ritardo</button><button id="valori">Cambia letture</button><i></i><a href="index.html">Tutti i mockup</a></nav>
 <script src="../../montagna/js/montagna.js"></script>
 <script src="comune/gestionale.js"></script>
 </body>
