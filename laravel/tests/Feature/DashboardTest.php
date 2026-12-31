@@ -40,7 +40,7 @@ class DashboardTest extends TestCase
                 ->where('progetti.righe.1.stato.etichetta', 'In scadenza')
                 ->where('progetti.righe.2.stato.etichetta', 'In linea')
                 ->has('scadenze.righe')
-                ->has('spese.righe'));
+                ->has('uscite'));
     }
 
     public function test_package_without_deadline_is_flagged_by_used_hours(): void
@@ -134,22 +134,62 @@ class DashboardTest extends TestCase
                 ->where('fatture.righe.2.numero', 'F-POCO'));
     }
 
-    public function test_upcoming_expenses_fall_back_to_category_without_description(): void
+    public function test_outgoings_include_overdue_and_fall_back_to_category_without_description(): void
     {
         Spesa::factory()->create(['fornitore' => 'Enel', 'descrizione' => null, 'categoria' => 'altro', 'scadenza' => today()->addDays(10)->toDateString()]);
-        Spesa::factory()->create(['fornitore' => 'Erario', 'descrizione' => 'F24', 'scadenza' => today()->subDays(2)->toDateString()]);
-        Spesa::factory()->create(['scadenza' => today()->addDays(45)->toDateString()]);
+        Spesa::factory()->create(['fornitore' => 'Erario', 'descrizione' => 'F24', 'categoria' => 'tasse', 'importo' => 890, 'scadenza' => today()->subDays(2)->toDateString()]);
         Spesa::factory()->create(['scadenza' => today()->toDateString(), 'pagata_il' => today()->toDateString()]);
 
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->where('spese.totale', 2)
-                ->where('spese.righe.0.descrizione', 'F24')
-                ->where('spese.righe.0.livello', 'urgente')
-                ->where('spese.righe.1.descrizione', 'Altro')
-                ->where('spese.righe.1.fornitore', 'Enel'));
+                ->has('uscite', 2)
+                ->where('uscite.0.descrizione', 'F24')
+                ->where('uscite.0.importo', 890)
+                ->where('uscite.0.giorni', -2)
+                ->where('uscite.0.tassa', true)
+                ->where('uscite.1.descrizione', 'Altro')
+                ->where('uscite.1.fornitore', 'Enel')
+                ->where('uscite.1.data', today()->addDays(10)->toDateString())
+                ->where('uscite.1.tassa', false));
+    }
+
+    public function test_outgoings_cover_sixty_days_without_farther_deliveries(): void
+    {
+        Spesa::factory()->create(['descrizione' => 'Limite', 'scadenza' => today()->addDays(60)->toDateString()]);
+        Spesa::factory()->create(['descrizione' => 'Oltre', 'scadenza' => today()->addDays(61)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('uscite', 1)
+                ->where('uscite.0.descrizione', 'Limite'));
+    }
+
+    public function test_outgoings_reach_the_last_open_delivery(): void
+    {
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'data_fine' => today()->addDays(90)->toDateString()]);
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'stato' => 'chiuso', 'data_fine' => today()->addDays(200)->toDateString()]);
+        Spesa::factory()->create(['descrizione' => 'Entro la consegna', 'scadenza' => today()->addDays(90)->toDateString()]);
+        Spesa::factory()->create(['descrizione' => 'Dopo la consegna', 'scadenza' => today()->addDays(91)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('uscite', 1)
+                ->where('uscite.0.descrizione', 'Entro la consegna'));
+    }
+
+    public function test_dashboard_opens_without_any_data(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('uscite', 0)
+                ->where('progetti.totale', 0)
+                ->where('fatture.totale', 0));
     }
 
     public function test_renewals_show_expired_first_and_skip_inactive(): void

@@ -1,527 +1,668 @@
 /* ============================================================
-   Dashboard
-   Ordine visivo quotidiano: prima consegna e progetti aperti (ogni giorno),
-   poi ciò che serve solo in certi giorni (da gestire, in arrivo).
-   Spaziatura su scala fissa (4 / 8 / 16 / 24 / 32).
-   Superfici, bordi e gerarchia L1/L2/L3 vivono in Montagna.
+   Dashboard «Progetti aperti». Tre livelli: la lastra con la prossima consegna, tre importi,
+   l'orizzonte. Sotto, ogni gruppo nella sua card. Marchio, importi e orizzonte sono di Montagna.
    ============================================================ */
-
-/* ---------- Allineamenti ----------
-   --dash-pad: margine interno unico di card, letture, timeline ed elenchi.
-   --dash-cols: colonne comuni a prima riga e quattro letture. */
-.dash-kpis,
-.dash-section {
-    --dash-pad: 22px;
-    --dash-cols: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
-}
-
-/* ---------- Prima riga: consegna (più larga) e fatturato ----------
-   Tre righe comuni a tutte le card: etichetta 24, valore 36, nota 20. */
-.dash-kpis {
-    display: grid;
-    grid-template-columns: var(--dash-cols);
-    gap: var(--ui-space-4);
-}
-
-.dash-next,
-.dash-kpi {
-    gap: 4px;
-    justify-content: flex-start;
-    padding-block: 20px;
-}
-
-.dash-kpi {
-    padding-inline: var(--dash-pad);
-}
-
-.dash-kpi-label,
-.dash-strip dt {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0;
-    color: var(--ui-fg-2);
-}
-
-.dash-kpis .dash-kpi-label {
+.dash {
     display: flex;
-    align-items: center;
-    min-height: 24px;
-}
-
-.dash-kpis .dash-kpi-note {
-    line-height: 20px;
-}
-
-.dash-kpi .ui-metric-val {
-    height: 36px;
-    line-height: 36px;
-    font-size: 1.875rem;
-    font-weight: 500;
-    color: var(--ui-fg);
-}
-
-.dash-kpi .ui-metric-val.ui-text-danger {
-    color: var(--ui-danger);
-}
-
-.dash-kpi-note {
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--ui-fg-muted);
-}
-
-.dash-title {
-    margin: 0;
-    font-size: 20px;
-}
-
-.dash-card-title {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: 0;
-}
-
-/* ---------- Quattro letture sotto la timeline ---------- */
-.dash-strip {
-    display: grid;
-    grid-template-columns: var(--dash-cols);
-    gap: var(--ui-space-4);
-    margin: 0;
-    padding: 0;
-}
-
-/* +1px: il bordo della fascia, per cadere sotto il testo delle card in alto */
-.dash-strip > div {
-    padding: var(--ui-space-4) calc(var(--dash-pad) + 1px);
-}
-
-.dash-strip dd {
-    margin: 0;
-}
-
-.dash-strip dd.ui-num {
-    margin-top: 2px;
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--ui-fg);
-}
-
-.dash-strip dd.ui-text-danger { color: var(--ui-danger); }
-.dash-strip dd.ui-text-success { color: var(--ui-success); }
-
-/* portatili: prima card più larga, così il badge resta accanto all'etichetta */
-@media (min-width: 1101px) and (max-width: 1399px) {
-    .dash-kpis,
-    .dash-section { --dash-cols: minmax(0, 1.95fr) repeat(3, minmax(0, 1fr)); }
-    .dash-kpi { padding-inline: 18px; }
-    .dash-strip > div:not(:first-child) { padding-inline: 19px; }
-}
-
-@media (max-width: 1100px) {
-    .dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .dash-next { grid-column: 1 / -1; }
-    .dash-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-}
-
-@media (max-width: 700px) {
-    .dash-kpis,
-    .dash-section { --dash-pad: 16px; }
-    .dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-3); }
-    .dash-kpi { padding-block: 14px; }
-    .dash-kpi .ui-metric-val { height: 32px; line-height: 32px; font-size: 1.5rem; }
-    .dash-kpi:last-child { grid-column: 1 / -1; }
-    .dash-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dash-strip > div { padding-block: var(--ui-space-3); }
-}
-
-/* ---------- Sezioni e griglia (32px tra sezioni, 16px tra card) ---------- */
-.dash-section {
-    margin-top: var(--ui-space-6);
-}
-
-.dash-section + .dash-section {
-    position: relative;
-    padding-top: var(--ui-space-6);
-}
-
-.dash-section + .dash-section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(180deg, var(--ui-lo-in) 0 1px, var(--ui-hi) 1px 2px);
-    box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-wear-grime) 50%, transparent);
-}
-
-.dash-grid {
-    --ui-gap: var(--ui-space-4);
-    margin-top: var(--ui-space-4);
-}
-
-.dash-card {
-    gap: var(--ui-space-3);
-}
-
-.dash-card-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--ui-space-3);
-}
-
-.dash-ops-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--ui-space-2);
-    flex-shrink: 0;
-}
-
-.dash-sec-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ui-space-2) var(--ui-space-4);
-}
-
-.dash-timeline { display: flex; flex-direction: column; gap: var(--ui-space-3); }
-
-/* ---------- Liste operative allineate (.ui-list-aligned) ---------- */
-.dash-ops-list {
-    --ui-col-status-w: 136px;
-    margin: 0;
-}
-
-.dash-ops-item {
-    min-height: 48px;
-    column-gap: var(--ui-space-4);
-    padding: var(--ui-space-2) 0;
-    cursor: pointer;
-}
-
-.dash-ops-item-title {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ui-fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dash-ops-item-sub {
-    font-size: 12px;
-    color: var(--ui-fg-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.dash-inline-code {
-    height: 18px;
-    padding: 0 6px;
-    font-size: 10.5px;
-    margin-right: 6px;
-    vertical-align: middle;
-}
-
-/* ---------- Legenda e Timeline ECharts ---------- */
-.dash-legend {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    gap: 6px var(--ui-space-4);
-    font-size: var(--ui-text-xs);
-    color: var(--ui-fg-muted);
-}
-
-.dash-legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.dash-legend i {
-    display: inline-block;
-    width: 14px;
-    height: 7px;
-    border-radius: var(--ui-radius-pill);
-}
-
-.dash-sw-ok   { background: var(--ui-success); }
-.dash-sw-warn { background: var(--ui-warning); }
-.dash-sw-over { background: var(--ui-danger); }
-.dash-sw-rest { background: light-dark(#d6d0c6, #2f2c27); }
-
-.dash-tl-well {
-    margin-top: var(--ui-space-1);
-    padding-inline: var(--dash-pad);
-}
-
-.ui-echart {
-    width: 100%;
-    display: block;
-}
-
-.dash-tl-pkg {
-    margin-top: 6px;
-}
-
-.dash-tl-pkg.has-sep {
-    margin-top: var(--ui-space-3);
-    padding-top: var(--ui-space-3);
-    border-top: 1px solid var(--ui-line);
-}
-
-.dash-tl-pkg-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--ui-space-1) var(--ui-space-3);
-    margin-bottom: 6px;
-}
-
-/* Tooltip HTML ECharts in stile Montagna */
-.dash-tip {
-    width: 280px;
-    padding: 14px 16px;
-    color: var(--ui-fg-2);
-    font-family: var(--ui-font);
-    white-space: normal;
-}
-
-.dash-tip-title {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ui-fg);
-    line-height: 1.25;
-}
-
-.dash-tip-desc {
-    margin-top: 2px;
-    font-size: var(--ui-text-xs);
-    color: var(--ui-fg-muted);
-    line-height: 1.4;
-}
-
-.dash-tip-badge {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: var(--ui-space-2);
-}
-
-.dash-tip-dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--ui-space-1) 14px;
-    margin: 10px 0 0;
-    padding-top: 10px;
-    border-top: 1px solid var(--ui-line);
-    font-size: var(--ui-text-xs);
-}
-
-.dash-tip-dl dt {
-    color: var(--ui-fg-subtle);
-}
-
-.dash-tip-dl dd {
-    margin: 0;
-    color: var(--ui-fg-2);
-    text-align: right;
-}
-
-/* ---------- Filtri e Tabella Progetti per priorità ---------- */
-.dash-filters {
-    overflow-x: auto;
-    scrollbar-width: none;
-    max-width: 100%;
-}
-
-.dash-filters::-webkit-scrollbar {
-    display: none;
-}
-
-.dash-filters .ui-badge {
-    min-width: 20px;
-    justify-content: center;
-}
-
-.dash-table-body {
-    margin-top: var(--ui-space-1);
-}
-
-.dash-tbl th:first-child,
-.dash-tbl td:first-child {
-    padding-left: 6px;
-}
-
-.dash-tbl th:last-child,
-.dash-tbl td:last-child {
-    padding-right: 6px;
-}
-
-/* ogni cella parte dalla prima riga di testo; lo stato chiude sul bordo destro */
-.dash-tbl tbody td {
-    vertical-align: baseline;
-}
-
-.dash-tbl .c-st {
-    text-align: right;
-}
-
-.dash-tbl tbody tr {
-    cursor: pointer;
-}
-
-.dash-tbl tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-.dash-tbl .is-num .ui-sort {
-    justify-content: flex-end;
-    width: 100%;
-}
-
-.dash-tbl td.c-name {
-    min-width: 260px;
-}
-
-.dash-tbl td.c-ore {
-    min-width: 170px;
-}
-
-.dash-ore {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin-bottom: 5px;
-    white-space: nowrap;
-}
-
-.dash-pct {
-    margin-left: auto;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.dash-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: var(--ui-space-1);
-    font-size: 12px;
-    color: var(--ui-fg-subtle);
-}
-
-.dash-meta .ui-badge-code {
-    height: 20px;
-    padding: 0 7px;
-    font-size: 11px;
-}
-
-.dash-mg {
-    margin-top: var(--ui-space-1);
-    font-size: 12px;
+    flex-direction: column;
+    gap: 20px;
     font-variant-numeric: tabular-nums;
 }
 
-.dash-mg.is-warn,
-.dash-mg.is-loss {
+.dash :where(.ui-card ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dash .is-rosso {
+    color: var(--ui-danger);
+}
+
+.dash-quieto {
+    color: var(--ui-fg-muted);
+}
+
+.dash li small,
+.dash-tab small {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ui-fg-muted);
+}
+
+.dash li a,
+.dash-tab a {
     font-weight: 600;
-}
-
-.dash-foot {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--ui-space-2) var(--ui-space-6);
-    border-top: 1px solid var(--ui-line);
-    padding-top: var(--ui-space-3);
-}
-
-.dash-foot > :first-child {
-    max-width: 78ch;
-}
-
-/* sette colonne intere anche tra 901 e 1399px */
-@media (min-width: 901px) and (max-width: 1399px) {
-    .dash-tbl th { letter-spacing: .04em; }
-    .dash-tbl th,
-    .dash-tbl td { padding-inline: 5.5px; }
-    .dash-tbl td.c-name { min-width: 148px; }
-    .dash-tbl td.c-ore { min-width: 120px; }
-}
-
-@media (max-width: 900px) {
-    .dash-foot { flex-wrap: wrap; }
-    .dash-tbl thead { display: none; }
-    .dash-tbl, .dash-tbl tbody, .dash-tbl tr, .dash-tbl td { display: block; }
-    .dash-tbl td.c-ore,
-    .dash-tbl td.c-name { min-width: 0; }
-    .dash-tbl tbody tr {
-        display: grid;
-        grid-template-columns: 36px minmax(0, .6fr) minmax(0, .9fr) minmax(0, 1.35fr);
-        gap: 10px 10px;
-        padding: 14px 6px;
-        border-bottom: 1px solid var(--ui-line);
-    }
-    .dash-tbl tbody tr:last-child { border-bottom: 0; }
-    .dash-tbl tbody tr.dash-empty-row { display: block; padding: 0; cursor: default; }
-    .dash-tbl td { border: 0; padding: 0 !important; }
-    .dash-tbl td .ui-small { white-space: normal; }
-    .dash-tbl td.c-prio { grid-area: 1 / 1; align-self: start; padding-top: 2px !important; }
-    .dash-tbl td.c-name { grid-area: 1 / 2 / auto / -1; }
-    .dash-tbl td.c-st   { grid-area: 2 / 2 / auto / -1; text-align: left; }
-    .dash-tbl td.c-ore  { grid-column: 1 / -1; }
-    .dash-tbl td.c-res  { grid-column: 1 / 3; text-align: left !important; }
-    .dash-tbl td.c-imp  { grid-column: 3 / 4; text-align: left !important; }
-    .dash-tbl td.c-dl   { grid-column: 4 / 5; text-align: right !important; }
-    .dash-tbl td[data-l]::before {
-        content: attr(data-l);
-        display: block;
-        margin-bottom: 2px;
-        font-size: var(--ui-text-2xs);
-        font-weight: 600;
-        letter-spacing: .03em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        color: var(--ui-fg-subtle);
-    }
-}
-
-/* ---------- Prossima consegna ---------- */
-.dash-next-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ui-space-2);
-    flex-wrap: wrap;
-}
-
-.dash-next-client {
-    overflow: hidden;
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 36px;
-    letter-spacing: -.01em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     color: var(--ui-fg);
 }
 
-/* Ancore da sidebar e topbar: le sezioni non finiscono sotto la topbar sticky */
-#progetti,
-#da-gestire {
-    scroll-margin-top: calc(var(--app-topbar-h) + var(--ui-space-4));
+.dash :is(li, .dash-tab, .dash-altro) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.dash-altro {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.dash-altro a {
+    color: var(--ui-fg-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- prima riga: una lastra avvitata, tre importi ---------- */
+.dash-prima {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dash-prossima {
+    justify-content: center;
+    min-height: 200px;
+    padding-block: 32px;
+    overflow: hidden;
+    background-color: var(--ui-bg);
+    color: var(--ui-fg);
+}
+
+.dash-prossima p {
+    font-size: 15px;
+    color: var(--ui-fg-muted);
+}
+
+.dash-prossima b {
+    display: block;
+    margin: 2px 0 4px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+}
+
+.dash-prossima strong {
+    font-weight: 600;
+    color: var(--ui-fg);
+}
+
+/* ---------- riepilogo ---------- */
+.app-pagina .dash-somma {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 0;
+}
+
+.dash-somma .ui-amount {
+    padding: 2px 16px;
+}
+
+.dash-somma .ui-amount + .ui-amount {
+    border-left: 1px solid var(--ui-line);
+}
+
+/* ---------- testate ed elenchi ---------- */
+.dash-testa {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dash-testa span {
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.dash-ore {
+    position: relative;
+    max-width: 190px;
+    height: 7px;
+    margin: 6px 0 4px;
+    border-radius: 4px;
+    background: var(--ui-resto);
+    overflow: hidden;
+}
+
+.dash-ore i {
+    display: block;
+    height: 100%;
+}
+
+.dash-ore s {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--ui-bg);
+}
+
+.dash-coppia {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 20px;
+}
+
+/* ---------- pacchetti a consumo ---------- */
+.dash .dash-pacchetti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 18px 52px;
+    margin-top: 16px;
+}
+
+.dash-pacchetti li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 4px 20px;
+    font-size: 15px;
+}
+
+.dash-pacchetti div p {
+    color: var(--ui-fg-muted);
+}
+
+.dash-pacchetti div b {
+    font-weight: 600;
+    color: var(--ui-fg);
+}
+
+.dash-pacchetti .dash-ore {
+    max-width: none;
+    height: 10px;
+    border-radius: 5px;
+}
+
+/* ---------- elenco dei progetti ---------- */
+.app-pagina .dash-elenco {
+    padding-block: 0;
+    scroll-margin-top: calc(var(--app-alta) + 16px);
+}
+
+.dash-elenco .ui-accordion-item {
+    border: 0;
+}
+
+.dash-elenco .ui-accordion-head {
+    padding-block: 16px;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.dash-elenco .ui-accordion-head::after {
+    margin-left: 4px;
+}
+
+.dash-elenco summary span {
+    color: var(--ui-fg-muted);
+}
+
+.dash-elenco summary b {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.dash-elenco details > div {
+    padding-bottom: 20px;
+}
+
+.dash-filtri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.dash-filtri .ui-btn {
+    padding: 0 13px;
+}
+
+.dash-filtri span {
+    font-weight: 400;
+}
+
+.dash-tab {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.dash-tab :is(th, td) {
+    padding-right: 28px;
+    text-align: left;
+}
+
+.dash-tab th {
+    padding-block: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ui-fg-muted);
+}
+
+.dash-tab td {
+    padding-block: 13px;
+    border-top: 1px solid var(--ui-line);
+    vertical-align: top;
+}
+
+.dash-tab :is(th, td):last-child {
+    padding-right: 0;
+}
+
+.dash-tab .is-destra {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dash-tab td > b {
+    font-weight: 600;
+}
+
+/* ---------- denaro: il totale al centro, accanto ciò che lo compone ---------- */
+.app-pagina .dash-fascia {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    padding-left: 0;
+}
+
+.dash-fascia > :last-child {
+    padding-left: 26px;
+    border-left: 1px solid var(--ui-line);
+}
+
+.dash-totale {
+    align-self: center;
+    padding: 0 16px;
+}
+
+.dash-totale .ui-amount-val {
+    margin: 6px 0 4px;
+    font-size: 44px;
+    line-height: 1.05;
+}
+
+.dash-totale .ui-amount-val i {
+    font-size: .5em;
+}
+
+.dash-fatture li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 84px 96px;
+    align-items: center;
+    gap: 4px 24px;
+    padding: 12px 0;
+    font-size: 15px;
+}
+
+.dash-fatture li + li {
+    border-top: 1px solid var(--ui-line);
+}
+
+.dash-fatture b {
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dash-attesa > i {
+    display: block;
+    height: 6px;
+    margin-top: 5px;
+    border-radius: 3px;
+    background: var(--ui-resto);
+}
+
+.dash-attesa i i {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--ui-danger);
+}
+
+/* ---------- scadenze ---------- */
+.dash-giorni {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.dash-giorni li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 16px;
+    font-size: 15px;
+}
+
+.dash-giorni p {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dash-giorni span {
+    white-space: nowrap;
+    color: var(--ui-fg-muted);
+}
+
+.dash-giorni time {
+    flex: none;
+    width: 60px;
+    padding: 8px 0 7px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.2;
+    color: var(--ui-fg-muted);
+}
+
+.dash-giorni time b {
+    display: block;
+    font: 600 26px/1 var(--ui-font-display);
+    color: var(--ui-fg);
+}
+
+/* ---------- preventivi ---------- */
+.dash-quote {
+    display: flex;
+    gap: 3px;
+    margin: 18px 0 8px;
+}
+
+.dash-quote > div {
+    min-width: 104px;
+}
+
+.dash-quote i {
+    display: block;
+    height: 10px;
+    margin-bottom: 8px;
+}
+
+.dash-quote > :first-child i {
+    border-radius: 5px 0 0 5px;
+}
+
+.dash-quote > :last-child i {
+    border-radius: 0 5px 5px 0;
+}
+
+.dash-quote > :only-child i {
+    border-radius: 5px;
+}
+
+.dash-quote small {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ui-fg-muted);
+}
+
+.dash-quote b {
+    font: 600 20px/1.25 var(--ui-font-display);
+}
+
+.dash-lista {
+    font-size: 14.5px;
+}
+
+.dash-lista li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--ui-line);
+}
+
+.dash-lista li > :nth-child(even) {
+    text-align: right;
+}
+
+/* ---------- uscite in arrivo ---------- */
+.dash .dash-valli {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 18px 0;
+    margin-top: 6px;
+    border-top: 1.5px solid var(--ui-roccia-scura);
+}
+
+.dash-valli li {
+    text-align: center;
+    font-size: 15px;
+}
+
+.dash-valli svg {
+    display: block;
+    width: min(100%, 160px);
+    margin: 0 auto 6px;
+}
+
+.dash-valli b {
+    display: block;
+    font: 600 26px/1.2 var(--ui-font-display);
+}
+
+.dash-valli b i {
+    margin-left: .18em;
+    font-style: normal;
+    font-weight: 500;
+    font-size: .6em;
+    color: var(--ui-fg-muted);
+}
+
+.dash :is(.dash-valli, .dash-altre) li a {
+    font-weight: 400;
+}
+
+.dash-altre {
+    font-size: 14px;
+}
+
+.dash-altre:not(.is-sola) {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-line);
+}
+
+.dash-altre > p {
+    color: var(--ui-fg-muted);
+}
+
+.dash-altre b {
+    font-weight: 600;
+    color: var(--ui-fg);
+}
+
+.dash .dash-altre ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 12px 18px;
+    margin-top: 8px;
+}
+
+.dash-altre li :is(a, b) {
+    display: block;
+}
+
+/* ---------- larghezze ---------- */
+@media (max-width: 1359px) {
+    .dash-fatture li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .dash-fatture li b {
+        grid-area: 1 / 2;
+    }
+
+    .dash-attesa {
+        grid-area: 2 / 1;
+    }
+}
+
+@media (max-width: 1279px) {
+    .dash-prima {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dash-prossima {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .dash,
+    .dash-prima,
+    .dash-coppia {
+        gap: 14px;
+    }
+
+    .dash-prima {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-prima .ui-card.ui-amount .ui-amount-val {
+        font-size: 44px;
+    }
+
+    .app-pagina .dash-somma {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 0;
+        padding-inline: 0;
+    }
+
+    .dash-somma .ui-amount {
+        padding: 0 18px;
+    }
+
+    .dash-somma .ui-amount:nth-child(3) {
+        border-left: 0;
+    }
+
+    .dash-somma .ui-amount-val {
+        font-size: 25px;
+    }
+
+    .dash :is(.dash-filtri, .dash-fatture) .ui-btn {
+        --b-h: 44px;
+    }
+
+    .dash-ore {
+        max-width: none;
+    }
+
+    .dash-tab thead {
+        display: none;
+    }
+
+    .dash-tab,
+    .dash-tab tbody {
+        display: block;
+    }
+
+    .dash-tab tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 4px 14px;
+        padding: 13px 0;
+        border-top: 1px solid var(--ui-line);
+    }
+
+    .dash-tab td {
+        padding: 0;
+        border: 0;
+    }
+
+    .dash-tab td:nth-child(even) {
+        text-align: right;
+    }
+
+    .app-pagina .dash-fascia {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .dash-fascia > :last-child {
+        margin-top: 16px;
+        padding: 14px 0 0;
+        border: 0;
+        border-top: 1px solid var(--ui-line);
+    }
+
+    .dash-fascia > :last-child:has(.dash-valli) {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .dash-pacchetti li {
+        grid-template-columns: 1fr;
+    }
+
+    .app-pagina .dash-elenco {
+        padding-block: 0;
+    }
+
+    .dash-elenco .ui-accordion-head {
+        flex-wrap: wrap;
+        gap: 0 12px;
+    }
+
+    .dash-elenco h2 {
+        flex: 1;
+    }
+
+    .dash-elenco summary span {
+        order: 3;
+        width: 100%;
+    }
+
+    .dash-valli b {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 359px) {
+    .dash-giorni li {
+        flex-wrap: wrap;
+        gap: 0 14px;
+    }
+
+    .dash-giorni p {
+        flex-basis: 60%;
+    }
+
+    .dash-giorni span {
+        width: 100%;
+        padding-left: 74px;
+        font-size: 13.5px;
+    }
+
+    .dash-valli li {
+        font-size: 13.5px;
+    }
+
+    .dash-tab tr {
+        grid-template-columns: minmax(0, 1fr) 116px;
+    }
+}
+
+@media (forced-colors: active) {
+    .dash-ore {
+        border: 1px solid;
+    }
+
+    .dash-ore i {
+        background: Highlight !important;
+        forced-color-adjust: none;
+    }
+
+    .dash :is(.dash-attesa, .dash-quote) i {
+        forced-color-adjust: none;
+    }
 }

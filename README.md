@@ -40,7 +40,7 @@ Senza utenti nel database, `/register` crea il primo amministratore; dopo, la re
 
 | Modulo | Rotta | Contenuto |
 |---|---|---|
-| Dashboard | `/dashboard` | progetti aperti (KPI, timeline ECharts, riepilogo, elenco filtrabile), scadenze, fatture da incassare e spese in arrivo |
+| Dashboard | `/dashboard` | progetti aperti (prossima consegna, importi da sbloccare, orizzonte di incassi e uscite, pacchetti a consumo, riepilogo, elenco filtrabile), fatture da incassare, scadenze, preventivi e tasse in arrivo |
 | Clienti | `/clienti` | anagrafica; il `codice` cliente compone i codici contenitore |
 | Contenitori | `/contenitori` | `PKG`, `PRJ`, `ABB`, `INV`, `INT`, `MKT`: ore vendute, stato, date, contenitore padre |
 | Ore | `/ore` | registrazioni ore per contenitore |

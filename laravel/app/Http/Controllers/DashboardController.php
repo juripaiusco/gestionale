@@ -14,31 +14,36 @@ use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    /** Quanti elementi per i blocchi secondari (scadenze, fatture, spese). */
+    /** Quanti elementi per i blocchi secondari (scadenze, fatture). */
     private const LIMITE = 6;
 
-    /** Orizzonte delle scadenze e delle spese in arrivo, in giorni. */
+    /** Orizzonte delle scadenze e delle fatture, in giorni. */
     private const ORIZZONTE = 30;
+
+    /** Le uscite si vedono almeno per questi giorni, anche senza consegne così lontane. */
+    private const ORIZZONTE_USCITE = 60;
 
     /** Ore produttive giornaliere usate per stimare le ore disponibili fino alla deadline. */
     private const ORE_GIORNO = 6.0;
 
     /**
-     * Cruscotto Montagna: vista completa Progetti aperti (KPI, Timeline ECharts,
-     * riepilogo, elenco filtrabile/ordinabile) + blocchi operativi (scadenze,
-     * fatture da incassare e spese in arrivo).
+     * Dashboard «Progetti aperti»: consegne e uscite sullo stesso asse del tempo,
+     * riepilogo ed elenco dei contenitori, poi fatture da incassare, scadenze,
+     * preventivi e uscite in arrivo.
      */
     public function index(): Response
     {
+        $progetti = $this->progettiAperti();
+
         return Inertia::render('Dashboard', [
             'oggi' => today()->toDateString(),
             'aggiornato' => now()->toIso8601String(),
             'preventiviDaFare' => $this->preventiviDaFare(),
             'preventiviDaConfermare' => $this->preventiviDaConfermare(),
-            'progetti' => $this->progettiAperti(),
+            'progetti' => $progetti,
             'scadenze' => $this->scadenze(),
             'fatture' => $this->fattureNonPagate(),
-            'spese' => $this->speseInArrivo(),
+            'uscite' => $this->uscite(collect($progetti['righe'])->max('deadlineIso')),
         ]);
     }
 
@@ -223,6 +228,7 @@ class DashboardController extends Controller
                     'id' => $s->id,
                     'descrizione' => $s->nome,
                     'cliente' => $s->cliente->nome,
+                    'dataIso' => $s->scadenza->toDateString(),
                     'giorni' => $giorni,
                     'href' => route('scadenze.edit', $s),
                     ...$this->quando($giorni),
@@ -278,31 +284,32 @@ class DashboardController extends Controller
     }
 
     /**
-     * Spese da pagare entro l'orizzonte, comprese quelle già scadute.
+     * Tutte le spese non pagate, comprese quelle già scadute, fino all'ultima consegna
+     * e comunque per almeno ORIZZONTE_USCITE giorni. `tassa` separa i versamenti dal resto.
      *
-     * @return array{righe: list<array<string, mixed>>, totale: int}
+     * @return list<array{id: int, descrizione: string, fornitore: string|null, importo: float, data: string, giorni: int, tassa: bool, href: string}>
      */
-    private function speseInArrivo(): array
+    private function uscite(?string $ultimaConsegna): array
     {
-        $righe = Spesa::query()
+        $limite = max($ultimaConsegna, today()->addDays(self::ORIZZONTE_USCITE)->toDateString());
+
+        return Spesa::query()
             ->daPagare()
-            ->whereDate('scadenza', '<=', today()->addDays(self::ORIZZONTE)->toDateString())
+            ->whereDate('scadenza', '<=', $limite)
+            ->orderBy('scadenza')
+            ->orderBy('id')
             ->get()
-            ->map(function (Spesa $s): array {
-                $giorni = (int) today()->diffInDays($s->scadenza, false);
-
-                return [
-                    'id' => $s->id,
-                    'descrizione' => $s->descrizione ?: (Spesa::CATEGORIE[$s->categoria] ?? $s->categoria),
-                    'fornitore' => $s->fornitore,
-                    'importo' => (float) $s->importo,
-                    'giorni' => $giorni,
-                    'href' => route('spese.edit', $s),
-                    ...$this->quando($giorni),
-                ];
-            });
-
-        return $this->blocco($righe);
+            ->map(fn (Spesa $s): array => [
+                'id' => $s->id,
+                'descrizione' => $s->descrizione ?: (Spesa::CATEGORIE[$s->categoria] ?? $s->categoria),
+                'fornitore' => $s->fornitore,
+                'importo' => (float) $s->importo,
+                'data' => $s->scadenza->toDateString(),
+                'giorni' => (int) today()->diffInDays($s->scadenza, false),
+                'tassa' => $s->categoria === 'tasse',
+                'href' => route('spese.edit', $s),
+            ])
+            ->all();
     }
 
     /**
