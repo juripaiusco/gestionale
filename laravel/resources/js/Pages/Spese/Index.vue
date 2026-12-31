@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
 import { Head } from '@inertiajs/vue3';
-import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 import FilterTabs from '@/Components/UI/FilterTabs.vue';
 
@@ -31,15 +30,14 @@ const TABS = computed(() => [
 <template>
     <div class="page-view">
         <Head title="Spese" />
-        <PageHeader title="Spese" :crumbs="[{ label: 'Spese' }, { label: 'Lista', current: true }]" />
         <ResourceList
+            title="Spese"
             route-name="spese"
             :rows="spese"
             :filters="filters"
             :columns="COLUMNS"
             create-label="Nuova spesa"
             search-placeholder="Cerca fornitore o descrizione…"
-            icon="listBullet"
             :noun="['spesa', 'spese']"
             :row-label="(r) => r.fornitore"
         >

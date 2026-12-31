@@ -41,13 +41,9 @@ function save() {
             section="Spese"
             route-name="spese"
             :title="pageTitle"
-            new-label="Nuova"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Spesa" subtitle="Una spesa da sostenere: fornitore, importo e scadenza.">
                 <div class="ui-form-grid">
                     <UiField id="sp-forn" label="Fornitore" required wide :error="form.errors.fornitore">
@@ -72,7 +68,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

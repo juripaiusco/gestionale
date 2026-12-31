@@ -69,13 +69,9 @@ function save() {
             section="Fatture"
             route-name="fatture"
             :title="pageTitle"
-            new-label="Nuova"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Fattura" subtitle="Registro delle fatture emesse (oggi da FattureInCloud) e del loro incasso.">
                 <div class="ui-form-grid">
                     <UiField id="ft-numero" label="Numero" required :error="form.errors.numero">
@@ -117,7 +113,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

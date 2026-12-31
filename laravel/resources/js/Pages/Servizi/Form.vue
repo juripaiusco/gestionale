@@ -42,12 +42,9 @@ function save() {
             section="Servizi"
             route-name="servizi"
             :title="pageTitle"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Servizio" subtitle="Catalogo dei servizi che rivendi: hosting, domini, manutenzioni, licenze.">
                 <div class="ui-form-grid">
                     <UiField id="sv-nome" label="Nome" required :error="form.errors.nome">
@@ -80,7 +77,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

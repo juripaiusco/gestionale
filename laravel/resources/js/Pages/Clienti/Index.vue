@@ -1,6 +1,5 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 
 defineProps({
@@ -23,15 +22,14 @@ const COLUMNS = [
 <template>
     <div class="page-view">
         <Head title="Clienti" />
-        <PageHeader title="Clienti" :crumbs="[{ label: 'Clienti' }, { label: 'Lista', current: true }]" />
         <ResourceList
+            title="Clienti"
             route-name="clienti"
             :rows="clienti"
             :filters="filters"
             :columns="COLUMNS"
             create-label="Nuovo cliente"
             search-placeholder="Cerca nome, codice o email…"
-            icon="contacts"
             :noun="['cliente', 'clienti']"
             :row-label="(r) => r.nome"
         >

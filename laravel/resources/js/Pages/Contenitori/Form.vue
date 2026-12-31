@@ -67,12 +67,9 @@ function save() {
             section="Contenitori"
             route-name="contenitori"
             :title="pageTitle"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Contenitore" subtitle="Pacchetto ore, progetto, abbonamento o intervento a cui si registrano le ore.">
                 <div class="ui-form-grid">
                     <UiField id="ct-cliente" label="Cliente" required :error="form.errors.cliente_id">
@@ -121,7 +118,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

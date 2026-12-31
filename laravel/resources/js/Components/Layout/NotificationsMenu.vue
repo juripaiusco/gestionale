@@ -29,9 +29,7 @@ function apri(item, close) {
                 variant="ghost"
                 icon
                 size="sm"
-                class="app-notif-btn"
-                :aria-label="totale ? `Notifiche (${totale} attive)` : 'Notifiche'"
-                :title="totale ? `${totale} segnalazioni attive` : 'Nessuna notifica'"
+                :aria-label="totale ? `Notifiche, ${totale} attive` : 'Notifiche, nessuna attiva'"
                 @click="toggle"
             >
                 <Icon name="bell" :size="17" />
@@ -47,43 +45,13 @@ function apri(item, close) {
         </template>
 
         <template #default="{ close }">
-            <div class="app-notif-head">
-                <span class="ui-label">Notifiche</span>
-                <UiBadge v-if="totale > 0" :variant="urgenti > 0 ? 'danger' : 'warning'" class="ui-num">
-                    {{ totale }}
-                </UiBadge>
+            <div v-if="righe.length" class="app-notif-list">
+                <button v-for="n in righe" :key="n.id" type="button" class="ui-dropdown-item app-notif-item" role="menuitem" @click="apri(n, close)">
+                    {{ n.titolo }}
+                    <small>{{ n.categoria }}, {{ n.dettaglio }}</small>
+                </button>
             </div>
-
-            <template v-if="righe.length">
-                <div class="app-notif-list">
-                    <button
-                        v-for="n in righe"
-                        :key="n.id"
-                        type="button"
-                        class="ui-dropdown-item app-notif-item"
-                        role="menuitem"
-                        @click="apri(n, close)"
-                    >
-                        <span
-                            class="ui-dish app-notif-dish"
-                            :class="n.livello === 'urgente' ? 'is-danger' : 'is-warning'"
-                            aria-hidden="true"
-                        />
-                        <span class="app-notif-item-body">
-                            <span class="app-notif-item-top">
-                                <span class="app-notif-item-title">{{ n.titolo }}</span>
-                                <span class="app-notif-item-cat">{{ n.categoria }}</span>
-                            </span>
-                            <span class="app-notif-item-sub">{{ n.dettaglio }}</span>
-                        </span>
-                    </button>
-                </div>
-            </template>
-
-            <div v-else class="app-notif-empty">
-                <span class="ui-dish is-success" aria-hidden="true" />
-                <span class="ui-small ui-muted">Nessuna criticità attiva.</span>
-            </div>
+            <p v-else class="app-notif-empty">Niente da segnalare.</p>
         </template>
     </UiDropdown>
 </template>

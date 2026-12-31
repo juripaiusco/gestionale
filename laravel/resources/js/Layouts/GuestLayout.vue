@@ -60,8 +60,8 @@ onBeforeUnmount(() => {
             <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true" />
 
             <header class="ui-feritoia-testa">
-                <h1 class="ui-engraved ui-title-engraved">{{ title || 'Gestionale' }}</h1>
-                <span v-if="!title && appVersion" class="ui-feritoia-ver">V.{{ appVersion }}</span>
+                <h1 v-if="title" class="ui-page-title">{{ title }}</h1>
+                <UiMarchio v-else as="h1" name="Gestionale" :version="appVersion" />
                 <p v-if="isFault" class="ui-feritoia-stato is-fault" role="alert">{{ faultHint }}</p>
                 <p v-else class="ui-feritoia-stato" :class="{ 'is-done': done && status === done }" role="status">{{ status }}</p>
             </header>

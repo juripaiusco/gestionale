@@ -121,8 +121,6 @@ if (!editing.value) {
             section="Scadenze"
             route-name="scadenze"
             :title="pageTitle"
-            new-label="Nuova"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
         >
@@ -131,9 +129,7 @@ if (!editing.value) {
                     Rinnova al {{ scadenza.prossimaScadenza }}
                 </UiButton>
             </template>
-        </ResourceForm>
 
-        <form class="pl-form" @submit.prevent="save">
             <SectionCard title="Scadenza" subtitle="Servizi di un cliente che si rinnovano insieme (ex ServiceM).">
                 <UiAlert v-if="form.errors.rinnovo && !form.errors.scadenza" variant="danger">
                     {{ form.errors.rinnovo }}
@@ -238,8 +234,7 @@ if (!editing.value) {
                     </UiButton>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
 
         <ConfirmModal
             v-if="confermaRinnovo"

@@ -38,13 +38,9 @@ function save() {
             section="Ore"
             route-name="ore"
             :title="pageTitle"
-            new-label="Registra"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Registrazione ore" subtitle="Ore lavorate su un contenitore aperto.">
                 <div class="ui-form-grid">
                     <UiField id="or-cont" label="Contenitore" required wide :error="form.errors.contenitore_id">
@@ -63,7 +59,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

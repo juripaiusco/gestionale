@@ -62,12 +62,9 @@ function save() {
             section="Preventivi"
             route-name="preventivi"
             :title="pageTitle"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Preventivo" subtitle="Offerta a un cliente: quando è accettata si collega al contenitore.">
                 <div class="ui-form-grid">
                     <UiField id="pv-numero" label="Numero" required :error="form.errors.numero">
@@ -95,7 +92,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

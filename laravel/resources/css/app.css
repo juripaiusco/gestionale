@@ -16,7 +16,7 @@
 /* Pull-to-refresh (usePullToRefresh): indicatore che scende da sotto la topbar. */
 .ptr {
     position: fixed;
-    top: 62px;
+    top: 68px;
     left: 50%;
     z-index: 44;
     width: 40px;

@@ -1,21 +1,18 @@
 <script setup>
-// Testata pagina Montagna: titolo pulito (il percorso breadcrumb vive nella topbar globale).
-import { computed } from 'vue';
+// Testata di pagina: titolo e, a destra, l'azione principale. Nei form sopra il titolo c'è il percorso.
+import { Link } from '@inertiajs/vue3';
 
-const props = defineProps({
-    title: { type: String, default: null },
-    // Fallback per compatibilità: se title manca usa l'ultima voce di crumbs.
-    crumbs: { type: Array, default: () => [] },
-    // Testata fissa in alto durante lo scroll (form con Annulla/Salva).
-    sticky: { type: Boolean, default: false },
+defineProps({
+    title: { type: String, required: true },
+    // Sezione di partenza: { label, href }.
+    section: { type: Object, default: null },
 });
-
-const heading = computed(() => props.title || props.crumbs[props.crumbs.length - 1]?.label || '');
 </script>
 
 <template>
-    <header class="pl-page-head" :class="{ 'is-sticky': sticky }">
-        <h1 class="ui-h2">{{ heading }}</h1>
+    <header class="pl-page-head">
+        <nav v-if="section" aria-label="Percorso"><Link :href="section.href">{{ section.label }}</Link></nav>
+        <h1 class="ui-page-title">{{ title }}</h1>
         <div v-if="$slots.actions" class="pl-page-head-actions">
             <slot name="actions" />
         </div>

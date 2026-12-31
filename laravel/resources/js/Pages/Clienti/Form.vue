@@ -36,12 +36,9 @@ function save() {
             section="Clienti"
             route-name="clienti"
             :title="pageTitle"
-            :editing="editing"
             :saving="form.processing"
             @save="save"
-        />
-
-        <form class="pl-form" @submit.prevent="save">
+        >
             <SectionCard title="Cliente" subtitle="Anagrafica di base. Il codice è la sigla usata nei codici contenitore.">
                 <div class="ui-form-grid">
                     <UiField id="cl-nome" label="Nome" required wide :error="form.errors.nome">
@@ -64,7 +61,6 @@ function save() {
                     </UiField>
                 </div>
             </SectionCard>
-            <button type="submit" hidden></button>
-        </form>
+        </ResourceForm>
     </div>
 </template>

@@ -1,6 +1,5 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
-import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 
 defineProps({
@@ -21,15 +20,14 @@ const COLUMNS = [
 <template>
     <div class="page-view">
         <Head title="Ore" />
-        <PageHeader title="Ore" :crumbs="[{ label: 'Ore' }, { label: 'Lista', current: true }]" />
         <ResourceList
+            title="Ore"
             route-name="ore"
             :rows="ore"
             :filters="filters"
             :columns="COLUMNS"
-            create-label="Registra ore"
+            create-label="Aggiungi ore"
             search-placeholder="Cerca contenitore o descrizione…"
-            icon="clock"
             :noun="['registrazione', 'registrazioni']"
             :row-label="(r) => `${r.contenitore} del ${r.data}`"
         >

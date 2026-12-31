@@ -13,8 +13,9 @@
         @if($isAuthPage)
             <meta name="theme-color" content="#1f252b" id="ui-theme-color-accesso">
         @endif
-        <meta name="theme-color" content="#eae6df" media="(prefers-color-scheme: light)">
-        <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)">
+        <meta name="theme-color" content="#dfe7ed" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#161c22" media="(prefers-color-scheme: dark)">
+        <script>try { const t = localStorage.getItem('ui-theme'); if (t) document.documentElement.dataset.uiTheme = t; } catch {}</script>
 
         @fonts
         @routes

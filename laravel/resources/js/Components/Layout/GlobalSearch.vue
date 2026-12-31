@@ -3,6 +3,12 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import Icon from '@/Components/Icon.vue';
 
+// Vuota propone le scorciatoie, scritta cerca in tutto il gestionale.
+const props = defineProps({
+    // [{ id, titolo, href, badge? }]
+    scorciatoie: { type: Array, default: () => [] },
+});
+
 const query = ref('');
 const open = ref(false);
 const loading = ref(false);
@@ -14,7 +20,9 @@ const inputWrap = ref(null);
 let debounceTimer = null;
 let controller = null;
 
-const flatItems = computed(() => gruppi.value.flatMap((g) => g.righe));
+const scritta = computed(() => query.value.trim().length >= 2);
+const visibili = computed(() => (scritta.value ? gruppi.value : [{ chiave: 'vai', etichetta: 'Vai a', righe: props.scorciatoie }]));
+const flatItems = computed(() => visibili.value.flatMap((g) => g.righe));
 
 function focusInput() {
     inputWrap.value?.querySelector('input')?.focus();
@@ -29,7 +37,7 @@ function clear() {
     query.value = '';
     gruppi.value = [];
     loading.value = false;
-    close();
+    activeIndex.value = -1;
     focusInput();
 }
 
@@ -82,9 +90,10 @@ function onInput(val) {
     if (val.trim().length < 2) {
         controller?.abort();
         controller = null;
-        open.value = false;
+        activeIndex.value = -1;
         gruppi.value = [];
         loading.value = false;
+        open.value = true;
         return;
     }
     open.value = true;
@@ -155,7 +164,7 @@ function onFocusOut(event) {
 function itemFlatIndex(groupIdx, rowIdx) {
     let idx = 0;
     for (let i = 0; i < groupIdx; i++) {
-        idx += gruppi.value[i].righe.length;
+        idx += visibili.value[i].righe.length;
     }
     return idx + rowIdx;
 }
@@ -181,12 +190,12 @@ onBeforeUnmount(() => {
                 type="search"
                 size="sm"
                 placeholder="Cerca"
-                aria-label="Ricerca generale"
+                aria-label="Cerca nel gestionale"
                 :aria-expanded="String(open)"
                 aria-autocomplete="list"
                 autocomplete="off"
                 @update:model-value="onInput"
-                @focus="open = query.trim().length >= 2"
+                @focus="open = true"
             >
                 <template #prefix>
                     <Icon name="search" :size="15" />
@@ -212,9 +221,9 @@ onBeforeUnmount(() => {
                 <span class="ui-small ui-muted">Ricerca in corso…</span>
             </div>
 
-            <template v-else-if="gruppi.length">
-                <div v-for="(gruppo, gi) in gruppi" :key="gruppo.chiave" class="app-gsearch-group">
-                    <div class="app-gsearch-head ui-label">{{ gruppo.etichetta }}</div>
+            <template v-else-if="visibili.length">
+                <div v-for="(gruppo, gi) in visibili" :key="gruppo.chiave" class="app-gsearch-group">
+                    <div class="app-gsearch-head">{{ gruppo.etichetta }}</div>
                     <button
                         v-for="(item, ri) in gruppo.righe"
                         :key="item.id"
@@ -230,15 +239,13 @@ onBeforeUnmount(() => {
                             <span class="app-gsearch-item-title">{{ item.titolo }}</span>
                             <span v-if="item.sottotitolo" class="app-gsearch-item-sub">{{ item.sottotitolo }}</span>
                         </span>
-                        <UiBadge v-if="item.badge" :code="item.badgeCode" class="app-gsearch-badge">
-                            {{ item.badge }}
-                        </UiBadge>
+                        <span v-if="item.badge" class="app-gsearch-badge">{{ item.badge }}</span>
                     </button>
                 </div>
             </template>
 
             <div v-else class="app-gsearch-state">
-                <span class="ui-small ui-muted">Nessun risultato per «{{ query.trim() }}».</span>
+                <span class="ui-small ui-muted">Nessun risultato. Prova con il nome del cliente.</span>
             </div>
         </div>
     </div>

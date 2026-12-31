@@ -1,5 +1,5 @@
 <script setup>
-// Card di sezione Montagna (piatta con contorno sottile .ui-card-outline).
+// Card di sezione Montagna (piatta con contorno sottile .ui-card-surface).
 defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: null },
@@ -8,10 +8,10 @@ defineProps({
 </script>
 
 <template>
-    <section class="ui-card ui-card-outline pl-form-card">
+    <section class="ui-card ui-card-surface pl-form-card">
         <header class="pl-sec-head" :class="{ 'has-aside': withAside || $slots.aside }">
             <div class="pl-sec-head-text">
-                <h2 class="ui-h4">{{ title }}</h2>
+                <h2>{{ title }}</h2>
                 <p v-if="subtitle" class="ui-small ui-muted">{{ subtitle }}</p>
             </div>
             <slot name="aside" />

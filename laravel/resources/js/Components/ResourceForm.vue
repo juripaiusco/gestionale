@@ -1,33 +1,31 @@
 <script setup>
-// Guscio comune delle pagine di modifica in Montagna: header con breadcrumb, Annulla/Salva.
-import { computed } from 'vue';
-import { router } from '@inertiajs/vue3';
+// Guscio comune delle pagine di modifica: percorso e titolo, le card nello slot, Salva e Annulla in fondo.
+// Nei form lunghi la barra dei bottoni resta in vista in basso.
+import { Link } from '@inertiajs/vue3';
 import PageHeader from '@/Components/Layout/PageHeader.vue';
 
-const props = defineProps({
+defineProps({
     section: { type: String, required: true },
     routeName: { type: String, required: true },
-    title: { type: String, default: null },
-    newLabel: { type: String, default: 'Nuovo' },
-    editing: { type: Boolean, default: false },
+    title: { type: String, required: true },
     saving: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(['save']);
-
-const crumbLabel = computed(() => (props.editing ? 'Modifica' : props.newLabel));
+defineEmits(['save']);
 </script>
 
 <template>
-    <PageHeader sticky :title="title || crumbLabel">
-        <template #actions>
+    <div>
+        <PageHeader :title="title" :section="{ label: section, href: route(routeName) }">
+            <template v-if="$slots.extra" #actions><slot name="extra" /></template>
+        </PageHeader>
+
+        <form class="pl-form" @submit.prevent="$emit('save')">
+            <slot />
             <div class="pl-form-actions">
-                <slot name="extra" />
-                <UiButton variant="ghost" size="sm" @click="router.get(route(routeName))">Annulla</UiButton>
-                <UiButton variant="primary" size="sm" :loading="saving" @click="emit('save')">
-                    {{ saving ? 'Salvataggio…' : 'Salva' }}
-                </UiButton>
+                <UiButton type="submit" variant="primary" :loading="saving">{{ saving ? 'Salvataggio…' : 'Salva' }}</UiButton>
+                <UiButton :as="Link" :href="route(routeName)" variant="ghost">Annulla</UiButton>
             </div>
-        </template>
-    </PageHeader>
+        </form>
+    </div>
 </template>

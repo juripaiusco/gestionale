@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue';
 import { Head } from '@inertiajs/vue3';
-import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ResourceList from '@/Components/ResourceList.vue';
 import FilterTabs from '@/Components/UI/FilterTabs.vue';
 import OreBar from '@/Components/OreBar.vue';
@@ -30,15 +29,14 @@ const TABS = computed(() => [
 <template>
     <div class="page-view">
         <Head title="Contenitori" />
-        <PageHeader title="Contenitori" :crumbs="[{ label: 'Contenitori' }, { label: 'Lista', current: true }]" />
         <ResourceList
+            title="Contenitori"
             route-name="contenitori"
             :rows="contenitori"
             :filters="filters"
             :columns="COLUMNS"
             create-label="Nuovo contenitore"
             search-placeholder="Cerca codice, cliente o descrizione…"
-            icon="bookmark"
             :noun="['contenitore', 'contenitori']"
             :row-label="(r) => r.codice"
         >
