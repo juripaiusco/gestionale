@@ -56,6 +56,40 @@ class DashboardTest extends TestCase
         $this->assertSame('Pacchetto aperto', $aperto->avanzamento()['etichetta']);
     }
 
+    public function test_package_with_deadline_takes_the_worse_of_date_and_hours(): void
+    {
+        $avanzamento = function (string $tipo, int $giorni, float $ore): array {
+            $contenitore = Contenitore::factory()->create(['tipo' => $tipo, 'ore_vendute' => 10, 'data_fine' => today()->addDays($giorni)->toDateString()]);
+            RegistrazioneOre::factory()->create(['contenitore_id' => $contenitore->id, 'ore' => $ore]);
+
+            return $contenitore->avanzamento();
+        };
+
+        $this->assertSame(['etichetta' => 'In linea', 'livello' => 'ok', 'giorni' => 30], $avanzamento('PKG', 30, 7));
+        $this->assertSame(['etichetta' => 'Da rinnovare', 'livello' => 'attenzione', 'giorni' => 30], $avanzamento('PKG', 30, 7.5));
+        $this->assertSame(['etichetta' => 'Esaurito', 'livello' => 'urgente', 'giorni' => 30], $avanzamento('PKG', 30, 10));
+        $this->assertSame(['etichetta' => 'In scadenza', 'livello' => 'attenzione', 'giorni' => 3], $avanzamento('PKG', 3, 8));
+        $this->assertSame(['etichetta' => 'Esaurito', 'livello' => 'urgente', 'giorni' => 3], $avanzamento('PKG', 3, 10));
+        $this->assertSame(['etichetta' => 'Scaduto', 'livello' => 'urgente', 'giorni' => -1], $avanzamento('PKG', -1, 10));
+        $this->assertSame(['etichetta' => 'In linea', 'livello' => 'ok', 'giorni' => 30], $avanzamento('PRJ', 30, 12));
+    }
+
+    public function test_exhausted_package_with_deadline_is_reported_and_keeps_its_date(): void
+    {
+        $pacchetto = Contenitore::factory()->create(['codice' => 'PKG-DATA', 'tipo' => 'PKG', 'ore_vendute' => 10, 'data_fine' => today()->addDays(30)->toDateString()]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $pacchetto->id, 'ore' => 10]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.sidebarStats.pacchettiDaRinnovare', 1)
+                ->where('shell.notifiche.righe.0.dettaglio', 'Esaurito · PKG-DATA')
+                ->where('progetti.righe.0.stato.etichetta', 'Esaurito')
+                ->where('progetti.righe.0.stato.giorni', 30)
+                ->where('progetti.righe.0.stato.chiave', 'ok'));
+    }
+
     public function test_shell_counts_overdue_projects_and_packages_to_renew(): void
     {
         Contenitore::factory()->create(['tipo' => 'PRJ', 'data_fine' => today()->subDay()->toDateString()]);

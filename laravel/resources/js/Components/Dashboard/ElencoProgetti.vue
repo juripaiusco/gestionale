@@ -14,7 +14,8 @@ const FILTRI = [
     { label: 'Tutti', vale: () => true },
     { label: 'A rischio', vale: aRischio },
     { label: 'In scadenza', vale: stato('soon') },
-    { label: 'In linea', vale: stato('ok') },
+    { label: 'Da rinnovare', vale: (p) => ['Esaurito', 'Da rinnovare'].includes(p.stato.etichetta) },
+    { label: 'In linea', vale: (p) => stato('ok')(p) && p.stato.livello === 'ok' },
     { label: 'A consumo', vale: aConsumo },
     { label: 'Senza data', vale: stato('none') },
 ];
