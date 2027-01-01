@@ -7,7 +7,7 @@
 //   gruppo  { titolo, sotto?, nota?, righe: [{ id, titolo, quota?, nota?, allarme?, lettura?, href }] }
 //           lavori senza data, separati dagli altri e fuori dall'asse del tempo: la barra è il pacchetto intero;
 //           senza `quota` resta una linea tratteggiata
-// Un lavoro senza `fine` resta in fondo, con «data da inserire». Slot #dati: l'angolo in alto a destra.
+// Un lavoro senza `fine` resta in fondo, con «data da inserire».
 // Clic su una forma, una cifra o una riga: evento apri({ href, evento }). Con Inertia:
 //   @apri="({ href, evento }) => { evento.preventDefault(); router.get(href); }"
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
@@ -338,25 +338,23 @@ watch(disegno, () => {
     >
         <div class="ui-orizzonte-testa">
             <h2 :id="`${uid}-t`">{{ title }}</h2>
+            <ul v-if="disegno?.stretto" class="ui-orizzonte-legenda">
+                <li><i class="is-cima" style="background: var(--ui-roccia)" />incasso alla consegna</li>
+                <li><i class="is-valle" style="background: var(--ui-roccia-scura)" />tasse</li>
+                <li><i class="is-valle" style="background: var(--ui-roccia)" />altre spese</li>
+            </ul>
+            <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
+                <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
+                <li><i style="background: var(--ui-fg)" />oltre metà</li>
+                <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
+                <li><i style="background: var(--ui-resto)" />ore residue</li>
+                <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
+            </ul>
             <p ref="lettura" class="ui-orizzonte-lettura">
                 <template v-for="(t, i) in parti" :key="i"><b v-if="t.b">{{ t.b }}</b><template v-else>{{ t }}</template></template>
                 <a v-if="attivo?.tocco" :href="disegno.letture.get(attivo.chiave)?.href" @click="apri($event, disegno.letture.get(attivo.chiave)?.href)">Apri</a>
             </p>
-            <div v-if="$slots.dati" class="ui-orizzonte-dati"><slot name="dati" /></div>
         </div>
-
-        <ul v-if="disegno?.stretto" class="ui-orizzonte-legenda">
-            <li><i class="is-cima" style="background: var(--ui-roccia)" />incasso alla consegna</li>
-            <li><i class="is-valle" style="background: var(--ui-roccia-scura)" />tasse</li>
-            <li><i class="is-valle" style="background: var(--ui-roccia)" />altre spese</li>
-        </ul>
-        <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
-            <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
-            <li><i style="background: var(--ui-fg)" />oltre metà</li>
-            <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
-            <li><i style="background: var(--ui-resto)" />ore residue</li>
-            <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
-        </ul>
 
         <svg
             ref="figura"

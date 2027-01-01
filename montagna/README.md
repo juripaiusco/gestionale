@@ -123,7 +123,7 @@ oppure import puntuale: `import { UiButton, UiTable } from '…/montagna/vue';`
 | Feedback | `UiBadge` · `UiChip` · `UiAlert` (`role` solo per messaggi urgenti comparsi dopo un'azione) · `UiToasts` + `useToast()` (`action` + `onAction`, pausa con mouse o focus) · `UiProgress` (`ariaLabel`) · `UiRing` (`ariaLabel`) · `UiSpinner` (`ariaLabel`) · `UiSkeleton` · `UiEmpty` · `UiTooltip` (descrive il controllo nello slot, Esc lo chiude) |
 | Navigazione | `UiTopbar` · `UiMarchio` (name, version, `as`) · `UiBrand` · `UiStatus` · `UiMenu` · `UiVr` · `UiSidebar` (`v-model:open`, `ariaLabel`: pannello sotto i 1024px) · `UiNavGroup` · `UiNavLink` · `UiBreadcrumb` · `UiPagination` (`ariaLabel`) · `UiTabs` · `UiSteps` · `UiDropdown` + `UiDropdownItem` (`disabled`) + `UiDropdownDivider` |
 | Overlay | `UiModal` (slot `#head`, `#foot`) e `UiOffcanvas` (slot `#head`, `#foot`, entrambi su `<dialog>`, `ariaLabel` se manca il titolo) |
-| Dati | `UiOrizzonte` (cime, uscite, righe, gruppo; evento `apri`, slot `#dati`) · `UiAmount` (label, value, unit, note, card, compact, alert) · `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
+| Dati | `UiOrizzonte` (cime, uscite, righe, gruppo; evento `apri`) · `UiAmount` (label, value, unit, note, card, compact, alert) · `UiTable` (ordinamento controllato, celle con slot `#cell-<chiave>`, con `@row-click` righe attivabili da tastiera ignorando clic su link/bottoni interni) · `UiStats` · `UiKpi` · `UiCountUp` · `UiDial` · `UiTiles` (`labels` consigliate per il nome accessibile di ogni tessera) · `UiBars` · `UiTimeline` · `UiAccordion` + `UiAccordionItem` (`v-model:open`) · `UiAvatar` |
 | Strumenti | `UiGauge` (value, max, redzone, unit, decimals, label) · `UiNixie` (value, digits, label) · `UiSegBar` (value, max, unit, mark, tone, showValue, label) · `UiLed` (state, on, blink, label) · `UiSparkline` · `UiScramble` |
 | Landing | `UiWordFill` (`as`) · direttiva `v-reveal` |
 
@@ -354,7 +354,7 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 ### 0.19.0 · 1 gennaio 2027
 
 - **`UiOrizzonte`, nuova prop `gruppo`**: lavori senza data in righe sotto i progetti, separati da una linea, un titolo e una didascalia. Stanno fuori dall'asse del tempo: la barra è il pacchetto intero, con la tacca della soglia e la quota usata a destra. Senza la prop le righe non cambiano.
-- **`UiOrizzonte`, legenda in alto a sinistra**, sotto il titolo, invece che in fondo.
+- **`UiOrizzonte`, legenda in alto a destra**, sulla riga del titolo, invece che in fondo. Tolto lo slot `#dati`, che occupava quell'angolo.
 - **`.ui-amount.is-compact` / `UiAmount compact`**: la card con l'importo in una versione bassa, con la cifra fino a 32px.
 
 ### 0.18.1 · 1 gennaio 2027
