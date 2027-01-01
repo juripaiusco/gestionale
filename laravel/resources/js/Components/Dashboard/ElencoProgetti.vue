@@ -55,11 +55,10 @@ onMounted(async () => {
                     </UiButton>
                 </div>
                 <table v-if="righe.length" class="dash-tab">
-                    <thead><tr><th>Cliente</th><th>Stato</th><th>Consegna</th><th>Ore usate</th><th class="is-destra">Importo</th></tr></thead>
+                    <thead><tr><th>Cliente</th><th>Consegna</th><th>Ore usate</th><th class="is-destra">Importo</th><th>Stato</th></tr></thead>
                     <tbody>
                         <tr v-for="p in righe" :key="p.id">
                             <td><Link :href="p.href">{{ nome(p) }}</Link><small>{{ lavoro(p) }}</small></td>
-                            <td><UiBadge :variant="TINTE[p.stato.livello]">{{ p.stato.etichetta }}</UiBadge></td>
                             <td>
                                 {{ p.deadlineIso ? giornoBreve(daIso(p.deadlineIso)) : '–' }}
                                 <small :class="{ 'is-rosso': p.stato.giorni < 0 }">{{ p.deadlineIso ? quando(p.stato.giorni) : aConsumo(p) ? 'a consumo' : 'data da inserire' }}</small>
@@ -72,6 +71,7 @@ onMounted(async () => {
                                 </template>
                             </td>
                             <td class="is-destra"><b>{{ p.importo === null ? '–' : euro(p.importo) }}</b></td>
+                            <td><UiBadge :variant="TINTE[p.stato.livello]">{{ p.stato.etichetta }}</UiBadge></td>
                         </tr>
                     </tbody>
                 </table>
