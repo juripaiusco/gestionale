@@ -223,7 +223,7 @@ function logout() {
                 <slot />
             </main>
 
-            <footer class="app-piede">Paiusco Studio</footer>
+            <footer class="app-piede">Paiusco Studio - {{ appName }}<template v-if="appVersion"> V.{{ appVersion }}</template></footer>
         </div>
 
         <div
