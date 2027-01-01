@@ -35,7 +35,11 @@ const COLUMNS = [
         >
             <template #cell-nome="{ row }"><span class="is-strong">{{ row.nome }}</span></template>
             <template #cell-codice="{ row }"><UiBadge code>{{ row.codice }}</UiBadge></template>
-            <template #cell-email="{ row }"><span class="ui-muted">{{ row.email ?? '—' }}</span></template>
+            <template #cell-email="{ row }">
+                <!-- se lo spazio è poco va a capo prima della chiocciola -->
+                <span v-if="row.email" class="ui-muted pl-cell-email">{{ row.email.split('@')[0] }}<wbr>@{{ row.email.split('@')[1] }}</span>
+                <span v-else class="ui-muted">—</span>
+            </template>
             <template #cell-contenitori="{ row }"><span class="ui-num">{{ row.contenitori }}</span></template>
             <template #cell-utile="{ row }"><span class="ui-num" :class="row.utile ? 'is-strong' : 'ui-muted'">{{ euro(row.utile) }}</span></template>
             <template #cell-createdAt="{ row }"><span class="ui-num ui-muted">{{ row.createdAt }}</span></template>

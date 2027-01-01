@@ -443,6 +443,16 @@
     gap: 12px;
 }
 
+.pl-cell-email {
+    overflow-wrap: anywhere;
+}
+
+@container (max-width: 1000px) {
+    .pl-ore {
+        grid-template-columns: auto 64px;
+    }
+}
+
 /* conta lo spazio della lista, non lo schermo: con la barra laterale aperta 1024px sono meno di 900 */
 @container (max-width: 910px) {
 
