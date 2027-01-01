@@ -6,10 +6,11 @@
 
    <main class="ui-feritoia">
      <div class="ui-feritoia-dentro" data-ui-theme="dark">
+       <div class="ui-marchio ui-feritoia-marchio">…</div>      sopra la fessura, a sinistra; <h1> se la schermata non ha un titolo suo
        <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true"></div>
        <header class="ui-feritoia-testa">
-         <h1 class="ui-marchio">…</h1>                          il marchio, oppure <h1 class="ui-page-title"> con il titolo del passaggio
-         <span class="ui-feritoia-ver">V.0.1.0</span>          facoltativa, accanto al nome dell'app
+         <h1 class="ui-page-title">…</h1>                       il titolo del passaggio, facoltativo: senza, la riga resta
+         <span class="ui-feritoia-ver">V.0.1.0</span>          facoltativa, accanto al titolo
          <p class="ui-feritoia-stato" role="status">…</p>      vuoto se non c'è niente da dire; esito buono: .is-done, errore: .is-fault
        </header>
        <form class="ui-feritoia-modulo">
@@ -18,7 +19,7 @@
          .ui-feritoia-azioni       i bottoni, in linea con l'ultima riga di campi
          .ui-feritoia-altro        i collegamenti, sotto a destra
        </form>
-       <footer class="ui-feritoia-piede">…</footer>
+       <footer class="ui-feritoia-piede">…</footer>                firma, a destra
      </div>
      <div class="ui-feritoia-fuori" aria-hidden="true"><svg viewBox="-800 0 4000 130" preserveAspectRatio="none">…</svg></div>
    </main>
@@ -48,12 +49,13 @@
 }
 .ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; margin: 14px 0 4px; }
 .ui-feritoia-testa > :is(.ui-title-engraved, .ui-page-title) { font-size: var(--ui-text-lg); line-height: 1.2; }
-.ui-feritoia-testa > .ui-marchio { height: calc(var(--ui-text-lg) * 1.2); padding: 0; }   /* alto come la riga: marchio o titolo, i campi non si muovono */
+/* marchio e firma stanno fuori dal flusso, a filo del telaio: non spostano niente */
+.ui-feritoia-marchio { position: absolute; top: calc(var(--_f-y) - var(--_f-t) - 12px - 32px); left: max(16px, 50% - 360px - var(--_f-t)); height: 32px; padding: 0; }
 .ui-feritoia-ver { font-size: var(--ui-text-2xs); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato { min-height: 24px; margin-left: auto; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato.is-done { color: var(--ui-fg); font-weight: 600; }
 .ui-feritoia-stato.is-fault { color: var(--ui-danger); font-weight: 600; }
-.ui-feritoia-piede { position: absolute; inset: auto 16px 18px; text-align: center; font-size: 10px; color: var(--ui-fg-faint); opacity: var(--ui-ink); }   /* firma: decorazione, non informazione */
+.ui-feritoia-piede { position: absolute; inset: auto max(16px, 50% - 360px - var(--_f-t)) 18px 16px; text-align: right; font-size: 10px; color: var(--ui-roccia); opacity: var(--ui-ink); }   /* firma: decorazione, non informazione */
 
 /* ---------- modulo ---------- */
 .ui-feritoia-modulo { display: grid; gap: 20px; }
@@ -84,10 +86,10 @@
   .ui-feritoia-modulo > .ui-feritoia-altro { grid-column: 2 / -1; justify-content: flex-end; margin-top: 6px; }
 }
 @media (max-width: 760px) {
-  .ui-feritoia { --_f-y: var(--ui-feritoia-y, clamp(44px, 8svh, 72px)); --_f-h: 116px; --_f-t: 14px; }
+  .ui-feritoia { --_f-y: var(--ui-feritoia-y, clamp(72px, 10svh, 92px)); --_f-h: 116px; --_f-t: 14px; }
   .ui-feritoia-dentro { grid-template-columns: minmax(0, 1fr); }
   /* lo stato ha sempre la sua riga: quando parla non sposta il modulo */
-  .ui-feritoia-testa { margin: 6px 0 -10px; }
+  .ui-feritoia-testa { align-content: flex-end; min-height: calc(var(--ui-text-lg) * 1.2 + 30px); margin: 6px 0 -10px; }
   .ui-feritoia-stato { flex-basis: 100%; margin-left: 0; }
   .ui-feritoia-azioni:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }

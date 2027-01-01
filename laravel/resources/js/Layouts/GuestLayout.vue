@@ -6,7 +6,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 // Feritoia (Montagna .ui-feritoia). Lo stato compare solo quando c'è qualcosa da dire:
 // verifica in corso, esito, Maiusc attivo. Mai avvisi tra titolo e campi: li sposterebbero.
 const props = defineProps({
-    title: { type: String, default: '' }, // senza titolo proprio: nome dell'app e versione
+    title: { type: String, default: '' }, // senza, il titolo della pagina è il marchio
     busy: { type: Boolean, default: false },
     fault: { type: Boolean, default: false },
     faultHint: { type: String, default: 'Email o password non corrette' },
@@ -14,6 +14,7 @@ const props = defineProps({
 });
 
 const page = usePage();
+const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
 const appVersion = computed(() => page.props.app?.version);
 const capsLock = ref(false);
 
@@ -57,18 +58,18 @@ onBeforeUnmount(() => {
 <template>
     <main class="ui-root ui-feritoia">
         <div class="ui-feritoia-dentro" data-ui-theme="dark">
+            <UiMarchio :as="title ? 'div' : 'h1'" class="ui-feritoia-marchio" :name="appName" />
             <div class="ui-feritoia-telaio ui-card ui-worn" data-ui-worn="2" aria-hidden="true" />
 
             <header class="ui-feritoia-testa">
                 <h1 v-if="title" class="ui-page-title">{{ title }}</h1>
-                <UiMarchio v-else as="h1" name="Gestionale" :version="appVersion" />
                 <p v-if="isFault" class="ui-feritoia-stato is-fault" role="alert">{{ faultHint }}</p>
                 <p v-else class="ui-feritoia-stato" :class="{ 'is-done': done && status === done }" role="status">{{ status }}</p>
             </header>
 
             <slot />
 
-            <footer class="ui-feritoia-piede">Paiusco Studio</footer>
+            <footer class="ui-feritoia-piede">Paiusco Studio - {{ appName }}<template v-if="appVersion"> V.{{ appVersion }}</template></footer>
         </div>
 
         <!-- cime della stagione: catena lontana, catena vicina, cima, neve -->
