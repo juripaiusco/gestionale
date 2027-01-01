@@ -12,8 +12,8 @@ const fmt = (n) => Number(n ?? 0).toLocaleString('it-IT', { maximumFractionDigit
 const COLUMNS = [
     { key: 'data', label: 'Data', sortable: true },
     { key: 'contenitore', label: 'Contenitore' },
-    { key: 'ore', label: 'Ore', sortable: true, align: 'right' },
     { key: 'descrizione', label: 'Descrizione' },
+    { key: 'ore', label: 'Ore', sortable: true, align: 'right' },
 ];
 </script>
 

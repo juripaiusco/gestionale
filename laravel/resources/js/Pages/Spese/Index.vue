@@ -16,9 +16,9 @@ const COLUMNS = [
     { key: 'fornitore', label: 'Fornitore', sortable: true },
     { key: 'descrizione', label: 'Descrizione' },
     { key: 'categoria', label: 'Categoria' },
-    { key: 'importo', label: 'Importo', sortable: true, align: 'right' },
     { key: 'scadenza', label: 'Scadenza', sortable: true, align: 'right' },
     { key: 'pagata', label: 'Stato' },
+    { key: 'importo', label: 'Importo', sortable: true, align: 'right' },
 ];
 
 const TABS = computed(() => [

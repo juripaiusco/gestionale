@@ -22,12 +22,11 @@ const STATUS_VARIANT = {
 
 const COLUMNS = [
     { key: 'numero', label: 'Numero', sortable: true },
-    { key: 'data', label: 'Data', sortable: true },
     { key: 'cliente', label: 'Cliente' },
-    { key: 'importo', label: 'Imponibile', sortable: true, align: 'right' },
-    { key: 'totale', label: 'Totale', align: 'right' },
+    { key: 'data', label: 'Data', sortable: true },
     { key: 'scadenza', label: 'Scadenza', sortable: true, align: 'right' },
     { key: 'stato', label: 'Stato' },
+    { key: 'importo', label: 'Imponibile', sortable: true, align: 'right' },
 ];
 
 const TABS = computed(() => [
@@ -56,8 +55,11 @@ const TABS = computed(() => [
             <template #cell-numero="{ row }"><UiBadge code>{{ row.numero }}</UiBadge></template>
             <template #cell-data="{ row }"><span class="ui-num ui-muted">{{ row.data }}</span></template>
             <template #cell-cliente="{ row }"><span class="is-strong">{{ row.cliente ?? '—' }}</span></template>
-            <template #cell-importo="{ row }"><span class="ui-num ui-muted">{{ euro(row.importo) }}</span></template>
-            <template #cell-totale="{ row }"><span class="is-strong ui-num">{{ euro(row.totale) }}</span></template>
+            <template #cell-importo="{ row }">
+                <span class="is-strong ui-num">{{ euro(row.importo) }}</span>
+                <!-- il totale è la cifra che arriva col bonifico -->
+                <span class="ui-small ui-muted ui-num pl-cell-sotto">totale {{ euro(row.totale) }}</span>
+            </template>
             <template #cell-scadenza="{ row }"><span class="ui-num ui-muted">{{ row.scadenza ?? '—' }}</span></template>
             <template #cell-stato="{ row }">
                 <UiBadge :variant="STATUS_VARIANT[row.stato] ?? null" dot :square="Boolean(row.giorniRitardo)">

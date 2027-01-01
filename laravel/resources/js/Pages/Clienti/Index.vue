@@ -13,9 +13,9 @@ const COLUMNS = [
     { key: 'nome', label: 'Nome', sortable: true },
     { key: 'codice', label: 'Codice', sortable: true },
     { key: 'email', label: 'Email' },
+    { key: 'createdAt', label: 'Creato', sortable: 'created', align: 'right' },
     { key: 'contenitori', label: 'Contenitori', align: 'right' },
     { key: 'utile', label: 'Utile/anno', align: 'right' },
-    { key: 'createdAt', label: 'Creato', sortable: 'created', align: 'right' },
 ];
 </script>
 
@@ -37,7 +37,7 @@ const COLUMNS = [
             <template #cell-codice="{ row }"><UiBadge code>{{ row.codice }}</UiBadge></template>
             <template #cell-email="{ row }"><span class="ui-muted">{{ row.email ?? '—' }}</span></template>
             <template #cell-contenitori="{ row }"><span class="ui-num">{{ row.contenitori }}</span></template>
-            <template #cell-utile="{ row }"><span class="ui-num" :class="{ 'ui-muted': !row.utile }">{{ euro(row.utile) }}</span></template>
+            <template #cell-utile="{ row }"><span class="ui-num" :class="row.utile ? 'is-strong' : 'ui-muted'">{{ euro(row.utile) }}</span></template>
             <template #cell-createdAt="{ row }"><span class="ui-num ui-muted">{{ row.createdAt }}</span></template>
         </ResourceList>
     </div>

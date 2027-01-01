@@ -15,9 +15,9 @@ const COLUMNS = [
     { key: 'codice', label: 'Codice', sortable: true },
     { key: 'cliente', label: 'Cliente' },
     { key: 'tipo', label: 'Tipo', sortable: true },
-    { key: 'stato', label: 'Stato', sortable: true },
-    { key: 'ore', label: 'Ore' },
     { key: 'inizio', label: 'Inizio', sortable: true, align: 'right' },
+    { key: 'stato', label: 'Stato', sortable: true },
+    { key: 'ore', label: 'Ore', align: 'right' },
 ];
 
 const TABS = computed(() => [

@@ -416,21 +416,23 @@
     margin-left: 6px;
 }
 
+/* seconda riga di una cella: dato di riscontro sotto quello principale */
+.pl-cell-sotto {
+    display: block;
+    white-space: nowrap;
+}
+
+/* barra a larghezza fissa in fondo alla cella: parte e finisce nello stesso punto in ogni riga.
+   Senza ore vendute la barra manca ma il suo posto resta. */
 .pl-ore {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: auto 96px;
     align-items: center;
-    gap: 10px;
-    min-width: 148px;
+    gap: 12px;
 }
 
 .pl-ore-txt {
     white-space: nowrap;
-}
-
-.pl-ore-prog {
-    flex: 1;
-    min-width: 64px;
-    max-width: 110px;
 }
 
 .pl-list-foot {
@@ -482,6 +484,12 @@
 
     .pl-tbl td.pl-col-actions {
         width: auto;
+    }
+
+    /* a schede la barra va sotto le ore: così resta allineata a sinistra */
+    .pl-ore {
+        grid-template-columns: 96px;
+        gap: 6px;
     }
 
     .pl-tbl td[data-l]:not([data-l=""])::before {

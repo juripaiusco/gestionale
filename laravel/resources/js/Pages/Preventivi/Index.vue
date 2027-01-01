@@ -21,11 +21,11 @@ const STATUS_VARIANT = {
 
 const COLUMNS = [
     { key: 'numero', label: 'Numero', sortable: true },
-    { key: 'data', label: 'Data', sortable: true },
     { key: 'cliente', label: 'Cliente' },
     { key: 'oggetto', label: 'Oggetto' },
-    { key: 'importo', label: 'Importo', sortable: true, align: 'right' },
+    { key: 'data', label: 'Data', sortable: true },
     { key: 'stato', label: 'Stato', sortable: true },
+    { key: 'importo', label: 'Importo', sortable: true, align: 'right' },
 ];
 
 const TABS = computed(() => [
@@ -54,7 +54,7 @@ const TABS = computed(() => [
             <template #cell-numero="{ row }"><UiBadge code>{{ row.numero }}</UiBadge></template>
             <template #cell-data="{ row }"><span class="ui-num ui-muted">{{ row.data }}</span></template>
             <template #cell-cliente="{ row }"><span class="is-strong">{{ row.cliente ?? '—' }}</span></template>
-            <template #cell-importo="{ row }"><span class="ui-num">{{ euro(row.importo) }}</span></template>
+            <template #cell-importo="{ row }"><span class="is-strong ui-num">{{ euro(row.importo) }}</span></template>
             <template #cell-stato="{ row }">
                 <UiBadge :variant="STATUS_VARIANT[row.stato] ?? null" dot>{{ stati[row.stato] ?? row.stato }}</UiBadge>
             </template>
