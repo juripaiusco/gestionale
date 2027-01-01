@@ -9,6 +9,8 @@ import { aConsumo, aRischio, inPerdita, lavoro, nome, testoMargine } from '@/lib
 
 const props = defineProps({ progetti: { type: Array, required: true } });
 
+// colore solo a ciò che chiede attenzione; «neutro» e «ok» restano neutri
+const TINTE = { urgente: 'danger', attenzione: 'warning' };
 const stato = (chiave) => (p) => p.stato.chiave === chiave;
 const FILTRI = [
     { label: 'Tutti', vale: () => true },
@@ -53,10 +55,11 @@ onMounted(async () => {
                     </UiButton>
                 </div>
                 <table v-if="righe.length" class="dash-tab">
-                    <thead><tr><th>Cliente</th><th>Consegna</th><th>Ore usate</th><th class="is-destra">Importo</th></tr></thead>
+                    <thead><tr><th>Cliente</th><th>Stato</th><th>Consegna</th><th>Ore usate</th><th class="is-destra">Importo</th></tr></thead>
                     <tbody>
                         <tr v-for="p in righe" :key="p.id">
                             <td><Link :href="p.href">{{ nome(p) }}</Link><small>{{ lavoro(p) }}</small></td>
+                            <td><UiBadge :variant="TINTE[p.stato.livello]">{{ p.stato.etichetta }}</UiBadge></td>
                             <td>
                                 {{ p.deadlineIso ? giornoBreve(daIso(p.deadlineIso)) : '–' }}
                                 <small :class="{ 'is-rosso': p.stato.giorni < 0 }">{{ p.deadlineIso ? quando(p.stato.giorni) : aConsumo(p) ? 'a consumo' : 'data da inserire' }}</small>

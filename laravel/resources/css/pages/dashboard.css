@@ -221,6 +221,10 @@
     white-space: nowrap;
 }
 
+.dash-tab td:nth-child(4) {
+    white-space: nowrap;
+}
+
 .dash-tab td > b {
     font-weight: 600;
 }
@@ -474,7 +478,12 @@
 
     .dash-prossima {
         grid-column: 1 / -1;
-        min-height: 0;
+    }
+}
+
+@media (max-width: 1023px) {
+    .dash-tab :is(th, td) {
+        padding-right: 18px;
     }
 }
 
@@ -537,8 +546,14 @@
         border: 0;
     }
 
-    .dash-tab td:nth-child(even) {
+    /* cliente e stato, consegna e importo, poi le ore a tutta larghezza */
+    .dash-tab td:is(:nth-child(2), :nth-child(5)) {
         text-align: right;
+    }
+
+    .dash-tab td:nth-child(4) {
+        grid-row: 3;
+        grid-column: 1 / -1;
     }
 
     .app-pagina .dash-fascia {
