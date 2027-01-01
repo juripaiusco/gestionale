@@ -23,8 +23,8 @@
    così l'occhio legge prima la forma e poi il contenuto. Prima del dato le
    card in allarme si staccano dal piano, così l'occhio finisce sul dato che chiede
    attenzione. Fondo e ombre non sfumano mai: cresce solo la geometria.
-   Ogni token d'ombra moltiplica la sua geometria (spostamento e sfocatura, non il
-   colore) per --ui-depth: a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
+   Ogni token d'ombra ha già la posizione finale ed esce da sotto il bordo con
+   --ui-depth (l'estensione, non il colore): a 0 è piatto, a 1 è il rilievo pieno. Le card in allarme
    usano --ui-depth-alert. Animazione CSS su :root all'apertura del documento;
    "backwards" tiene la pagina piatta dal primo frame. <html data-ui-wake="off"> la spegne.
    Addormentamento (cambio di pagina Inertia, montagna.js / useMotion.js): .ui-asleep su

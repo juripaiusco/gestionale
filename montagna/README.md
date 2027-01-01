@@ -209,7 +209,7 @@ Token da conoscere oltre a colori e ombre:
 | `--ui-backdrop-blur` | sfocatura della pagina dietro un modal (6px). Il velo del pannello laterale non sfoca: la pagina accanto resta leggibile. Apertura in `--ui-dur` con `--ui-ease`, chiusura al contrario in `--ui-dur-fast`; il pannello esce dal lato da cui è entrato |
 | `--ui-radius-field` · `--ui-radius-pop` · `--ui-radius-panel` | raggi di campi, popup, tabelle e liste |
 | `--ui-z-sticky` … `--ui-z-toast` | scala livelli z-index centralizzata (da 20 a 1080) |
-| `--ui-depth` · `--ui-depth-alert` | profondità (0 piatto, 1 pieno) che moltiplica la geometria di tutte le ombre; animate dall'accensione. `--ui-raise-lg-alert` è il rilievo delle card in allarme |
+| `--ui-depth` · `--ui-depth-alert` | profondità (0 piatto, 1 pieno) che fa uscire tutte le ombre da sotto il bordo; animate dall'accensione. `--ui-raise-lg-alert` è il rilievo delle card in allarme |
 | `--ui-ink` | presenza del dato (0 spento, 1 visibile): opacità dei soli figli delle superfici, delle etichette dei campi e colore del valore nei campi, mentre l'accensione gira. Parte **dopo** `--ui-depth` (prima la forma, poi il dato); allo spegnimento si spegne per primo. Ad accensione finita `:root` prende `.ui-woke` e la regola si spegne |
 | `--ui-dur-fast` · `--ui-dur` · `--ui-dur-slow` | durate delle transizioni (0.18s / 0.35s / 0.9s) |
 | `--ui-control-h(-sm/-lg)` · `--ui-item-h` · `--ui-card-pad` · `--ui-cell-py/px` · `--ui-topbar-h` · `--ui-h1/2/3-size` | misure che cambiano con la densità (scala tipografica in `rem` per zoom 200%) |
@@ -226,7 +226,7 @@ La pagina si **accende** quando la pagina si apre e si **spegne** quando la si l
 
 1. **Prima la forma, poi colore e dato.** Tutte le superfici con rilievo o incasso (compresi bottoni primari, solid, soft e controlli colorati) emergono nel colore dello sfondo `--ui-bg`, come il bottone ghost; le luci leggere dei rilievi chiari accompagnano `--ui-depth`. Solo a forma completa si accendono colori pieni/tinte, fili piatti, etichette e contenuti (`--ui-ink`). Allo spegnimento al contrario: prima si spengono colore e dato tornando perla, poi i rilievi rientrano a filo.
 2. **La forma non sfuma mai.** Rilievi e incassi salgono da filo, anche dentro una card: un campo, un bottone o una tabella incassata non compaiono in dissolvenza. In dissolvenza va solo il dato (testi, etichette, contenuti) e, sopra una forma già salita in `--ui-bg`, colori pieni, tinte e fili. Una dissolvenza sulla forma nasconde il cambio di rilievo.
-3. **Un solo valore muove tutto.** Ogni ombra moltiplica spostamento e sfocatura per `--ui-depth`; animare quel numero fa salire l'intera pagina in modo coerente.
+3. **Un solo valore muove tutto.** Ogni ombra è già al suo posto ed esce da sotto il bordo con `--ui-depth`; animare quel numero fa salire l'intera pagina in modo coerente.
 4. **Si accende ciò che si vede.** Ciò che è sotto lo schermo aspetta a filo e si accende quando l'utente ci arriva scorrendo, una volta sola.
 5. **Movimento con una causa**: apertura, cambio di pagina, scroll. Niente spegnimento per inattività o scheda in secondo piano.
 
@@ -246,7 +246,7 @@ Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnim
 ### CSS (`movimento.css`, `tokens.css`, `forms.css`, `utilities.css`)
 
 - **Variabili animabili** (registrate con `@property`, numeri da 0 a 1): `--ui-depth` (rilievo di tutto), `--ui-depth-alert` (rilievo extra di ciò che è in allarme), `--ui-ink` (presenza del dato).
-- **Ombre**: ogni token d'ombra (`--ui-raise-*`, `--ui-inset-*`, `--ui-m-*`, …) scrive spostamento **e** sfocatura come `calc(Npx * var(--ui-depth))`, in proporzione (niente `sqrt`: l'ombra resterebbe un alone prima della forma). Ciò che è in allarme usa `--ui-depth-alert`. I token sono dichiarati su `:root, [data-ui-asleep], .ui-wake-in`: così ogni elemento spento ricalcola le sue ombre con la sua profondità.
+- **Ombre**: ogni token d'ombra (`--ui-raise-*`, `--ui-inset-*`, `--ui-m-*`, …) ha spostamento e sfocatura fissi, quelli finali, e lega alla profondità solo l'estensione: `X Y S calc(K * var(--ui-depth) - K)`, con `K` = spostamento maggiore + sfocatura (es. `3px 4px 7px calc(11px * var(--ui-depth) - 11px)`). Se crescesse lo spostamento, il rilievo scorrerebbe: i campi sembrerebbero salire e i bottoni scendere. I fili senza sfocatura restano `calc(Npx * var(--ui-depth))`. Ciò che è in allarme usa `--ui-depth-alert`. I token sono dichiarati su `:root, [data-ui-asleep], .ui-wake-in`: così ogni elemento spento ricalcola le sue ombre con la sua profondità.
 - **Animazioni**: `ui-wake`, `ui-wake-alert`, `ui-ink` su `:root` all'apertura e su `.ui-wake-in` allo scroll; `ui-sleep-ink` e `ui-sleep` su `:root.ui-asleep`. Tutte con `backwards`/`forwards`: prima di partire la pagina è a filo.
 - **Il colore e il dato** (`--ui-ink`) si applicano, solo mentre serve (`:where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in)`, così non alterano mai `:hover`/`:active`), a:
   - figli dei contenitori del dato (card, rilievi, incassi, KPI, statistiche, tabelle, liste, alert, accordion, timeline, step, stati vuoti, calendario, campi, fieldset) che **non hanno forma propria** (`opacity`): testi, etichette, aiuti, messaggi, tabelle. Mai la superficie né le forme (l'elenco `WAKE_SCROLL` più tessere e segno del vuoto): un campo, un bottone o una tabella incassata dentro una card salgono come fuori. I contenitori puri che stanno in mezzo (un `<div>` che raggruppa bottoni, una riga di tabella con un bottone) li segna il JS con `data-ui-host`: anche lì sfuma solo ciò che non ha forma, e i filetti di queste righe (bordi di tabella, righe di lista e di statistiche, accordion) seguono il dato col colore;
@@ -287,7 +287,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 
 ### Checklist per un componente nuovo
 
-1. Ombre scritte con i token o con la geometria moltiplicata per `var(--ui-depth)` (`--ui-depth-alert` se è in allarme), spostamento e sfocatura in proporzione. Un'ombra fissa resta fuori dall'accensione.
+1. Ombre scritte con i token o con spostamento e sfocatura fissi e l'estensione legata a `var(--ui-depth)` (`--ui-depth-alert` se è in allarme), come sopra. Un'ombra fissa resta fuori dall'accensione.
 2. Stati che cambiano (hover, attivo) con le liste a quattro posti `--ui-m-*`, così si interpolano.
 3. Aggiungi la classe radice a `WAKE_SCROLL` in `montagna.js` **e** `useMotion.js`, e all'elenco delle forme (`:not()`) della regola del dato in `movimento.css`.
 4. Se contiene dato da far comparire dopo il rilievo, aggiungila anche ai contenitori del dato (`movimento.css` e `CONTAINERS` nei due JS). Se ha forma propria ma anche un testo suo, accendi il testo con una regola `--ui-ink` nel layer dei componenti (come `.ui-dial-value`); se ha un valore digitato (come un campo), usa la regola sul colore in `forms.css`.
@@ -355,7 +355,8 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 
 - **Feritoia**: il marchio sta sopra la fessura (`.ui-feritoia-marchio`), a filo del telaio, in ogni schermata. Sotto restano il titolo del passaggio, se c'è, e lo stato: la riga c'è anche vuota, così i campi non si spostano.
 - **Telefono**: la fessura comincia un po' più in basso per far posto al marchio.
-- **Firma nell'angolo** (`.ui-feritoia-piede`): in basso a destra nella pagina, a 16 px dal bordo e 12 px dal fondo; nel colore della roccia.
+- **Firma della feritoia** (`.ui-feritoia-piede`): in fondo alla pagina, al centro, nel colore della roccia.
+- **Accensione sul posto**: le ombre hanno da subito la posizione finale ed escono da sotto il bordo, invece di scorrere mentre crescono. I bottoni pieni hanno una sola ombra dall'inizio alla fine, senza rilievo neutro da scambiare. A riposo, in hover e al clic l'aspetto non cambia.
 
 ### 0.18.0 · 31 dicembre 2026
 

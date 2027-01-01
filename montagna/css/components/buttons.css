@@ -90,18 +90,18 @@
   --_btn-fg: var(--ui-on-solid); --_btn-solid: var(--ui-danger-solid);
   background-color: var(--ui-danger-solid);
   background-image: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(0, 0, 0, .15) 7px 10px);
-  box-shadow: 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-danger-solid) 55%, transparent), inset 0 0 0 1.5px rgba(255, 255, 255, .16);
+  box-shadow: 0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, var(--ui-danger-solid) 55%, transparent), inset 0 0 0 1.5px rgba(255, 255, 255, .16);
 }
 .ui-btn-danger.is-solid:hover {
   background-color: var(--ui-danger-solid-h);
-  box-shadow: 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-danger-solid) 65%, transparent), inset 0 0 0 1.5px rgba(255, 255, 255, .22);
+  box-shadow: 0 5px 8px calc(13px * var(--ui-depth) - 15px) color-mix(in srgb, var(--ui-danger-solid) 65%, transparent), inset 0 0 0 1.5px rgba(255, 255, 255, .22);
 }
 .ui-btn-danger.is-solid:active {
-  box-shadow: 0 0 0 -2px color-mix(in srgb, var(--ui-danger-solid) 55%, transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) rgba(0, 0, 0, .4);
+  box-shadow: 0 0 0 -2px color-mix(in srgb, var(--ui-danger-solid) 55%, transparent), inset 2px 3px 6px calc(9px * var(--ui-depth) - 9px) rgba(0, 0, 0, .4);
 }
-.ui-btn-success.is-solid { --_btn-fg: var(--ui-on-solid); --_btn-solid: var(--ui-success-solid); background: var(--ui-success-solid); box-shadow: 0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-success-solid) 55%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
-.ui-btn-success.is-solid:hover  { background: var(--ui-success-solid-h); box-shadow: 0 calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-success-solid) 65%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
-.ui-btn-success.is-solid:active { box-shadow: 0 0 0 -2px color-mix(in srgb, var(--ui-success-solid) 55%, transparent), inset calc(2px * var(--ui-depth)) calc(3px * var(--ui-depth)) calc(6px * var(--ui-depth)) rgba(0, 0, 0, .3); }
+.ui-btn-success.is-solid { --_btn-fg: var(--ui-on-solid); --_btn-solid: var(--ui-success-solid); background: var(--ui-success-solid); box-shadow: 0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, var(--ui-success-solid) 55%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
+.ui-btn-success.is-solid:hover  { background: var(--ui-success-solid-h); box-shadow: 0 5px 8px calc(13px * var(--ui-depth) - 15px) color-mix(in srgb, var(--ui-success-solid) 65%, transparent), inset 0 0 0 rgba(0, 0, 0, .3); }
+.ui-btn-success.is-solid:active { box-shadow: 0 0 0 -2px color-mix(in srgb, var(--ui-success-solid) 55%, transparent), inset 2px 3px 6px calc(9px * var(--ui-depth) - 9px) rgba(0, 0, 0, .3); }
 
 /* icona circolare: + / × (card Echoes) */
 .ui-btn-icon { --b-h: var(--ui-control-h); width: var(--b-h); padding: 0; border-radius: 50%; }
@@ -166,46 +166,38 @@
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-primary,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-primary {
   background: color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 100%), var(--ui-bg));
-  /* stessi quattro posti di --ui-shadow-primary, poi luce e ombra calda in coda: verso hover e
-     active la lista più corta si completa da sola e l'ombra interpola invece di scattare */
+  /* stessi posti e stesse misure dell'ombra a riposo: una sola ombra dall'inizio alla fine, neutra
+     finché il fondo è quello della pagina, poi prende il colore del bottone col dato. Niente secondo
+     rilievo da scambiare: spingerebbe il bottone verso il basso */
   box-shadow:
     inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)) calc(var(--ui-ink) * 100%), transparent),
-    0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--ui-primary) calc(var(--ui-ink) * 52%), transparent),
-    0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) color-mix(in srgb, light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)) calc(var(--ui-ink) * 100%), transparent),
-    inset 0 0 0 rgba(0, 0, 0, .35),
-    calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
-    calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
+    0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, color-mix(in srgb, var(--ui-primary) 52%, transparent) calc(var(--ui-ink) * 100%), var(--ui-lo-soft)),
+    0 1px 2px calc(3px * var(--ui-depth) - 3px) light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)),
+    inset 0 0 0 rgba(0, 0, 0, .35);
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-dark,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-dark {
   background: color-mix(in srgb, var(--ui-surface-ink) calc(var(--ui-ink) * 100%), var(--ui-bg));
   box-shadow:
     inset 0 calc(1px * var(--ui-depth)) 0 color-mix(in srgb, light-dark(rgba(255, 255, 255, .18), transparent) calc(var(--ui-ink) * 100%), transparent),
-    0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, light-dark(color-mix(in srgb, var(--ui-fg) 42%, transparent), rgba(0, 0, 0, .68)) calc(var(--ui-ink) * 100%), transparent),
-    0 calc(1px * var(--ui-depth)) calc(2px * var(--ui-depth)) color-mix(in srgb, light-dark(color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent) calc(var(--ui-ink) * 100%), transparent),
-    inset 0 0 0 var(--ui-ink-in),
-    calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
-    calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
+    0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, light-dark(color-mix(in srgb, var(--ui-fg) 42%, transparent), rgba(0, 0, 0, .68)) calc(var(--ui-ink) * 100%), var(--ui-lo-soft)),
+    0 1px 2px calc(3px * var(--ui-depth) - 3px) light-dark(color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent),
+    inset 0 0 0 var(--ui-ink-in);
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-danger.is-solid,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-danger.is-solid {
   background-color: color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 100%), var(--ui-bg));
   background-image: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, rgba(0, 0, 0, .15) calc(var(--ui-ink) * 100%), transparent) 7px 10px);
   box-shadow:
-    0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 55%), transparent),
-    inset 0 0 0 1.5px color-mix(in srgb, rgba(255, 255, 255, .16) calc(var(--ui-ink) * 100%), transparent),
-    calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
-    calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
+    0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, color-mix(in srgb, var(--_btn-solid) 55%, transparent) calc(var(--ui-ink) * 100%), var(--ui-lo-soft)),
+    inset 0 0 0 1.5px color-mix(in srgb, rgba(255, 255, 255, .16) calc(var(--ui-ink) * 100%), transparent);
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-success.is-solid,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-success.is-solid {
   background: color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 100%), var(--ui-bg));
-  /* stessi due posti dell'ombra piena, poi luce e ombra perla in coda (vedi sopra) */
   box-shadow:
-    0 calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(-2px * var(--ui-depth)) color-mix(in srgb, var(--_btn-solid) calc(var(--ui-ink) * 55%), transparent),
-    inset 0 0 0 rgba(0, 0, 0, .3),
-    calc(-1.5px * var(--ui-depth)) calc(-1.5px * var(--ui-depth)) calc(3.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-hi) calc((1 - var(--ui-ink)) * 100%), transparent),
-    calc(2px * var(--ui-depth)) calc(2.5px * var(--ui-depth)) calc(4.5px * var(--ui-depth)) color-mix(in srgb, var(--ui-lo-soft) calc((1 - var(--ui-ink)) * 100%), transparent);
+    0 3px 5px calc(8px * var(--ui-depth) - 10px) color-mix(in srgb, color-mix(in srgb, var(--_btn-solid) 55%, transparent) calc(var(--ui-ink) * 100%), var(--ui-lo-soft)),
+    inset 0 0 0 rgba(0, 0, 0, .3);
 }
 :where(:root:not(.ui-woke), [data-ui-asleep], .ui-wake-in) .ui-btn-outline,
 :where([data-ui-asleep], .ui-wake-in).ui-btn-outline {

@@ -8,7 +8,7 @@
 <!-- PROMPT
 La pagina si forma: i campi affondano, i bottoni e le card salgono. Oggi il rilievo cresce da una parte sola:
 scuro in alto nei campi, in basso nel bottone, e l'occhio li vede scorrere in direzioni opposte. Le caselle
-restano ferme, l'aspetto finale non cambia, le ombre non sfumano. Cambia solo come nasce il rilievo:
+restano ferme, l'aspetto finale non cambia, le ombre non sfumano. Cambia solo come nasce il rilievo (scelta di Juri, 01/01/2027: B, ora in Montagna):
 A dal centro, B sul posto, C aprendosi dalla linea di mezzo come la feritoia. -->
 <style>
 /* direzione della luce: 0 = a piombo, uguale su ogni lato · 1 = da sinistra in alto, come a riposo */
@@ -79,9 +79,9 @@ h1 { margin: 0; }
   <h1 class="ui-page-title">Come si forma la pagina</h1>
   <div class="comandi">
     <div class="ui-segmented" role="group" aria-label="Movimento" id="scelte">
-      <button type="button" data-v="ora">Com'è adesso</button>
+      <button type="button" data-v="ora">In Montagna</button>
       <button type="button" data-v="a">A · Dal centro</button>
-      <button type="button" data-v="b">B · Sul posto</button>
+      <button type="button" data-v="b">B · Sul posto (scelta)</button>
       <button type="button" data-v="c">C · Feritoia</button>
     </div>
     <button type="button" class="ui-btn ui-btn-soft ui-btn-sm" id="ripeti">Ripeti</button>
@@ -106,7 +106,7 @@ h1 { margin: 0; }
 const $ = (id) => document.getElementById(id);
 const prova = $('prova'), root = document.documentElement;
 const note = {
-  ora: 'Il rilievo cresce da una parte sola: in alto nei campi, in basso nel bottone.',
+  ora: 'Il movimento attuale di Montagna: dalla 0.18.1 è la B.',
   a: 'Il rilievo cresce uguale su ogni lato. La luce prende la sua direzione alla fine, mentre compaiono testo e colore.',
   b: 'Ombra e luce sono già al loro posto ed escono insieme dal bordo. Niente scorre.',
   c: 'Campi, bottoni e card si aprono dalla linea di mezzo, come la fessura del login.',

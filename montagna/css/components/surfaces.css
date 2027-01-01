@@ -32,7 +32,7 @@
 .ui-orb {
   display: inline-block; flex: none; width: 23px; height: 23px; border-radius: 50%;
   background: var(--ui-orb);
-  box-shadow: calc(-2px * var(--ui-depth)) calc(-2px * var(--ui-depth)) calc(5px * var(--ui-depth)) var(--ui-hi), calc(3px * var(--ui-depth)) calc(5px * var(--ui-depth)) calc(8px * var(--ui-depth)) var(--ui-lo);
+  box-shadow: -2px -2px 5px calc(7px * var(--ui-depth) - 7px) var(--ui-hi), 3px 5px 8px calc(13px * var(--ui-depth) - 13px) var(--ui-lo);
 }
 
 /* ---------- card ---------- */
