@@ -63,6 +63,7 @@ function save() {
             section="Preventivi"
             route-name="preventivi"
             :title="pageTitle"
+            :record="preventivo?.numero"
             :saving="form.processing"
             @save="save"
         >

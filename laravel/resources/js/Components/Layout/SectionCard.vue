@@ -1,5 +1,5 @@
 <script setup>
-// Card di sezione Montagna (piatta con contorno sottile .ui-card-surface).
+// Card di sezione Montagna (piatta, .ui-card-surface): titolo a lato dei campi, sopra se lo spazio è poco (.ui-form-split).
 defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: null },
@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-    <section class="ui-card ui-card-surface pl-form-card">
+    <section class="ui-card ui-card-surface ui-form-split">
         <header class="pl-sec-head" :class="{ 'has-aside': withAside || $slots.aside }">
             <div class="pl-sec-head-text">
                 <h2>{{ title }}</h2>

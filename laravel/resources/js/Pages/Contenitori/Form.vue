@@ -67,6 +67,7 @@ function save() {
             section="Contenitori"
             route-name="contenitori"
             :title="pageTitle"
+            :record="contenitore?.codice"
             :saving="form.processing"
             @save="save"
         >

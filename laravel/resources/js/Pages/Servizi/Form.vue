@@ -42,6 +42,7 @@ function save() {
             section="Servizi"
             route-name="servizi"
             :title="pageTitle"
+            :record="servizio?.nome"
             :saving="form.processing"
             @save="save"
         >

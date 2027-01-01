@@ -36,6 +36,7 @@ function save() {
             section="Clienti"
             route-name="clienti"
             :title="pageTitle"
+            :record="cliente?.nome"
             :saving="form.processing"
             @save="save"
         >

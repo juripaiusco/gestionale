@@ -71,6 +71,7 @@ function save() {
             section="Fatture"
             route-name="fatture"
             :title="pageTitle"
+            :record="fattura?.numero"
             :saving="form.processing"
             @save="save"
         >

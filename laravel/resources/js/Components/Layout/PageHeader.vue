@@ -1,18 +1,20 @@
 <script setup>
-// Testata di pagina: titolo e, a destra, l'azione principale. Nei form sopra il titolo c'è il percorso.
+// Testata unica di liste e form: il percorso fa da titolo, le eventuali azioni stanno subito dopo.
+import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 
-defineProps({
+const props = defineProps({
     title: { type: String, required: true },
     // Sezione di partenza: { label, href }.
     section: { type: Object, default: null },
 });
+
+const percorso = computed(() => [...(props.section ? [props.section] : []), { label: props.title }]);
 </script>
 
 <template>
     <header class="pl-page-head">
-        <nav v-if="section" aria-label="Percorso"><Link :href="section.href">{{ section.label }}</Link></nav>
-        <h1 class="ui-page-title">{{ title }}</h1>
+        <UiBreadcrumb title :as="Link" :items="percorso" />
         <div v-if="$slots.actions" class="pl-page-head-actions">
             <slot name="actions" />
         </div>

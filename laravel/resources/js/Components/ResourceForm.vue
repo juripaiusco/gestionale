@@ -8,6 +8,8 @@ defineProps({
     section: { type: String, required: true },
     routeName: { type: String, required: true },
     title: { type: String, required: true },
+    // Nome salvato del record in modifica: chiude il percorso al posto del titolo.
+    record: { type: String, default: null },
     saving: { type: Boolean, default: false },
 });
 
@@ -16,7 +18,7 @@ defineEmits(['save']);
 
 <template>
     <div>
-        <PageHeader :title="title" :section="{ label: section, href: route(routeName) }">
+        <PageHeader :title="record || title" :section="{ label: section, href: route(routeName) }">
             <template v-if="$slots.extra" #actions><slot name="extra" /></template>
         </PageHeader>
 

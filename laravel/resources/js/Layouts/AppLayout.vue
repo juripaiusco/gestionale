@@ -133,7 +133,7 @@ function logout() {
 
         <UiSidebar v-model:open="sidebarOpen" aria-label="Menu principale">
             <template #brand>
-                <UiMarchio :as="Link" :href="route('dashboard')" :name="appName" :version="appVersion" :title="sidebarCollapsed ? appName : undefined" />
+                <UiMarchio :as="Link" :href="route('dashboard')" :name="appName" :title="sidebarCollapsed ? appName : undefined" />
                 <UiButton
                     class="ui-sidebar-toggle"
                     variant="ghost"

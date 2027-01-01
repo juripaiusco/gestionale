@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import SectionCard from '@/Components/Layout/SectionCard.vue';
 import ResourceForm from '@/Components/ResourceForm.vue';
+import { daIso } from '@/lib/formato';
 
 const props = defineProps({
     registrazione: { type: Object, default: null },
@@ -21,6 +22,14 @@ const form = useForm({
     descrizione: r?.descrizione ?? '',
 });
 
+const nomeRecord = computed(() => {
+    if (!r) {
+        return null;
+    }
+    const codice = props.contenitori.find((c) => c.id === r.contenitore_id)?.codice;
+    const giorno = daIso(r.data)?.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return codice && giorno ? `${codice} del ${giorno}` : null;
+});
 const contenitoriOptions = computed(() => props.contenitori.map((c) => ({ value: c.id, label: c.codice })));
 
 function save() {
@@ -40,6 +49,7 @@ function save() {
             section="Ore"
             route-name="ore"
             :title="pageTitle"
+            :record="nomeRecord"
             :saving="form.processing"
             @save="save"
         >

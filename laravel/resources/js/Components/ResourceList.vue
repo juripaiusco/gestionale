@@ -76,14 +76,11 @@ function confirmDelete() {
 
 <template>
     <div>
-        <PageHeader :title="title">
-            <template #actions>
-                <UiButton :as="Link" :href="route(`${routeName}.create`)" variant="soft">{{ createLabel }}</UiButton>
-            </template>
-        </PageHeader>
+        <PageHeader :title="title" />
 
         <section class="ui-card ui-card-surface pl-list" :aria-label="title">
             <div class="pl-toolbar">
+                <UiButton :as="Link" :href="route(`${routeName}.create`)" variant="soft" size="sm">{{ createLabel }}</UiButton>
                 <slot name="toolbar" :reload="reload" />
                 <div class="pl-search">
                     <SearchInput v-model="search" :placeholder="searchPlaceholder" @clear="clearSearch" />

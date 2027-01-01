@@ -121,6 +121,7 @@ if (!editing.value) {
             section="Scadenze"
             route-name="scadenze"
             :title="pageTitle"
+            :record="scadenza?.nome"
             :saving="form.processing"
             @save="save"
         >

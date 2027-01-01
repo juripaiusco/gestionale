@@ -41,6 +41,7 @@ function save() {
             section="Spese"
             route-name="spese"
             :title="pageTitle"
+            :record="spesa?.fornitore"
             :saving="form.processing"
             @save="save"
         >

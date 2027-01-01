@@ -309,28 +309,11 @@
     margin-bottom: 26px;
 }
 
-.pl-page-head nav {
-    width: 100%;
-    margin-bottom: -8px;
-    font-size: 14px;
-}
-
-.pl-page-head nav a {
-    color: var(--ui-fg-muted);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.pl-page-head nav a:hover {
-    color: var(--ui-fg);
-}
-
 .pl-page-head-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-left: auto;
 }
 
 @media (max-width: 760px) {
@@ -355,13 +338,16 @@
 }
 
 .pl-search {
-    flex: 0 1 340px;
-    min-width: 240px;
+    flex: 1 1 240px;
+    max-width: 340px;
     margin-left: auto;
 }
 
-.pl-toolbar > .pl-search:only-child {
-    margin-left: 0;
+@container (max-width: 560px) {
+    .pl-search {
+        flex-basis: 100%;
+        max-width: none;
+    }
 }
 
 .pl-search-clear {
@@ -457,11 +443,6 @@
 
 /* conta lo spazio della lista, non lo schermo: con la barra laterale aperta 1024px sono meno di 900 */
 @container (max-width: 910px) {
-    .pl-search {
-        flex: 1 1 100%;
-        min-width: 0;
-        margin-left: 0;
-    }
 
     .pl-tbl thead {
         display: none;
@@ -513,10 +494,10 @@
 
 /* ---------- form (ResourceForm, SectionCard) ---------- */
 .pl-form {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 820px;
 }
 
 /* Salva e Annulla: in fondo al modulo, sempre in vista se il modulo è più alto dello schermo */
@@ -530,12 +511,6 @@
     gap: 12px;
     padding-block: 12px;
     background: var(--ui-bg);
-}
-
-.pl-form-card {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
 }
 
 .pl-sec-head {
