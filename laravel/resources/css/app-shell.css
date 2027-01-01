@@ -276,7 +276,7 @@
     letter-spacing: 0;
 }
 
-.app-pagina .ui-card-surface {
+.app-pagina .ui-card-surface:where(:not(.is-compact)) {
     padding: 22px 26px;
 }
 
@@ -294,7 +294,7 @@
         padding-block: 16px 40px;
     }
 
-    .app-pagina .ui-card-surface {
+    .app-pagina .ui-card-surface:where(:not(.is-compact)) {
         padding: 18px;
     }
 }

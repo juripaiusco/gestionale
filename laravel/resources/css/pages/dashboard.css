@@ -62,8 +62,7 @@
 
 .dash-prossima {
     justify-content: center;
-    min-height: 200px;
-    padding-block: 32px;
+    padding-block: 15px;
     overflow: hidden;
     background-color: var(--ui-bg);
     color: var(--ui-fg);
@@ -71,13 +70,14 @@
 
 .dash-prossima p {
     font-size: 15px;
+    line-height: 1.4;
     color: var(--ui-fg-muted);
 }
 
 .dash-prossima b {
     display: block;
-    margin: 2px 0 4px;
-    font-size: 28px;
+    margin: 1px 0 2px;
+    font-size: 22px;
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: -.015em;
@@ -525,10 +525,6 @@
 
     .dash-prima {
         grid-template-columns: 1fr;
-    }
-
-    .dash-prima .ui-card.ui-amount .ui-amount-val {
-        font-size: 44px;
     }
 
     .app-pagina .dash-somma {

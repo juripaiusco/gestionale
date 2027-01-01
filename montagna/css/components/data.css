@@ -84,6 +84,10 @@
 .ui-card.ui-amount .ui-amount-label { font-size: 15px; font-weight: 500; color: var(--ui-fg); }
 .ui-card.ui-amount .ui-amount-val { margin: 8px 0 6px; font-size: clamp(28px, 23cqi, 50px); line-height: 1.05; }
 .ui-card.ui-amount .ui-amount-val i { font-size: .5em; }
+/* compatta: la stessa card in una riga bassa, cifra fino a 32px */
+.ui-card.ui-amount.is-compact { padding: 14px 10px; }
+.ui-card.ui-amount.is-compact .ui-amount-val { margin: 3px 0 2px; font-size: clamp(26px, 16cqi, 32px); line-height: 1.15; }
+.ui-card.ui-amount.is-compact .ui-amount-val i { font-size: .6em; }
 .ui-card-l3 .ui-metric-val { color: var(--ui-fg-2); font-size: 1.625rem; }
 
 /* ---------- lista con colonne numeriche/date allineate verticalmente tra card ----------

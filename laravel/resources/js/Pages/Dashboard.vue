@@ -98,8 +98,8 @@ function apri({ href, evento }) {
 
         <section class="dash-prima" aria-label="Prossima consegna e importi">
             <ProssimaConsegna :progetto="prossima" />
-            <UiAmount card label="Fatturato da sbloccare" :value="intero(importi(daConsegnare))" unit="€" :note="`chiudendo ${plurale(daConsegnare.length, 'progetto', 'progetti')}`" />
-            <UiAmount card :label="`Entro fine ${fineMese.toLocaleDateString('it-IT', { month: 'long' })}`" :value="intero(importi(delMese))" unit="€" :note="plurale(delMese.length, 'consegna', 'consegne')" />
+            <UiAmount card compact label="Fatturato da sbloccare" :value="intero(importi(daConsegnare))" unit="€" :note="`chiudendo ${plurale(daConsegnare.length, 'progetto', 'progetti')}`" />
+            <UiAmount card compact :label="`Entro fine ${fineMese.toLocaleDateString('it-IT', { month: 'long' })}`" :value="intero(importi(delMese))" unit="€" :note="plurale(delMese.length, 'consegna', 'consegne')" />
             <UiAmount
                 card
                 label="Progetti bloccati"
@@ -115,6 +115,7 @@ function apri({ href, evento }) {
                 <span>{{ stampigliatura }}</span>
                 <UiButton variant="ghost" icon size="sm" :loading="aggiorno" aria-label="Aggiorna i dati" @click="aggiorna"><Icon name="refresh" :size="16" /></UiButton>
             </template>
+                compact
         </UiOrizzonte>
 
         <PacchettiConsumo v-if="pacchetti.length" :pacchetti="pacchetti" />
