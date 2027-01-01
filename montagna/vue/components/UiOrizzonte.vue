@@ -63,15 +63,16 @@ const lavori = computed(() => [...conData(props.righe, 'fine'), ...props.righe.f
 
 const riposo = computed(() => {
     const parti = [];
+    const voce = (prima, dopo, importo) => parti.push(parti.length ? `, ${dopo} ` : `${prima} `, { b: euro(importo) });
     if (incassi.value.length) {
-        parti.push('Alle consegne entrano ', { b: euro(somma(incassi.value)) });
+        voce('Entrano', 'entrano', somma(incassi.value));
     }
     if (inArrivo.value.length) {
-        parti.push(parti.length ? ', entro il ' : 'Entro il ', `${giorno(inArrivo.value.at(-1).al)} escono `, { b: euro(somma(inArrivo.value)) });
+        voce('Escono', 'escono', somma(inArrivo.value));
     }
     const vecchie = somma(tutteLeUscite.value.filter((u) => u.al < adesso.value));
     if (vecchie) {
-        parti.push(parti.length ? `, più ${euro(vecchie)} già scaduti` : `Uscite già scadute per ${euro(vecchie)}`);
+        voce('Uscite già scadute', 'già scaduti', vecchie);
     }
     return parti.length ? [...parti, '.'] : ['Nessun incasso e nessuna uscita con una data.'];
 });
@@ -345,10 +346,8 @@ watch(disegno, () => {
             </ul>
             <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
                 <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
-                <li><i style="background: var(--ui-fg)" />oltre metà</li>
-                <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
-                <li><i style="background: var(--ui-resto)" />ore residue</li>
-                <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
+                <li><i style="background: var(--ui-fg)" />oltre 50%</li>
+                <li><i style="background: var(--ui-danger)" />oltre {{ Math.round(pareggio * 100) }}%</li>
             </ul>
             <p ref="lettura" class="ui-orizzonte-lettura">
                 <template v-for="(t, i) in parti" :key="i"><b v-if="t.b">{{ t.b }}</b><template v-else>{{ t }}</template></template>

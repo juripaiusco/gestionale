@@ -62,7 +62,7 @@
 
 .dash-prossima {
     justify-content: center;
-    padding-block: 15px;
+    padding-block: 28px; /* il testo resta dentro la ruggine, che morde i bordi */
     overflow: hidden;
     background-color: var(--ui-bg);
     color: var(--ui-fg);
@@ -213,7 +213,9 @@
 }
 
 .dash-tab :is(th, td):last-child {
+    width: 136px;
     padding-right: 0;
+    text-align: center;
 }
 
 .dash-tab .is-destra {
@@ -548,6 +550,7 @@
 
     /* cliente e stato, consegna e importo, poi le ore a tutta larghezza */
     .dash-tab td:nth-child(5) {
+        width: auto;
         grid-row: 1;
         grid-column: 2;
         text-align: right;

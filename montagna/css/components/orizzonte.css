@@ -6,9 +6,9 @@
    Il disegno lo fa <UiOrizzonte> (vue/components/orizzonte.js per la geometria).
    ========================================================================== */
 .ui-orizzonte { padding: 16px 26px 24px; font-variant-numeric: tabular-nums; }
-.ui-orizzonte-testa { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.ui-orizzonte-testa { position: relative; display: flex; align-items: baseline; gap: 6px 16px; }
 .ui-orizzonte-testa h2 { font-size: 14px; line-height: 1.35; font-weight: 500; letter-spacing: 0; color: var(--ui-fg-muted); }
-.ui-orizzonte-lettura { flex: 0 0 100%; min-width: 0; min-height: 24px; font-size: 14px; line-height: 24px; color: var(--ui-fg-muted); }
+.ui-orizzonte-lettura { flex: 1; min-width: 0; min-height: 24px; font-size: 14px; line-height: 24px; color: var(--ui-fg-muted); }
 .ui-orizzonte-lettura b { font-weight: 600; color: var(--ui-fg); }
 .ui-orizzonte-lettura a { margin-left: 6px; color: var(--ui-fg); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -34,16 +34,20 @@
 .ui-orizzonte-forma { transition: opacity var(--ui-dur-fast) var(--ui-ease); }
 .ui-orizzonte-figura.is-scelta .ui-orizzonte-forma:not(.is-su) { opacity: .4; }
 
-.ui-orizzonte-legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 13px; color: var(--ui-fg-muted); }
+.ui-orizzonte-legenda { display: flex; flex-wrap: wrap; order: 1; gap: 4px 18px; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 13px; color: var(--ui-fg-muted); }
 .ui-orizzonte-legenda i { display: inline-block; width: 15px; height: 8px; margin-right: 7px; border-radius: 4px; }
 .ui-orizzonte-legenda :is(.is-cima, .is-valle) { height: 9px; border-radius: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .ui-orizzonte-legenda .is-cima { clip-path: polygon(0 100%, 100% 100%, 50% 0); }
-.ui-orizzonte-legenda .is-tacca { width: 2px; height: 14px; border-radius: 0; vertical-align: -2px; background: var(--ui-fg); }
 
+/* titolo e legenda sulla prima riga, la frase sotto */
+@media (max-width: 1023px) {
+  .ui-orizzonte-testa { flex-wrap: wrap; }
+  .ui-orizzonte-lettura { flex-basis: 100%; order: 2; }
+}
 @media (max-width: 760px) {
   .ui-orizzonte { padding: 14px 16px 18px; }
   .ui-orizzonte-lettura { min-height: 48px; }
-  .ui-orizzonte-legenda { order: 1; margin-left: 0; }
+  .ui-orizzonte-legenda { order: 3; margin-left: 0; }
 }
 @media (forced-colors: active) {
   .ui-orizzonte-forma path { stroke: CanvasText; }
