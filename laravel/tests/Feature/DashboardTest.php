@@ -294,7 +294,6 @@ class DashboardTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard')
                 ->where('oggi', today()->toDateString())
-                ->has('aggiornato')
                 ->where('progetti.totale', 8)
                 ->has('progetti.righe', 8)
                 ->where('progetti.righe.0.codice', 'PRJ-FIGLIO-01')

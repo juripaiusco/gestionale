@@ -37,7 +37,6 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'oggi' => today()->toDateString(),
-            'aggiornato' => now()->toIso8601String(),
             'preventiviDaFare' => $this->preventiviDaFare(),
             'preventiviDaConfermare' => $this->preventiviDaConfermare(),
             'progetti' => $progetti,

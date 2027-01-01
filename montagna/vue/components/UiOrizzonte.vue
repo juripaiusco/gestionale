@@ -4,8 +4,8 @@
 //   cime    [{ id, titolo, sotto?, importo, data, href }]                          incassi alla consegna
 //   uscite  [{ id, titolo, importo, data, tassa?, href }]                          date 'YYYY-MM-DD'
 //   righe   [{ id, titolo, inizio?, fine?, quota?, nota?, perdita?, lettura?, href }]  id uguale alla cima = si accendono insieme
-//   gruppo  { titolo, nota?, righe: [{ id, titolo, sotto?, quota?, testo, allarme?, lettura?, href }] }
-//           lavori senza data, separati dagli altri: la barra parte da oggi e dice solo le ore usate;
+//   gruppo  { titolo, sotto?, nota?, righe: [{ id, titolo, quota?, nota?, allarme?, lettura?, href }] }
+//           lavori senza data, separati dagli altri e fuori dall'asse del tempo: la barra è il pacchetto intero;
 //           senza `quota` resta una linea tratteggiata
 // Un lavoro senza `fine` resta in fondo, con «data da inserire». Slot #dati: l'angolo in alto a destra.
 // Clic su una forma, una cifra o una riga: evento apri({ href, evento }). Con Inertia:
@@ -37,14 +37,13 @@ const attivo = ref(null); // { chiave, id, tocco }
 const NEVE = { inverno: 0.34, primavera: 0.66, estate: 2, autunno: 0.84 };
 const RIGA = 46;
 const NOME = 27; // caratteri che stanno nella colonna dei nomi
-const RIGA_GRUPPO = 30;
-const TESTATA_GRUPPO = 52; // linea, titolo e respiro sopra la prima riga
-const TESTO_GRUPPO = 116; // spazio a destra della barra, «Da rinnovare» compreso
+const TESTATA_GRUPPO = 74; // linea, titolo, didascalia e respiro sopra la prima riga
+const PERCENTO = 56; // spazio a destra della barra del gruppo
 
 const giorno = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const euro = (n) => `${n < 0 ? '−' : ''}${Math.round(Math.abs(n)).toLocaleString('it-IT', { useGrouping: 'always' })} €`;
 const somma = (l) => l.reduce((t, x) => t + x.importo, 0);
-const taglia = (t, n = NOME) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+const taglia = (t) => (t.length > NOME ? `${t.slice(0, NOME - 1).trimEnd()}…` : t);
 const tinta = (quota) => (quota > props.pareggio ? 'var(--ui-danger)' : quota > 0.5 ? 'var(--ui-fg)' : 'var(--ui-roccia-scura)');
 const quando = (n) => {
     if (n < -1) {
@@ -109,7 +108,7 @@ const disegno = computed(() => {
     const primaRiga = asse + 14;
     const fineLavori = primaRiga + lavori.value.length * RIGA;
     const sospesi = stretto ? [] : (props.gruppo?.righe ?? []);
-    const fondo = fineLavori + (sospesi.length ? TESTATA_GRUPPO + sospesi.length * RIGA_GRUPPO : 0);
+    const fondo = fineLavori + (sospesi.length ? TESTATA_GRUPPO + sospesi.length * RIGA : 0);
 
     const yNeve = B - alto * (NEVE[stagione.value] ?? NEVE.inverno);
     const cime = posti.map((m) => {
@@ -189,27 +188,27 @@ const disegno = computed(() => {
         };
     });
 
-    // tutte lunghe uguali e senza tacca finale: la fine della barra non è una data
-    const largoGruppo = w - TESTO_GRUPPO - xOggi;
-    const postoSotto = Math.floor((xOggi - 20 - L) / 7); // caratteri della descrizione prima di oggi
+    // solo un riferimento: niente asse del tempo, la barra è il pacchetto intero
+    const largoGruppo = w - PERCENTO - L;
     const righeGruppo = sospesi.map((r, i) => {
-        const y = fineLavori + TESTATA_GRUPPO + i * RIGA_GRUPPO;
-        const quota = r.quota ?? 0;
+        const y = fineLavori + TESTATA_GRUPPO + i * RIGA;
+        const misurata = r.quota != null;
+        const percento = misurata ? `${Math.round(r.quota * 100)}%` : 'ore vendute da inserire';
         return {
             id: r.id,
             chiave: `g${r.id}`,
             href: r.href,
             y,
-            by: y + 7,
+            by: y + 10,
             titolo: taglia(r.titolo),
-            sotto: r.sotto && postoSotto >= 14 ? taglia(r.sotto, postoSotto) : null,
-            usate: quota > 0 ? Math.max(6, largoGruppo * Math.min(1, quota)) : 0,
-            misurata: r.quota != null,
-            tinta: tinta(quota),
-            testo: r.testo,
+            nota: r.nota,
             allarme: Boolean(r.allarme),
-            nome: [r.titolo, r.sotto, r.testo].filter(Boolean).join('. '),
-            lettura: [{ b: r.titolo }, r.lettura ?? `. ${r.testo}.`],
+            misurata,
+            usate: r.quota > 0 ? Math.max(10, largoGruppo * Math.min(1, r.quota)) : 0,
+            tinta: tinta(r.quota ?? 0),
+            percento,
+            nome: [r.titolo, r.nota, percento].filter(Boolean).join('. '),
+            lettura: [{ b: r.titolo }, r.lettura ?? `. ${percento}.`],
         };
     });
 
@@ -346,6 +345,19 @@ watch(disegno, () => {
             <div v-if="$slots.dati" class="ui-orizzonte-dati"><slot name="dati" /></div>
         </div>
 
+        <ul v-if="disegno?.stretto" class="ui-orizzonte-legenda">
+            <li><i class="is-cima" style="background: var(--ui-roccia)" />incasso alla consegna</li>
+            <li><i class="is-valle" style="background: var(--ui-roccia-scura)" />tasse</li>
+            <li><i class="is-valle" style="background: var(--ui-roccia)" />altre spese</li>
+        </ul>
+        <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
+            <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
+            <li><i style="background: var(--ui-fg)" />oltre metà</li>
+            <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
+            <li><i style="background: var(--ui-resto)" />ore residue</li>
+            <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
+        </ul>
+
         <svg
             ref="figura"
             class="ui-orizzonte-figura"
@@ -394,7 +406,7 @@ watch(disegno, () => {
 
                 <g pointer-events="none" aria-hidden="true">
                     <line class="ui-orizzonte-terra" x1="0" :x2="disegno.W" :y1="disegno.B" :y2="disegno.B" />
-                    <path class="ui-orizzonte-oggi" :d="`M${disegno.xOggi},16V${disegno.asse - 20}${disegno.stretto ? '' : `M${disegno.xOggi},${disegno.asse}V${disegno.fondo - 8}`}`" />
+                    <path class="ui-orizzonte-oggi" :d="`M${disegno.xOggi},16V${disegno.asse - 20}${disegno.stretto ? '' : `M${disegno.xOggi},${disegno.asse}V${disegno.fineLavori - 8}`}`" />
                     <template v-for="c in disegno.cime" :key="`t${c.chiave}`">
                         <line v-if="c.filo" :x1="c.filo.x" :x2="c.filo.x" :y1="c.filo.y1" :y2="c.filo.y2" stroke="var(--ui-roccia-scura)" />
                         <text class="has-alone" :class="c.tardi ? 'is-rosso' : 'is-forte'" :x="c.tx" :y="c.ty" text-anchor="middle">{{ c.testo }}</text>
@@ -422,34 +434,25 @@ watch(disegno, () => {
                 <g v-if="disegno.righeGruppo.length" role="group" :aria-label="gruppo.titolo">
                     <line class="ui-orizzonte-stacco" x1="0" :x2="disegno.W" :y1="disegno.fineLavori + 6" :y2="disegno.fineLavori + 6" />
                     <text class="is-forte" x="0" :y="disegno.fineLavori + 32">{{ gruppo.titolo }}</text>
+                    <text v-if="gruppo.sotto" class="is-quieto" x="0" :y="disegno.fineLavori + 51">{{ gruppo.sotto }}</text>
                     <text v-if="gruppo.nota" class="is-forte" :x="disegno.W" :y="disegno.fineLavori + 32" text-anchor="end">{{ gruppo.nota }}</text>
                     <a v-for="r in disegno.righeGruppo" :key="r.chiave" class="ui-orizzonte-riga" :class="{ 'is-su': acceso(r) }" :href="r.href" :data-h="r.chiave" :aria-label="r.nome">
-                        <rect class="ui-orizzonte-presa" x="-12" :y="r.y - 4" :width="disegno.W + 24" height="28" rx="8" />
-                        <text class="is-nome" x="0" :y="r.y + 15">{{ r.titolo }}</text>
-                        <text v-if="r.sotto" :x="disegno.xNomi" :y="r.y + 15">{{ r.sotto }}</text>
+                        <rect class="ui-orizzonte-presa" x="-12" :y="r.y - 4" :width="disegno.W + 24" height="44" rx="8" />
+                        <text class="is-nome" x="0" :y="r.y + 14">{{ r.titolo }}</text>
+                        <text v-if="r.nota" :class="{ 'is-rosso': r.allarme }" x="0" :y="r.y + 32">{{ r.nota }}</text>
                         <template v-if="r.misurata">
-                            <rect class="ui-orizzonte-resto" :x="disegno.xOggi" :y="r.by" :width="disegno.largoGruppo" height="6" rx="3" />
-                            <rect v-if="r.usate" :x="disegno.xOggi" :y="r.by" :width="r.usate" height="6" rx="3" :fill="r.tinta" />
-                            <rect :x="disegno.xOggi + disegno.largoGruppo * pareggio - 1" :y="r.by" width="2" height="6" fill="var(--ui-bg)" />
+                            <rect class="ui-orizzonte-resto" :x="disegno.xNomi" :y="r.by" :width="disegno.largoGruppo" height="10" rx="5" />
+                            <rect v-if="r.usate" :x="disegno.xNomi" :y="r.by" :width="r.usate" height="10" rx="5" :fill="r.tinta" />
+                            <rect :x="disegno.xNomi + disegno.largoGruppo * pareggio - 1" :y="r.by" width="2" height="10" fill="var(--ui-bg)" />
+                            <text :x="disegno.xNomi + disegno.largoGruppo + 10" :y="r.by + 10">{{ r.percento }}</text>
                         </template>
-                        <path v-else :d="`M${disegno.xOggi + 10},${r.by + 3}h${disegno.largoGruppo - 10}`" stroke="var(--ui-roccia)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />
-                        <text :class="{ 'is-rosso': r.allarme }" :x="disegno.xOggi + disegno.largoGruppo + 10" :y="r.y + 15">{{ r.testo }}</text>
+                        <template v-else>
+                            <text :x="disegno.xNomi" :y="r.by + 10">{{ r.percento }}</text>
+                            <path :d="`M${disegno.xNomi + 164},${r.by + 5}H${disegno.xNomi + disegno.largoGruppo}`" stroke="var(--ui-roccia)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />
+                        </template>
                     </a>
                 </g>
             </template>
         </svg>
-
-        <ul v-if="disegno?.stretto" class="ui-orizzonte-legenda">
-            <li><i class="is-cima" style="background: var(--ui-roccia)" />incasso alla consegna</li>
-            <li><i class="is-valle" style="background: var(--ui-roccia-scura)" />tasse</li>
-            <li><i class="is-valle" style="background: var(--ui-roccia)" />altre spese</li>
-        </ul>
-        <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
-            <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
-            <li><i style="background: var(--ui-fg)" />oltre metà</li>
-            <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
-            <li><i style="background: var(--ui-resto)" />ore residue</li>
-            <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
-        </ul>
     </section>
 </template>

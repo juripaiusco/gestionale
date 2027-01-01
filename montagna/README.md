@@ -353,7 +353,8 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 
 ### 0.19.0 · 1 gennaio 2027
 
-- **`UiOrizzonte`, nuova prop `gruppo`**: lavori senza data in righe compatte sotto i progetti, separati da una linea e da un titolo. La barra parte da oggi, è lunga uguale per tutti e dice solo la quota di ore usate. Senza la prop il disegno non cambia.
+- **`UiOrizzonte`, nuova prop `gruppo`**: lavori senza data in righe sotto i progetti, separati da una linea, un titolo e una didascalia. Stanno fuori dall'asse del tempo: la barra è il pacchetto intero, con la tacca della soglia e la quota usata a destra. Senza la prop le righe non cambiano.
+- **`UiOrizzonte`, legenda in alto a sinistra**, sotto il titolo, invece che in fondo.
 - **`.ui-amount.is-compact` / `UiAmount compact`**: la card con l'importo in una versione bassa, con la cifra fino a 32px.
 
 ### 0.18.1 · 1 gennaio 2027
