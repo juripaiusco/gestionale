@@ -20,7 +20,8 @@ defineEmits(['save']);
             <template v-if="$slots.extra" #actions><slot name="extra" /></template>
         </PageHeader>
 
-        <form class="pl-form" @submit.prevent="$emit('save')">
+        <!-- niente valori proposti dal browser: se servono suggerimenti li dà il gestionale -->
+        <form class="pl-form" autocomplete="off" @submit.prevent="$emit('save')">
             <slot />
             <div class="pl-form-actions">
                 <UiButton type="submit" variant="primary" :loading="saving">{{ saving ? 'Salvataggio…' : 'Salva' }}</UiButton>

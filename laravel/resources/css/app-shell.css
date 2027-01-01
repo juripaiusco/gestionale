@@ -280,11 +280,13 @@
     padding: 22px 26px;
 }
 
+/* firma: decorazione, non informazione */
 .app-piede {
-    padding: 16px;
+    padding: 0 16px 12px;
     text-align: center;
-    font-size: 12px;
-    color: var(--ui-fg-muted);
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--ui-fg-faint);
 }
 
 @media (max-width: 760px) {

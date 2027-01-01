@@ -330,12 +330,12 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 
 **Regole pratiche quando si crea una pagina:**
 1. **Parti dal Minimale come base calma**, poi porta in EVA solo i blocchi che devono guidare lo sguardo (fasce di priorità, card operative/allerta, barre d'azione, tabelle dense, overlay).
-2. **Form leggeri (`data-ui-style="eva"` bilanciato)**: nei form EVA funziona bene su card, testate, alert e pulsanti; i **campi di inserimento** (`input`, `select`, `textarea`, `checkbox`, `switch`, `file`) restano nel loro incasso minimale senza bordo così il form non si appesantisce. Usa `data-ui-style="eva-full"` (o `data-ui-fields="eva"`) solo in pannelli tecnici molto compatti o sfondi senza ombre.
+2. **Form minimali**: card piatte `.ui-card-surface` e campi incassati, senza `data-ui-style`. Se un form ha bisogno dell'accento EVA (`data-ui-style="eva"`, bilanciato), lo prendono card, testate, alert e pulsanti; i **campi di inserimento** (`input`, `select`, `textarea`, `checkbox`, `switch`, `file`) restano nel loro incasso minimale senza bordo così il form non si appesantisce. Usa `data-ui-style="eva-full"` (o `data-ui-fields="eva"`) solo in pannelli tecnici molto compatti o sfondi senza ombre.
 3. **Gerarchia a 3 livelli solo dove serve separare urgenze da contesto**: nelle dashboard e nei cruscotti usa `.ui-card-l1` (azione richiesta: rilievo + barra sinistra `3px` nell'inchiostro della stagione), `.ui-card-l2` (stato operativo: superficie + bordo `1px`, rilievo leggero) e `.ui-card-l3` (riepiloghi/totali: incassati, mai ombra in rilievo), organizzati con `.ui-sec-head-eva`.
 4. **Un solo pieno**: massimo un elemento pieno per vista (l'azione principale); negli altri casi lascia parlare superficie, bordo e rilievo.
 5. **Matrice rapida per tipo di schermata**:
    - *Dashboard / cruscotti*: gerarchia EVA a 3 livelli (`L1 → L2 → L3`) + `.ui-sec-head-eva`.
-   - *Form di creazione/modifica*: `data-ui-style="eva"` bilanciato (bottoni e contenitori EVA, campi incassati minimali).
+   - *Form di creazione/modifica*: base minimale (card piatte, campi incassati).
    - *Liste / tabelle CRUD*: base minimale con azioni e filtri nitidi; EVA solo se la densità richiede separazione netta tra barra strumenti e tabella.
    - *Login / schermate focalizzate*: base minimale calma, un solo contenitore protagonista.
 
@@ -361,6 +361,8 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - **`setTheme()` e `tema` in Vue** (`useTema.js`), gemelli di `Montagna.setTheme()`.
 - **`UiDropdown`**: le frecce raggiungono anche le scelte `role="menuitemradio"`, che non chiudono il menu.
 - **Feritoia**: in testata sta il marchio (`UiMarchio`) o il titolo di pagina; hanno la stessa altezza, quindi i campi non si spostano passando da un passaggio all'altro.
+- **Firma della feritoia** (`.ui-feritoia-piede`): più piccola e più chiara, è una decorazione.
+- **Form**: la guida «Come bilanciare Minimale ed EVA» li vuole minimali; EVA solo come accento quando serve.
 - **`--ui-resto`**: il colore di ciò che manca nelle barre di ore e attese.
 - **Colori forzati**: le icone dei bottoni pieni seguono il testo; prima sparivano sul fondo.
 
