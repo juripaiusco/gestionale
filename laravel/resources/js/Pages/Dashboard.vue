@@ -72,13 +72,13 @@ const haPreventivi = computed(() => props.preventiviDaFare.totale + props.preven
 
 /* ---------- azioni ---------- */
 const stampigliatura = computed(() => `Dati del ${giornoBreve(daIso(props.oggi))}, ${new Date(props.aggiornato).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`);
-const toast = useToast();
+const { toast } = useToast();
 const aggiorno = ref(false);
 
 function aggiorna() {
     aggiorno.value = true;
     router.reload({
-        onSuccess: () => toast.show('Dati aggiornati.', { variant: 'success', timeout: 2200 }),
+        onSuccess: () => toast('Dati aggiornati.', { variant: 'success', timeout: 2200 }),
         onFinish: () => {
             aggiorno.value = false;
         },

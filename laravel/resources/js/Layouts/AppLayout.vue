@@ -70,7 +70,7 @@ watch(tema, coloraBarraBrowser);
 
 /* ---------- navigazione ---------- */
 const { pull, refreshing, threshold: ptrThreshold } = usePullToRefresh();
-const toast = useToast();
+const { toast } = useToast();
 const loadingNav = ref(null);
 
 function navIdFromUrl(url) {
@@ -115,7 +115,7 @@ watch(
     () => page.props.flash?.toast,
     (msg) => {
         if (msg) {
-            toast.show(msg, { variant: 'success', timeout: 3600 });
+            toast(msg, { variant: 'success', timeout: 3600 });
         }
     },
     { immediate: true },
