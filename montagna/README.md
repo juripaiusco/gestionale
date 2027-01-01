@@ -1,6 +1,6 @@
 # Montagna
 
-Versione **0.19.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.20.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -350,6 +350,12 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.20.0 · 1 gennaio 2027
+
+- **`.ui-breadcrumb-title` / `UiBreadcrumb title`**: il percorso è il titolo di pagina, su una riga. La voce corrente è l'`<h1>` con il carattere di `.ui-page-title`, le altre sono in grigio e peso normale. Prima la variante aveva un carattere suo, leggero.
+- **Nuovo `.ui-form-split`**: sezione di form larga quanto la pagina, con il titolo a lato e i campi fino a 820px. Da 900px di spazio del contenitore; sotto, il titolo torna sopra i campi.
+- **Calendario**: sotto i 374px di schermo si restringe ai margini di una card e non fa più scorrere la pagina di lato.
 
 ### 0.19.0 · 1 gennaio 2027
 

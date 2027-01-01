@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.19.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.20.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -353,7 +353,7 @@ Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
 Montagna.setStagione()  .setTheme()  .setMotion()      in Vue: import { setTheme, tema } from '@montagna/vue'
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.19.0'</pre>
+Montagna.version                   '0.20.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -419,6 +419,10 @@ Montagna.version                   '0.19.0'</pre>
 &lt;UiSegmented v-model="filtro" aria-label="Filtra contenitori"
     :options="[{ value: 'tutti', label: 'Tutti', count: 24 }, { value: 'aperti', label: 'Aperti' }]" /&gt;
 &lt;UiFileDrop v-model="form.allegati" accept=".pdf" multiple text="Trascina qui il PDF dell'offerta o" /&gt;</script>
+      <div class="doc-example" style="container-type:inline-size"><section class="ui-card ui-card-surface ui-form-split">
+        <header><h3>Cliente</h3><p class="ui-small ui-muted">.ui-form-split: titolo a lato da 900px di spazio, sopra i campi se è meno.</p></header>
+        <div class="ui-form-grid"><div class="ui-field"><label class="ui-label" for="split-nome">Nome</label><input class="ui-input" id="split-nome"></div><div class="ui-field"><label class="ui-label" for="split-codice">Codice</label><input class="ui-input" id="split-codice"></div></div>
+      </section></div>
     </section>
 
     <section class="doc-sec" id="states" data-group="Form" data-title="Stati dei campi" data-keys="readonly disabled valid invalid errore piccolo grande sm lg pill">
@@ -802,6 +806,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <h2>Tab, breadcrumb, stepper</h2>
       <div class="doc-example ui-stack" style="--ui-gap:32px">
         <nav aria-label="Percorso"><ol class="ui-breadcrumb"><li><a href="#">Clienti</a></li><li><a href="#">Bianchi Srl</a></li><li aria-current="page">PKG-2026-BIANCHI-01</li></ol></nav>
+        <nav aria-label="Percorso come titolo"><ol class="ui-breadcrumb ui-breadcrumb-title"><li><a href="#">Clienti</a></li><li aria-current="page"><h3 class="ui-page-title">Bianchi Srl</h3></li></ol></nav>
         <div>
           <div class="ui-tabs" data-ui-tabs><button class="ui-tab is-active" data-ui-target="#t1">Panoramica</button><button class="ui-tab" data-ui-target="#t2">Ore</button><button class="ui-tab" data-ui-target="#t3">Fatture</button></div>
           <div class="ui-tab-panel" id="t1">18,5 ore usate su 20. Fatturazione a fine pacchetto.</div>
@@ -812,6 +817,8 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
         <nav aria-label="Paginazione"><ul class="ui-pagination"><li><a class="ui-page is-disabled" role="link" aria-disabled="true" aria-label="Pagina precedente">‹</a></li><li><a class="ui-page is-active" href="#" aria-current="page" aria-label="Pagina 1">1</a></li><li><a class="ui-page" href="#" aria-label="Pagina 2">2</a></li><li><a class="ui-page" href="#" aria-label="Pagina 3">3</a></li><li><a class="ui-page" href="#" aria-label="Pagina successiva">›</a></li></ul></nav>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiBreadcrumb :as="Link" :items="[{ label: 'Clienti', href: '/clienti' }, { label: 'PKG-2026-BIANCHI-01' }]" /&gt;
+&lt;!-- title: il percorso è il titolo di pagina, la voce corrente è l'h1 --&gt;
+&lt;UiBreadcrumb title :as="Link" :items="[{ label: 'Clienti', href: '/clienti' }, { label: 'Bianchi Srl' }]" /&gt;
 
 &lt;UiTabs v-model="tab" :tabs="[{ value: 'panoramica', label: 'Panoramica' }, { value: 'ore', label: 'Ore' }]"&gt;
     &lt;template #panoramica&gt;18,5 ore usate su 20.&lt;/template&gt;

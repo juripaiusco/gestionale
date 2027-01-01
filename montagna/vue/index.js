@@ -1,5 +1,5 @@
 /**
- * Montagna 0.19.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Montagna 0.20.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/montagna/vue';
  * Uso globale:   app.use(Montagna)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -160,7 +160,7 @@ export {
     withInertiaSleep,
 };
 
-export const version = '0.19.0';
+export const version = '0.20.0';
 
 export default {
     version,

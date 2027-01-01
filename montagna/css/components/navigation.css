@@ -190,10 +190,15 @@
 .ui-breadcrumb a { display: inline-flex; align-items: center; min-height: 24px; transition: color var(--ui-dur-fast); }
 .ui-breadcrumb a:hover { color: var(--ui-fg); }
 .ui-breadcrumb [aria-current] { color: var(--ui-fg); font-weight: 500; }
-/* variante testata: il breadcrumb sostituisce il titolo di pagina (es. "Contenitori / Lista") */
-.ui-breadcrumb-title { gap: 12px; font-size: var(--ui-h2-size); line-height: 1.18; font-weight: 300; letter-spacing: -.035em; color: var(--ui-fg-subtle); }
-.ui-breadcrumb-title li + li::before { margin-right: 12px; font-weight: 300; }
-.ui-breadcrumb-title [aria-current] { color: var(--ui-fg); font-weight: 300; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+/* variante testata: il percorso è il titolo di pagina ("Clienti / Rossi srl"). La voce corrente è <h1 class="ui-page-title">,
+   le altre hanno la stessa misura in grigio e peso normale. Con una voce sola resta il titolo. */
+.ui-breadcrumb-title { align-items: baseline; gap: 4px 12px; font: 400 26px/1.25 var(--ui-font); letter-spacing: -.015em; color: var(--ui-fg-muted); }
+.ui-breadcrumb-title li { align-items: baseline; min-width: 0; max-width: 100%; }
+.ui-breadcrumb-title li + li::before { margin-right: 12px; font-weight: 400; }
+.ui-breadcrumb-title a { text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color var(--ui-dur-fast), text-decoration-color var(--ui-dur-fast); }
+.ui-breadcrumb-title a:hover { text-decoration-color: currentColor; }
+.ui-breadcrumb-title .ui-page-title { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ui-breadcrumb-title { font-size: 22px; } }
 
 /* ---------- pagination ---------- */
 .ui-pagination { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
