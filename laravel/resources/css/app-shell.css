@@ -282,10 +282,7 @@
 
 /* firma: decorazione, non informazione */
 .app-piede {
-    width: 100%;
-    max-width: var(--app-largo);
-    margin-inline: auto;
-    padding: 0 var(--app-lato) 12px;
+    padding: 0 16px 12px;
     text-align: right;
     font-size: 10px;
     line-height: 1.4;

@@ -356,6 +356,7 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - **Feritoia**: il marchio sta sopra la fessura (`.ui-feritoia-marchio`), a filo del telaio, in ogni schermata. Sotto restano il titolo del passaggio, se c'è, e lo stato: la riga c'è anche vuota, così i campi non si spostano.
 - **Firma della feritoia**: a destra, a filo del telaio, nel colore della roccia.
 - **Telefono**: la fessura comincia un po' più in basso per far posto al marchio.
+- **Firma nell'angolo** (`.ui-feritoia-piede`): in basso a destra nella pagina, a 16 px dal bordo e 12 px dal fondo; non segue più il telaio.
 
 ### 0.18.0 · 31 dicembre 2026
 

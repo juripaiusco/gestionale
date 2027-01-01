@@ -19,7 +19,7 @@
          .ui-feritoia-azioni       i bottoni, in linea con l'ultima riga di campi
          .ui-feritoia-altro        i collegamenti, sotto a destra
        </form>
-       <footer class="ui-feritoia-piede">…</footer>                firma, a destra
+       <footer class="ui-feritoia-piede">…</footer>                firma, nell'angolo in basso a destra
      </div>
      <div class="ui-feritoia-fuori" aria-hidden="true"><svg viewBox="-800 0 4000 130" preserveAspectRatio="none">…</svg></div>
    </main>
@@ -49,13 +49,13 @@
 }
 .ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; margin: 14px 0 4px; }
 .ui-feritoia-testa > :is(.ui-title-engraved, .ui-page-title) { font-size: var(--ui-text-lg); line-height: 1.2; }
-/* marchio e firma stanno fuori dal flusso, a filo del telaio: non spostano niente */
+/* marchio a filo del telaio, firma nell'angolo della pagina: fuori dal flusso, non spostano niente */
 .ui-feritoia-marchio { position: absolute; top: calc(var(--_f-y) - var(--_f-t) - 12px - 32px); left: max(16px, 50% - 360px - var(--_f-t)); height: 32px; padding: 0; }
 .ui-feritoia-ver { font-size: var(--ui-text-2xs); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato { min-height: 24px; margin-left: auto; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato.is-done { color: var(--ui-fg); font-weight: 600; }
 .ui-feritoia-stato.is-fault { color: var(--ui-danger); font-weight: 600; }
-.ui-feritoia-piede { position: absolute; inset: auto max(16px, 50% - 360px - var(--_f-t)) 18px 16px; text-align: right; font-size: 10px; color: var(--ui-roccia); opacity: var(--ui-ink); }   /* firma: decorazione, non informazione */
+.ui-feritoia-piede { position: absolute; inset: auto 16px 12px; text-align: right; font-size: 10px; color: var(--ui-roccia); opacity: var(--ui-ink); }   /* firma: decorazione, non informazione */
 
 /* ---------- modulo ---------- */
 .ui-feritoia-modulo { display: grid; gap: 20px; }
