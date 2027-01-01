@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.18.1</p>
+      <p class="ui-mt-3 ui-muted">V.0.19.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -353,7 +353,7 @@ Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
 Montagna.setStagione()  .setTheme()  .setMotion()      in Vue: import { setTheme, tema } from '@montagna/vue'
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.18.1'</pre>
+Montagna.version                   '0.19.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -940,16 +940,19 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
     { value: 1380, text: 'ore registrate quest\'anno' },
 ]" /&gt;</script>
       <h3 class="doc-sub ui-h4">Importo</h3>
-      <p class="doc-note">Una cifra sola al centro, la più grande che entra nella card, con l'unità piccola accanto. La card si alza e la cifra diventa rossa solo per ritardo, perdita o errore.</p>
+      <p class="doc-note">Una cifra sola al centro, la più grande che entra nella card, con l'unità piccola accanto. La card si alza e la cifra diventa rossa solo per ritardo, perdita o errore. Con <code>is-compact</code> la card è più bassa, per una riga in cima alla pagina.</p>
       <div class="doc-example">
         <div class="ui-row" style="--ui-gap:16px">
           <div class="ui-col-md-4"><div class="ui-card ui-card-surface ui-amount"><p class="ui-amount-label">Fatturato da sbloccare</p><b class="ui-amount-val">18.400<i>€</i></b><small class="ui-amount-note">chiudendo 6 progetti</small></div></div>
           <div class="ui-col-md-4"><div class="ui-card ui-card-surface ui-amount is-alert"><p class="ui-amount-label">Progetti bloccati</p><b class="ui-amount-val is-danger">4.800<i>€</i></b><small class="ui-amount-note">1 su 6, in ritardo</small></div></div>
           <div class="ui-col-md-4"><div class="ui-amount"><p class="ui-amount-label">Ore residue</p><b class="ui-amount-val">112,5<i>h</i></b><small class="ui-amount-note">su 260 h vendute</small></div></div>
+          <div class="ui-col-md-6"><div class="ui-card ui-card-surface ui-amount is-compact"><p class="ui-amount-label">Compatta</p><b class="ui-amount-val">18.400<i>€</i></b><small class="ui-amount-note">chiudendo 6 progetti</small></div></div>
+          <div class="ui-col-md-6"><div class="ui-card ui-card-surface ui-amount is-compact is-alert"><p class="ui-amount-label">Compatta, in allarme</p><b class="ui-amount-val is-danger">4.800<i>€</i></b><small class="ui-amount-note">1 su 6, in ritardo</small></div></div>
         </div>
       </div>
       <script type="text/plain" class="doc-vue">&lt;UiAmount card label="Fatturato da sbloccare" value="18.400" unit="€" note="chiudendo 6 progetti" /&gt;
 &lt;UiAmount card alert label="Progetti bloccati" value="4.800" unit="€" note="1 su 6, in ritardo" /&gt;
+&lt;UiAmount card compact label="Fatturato da sbloccare" value="18.400" unit="€" note="chiudendo 6 progetti" /&gt;
 &lt;UiAmount label="Ore residue" value="112,5" unit="h" note="su 260 h vendute" /&gt;</script>
     </section>
 
@@ -1128,6 +1131,16 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
           <g class="t"><text x="96" y="28" text-anchor="middle">oggi</text><text x="288" y="18" text-anchor="middle" class="f">4.800 €</text><text x="288" y="192" text-anchor="middle">19 dic</text><text x="288" y="140" text-anchor="middle" style="fill:var(--ui-bg)">53% delle ore usate</text><text x="640" y="88" text-anchor="middle" class="f">2.400 €</text><text x="640" y="192" text-anchor="middle">20 gen</text><text x="498" y="250" text-anchor="middle" class="f">1.900 €</text><text x="498" y="270" text-anchor="middle">escono il 31 dic</text></g>
         </svg>
       </div>
+      <h3 class="doc-sub ui-h4">Lavori senza data</h3>
+      <p class="doc-note">Nell'orizzonte i lavori che si consumano, come i pacchetti di ore, stanno in un gruppo sotto i progetti. La barra parte da oggi, è lunga uguale per tutti e non ha la tacca della consegna: dice quante ore sono usate, non quando finiscono.</p>
+      <div class="doc-example">
+        <svg class="doc-orizzonte" viewBox="0 0 760 142" role="img" aria-label="Esempio: due pacchetti a consumo, uno esaurito e uno con 6 ore usate su 20">
+          <path d="M0,16H760" stroke="var(--ui-line)"/>
+          <path d="M400,0V134" stroke="var(--ui-fg)" stroke-dasharray="3 4"/>
+          <g class="t"><text x="0" y="44" class="f">Pacchetti a consumo</text><text x="760" y="44" text-anchor="end" class="f">14 h residue</text><text x="0" y="82" class="f">Studio Rossi</text><text x="190" y="82">Manutenzione sito</text><rect x="400" y="74" width="240" height="6" rx="3" fill="var(--ui-resto)"/><rect x="400" y="74" width="240" height="6" rx="3" fill="var(--ui-danger)"/><rect x="579" y="74" width="2" height="6" fill="var(--ui-bg)"/><text x="650" y="82" style="fill:var(--ui-danger)">Esaurito</text><text x="0" y="116" class="f">Bianchi srl</text><text x="190" y="116">Sviluppo e assistenza</text><rect x="400" y="108" width="240" height="6" rx="3" fill="var(--ui-resto)"/><rect x="400" y="108" width="72" height="6" rx="3" fill="var(--ui-roccia-scura)"/><rect x="579" y="108" width="2" height="6" fill="var(--ui-bg)"/><text x="650" y="116">6 di 20 h</text></g>
+        </svg>
+      </div>
+      <script type="text/plain" class="doc-vue">&lt;UiOrizzonte :oggi="oggi" :cime="cime" :righe="progetti" :gruppo="{ titolo: 'Pacchetti a consumo', nota: '14 h residue', righe: pacchetti }" @apri="apri" /&gt;</script>
       <div class="ui-table-wrap ui-mt-6"><table class="ui-table ui-table-sm">
         <thead><tr><th>Segno</th><th>Vuol dire</th><th>Per esempio</th></tr></thead>
         <tbody><tr><td>Altezza</td><td>denaro</td><td>quanto entra alla consegna</td></tr><tr><td>Larghezza</td><td>tempo</td><td>settimane o mesi</td></tr><tr><td>Cima</td><td>un traguardo</td><td>una consegna, un obiettivo</td></tr><tr><td>Valle</td><td>denaro che esce</td><td>profondità = importo</td></tr><tr><td>Roccia scura</td><td>già fatto</td><td>ore usate, utile raggiunto</td></tr><tr><td>Roccia chiara</td><td>ciò che resta</td><td>ore residue, seconda serie</td></tr><tr><td>Linea tratteggiata</td><td>oggi, o ciò che manca</td><td>la data di oggi</td></tr><tr><td>Rosso</td><td>ritardo o perdita</td><td>consegna scaduta</td></tr><tr><td>Neve</td><td>niente</td><td>cambia solo con la stagione</td></tr></tbody>

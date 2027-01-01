@@ -4,6 +4,9 @@
 //   cime    [{ id, titolo, sotto?, importo, data, href }]                          incassi alla consegna
 //   uscite  [{ id, titolo, importo, data, tassa?, href }]                          date 'YYYY-MM-DD'
 //   righe   [{ id, titolo, inizio?, fine?, quota?, nota?, perdita?, lettura?, href }]  id uguale alla cima = si accendono insieme
+//   gruppo  { titolo, nota?, righe: [{ id, titolo, sotto?, quota?, testo, allarme?, lettura?, href }] }
+//           lavori senza data, separati dagli altri: la barra parte da oggi e dice solo le ore usate;
+//           senza `quota` resta una linea tratteggiata
 // Un lavoro senza `fine` resta in fondo, con «data da inserire». Slot #dati: l'angolo in alto a destra.
 // Clic su una forma, una cifra o una riga: evento apri({ href, evento }). Con Inertia:
 //   @apri="({ href, evento }) => { evento.preventDefault(); router.get(href); }"
@@ -16,6 +19,7 @@ const props = defineProps({
     cime: { type: Array, default: () => [] },
     uscite: { type: Array, default: () => [] },
     righe: { type: Array, default: () => [] },
+    gruppo: { type: Object, default: null },
     title: { type: String, default: 'Orizzonte' },
     pareggio: { type: Number, default: 0.75 },
 });
@@ -33,11 +37,15 @@ const attivo = ref(null); // { chiave, id, tocco }
 const NEVE = { inverno: 0.34, primavera: 0.66, estate: 2, autunno: 0.84 };
 const RIGA = 46;
 const NOME = 27; // caratteri che stanno nella colonna dei nomi
+const RIGA_GRUPPO = 30;
+const TESTATA_GRUPPO = 52; // linea, titolo e respiro sopra la prima riga
+const TESTO_GRUPPO = 116; // spazio a destra della barra, «Da rinnovare» compreso
 
 const giorno = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const euro = (n) => `${n < 0 ? '−' : ''}${Math.round(Math.abs(n)).toLocaleString('it-IT', { useGrouping: 'always' })} €`;
 const somma = (l) => l.reduce((t, x) => t + x.importo, 0);
-const taglia = (t) => (t.length > NOME ? `${t.slice(0, NOME - 1).trimEnd()}…` : t);
+const taglia = (t, n = NOME) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+const tinta = (quota) => (quota > props.pareggio ? 'var(--ui-danger)' : quota > 0.5 ? 'var(--ui-fg)' : 'var(--ui-roccia-scura)');
 const quando = (n) => {
     if (n < -1) {
         return `in ritardo di ${-n} giorni`;
@@ -99,7 +107,9 @@ const disegno = computed(() => {
     const V = (Math.max(0, ...inArrivo.value.map((u) => u.importo)) / max) * alto;
     const asse = B + V + 58;
     const primaRiga = asse + 14;
-    const fondo = primaRiga + lavori.value.length * RIGA;
+    const fineLavori = primaRiga + lavori.value.length * RIGA;
+    const sospesi = stretto ? [] : (props.gruppo?.righe ?? []);
+    const fondo = fineLavori + (sospesi.length ? TESTATA_GRUPPO + sospesi.length * RIGA_GRUPPO : 0);
 
     const yNeve = B - alto * (NEVE[stagione.value] ?? NEVE.inverno);
     const cime = posti.map((m) => {
@@ -169,7 +179,7 @@ const disegno = computed(() => {
             b,
             largo,
             usate: quota > 0 ? Math.max(6, largo * Math.min(1, quota)) : 0,
-            tinta: quota > props.pareggio ? 'var(--ui-danger)' : quota > 0.5 ? 'var(--ui-fg)' : 'var(--ui-roccia-scura)',
+            tinta: tinta(quota),
             tacca: largo > 60 ? a + largo * props.pareggio - 1 : null,
             tardi,
             data,
@@ -179,21 +189,49 @@ const disegno = computed(() => {
         };
     });
 
+    // tutte lunghe uguali e senza tacca finale: la fine della barra non è una data
+    const largoGruppo = w - TESTO_GRUPPO - xOggi;
+    const postoSotto = Math.floor((xOggi - 20 - L) / 7); // caratteri della descrizione prima di oggi
+    const righeGruppo = sospesi.map((r, i) => {
+        const y = fineLavori + TESTATA_GRUPPO + i * RIGA_GRUPPO;
+        const quota = r.quota ?? 0;
+        return {
+            id: r.id,
+            chiave: `g${r.id}`,
+            href: r.href,
+            y,
+            by: y + 7,
+            titolo: taglia(r.titolo),
+            sotto: r.sotto && postoSotto >= 14 ? taglia(r.sotto, postoSotto) : null,
+            usate: quota > 0 ? Math.max(6, largoGruppo * Math.min(1, quota)) : 0,
+            misurata: r.quota != null,
+            tinta: tinta(quota),
+            testo: r.testo,
+            allarme: Boolean(r.allarme),
+            nome: [r.titolo, r.sotto, r.testo].filter(Boolean).join('. '),
+            lettura: [{ b: r.titolo }, r.lettura ?? `. ${r.testo}.`],
+        };
+    });
+
     return {
         stretto,
         W: w,
         H: stretto ? asse + 4 : fondo,
         B,
         asse,
+        fineLavori,
         fondo,
         xOggi,
+        xNomi: L,
+        largoGruppo,
+        righeGruppo,
         date: stretto ? [] : dateAsse(new Date(t0), new Date(fine), (w - L - R) / ((fine - t0) / GIORNO)).map((d) => ({ x: x(d), testo: Math.abs(x(d) - xOggi) > 46 ? giorno(d) : null })),
         cime,
         valli,
         // il Tab segue il calendario, le forme restano disegnate dalla più grande alla più piccola
         segni: [...cime, ...valli].sort((a, b) => a.al - b.al),
         righe,
-        letture: new Map([...cime, ...valli, ...righe].map((s) => [s.chiave, s])),
+        letture: new Map([...cime, ...valli, ...righe, ...righeGruppo].map((s) => [s.chiave, s])),
     };
 });
 
@@ -327,7 +365,7 @@ watch(disegno, () => {
                 </defs>
 
                 <template v-for="(d, i) in disegno.date" :key="`d${i}`">
-                    <line class="ui-orizzonte-data" :x1="d.x" :x2="d.x" :y1="disegno.asse" :y2="disegno.fondo - 8" />
+                    <line class="ui-orizzonte-data" :x1="d.x" :x2="d.x" :y1="disegno.asse" :y2="disegno.fineLavori - 8" />
                     <text v-if="d.testo" class="is-quieto" :x="d.x" :y="disegno.asse - 6" text-anchor="middle">{{ d.testo }}</text>
                 </template>
 
@@ -380,6 +418,24 @@ watch(disegno, () => {
                     <path v-else :d="`M${r.a + 116},${r.by + 5}H${r.b}`" stroke="var(--ui-roccia)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />
                     <text class="has-alone" :class="{ 'is-rosso': r.tardi }" :x="r.tx" :y="r.by + 10">{{ r.data }}</text>
                 </a>
+
+                <g v-if="disegno.righeGruppo.length" role="group" :aria-label="gruppo.titolo">
+                    <line class="ui-orizzonte-stacco" x1="0" :x2="disegno.W" :y1="disegno.fineLavori + 6" :y2="disegno.fineLavori + 6" />
+                    <text class="is-forte" x="0" :y="disegno.fineLavori + 32">{{ gruppo.titolo }}</text>
+                    <text v-if="gruppo.nota" class="is-forte" :x="disegno.W" :y="disegno.fineLavori + 32" text-anchor="end">{{ gruppo.nota }}</text>
+                    <a v-for="r in disegno.righeGruppo" :key="r.chiave" class="ui-orizzonte-riga" :class="{ 'is-su': acceso(r) }" :href="r.href" :data-h="r.chiave" :aria-label="r.nome">
+                        <rect class="ui-orizzonte-presa" x="-12" :y="r.y - 4" :width="disegno.W + 24" height="28" rx="8" />
+                        <text class="is-nome" x="0" :y="r.y + 15">{{ r.titolo }}</text>
+                        <text v-if="r.sotto" :x="disegno.xNomi" :y="r.y + 15">{{ r.sotto }}</text>
+                        <template v-if="r.misurata">
+                            <rect class="ui-orizzonte-resto" :x="disegno.xOggi" :y="r.by" :width="disegno.largoGruppo" height="6" rx="3" />
+                            <rect v-if="r.usate" :x="disegno.xOggi" :y="r.by" :width="r.usate" height="6" rx="3" :fill="r.tinta" />
+                            <rect :x="disegno.xOggi + disegno.largoGruppo * pareggio - 1" :y="r.by" width="2" height="6" fill="var(--ui-bg)" />
+                        </template>
+                        <path v-else :d="`M${disegno.xOggi + 10},${r.by + 3}h${disegno.largoGruppo - 10}`" stroke="var(--ui-roccia)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" />
+                        <text :class="{ 'is-rosso': r.allarme }" :x="disegno.xOggi + disegno.largoGruppo + 10" :y="r.y + 15">{{ r.testo }}</text>
+                    </a>
+                </g>
             </template>
         </svg>
 
@@ -388,12 +444,12 @@ watch(disegno, () => {
             <li><i class="is-valle" style="background: var(--ui-roccia-scura)" />tasse</li>
             <li><i class="is-valle" style="background: var(--ui-roccia)" />altre spese</li>
         </ul>
-        <ul v-else-if="disegno?.righe.length" class="ui-orizzonte-legenda">
+        <ul v-else-if="disegno?.righe.length || disegno?.righeGruppo.length" class="ui-orizzonte-legenda">
             <li><i style="background: var(--ui-roccia-scura)" />ore usate</li>
             <li><i style="background: var(--ui-fg)" />oltre metà</li>
             <li><i style="background: var(--ui-danger)" />oltre il pareggio, {{ Math.round(pareggio * 100) }}%</li>
             <li><i style="background: var(--ui-resto)" />ore residue</li>
-            <li><i class="is-tacca" />consegna</li>
+            <li v-if="disegno.righe.length"><i class="is-tacca" />consegna</li>
         </ul>
     </section>
 </template>

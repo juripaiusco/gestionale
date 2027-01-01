@@ -133,48 +133,10 @@
     height: 100%;
 }
 
-.dash-ore s {
-    position: absolute;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--ui-bg);
-}
-
 .dash-coppia {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
     gap: 20px;
-}
-
-/* ---------- pacchetti a consumo ---------- */
-.dash .dash-pacchetti {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: 18px 52px;
-    margin-top: 16px;
-}
-
-.dash-pacchetti li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 4px 20px;
-    font-size: 15px;
-}
-
-.dash-pacchetti div p {
-    color: var(--ui-fg-muted);
-}
-
-.dash-pacchetti div b {
-    font-weight: 600;
-    color: var(--ui-fg);
-}
-
-.dash-pacchetti .dash-ore {
-    max-width: none;
-    height: 10px;
-    border-radius: 5px;
 }
 
 /* ---------- elenco dei progetti ---------- */
@@ -594,10 +556,6 @@
     .dash-fascia > :last-child:has(.dash-valli) {
         padding-top: 0;
         border-top: 0;
-    }
-
-    .dash-pacchetti li {
-        grid-template-columns: 1fr;
     }
 
     .app-pagina .dash-elenco {

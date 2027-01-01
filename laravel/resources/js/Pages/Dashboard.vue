@@ -4,14 +4,13 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { useToast } from '@montagna/vue';
 import ElencoProgetti from '@/Components/Dashboard/ElencoProgetti.vue';
 import FattureDaIncassare from '@/Components/Dashboard/FattureDaIncassare.vue';
-import PacchettiConsumo from '@/Components/Dashboard/PacchettiConsumo.vue';
 import PreventiviAperti from '@/Components/Dashboard/PreventiviAperti.vue';
 import ProssimaConsegna from '@/Components/Dashboard/ProssimaConsegna.vue';
 import ScadenzeVicine from '@/Components/Dashboard/ScadenzeVicine.vue';
 import UsciteInArrivo from '@/Components/Dashboard/UsciteInArrivo.vue';
 import Icon from '@/Components/Icon.vue';
 import { daIso, euro, giornoBreve, intero, numeroOre, ore, plurale } from '@/lib/formato';
-import { aConsumo, aRischio, inPerdita, lavoro, margine, nome, PAREGGIO, quota, testoMargine } from '@/lib/progetti';
+import { aConsumo, aRischio, inPerdita, lavoro, margine, nome, PAREGGIO, quota, testoMargine, testoRinnovo } from '@/lib/progetti';
 
 const props = defineProps({
     oggi: { type: String, required: true },
@@ -51,8 +50,22 @@ const lavori = computed(() => righe.value.filter((p) => !aConsumo(p)).map((p) =>
     lettura: `, ${lavoro(p)}. ${p.oreVendute ? `${ore(p.oreUsate)} di ${ore(p.oreVendute)}, ${testoMargine(p).toLowerCase()}` : testoMargine(p)}.`,
     href: p.href,
 })));
-const haOrizzonte = computed(() => lavori.value.length > 0 || props.uscite.length > 0);
 const pacchetti = computed(() => righe.value.filter(aConsumo));
+const consumo = computed(() => ({
+    titolo: 'Pacchetti a consumo',
+    nota: `${ore(pacchetti.value.reduce((t, p) => t + Math.max(p.oreResidue ?? 0, 0), 0))} residue`,
+    righe: pacchetti.value.map((p) => ({
+        id: p.id,
+        titolo: nome(p),
+        sotto: lavoro(p),
+        quota: p.oreVendute ? quota(p) : null,
+        testo: p.stato.chiave !== 'pkg' ? p.stato.etichetta : p.oreVendute ? `${numeroOre(p.oreUsate)} di ${ore(p.oreVendute)}` : `${ore(p.oreUsate)} usate`,
+        allarme: p.stato.chiave === 'renew-x' || inPerdita(p),
+        lettura: `, ${lavoro(p)}. ${p.oreVendute ? `${ore(p.oreUsate)} di ${ore(p.oreVendute)}` : `${ore(p.oreUsate)} usate`}. ${testoRinnovo(p)}${p.oreVendute ? `, ${testoMargine(p).toLowerCase()}` : ''}.`,
+        href: p.href,
+    })),
+}));
+const haOrizzonte = computed(() => lavori.value.length + pacchetti.value.length + props.uscite.length > 0);
 
 /* ---------- riepilogo ---------- */
 const riepilogo = computed(() => {
@@ -102,6 +115,7 @@ function apri({ href, evento }) {
             <UiAmount card compact :label="`Entro fine ${fineMese.toLocaleDateString('it-IT', { month: 'long' })}`" :value="intero(importi(delMese))" unit="€" :note="plurale(delMese.length, 'consegna', 'consegne')" />
             <UiAmount
                 card
+                compact
                 label="Progetti bloccati"
                 :value="intero(importi(bloccati))"
                 unit="€"
@@ -110,15 +124,12 @@ function apri({ href, evento }) {
             />
         </section>
 
-        <UiOrizzonte v-if="haOrizzonte" :oggi="oggi" :cime="cime" :uscite="valli" :righe="lavori" :pareggio="PAREGGIO" @apri="apri">
+        <UiOrizzonte v-if="haOrizzonte" :oggi="oggi" :cime="cime" :uscite="valli" :righe="lavori" :gruppo="consumo" :pareggio="PAREGGIO" @apri="apri">
             <template #dati>
                 <span>{{ stampigliatura }}</span>
                 <UiButton variant="ghost" icon size="sm" :loading="aggiorno" aria-label="Aggiorna i dati" @click="aggiorna"><Icon name="refresh" :size="16" /></UiButton>
             </template>
-                compact
         </UiOrizzonte>
-
-        <PacchettiConsumo v-if="pacchetti.length" :pacchetti="pacchetti" />
 
         <template v-if="righe.length">
             <section class="ui-card ui-card-surface dash-somma" aria-label="Riepilogo">

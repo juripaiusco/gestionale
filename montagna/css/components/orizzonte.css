@@ -25,6 +25,8 @@
 .ui-orizzonte-terra { stroke: var(--ui-roccia-scura); stroke-width: 1.5; }
 .ui-orizzonte-oggi { fill: none; stroke: var(--ui-fg); stroke-dasharray: 3 4; }
 .ui-orizzonte-resto { fill: var(--ui-resto); }
+/* stacco fra i lavori con una data e il gruppo senza date */
+.ui-orizzonte-stacco { stroke: var(--ui-line); }
 .ui-orizzonte-figura [data-h] { cursor: pointer; }
 .ui-orizzonte-figura a { outline: none; }
 .ui-orizzonte-presa { fill: transparent; }

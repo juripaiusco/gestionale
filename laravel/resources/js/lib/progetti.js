@@ -30,6 +30,14 @@ export function testoMargine(p) {
     return m < 0 ? `In perdita di ${euro(-m)}` : `Margine ${euro(m)}`;
 }
 
+/** Un pacchetto a consumo oltre il pareggio va rinnovato, prima si dice quante ore mancano. */
+export function testoRinnovo(p) {
+    if (!p.oreVendute) {
+        return 'Ore vendute da inserire';
+    }
+    return quota(p) >= PAREGGIO ? p.stato.etichetta : `Rinnovo tra ${ore(PAREGGIO * p.oreVendute - p.oreUsate)}`;
+}
+
 export const tintaOre = (p) => (quota(p) > PAREGGIO ? 'var(--ui-danger)' : quota(p) > 0.5 ? 'var(--ui-fg)' : 'var(--ui-roccia-scura)');
 
 /**
