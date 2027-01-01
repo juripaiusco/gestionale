@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it" class="ui-woke" data-ui-wake="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accensione · confronto</title>
+<link rel="stylesheet" href="../../montagna/css/montagna.css">
+<!-- PROMPT
+La pagina si forma: i campi affondano, i bottoni e le card salgono. Oggi il rilievo cresce da una parte sola:
+scuro in alto nei campi, in basso nel bottone, e l'occhio li vede scorrere in direzioni opposte. Le caselle
+restano ferme, l'aspetto finale non cambia, le ombre non sfumano. Cambia solo come nasce il rilievo:
+A dal centro, B sul posto, C aprendosi dalla linea di mezzo come la feritoia. -->
+<style>
+/* direzione della luce: 0 = a piombo, uguale su ogni lato · 1 = da sinistra in alto, come a riposo */
+@property --luce { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes luce { from { --luce: 0; } }
+
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; font: 400 15px/1.5 var(--ui-font); min-height: 100vh; background: var(--ui-bg); color: var(--ui-fg-2); }
+h1 { margin: 0; }
+.ui-segmented button { border: 0; }
+.ui-input { width: 100%; }
+.ui-btn-primary { height: var(--ui-control-h); }
+.pagina { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+.comandi { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 20px; }
+.nota { min-height: 48px; margin: 18px 0 0; max-width: 64ch; line-height: 24px; color: var(--ui-fg-muted); }
+.prova { display: grid; gap: 40px; margin-top: 44px; }
+.riga { display: grid; grid-template-columns: 1fr 1fr 150px; gap: 20px; align-items: end; }
+.sotto { display: grid; grid-template-columns: 1fr 150px; gap: 20px; align-items: center; }
+.rilievo { padding: 24px 26px; border-radius: var(--ui-radius-lg, 16px); background: var(--ui-bg); box-shadow: var(--ui-raise-lg); }
+.rilievo p { margin: 0; }
+.rilievo p + p { margin-top: 4px; color: var(--ui-fg-muted); }
+@media (max-width: 700px) { .riga, .sotto { grid-template-columns: 1fr; } }
+
+/* durante la prova niente transizioni: inseguirebbero la profondità */
+.prova.ferma, .prova.ferma * { transition: none !important; }
+.prova:is(.ui-wake-in, [data-ui-asleep]) .rilievo p { opacity: var(--ui-ink); }
+
+/* ombra del bottone pieno: una sola, dal principio alla fine; il colore arriva col dato */
+.prova { --tinta: color-mix(in srgb, color-mix(in srgb, var(--ui-primary) 52%, transparent) calc(var(--ui-ink) * 100%), var(--ui-lo-soft)); }
+.prova:is(.ui-wake-in, [data-ui-asleep]):not([data-m="ora"]) .ui-btn-primary { --tinta: inherit; box-shadow: var(--ui-shadow-primary); }
+
+/* A · dal centro */
+.prova[data-m="a"][data-ui-asleep] { --luce: 0; }
+.prova[data-m="a"].ui-wake-in {
+  animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .04s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .32s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .34s backwards, luce .6s cubic-bezier(.45, 0, .3, 1) .3s backwards;
+}
+.prova[data-m="a"]:is(.ui-wake-in, [data-ui-asleep]) {
+  --d: var(--ui-depth); --l: calc(var(--ui-depth) * var(--luce)); --c: calc(var(--ui-depth) * (1 - var(--luce)));
+  --ui-inset-field: inset calc(1.5px * var(--l)) calc(1.5px * var(--l)) calc(3px * var(--d)) calc(.75px * var(--c)) var(--ui-lo), inset calc(-1.5px * var(--l)) calc(-1.5px * var(--l)) calc(3px * var(--d)) var(--ui-hi);
+  --ui-m-raise-soft: calc(-1.5px * var(--l)) calc(-1.5px * var(--l)) calc(3.5px * var(--d)) var(--ui-hi), calc(2px * var(--l)) calc(2.5px * var(--l)) calc(4.5px * var(--d)) calc(1.25px * var(--c)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--l)) 0 var(--ui-hi);
+  --ui-raise-lg: calc(-3px * var(--l)) calc(-3px * var(--l)) calc(7px * var(--d)) light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), calc(3.5px * var(--l)) calc(4.5px * var(--l)) calc(8px * var(--d)) calc(2px * var(--c)) var(--ui-lo-soft), 0 calc(1px * var(--l)) calc(2px * var(--d)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset calc(1px * var(--l)) calc(1px * var(--l)) 0 var(--ui-edge-hi);
+  --ui-shadow-primary: inset 0 calc(1px * var(--l)) 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 calc(3px * var(--l)) calc(5px * var(--d)) calc(-2px * var(--l)) var(--tinta), 0 calc(1px * var(--l)) calc(2px * var(--d)) light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)), inset 0 0 0 rgba(0, 0, 0, .35);
+}
+
+/* B · sul posto: misure finali, tenute sotto il bordo e fatte uscire */
+.prova[data-m="b"]:is(.ui-wake-in, [data-ui-asleep]) {
+  --s: calc(1 - var(--ui-depth));
+  --ui-inset-field: inset 1.5px 1.5px 3px calc(-4.5px * var(--s)) var(--ui-lo), inset -1.5px -1.5px 3px calc(-4.5px * var(--s)) var(--ui-hi);
+  --ui-m-raise-soft: -1.5px -1.5px 3.5px calc(-5px * var(--s)) var(--ui-hi), 2px 2.5px 4.5px calc(-7px * var(--s)) var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 calc(1px * var(--ui-depth)) 0 var(--ui-hi);
+  --ui-raise-lg: -3px -3px 7px calc(-10px * var(--s)) light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), 3.5px 4.5px 8px calc(-12.5px * var(--s)) var(--ui-lo-soft), 0 1px 2px calc(-3px * var(--s)) light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset calc(1px * var(--ui-depth)) calc(1px * var(--ui-depth)) 0 var(--ui-edge-hi);
+  --ui-shadow-primary: inset 0 calc(1px * var(--ui-ink)) 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 3px 5px calc(-2px - 6px * var(--s)) var(--tinta), 0 1px 2px calc(-3px * var(--s)) light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)), inset 0 0 0 rgba(0, 0, 0, .35);
+}
+
+/* C · come la feritoia: rilievo intero, aperto dalla linea di mezzo */
+.prova[data-m="c"]:is(.ui-wake-in, [data-ui-asleep]) {
+  --ui-inset-field: inset 1.5px 1.5px 3px var(--ui-lo), inset -1.5px -1.5px 3px var(--ui-hi);
+  --ui-m-raise-soft: -1.5px -1.5px 3.5px var(--ui-hi), 2px 2.5px 4.5px var(--ui-lo-soft), inset 0 0 0 var(--ui-lo-in), inset 0 1px 0 var(--ui-hi);
+  --ui-raise-lg: -3px -3px 7px light-dark(rgba(255, 255, 255, .65), rgba(255, 255, 255, .03)), 3.5px 4.5px 8px var(--ui-lo-soft), 0 1px 2px light-dark(color-mix(in srgb, var(--ui-roccia-scura) 14%, transparent), transparent), inset 1px 1px 0 var(--ui-edge-hi);
+  --ui-shadow-primary: inset 0 calc(1px * var(--ui-ink)) 0 light-dark(rgba(255, 255, 255, .28), rgba(255, 255, 255, .22)), 0 3px 5px -2px var(--tinta), 0 1px 2px light-dark(color-mix(in srgb, var(--ui-fg) 18%, transparent), rgba(0, 0, 0, .42)), inset 0 0 0 rgba(0, 0, 0, .35);
+}
+.prova[data-m="c"]:is(.ui-wake-in, [data-ui-asleep]) :is(.ui-input, .ui-btn, .rilievo) {
+  clip-path: inset(calc(50% * (1 - var(--ui-depth)) - 14px * var(--ui-depth)) -16px);
+}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <h1 class="ui-page-title">Come si forma la pagina</h1>
+  <div class="comandi">
+    <div class="ui-segmented" role="group" aria-label="Movimento" id="scelte">
+      <button type="button" data-v="ora">Com'è adesso</button>
+      <button type="button" data-v="a">A · Dal centro</button>
+      <button type="button" data-v="b">B · Sul posto</button>
+      <button type="button" data-v="c">C · Feritoia</button>
+    </div>
+    <button type="button" class="ui-btn ui-btn-soft ui-btn-sm" id="ripeti">Ripeti</button>
+    <label class="ui-check"><input type="checkbox" id="lento"><span class="ui-check-box"></span><span>Rallenta 5 volte</span></label>
+    <label class="ui-check"><input type="checkbox" id="notte"><span class="ui-check-box"></span><span>Notte</span></label>
+  </div>
+  <p class="nota" id="nota" aria-live="polite"></p>
+
+  <section class="prova" id="prova" data-m="a" aria-label="Prova">
+    <div class="riga">
+      <div class="ui-field"><label class="ui-form-label" for="e">Email</label><input class="ui-input" id="e" value="nome@esempio.it" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-form-label" for="p">Password</label><input class="ui-input" id="p" type="password" value="esempio" autocomplete="off"></div>
+      <button type="button" class="ui-btn ui-btn-primary">Accedi</button>
+    </div>
+    <div class="sotto">
+      <div class="rilievo"><p><strong>Una card in rilievo</strong></p><p>Consegna tra 12 giorni</p></div>
+      <button type="button" class="ui-btn ui-btn-soft">Annulla</button>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const prova = $('prova'), root = document.documentElement;
+const note = {
+  ora: 'Il rilievo cresce da una parte sola: in alto nei campi, in basso nel bottone.',
+  a: 'Il rilievo cresce uguale su ogni lato. La luce prende la sua direzione alla fine, mentre compaiono testo e colore.',
+  b: 'Ombra e luce sono già al loro posto ed escono insieme dal bordo. Niente scorre.',
+  c: 'Campi, bottoni e card si aprono dalla linea di mezzo, come la fessura del login.',
+};
+let giro = 0;
+const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
+async function forma() {
+  const mio = ++giro;
+  prova.classList.add('ferma');
+  prova.classList.remove('ui-wake-in');
+  prova.dataset.uiAsleep = '';
+  await attesa(450);
+  if (mio !== giro) return;
+  prova.classList.add('ui-wake-in');
+  delete prova.dataset.uiAsleep;
+  const corse = prova.getAnimations();
+  corse.forEach((c) => { c.playbackRate = $('lento').checked ? 0.2 : 1; });
+  await Promise.allSettled(corse.map((c) => c.finished));
+  if (mio !== giro) return;
+  prova.classList.remove('ui-wake-in');
+  prova.offsetWidth;
+  getComputedStyle(prova.querySelector('.ui-btn')).boxShadow;
+  prova.classList.remove('ferma');
+}
+function scegli(v) {
+  prova.dataset.m = v;
+  $('nota').textContent = note[v];
+  document.querySelectorAll('#scelte button').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.v === v);
+    b.setAttribute('aria-pressed', b.dataset.v === v);
+  });
+  history.replaceState(null, '', '#' + v);
+  forma();
+}
+$('scelte').onclick = (e) => { const b = e.target.closest('button'); if (b) scegli(b.dataset.v); };
+$('ripeti').onclick = forma;
+$('lento').onchange = forma;
+$('notte').checked = matchMedia('(prefers-color-scheme: dark)').matches;
+$('notte').onchange = () => { root.dataset.uiTheme = $('notte').checked ? 'dark' : 'light'; forma(); };
+root.dataset.uiTheme = $('notte').checked ? 'dark' : 'light';
+scegli(note[location.hash.slice(1)] ? location.hash.slice(1) : 'a');
+</script>
+</body>
+</html>
