@@ -15,11 +15,12 @@ const editing = computed(() => Boolean(props.preventivo));
 const pageTitle = computed(() => (editing.value ? 'Modifica preventivo' : 'Nuovo preventivo'));
 const p = props.preventivo;
 
+// `giorno` e non `data`: in useForm `data` è già il metodo form.data(). Al server arriva come `data`.
 const form = useForm({
     cliente_id: p?.cliente_id ?? '',
     contenitore_id: p?.contenitore_id ?? '',
     numero: p?.numero ?? '',
-    data: p?.data ?? new Date().toISOString().slice(0, 10),
+    giorno: p?.data ?? new Date().toISOString().slice(0, 10),
     oggetto: p?.oggetto ?? '',
     importo: p?.importo ?? '',
     stato: p?.stato ?? 'bozza',
@@ -46,7 +47,7 @@ watch(
 );
 
 function save() {
-    form.transform((d) => ({ ...d, contenitore_id: d.contenitore_id || null }));
+    form.transform(({ giorno, ...d }) => ({ ...d, data: giorno, contenitore_id: d.contenitore_id || null }));
     if (editing.value) {
         form.put(route('preventivi.update', props.preventivo.id));
     } else {
@@ -71,7 +72,7 @@ function save() {
                         <UiInput v-model="form.numero" type="text" placeholder="P-2026-01" />
                     </UiField>
                     <UiField id="pv-data" label="Data" required :error="form.errors.data">
-                        <UiDatepicker v-model="form.data" />
+                        <UiDatepicker v-model="form.giorno" />
                     </UiField>
                     <UiField id="pv-cliente" label="Cliente" required wide :error="form.errors.cliente_id">
                         <UiSelect v-model="form.cliente_id" :options="clientiOptions" placeholder="— scegli —" />

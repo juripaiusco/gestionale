@@ -15,12 +15,13 @@ const editing = computed(() => Boolean(props.fattura));
 const pageTitle = computed(() => (editing.value ? 'Modifica fattura' : 'Nuova fattura'));
 const f = props.fattura;
 
+// `giorno` e non `data`: in useForm `data` è già il metodo form.data(). Al server arriva come `data`.
 const form = useForm({
     cliente_id: f?.cliente_id ?? '',
     contenitore_id: f?.contenitore_id ?? '',
     numero: f?.numero ?? '',
     bozza: f?.bozza ?? false,
-    data: f?.data ?? new Date().toISOString().slice(0, 10),
+    giorno: f?.data ?? new Date().toISOString().slice(0, 10),
     scadenza: f?.scadenza ?? '',
     importo: f?.importo ?? '',
     aliquota_iva: f?.aliquota_iva ?? props.iva,
@@ -48,8 +49,9 @@ watch(
 );
 
 function save() {
-    form.transform((d) => ({
+    form.transform(({ giorno, ...d }) => ({
         ...d,
+        data: giorno,
         contenitore_id: d.contenitore_id || null,
         scadenza: d.scadenza || null,
         pagata_il: d.pagata_il || null,
@@ -78,7 +80,7 @@ function save() {
                         <UiInput v-model="form.numero" type="text" placeholder="F-2026-01" />
                     </UiField>
                     <UiField id="ft-data" label="Data" required :error="form.errors.data">
-                        <UiDatepicker v-model="form.data" />
+                        <UiDatepicker v-model="form.giorno" />
                     </UiField>
                     <UiField
                         id="ft-bozza"

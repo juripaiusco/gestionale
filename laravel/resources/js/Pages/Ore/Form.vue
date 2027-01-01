@@ -13,9 +13,10 @@ const editing = computed(() => Boolean(props.registrazione));
 const pageTitle = computed(() => (editing.value ? 'Modifica ore' : 'Registra ore'));
 const r = props.registrazione;
 
+// `giorno` e non `data`: in useForm `data` è già il metodo form.data(). Al server arriva come `data`.
 const form = useForm({
     contenitore_id: r?.contenitore_id ?? '',
-    data: r?.data ?? new Date().toISOString().slice(0, 10),
+    giorno: r?.data ?? new Date().toISOString().slice(0, 10),
     ore: r?.ore ?? '',
     descrizione: r?.descrizione ?? '',
 });
@@ -23,6 +24,7 @@ const form = useForm({
 const contenitoriOptions = computed(() => props.contenitori.map((c) => ({ value: c.id, label: c.codice })));
 
 function save() {
+    form.transform(({ giorno, ...d }) => ({ ...d, data: giorno }));
     if (editing.value) {
         form.put(route('ore.update', props.registrazione.id));
     } else {
@@ -47,7 +49,7 @@ function save() {
                         <UiSelect v-model="form.contenitore_id" :options="contenitoriOptions" placeholder="— scegli —" />
                     </UiField>
                     <UiField id="or-data" label="Data" required :error="form.errors.data">
-                        <UiDatepicker v-model="form.data" />
+                        <UiDatepicker v-model="form.giorno" />
                     </UiField>
                     <UiField id="or-ore" label="Ore" required :error="form.errors.ore">
                         <UiInput v-model="form.ore" type="number" min="0.25" max="24" step="0.25">
