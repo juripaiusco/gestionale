@@ -305,7 +305,7 @@
 }
 .ui-page-loader.is-on { opacity: 1; visibility: visible; transition: opacity .2s var(--ui-ease), visibility 0s; }
 /* contenuto in attesa (useMotion.js, waitMs): a filo e non cliccabile */
-[data-ui-wait] { pointer-events: none; --ui-sleep-slow: 2; }   /* si fonde col fondo in 680ms invece di 340, per farsi notare: WAIT_SLEEP_MS nel JS */
+[data-ui-wait] { pointer-events: none; }
 
 /* ---------- skeleton ---------- */
 .ui-skeleton {

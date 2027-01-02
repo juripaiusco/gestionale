@@ -695,7 +695,8 @@ let shellClassifier = null;
 let scopeWakeCleanup = null;
 
 // Attesa di un caricamento lento: vedi beginWait()
-const WAIT_SLEEP_MS = SLEEP_MS * 2; // qui il gesto è più lento (--ui-sleep-slow in feedback.css)
+const SLOW = 2; // qui il gesto è più lento, andata e ritorno: [data-ui-slow] in movimento.css
+const WAIT_SLEEP_MS = SLEEP_MS * SLOW;
 const WAIT_LOADER_MS = 300; // tempo minimo a schermo dell'indicatore, così non lampeggia
 let waitMs = 0;
 let waitVisit = null;
@@ -740,6 +741,7 @@ export function fallAsleep(scope = null) {
             markHosts(scope);
             sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
             scope.classList.remove('ui-wake-in', 'ui-waking');
+            scope.toggleAttribute('data-ui-slow', slowPage);
             scope.setAttribute('data-ui-asleep', '');
             scope.classList.add('ui-asleep');
         }
@@ -772,6 +774,7 @@ function wakeScope(scope) {
     scope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
     scope.removeAttribute('data-ui-asleep');
     if (wakeStill()) {
+        scope.removeAttribute('data-ui-slow');
         markHosts(scope);
         releaseInk();
         releaseWoke();
@@ -803,6 +806,7 @@ function wakeScope(scope) {
         scopeWakeCleanup = null;
         settleClass(scope, 'ui-wake-in');
         scope.classList.remove('ui-waking');
+        scope.removeAttribute('data-ui-slow');
         fireInk();
         releaseWoke();
     };
@@ -824,7 +828,7 @@ function wakeScope(scope) {
     };
     scope.addEventListener('animationstart', onStart);
     scope.addEventListener('animationend', onEnd);
-    timer = setTimeout(finish, WAKE_IN_MAX);
+    timer = setTimeout(finish, WAKE_IN_MAX * (scope.hasAttribute('data-ui-slow') ? SLOW : 1));
 }
 
 export function wake(scope = null) {
@@ -838,6 +842,7 @@ export function wake(scope = null) {
     if (pageScope) {
         pageScope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
         pageScope.removeAttribute('data-ui-asleep');
+        pageScope.removeAttribute('data-ui-slow');
     }
     if (root.dataset.uiWake === 'manual') {
         delete root.dataset.uiWake;
