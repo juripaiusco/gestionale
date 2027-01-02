@@ -64,8 +64,8 @@
     justify-content: center;
     padding-block: 28px; /* il testo resta dentro la ruggine, che morde i bordi */
     overflow: hidden;
-    /* è una lastra scura anche di giorno: a pagina a filo prende il fondo della pagina, non il suo */
-    background-color: color-mix(in srgb, var(--ui-bg) calc(var(--ui-ink, 1) * 100%), transparent);
+    /* è una lastra scura anche di giorno: affonda con le altre forme e a filo prende il fondo della pagina, non il suo */
+    background-color: color-mix(in srgb, var(--ui-bg) calc(var(--ui-depth, 1) * 100%), transparent);
     color: var(--ui-fg);
 }
 

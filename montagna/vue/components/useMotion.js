@@ -695,8 +695,9 @@ let shellClassifier = null;
 let scopeWakeCleanup = null;
 
 // Attesa di un caricamento lento: vedi beginWait()
-const SLOW = 2; // qui il gesto è più lento, andata e ritorno: [data-ui-slow] in movimento.css
-const WAIT_SLEEP_MS = SLEEP_MS * SLOW;
+// qui il gesto è più lento e in due tempi, prima il dato e poi le forme: [data-ui-slow] in movimento.css
+const WAIT_SLEEP_MS = 850;
+const WAIT_WAKE_MAX = 2000;
 const WAIT_LOADER_MS = 300; // tempo minimo a schermo dell'indicatore, così non lampeggia
 let waitMs = 0;
 let waitVisit = null;
@@ -785,6 +786,8 @@ function wakeScope(scope) {
     scope.classList.add('ui-wake-in', 'ui-waking');
     holdBelow(scope);
 
+    const slow = scope.hasAttribute('data-ui-slow');
+    const last = slow ? 'ui-ink' : 'ui-wake-alert'; // nell'attesa lenta il dato arriva dopo tutte le forme
     let finished = false;
     let inkDone = false;
     let timer = 0;
@@ -816,7 +819,7 @@ function wakeScope(scope) {
         }
     };
     const onEnd = (e) => {
-        if (e.target === scope && e.animationName === 'ui-wake-alert') {
+        if (e.target === scope && e.animationName === last) {
             finish();
         }
     };
@@ -828,7 +831,7 @@ function wakeScope(scope) {
     };
     scope.addEventListener('animationstart', onStart);
     scope.addEventListener('animationend', onEnd);
-    timer = setTimeout(finish, WAKE_IN_MAX * (scope.hasAttribute('data-ui-slow') ? SLOW : 1));
+    timer = setTimeout(finish, slow ? WAIT_WAKE_MAX : WAKE_IN_MAX);
 }
 
 export function wake(scope = null) {
