@@ -44,7 +44,8 @@
 @keyframes ui-gauge-drain { to { --ui-fill: 0; } }
 :root {
   --ui-reveal-ease: cubic-bezier(.45, 0, .25, 1);   /* parte lenta da piatto: i primi pixel di rilievo restano a schermo abbastanza da vederli */
-  animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .06s backwards, ui-wake-alert .38s cubic-bezier(.22, .8, .22, 1) .34s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .38s backwards;
+  /* in due tempi: le forme, allarmi compresi, finiscono a 520ms; solo allora compare il dato */
+  animation: ui-wake .46s cubic-bezier(.22, .8, .22, 1) .06s backwards, ui-wake-alert .34s cubic-bezier(.22, .8, .22, 1) .18s backwards, ui-ink .28s cubic-bezier(.2, .7, .2, 1) .52s backwards;
 }
 :root[data-ui-wake="off"] { animation: none; }
 /* Modalità scelta da chi usa l'app (Montagna.setMotion): nessun attributo = completa,
@@ -56,10 +57,10 @@
 @keyframes ui-scope-sleep-ink  { from { --ui-ink: 1; } to { --ui-ink: 0; } }
 @keyframes ui-scope-sleep      { from { --ui-depth: 1; --ui-depth-alert: 1; } to { --ui-depth: 0; --ui-depth-alert: 0; } }
 @keyframes ui-scope-sleep-fill { from { --ui-fill: 1; } to { --ui-fill: 0; } }
-/* addormentamento fluido al contrario: il dato si dissolve, poi tutte le superfici affondano morbide nel piano */
-:root.ui-asleep { animation: ui-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s forwards, ui-gauge-drain .18s cubic-bezier(.4, 0, .2, 1) forwards; }
+/* addormentamento fluido al contrario: il dato si dissolve (160ms), e solo dopo le superfici affondano morbide nel piano */
+:root.ui-asleep { animation: ui-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-sleep .26s cubic-bezier(.4, 0, .2, 1) .16s forwards, ui-gauge-drain .16s cubic-bezier(.4, 0, .2, 1) forwards; }
 /* addormentamento locale su <main data-ui-page-scope>: lascia ferma e accesa la cornice fissa (sidebar, topbar) */
-[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) both, ui-scope-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s both, ui-scope-sleep-fill .18s cubic-bezier(.4, 0, .2, 1) both; }   /* both: durante il ritardo il rilievo resta pieno, non salta a filo e ritorno */
+[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) both, ui-scope-sleep .26s cubic-bezier(.4, 0, .2, 1) .16s both, ui-scope-sleep-fill .16s cubic-bezier(.4, 0, .2, 1) both; }   /* both: durante il ritardo il rilievo resta pieno, non salta a filo e ritorno */
 [data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; --ui-fill: 0; }
 /* Il dato: affiora quando la forma è già salita (--ui-ink parte dopo --ui-depth).
    Sfumano solo i figli dei contenitori del dato che non hanno forma propria: testi,

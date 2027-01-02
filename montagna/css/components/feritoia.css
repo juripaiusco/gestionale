@@ -50,7 +50,12 @@
 .ui-feritoia-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 28px; margin: 14px 0 4px; }
 .ui-feritoia-testa > :is(.ui-title-engraved, .ui-page-title) { font-size: var(--ui-text-lg); line-height: 1.2; }
 /* marchio a filo del telaio, firma in fondo alla pagina, al centro: fuori dal flusso, non spostano niente */
-.ui-feritoia-marchio { position: absolute; top: calc(var(--_f-y) - var(--_f-t) - 12px - 32px); left: max(16px, 50% - 360px - var(--_f-t)); height: 32px; padding: 0; }
+/* anche l'anello di fuoco è dato: il campo affonda o sale senza, e l'anello c'è quando si può scrivere */
+.ui-feritoia-dentro {
+  --ui-focus: color-mix(in srgb, var(--ui-roccia-scura) calc(var(--ui-ink) * 100%), transparent);
+  --ui-focus-halo: 0 0 0 4px color-mix(in srgb, var(--ui-accent-soft) calc(var(--ui-ink) * 100%), transparent);
+}
+.ui-feritoia-marchio { position: absolute; top: calc(var(--_f-y) - var(--_f-t) - 12px - 32px); left: max(16px, 50% - 360px - var(--_f-t)); height: 32px; padding: 0; opacity: var(--ui-ink); }
 .ui-feritoia-ver { font-size: var(--ui-text-2xs); line-height: 1; font-variant-numeric: tabular-nums; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato { min-height: 24px; margin-left: auto; font-size: var(--ui-text-sm); line-height: 24px; color: var(--ui-fg-muted); opacity: var(--ui-ink); }
 .ui-feritoia-stato.is-done { color: var(--ui-fg); font-weight: 600; }
@@ -104,17 +109,17 @@
 .ui-feritoia-fuori > svg { position: absolute; top: var(--_f-y); left: calc(50% - max(2000px, 50%)); width: max(4000px, 100%); max-width: none; height: 130px; transform-origin: 50% 100%; }
 
 /* ---------- passaggio fuori ↔ dentro l'app (data-ui-passaggio: README, «Inertia») ----------
-   entra: la fessura si apre, il buio se ne va, le cime calano e la pagina è libera.
+   entra: sparisce il dato (160ms, ui-sleep-ink), poi la fessura si apre, il buio se ne va, le cime calano e la pagina è libera.
    esce:  lo stesso gesto al contrario. Durate solo qui: useMotion.js le legge. */
 @keyframes ui-passaggio-apre { to { clip-path: inset(0 round 0); } }
 @keyframes ui-passaggio-cala { to { transform: scaleY(0); } }
 [data-ui-passaggio] .ui-feritoia-fuori { --_f-c: 0px; }
-[data-ui-passaggio="entra"] .ui-feritoia-fuori { animation: ui-passaggio-apre .5s cubic-bezier(.6, .04, .3, 1) forwards; }
-[data-ui-passaggio="entra"] .ui-feritoia-fuori > svg { animation: ui-passaggio-cala .22s cubic-bezier(.4, 0, 1, 1) .42s forwards; }
+[data-ui-passaggio="entra"] .ui-feritoia-fuori { animation: ui-passaggio-apre .5s cubic-bezier(.6, .04, .3, 1) .16s forwards; }
+[data-ui-passaggio="entra"] .ui-feritoia-fuori > svg { animation: ui-passaggio-cala .22s cubic-bezier(.4, 0, 1, 1) .58s forwards; }
 [data-ui-passaggio="esce"] .ui-feritoia-fuori { animation: ui-passaggio-apre .5s cubic-bezier(.6, .04, .3, 1) reverse backwards; }
 [data-ui-passaggio="esce"] .ui-feritoia-fuori > svg { animation: ui-passaggio-cala .22s cubic-bezier(.4, 0, 1, 1) reverse backwards; }
 /* indicatore di attesa: durante l'invio parlano già il bottone e lo stato; durante il gesto non serve.
    Se dopo il gesto la pagina tarda ancora, torna */
 @keyframes ui-attesa-tolta { from, to { opacity: 0; } }
 .ui-woke:has(.ui-feritoia-azioni > [aria-busy="true"]) .ui-page-loader { visibility: hidden; }
-[data-ui-passaggio="entra"]:has(.ui-feritoia) .ui-page-loader { animation: ui-attesa-tolta .64s; }
+[data-ui-passaggio="entra"]:has(.ui-feritoia) .ui-page-loader { animation: ui-attesa-tolta .8s; }

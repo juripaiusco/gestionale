@@ -234,14 +234,14 @@ La pagina si **accende** quando la pagina si apre e si **spegne** quando la si l
 
 | Fase | Cosa | Durata | Parte a |
 |---|---|---|---|
-| Accensione | rilievi e incassi (`ui-wake` → `--ui-depth`) | 0,4 s | 0,1 s |
-| | card in allarme (`ui-wake-alert` → `--ui-depth-alert`) | 0,35 s | 0,4 s |
-| | dato (`ui-ink` → `--ui-ink`) | 0,22 s | 0,6 s |
+| Accensione | rilievi e incassi (`ui-wake` → `--ui-depth`) | 0,46 s | 0,06 s |
+| | card in allarme (`ui-wake-alert` → `--ui-depth-alert`) | 0,34 s | 0,18 s |
+| | dato (`ui-ink` → `--ui-ink`) | 0,28 s | 0,52 s |
 | Allo scroll (`.ui-wake-in`) | forma / alert / dato | 0,4 / 0,35 / 0,22 s | 0 / 0,3 / 0,4 s |
-| Spegnimento (`.ui-asleep`) | dato (`ui-sleep-ink`) | 0,1 s | 0 |
-| | superfici a filo (`ui-sleep`) | 0,18 s | 0,08 s |
+| Spegnimento (`.ui-asleep`) | dato (`ui-sleep-ink`) | 0,16 s | 0 |
+| | superfici a filo (`ui-sleep`) | 0,26 s | 0,16 s |
 
-Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnimento del dato. Ritoccare un tempo significa ritoccare l'ordine: il dato parte sempre quando la forma è (quasi) completa.
+Curva `--ui-ease` per la forma, `ease-out` per il dato, `ease-in` per lo spegnimento del dato. Ritoccare un tempo significa ritoccare l'ordine: all'accensione il dato parte a forme complete, allo spegnimento le forme partono a dato sparito. Mai insieme.
 
 ### CSS (`movimento.css`, `tokens.css`, `forms.css`, `utilities.css`)
 
@@ -355,6 +355,7 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 ### 0.21.0 · 2 gennaio 2027
 
 - **Attesa dei caricamenti lenti**: opzione `waitMs` di `withInertiaSleep()`, stato `waiting` e `waitLoader` esportati da `vue/index.js`. Vedi «Inertia».
+- **Dato e forme in due tempi** all'apertura, allo spegnimento e nel passaggio della feritoia: prima si sovrapponevano. Nella feritoia seguono il dato anche marchio e anello di fuoco.
 - **`UiPageLoader`** senza velo; `--ui-page-loader-start` lo centra sulla colonna del contenuto. Con `waitMs` segue l'attesa condivisa e `delay` non conta.
 - **`.ui-table-wrap[aria-busy="true"]`**: elenco disattivato mentre si aggiorna.
 - **Correzioni**: all'inizio dell'addormentamento di `[data-ui-page-scope]` il rilievo non salta più a filo e ritorno; la maniglia di `.ui-textarea` sparisce a pagina a filo; un contenuto già a filo non si riaccende quando si spegne tutta la pagina.

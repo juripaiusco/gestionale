@@ -684,8 +684,8 @@ export function holdBelow(container = document) {
     }
 }
 
-// Durata animazione .ui-asleep (ui-sleep-ink 160ms + ui-sleep 260ms con 80ms delay = 340ms) + breve margine di assestamento
-const SLEEP_MS = 350;
+// Durata animazione .ui-asleep (ui-sleep-ink 160ms, poi ui-sleep 260ms = 420ms) + breve margine di assestamento
+const SLEEP_MS = 430;
 let sleepStartedAt = 0;
 let currentComponent = null;
 let currentPath = null;
