@@ -13,7 +13,6 @@ const euro = (n) => Number(n ?? 0).toLocaleString('it-IT', { style: 'currency', 
 const COLUMNS = [
     { key: 'nome', label: 'Nome', sortable: true },
     { key: 'codice', label: 'Codice', sortable: true },
-    { key: 'email', label: 'Email' },
     { key: 'contenitori', label: 'Contenitori', align: 'right' },
     { key: 'oreUsate', label: 'Ore usate', align: 'right' },
     { key: 'oreResidue', label: 'Residue', align: 'right' },
@@ -37,13 +36,15 @@ const COLUMNS = [
             :noun="['cliente', 'clienti']"
             :row-label="(r) => r.nome"
         >
-            <template #cell-nome="{ row }"><span class="is-strong">{{ row.nome }}</span></template>
-            <template #cell-codice="{ row }"><UiBadge code>{{ row.codice }}</UiBadge></template>
-            <template #cell-email="{ row }">
-                <!-- se lo spazio è poco va a capo prima della chiocciola -->
-                <span v-if="row.email" class="ui-muted pl-cell-email">{{ row.email.split('@')[0] }}<wbr>@{{ row.email.split('@')[1] }}</span>
-                <span v-else class="ui-muted">—</span>
+            <template #cell-nome="{ row }">
+                <span class="is-strong">{{ row.nome }}</span>
+                <!-- sotto il nome: con le colonne di ore e importi una colonna propria diventa troppo stretta -->
+                <template v-if="row.email">
+                    <br />
+                    <span class="ui-muted pl-cell-email">{{ row.email.split('@')[0] }}<wbr>@{{ row.email.split('@')[1] }}</span>
+                </template>
             </template>
+            <template #cell-codice="{ row }"><UiBadge code>{{ row.codice }}</UiBadge></template>
             <template #cell-contenitori="{ row }"><span class="ui-num">{{ row.contenitori }}</span></template>
             <template #cell-utile="{ row }"><span class="ui-num" :class="row.utile ? 'is-strong' : 'ui-muted'">{{ euro(row.utile) }}</span></template>
             <template #cell-oreUsate="{ row }"><span class="ui-num">{{ numeroOre(row.oreUsate) }} di {{ ore(row.oreVendute) }}</span></template>
