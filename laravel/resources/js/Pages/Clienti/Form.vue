@@ -13,7 +13,9 @@ const pageTitle = computed(() => (editing.value ? 'Modifica cliente' : 'Nuovo cl
 
 const form = useForm({
     nome: props.cliente?.nome ?? '',
+    ragione_sociale: props.cliente?.ragione_sociale ?? '',
     codice: props.cliente?.codice ?? '',
+    referente: props.cliente?.referente ?? '',
     email: props.cliente?.email ?? '',
     telefono: props.cliente?.telefono ?? '',
     partita_iva: props.cliente?.partita_iva ?? '',
@@ -45,11 +47,17 @@ function save() {
                     <UiField id="cl-nome" label="Nome" required wide :error="form.errors.nome">
                         <UiInput v-model="form.nome" type="text" autocomplete="off" />
                     </UiField>
+                    <UiField id="cl-ragione" label="Ragione sociale" wide :error="form.errors.ragione_sociale">
+                        <UiInput v-model="form.ragione_sociale" type="text" />
+                    </UiField>
                     <UiField id="cl-codice" label="Codice" required help="Solo lettere e numeri, es. BIANCHI" :error="form.errors.codice">
                         <UiInput v-model="form.codice" type="text" autocomplete="off" class="pl-input-upper" />
                     </UiField>
                     <UiField id="cl-piva" label="Partita IVA" :error="form.errors.partita_iva">
                         <UiInput v-model="form.partita_iva" type="text" />
+                    </UiField>
+                    <UiField id="cl-referente" label="Referente" wide :error="form.errors.referente">
+                        <UiInput v-model="form.referente" type="text" />
                     </UiField>
                     <UiField id="cl-email" label="Email" :error="form.errors.email">
                         <UiInput v-model="form.email" type="email" />

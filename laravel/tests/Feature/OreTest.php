@@ -71,4 +71,18 @@ class OreTest extends TestCase
 
         $this->assertDatabaseMissing('registrazioni_ore', ['id' => $registrazione->id]);
     }
+
+    public function test_client_is_stored_only_when_different_from_the_container_one(): void
+    {
+        $contenitore = Contenitore::factory()->create();
+        $altro = Contenitore::factory()->create();
+        $dati = ['contenitore_id' => $contenitore->id, 'data' => '2027-01-04', 'ore' => 1];
+
+        $this->actingAs(User::factory()->create());
+        $this->post(route('ore.store'), [...$dati, 'descrizione' => 'altro', 'cliente_id' => $altro->cliente_id])->assertSessionHasNoErrors();
+        $this->post(route('ore.store'), [...$dati, 'descrizione' => 'stesso', 'cliente_id' => $contenitore->cliente_id])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('registrazioni_ore', ['descrizione' => 'altro', 'cliente_id' => $altro->cliente_id]);
+        $this->assertDatabaseHas('registrazioni_ore', ['descrizione' => 'stesso', 'cliente_id' => null]);
+    }
 }

@@ -28,6 +28,7 @@ const form = useForm({
     priorita: c?.priorita ?? '',
     data_inizio: c?.data_inizio ?? '',
     data_fine: c?.data_fine ?? '',
+    note: c?.note ?? '',
 });
 
 const clientiOptions = computed(() => props.clienti.map((cl) => ({ value: cl.id, label: cl.nome })));
@@ -114,8 +115,11 @@ function save() {
                     <UiField id="ct-fine" label="Deadline / data fine" :error="form.errors.data_fine">
                         <UiDatepicker v-model="form.data_fine" />
                     </UiField>
-                    <UiField id="ct-padre" label="Contenitore padre" wide help="Per gli interventi legati a un altro contenitore." :error="form.errors.parent_id">
+                    <UiField id="ct-padre" label="Contenitore padre" wide help="Per gli interventi: le ore contano anche sul padre." :error="form.errors.parent_id">
                         <UiSelect v-model="form.parent_id" :options="padriOptions" />
+                    </UiField>
+                    <UiField id="ct-note" label="Note" wide :error="form.errors.note">
+                        <UiTextarea v-model="form.note" :rows="4" />
                     </UiField>
                 </div>
             </SectionCard>

@@ -93,7 +93,7 @@ class ContenitoreController extends Controller
     {
         return [
             'contenitore' => $contenitore ? [
-                ...$contenitore->only('id', 'cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato'),
+                ...$contenitore->only('id', 'cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato', 'note'),
                 'ore_vendute' => $contenitore->ore_vendute !== null ? (float) $contenitore->ore_vendute : null,
                 'importo' => $contenitore->importo !== null ? (float) $contenitore->importo : null,
                 'priorita' => $contenitore->priorita,
@@ -137,6 +137,7 @@ class ContenitoreController extends Controller
             'priorita' => ['nullable', 'integer', 'min:1', 'max:9'],
             'data_inizio' => ['nullable', 'date'],
             'data_fine' => ['nullable', 'date', 'after_or_equal:data_inizio'],
+            'note' => ['nullable', 'string', 'max:5000'],
         ]);
 
         $data['codice'] = strtoupper($data['codice']);

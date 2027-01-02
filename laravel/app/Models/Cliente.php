@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Anagrafica cliente: il primo dei dati del nucleo (clienti, contenitori, ore).
  */
-#[Fillable(['nome', 'codice', 'email', 'telefono', 'partita_iva', 'note'])]
+#[Fillable(['nome', 'ragione_sociale', 'codice', 'referente', 'email', 'telefono', 'partita_iva', 'note'])]
 class Cliente extends Model
 {
     /** @use HasFactory<ClienteFactory> */
@@ -22,6 +22,12 @@ class Cliente extends Model
     public function contenitori(): HasMany
     {
         return $this->hasMany(Contenitore::class);
+    }
+
+    /** Ore di contenitori altrui spese per questo cliente (es. tempo interno). */
+    public function oreDirette(): HasMany
+    {
+        return $this->hasMany(RegistrazioneOre::class);
     }
 
     public function preventivi(): HasMany

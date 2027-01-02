@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cliente;
 use App\Models\Contenitore;
 use App\Models\RegistrazioneOre;
 use Illuminate\Http\RedirectResponse;
@@ -78,6 +79,7 @@ class OreController extends Controller
             'registrazione' => $r ? [
                 'id' => $r->id,
                 'contenitore_id' => $r->contenitore_id,
+                'cliente_id' => $r->cliente_id,
                 'data' => $r->data?->toDateString(),
                 'ore' => (float) $r->ore,
                 'descrizione' => $r->descrizione,
@@ -85,16 +87,25 @@ class OreController extends Controller
             'contenitori' => Contenitore::where('stato', 'aperto')
                 ->when($r, fn ($q) => $q->orWhere('id', $r->contenitore_id))
                 ->orderBy('codice')->get(['id', 'codice']),
+            'clienti' => Cliente::orderBy('nome')->get(['id', 'nome']),
         ];
     }
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'contenitore_id' => ['required', 'exists:contenitori,id'],
+            'cliente_id' => ['nullable', 'exists:clienti,id'],
             'data' => ['required', 'date'],
             'ore' => ['required', 'numeric', 'min:0.25', 'max:24'],
             'descrizione' => ['nullable', 'string', 'max:255'],
         ]);
+
+        // Si salva solo un cliente diverso: se il contenitore cambia cliente, le sue ore lo seguono.
+        if (Contenitore::whereKey($data['contenitore_id'])->where('cliente_id', $data['cliente_id'] ?? null)->exists()) {
+            $data['cliente_id'] = null;
+        }
+
+        return $data;
     }
 }

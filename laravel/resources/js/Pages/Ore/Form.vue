@@ -8,6 +8,7 @@ import { daIso } from '@/lib/formato';
 const props = defineProps({
     registrazione: { type: Object, default: null },
     contenitori: { type: Array, required: true },
+    clienti: { type: Array, required: true },
 });
 
 const editing = computed(() => Boolean(props.registrazione));
@@ -17,6 +18,7 @@ const r = props.registrazione;
 // `giorno` e non `data`: in useForm `data` è già il metodo form.data(). Al server arriva come `data`.
 const form = useForm({
     contenitore_id: r?.contenitore_id ?? '',
+    cliente_id: r?.cliente_id ?? '',
     giorno: r?.data ?? new Date().toISOString().slice(0, 10),
     ore: r?.ore ?? '',
     descrizione: r?.descrizione ?? '',
@@ -30,6 +32,7 @@ const nomeRecord = computed(() => {
     const giorno = daIso(r.data)?.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' });
     return codice && giorno ? `${codice} del ${giorno}` : null;
 });
+const clientiOptions = computed(() => [{ value: '', label: '— quello del contenitore —' }, ...props.clienti.map((c) => ({ value: c.id, label: c.nome }))]);
 const contenitoriOptions = computed(() => props.contenitori.map((c) => ({ value: c.id, label: c.codice })));
 
 function save() {
@@ -57,6 +60,9 @@ function save() {
                 <div class="ui-form-grid">
                     <UiField id="or-cont" label="Contenitore" required wide :error="form.errors.contenitore_id">
                         <UiSelect v-model="form.contenitore_id" :options="contenitoriOptions" placeholder="— scegli —" />
+                    </UiField>
+                    <UiField id="or-cliente" label="Cliente" wide help="Solo se le ore sono per un altro cliente, per esempio un'offerta registrata su un contenitore interno." :error="form.errors.cliente_id">
+                        <UiSelect v-model="form.cliente_id" :options="clientiOptions" />
                     </UiField>
                     <UiField id="or-data" label="Data" required :error="form.errors.data">
                         <UiDatepicker v-model="form.giorno" />

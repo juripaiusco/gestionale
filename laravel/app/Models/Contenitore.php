@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
  * Unità di lavoro a cui si registrano le ore: pacchetto, progetto,
  * abbonamento, intervento, interno o marketing (codice tipo PKG-2026-CLIENTE-01).
  */
-#[Fillable(['cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato', 'priorita', 'ore_vendute', 'importo', 'data_inizio', 'data_fine'])]
+#[Fillable(['cliente_id', 'parent_id', 'codice', 'tipo', 'descrizione', 'stato', 'priorita', 'ore_vendute', 'importo', 'data_inizio', 'data_fine', 'note'])]
 class Contenitore extends Model
 {
     /** @use HasFactory<ContenitoreFactory> */

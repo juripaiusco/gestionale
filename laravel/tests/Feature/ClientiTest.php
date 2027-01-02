@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Cliente;
 use App\Models\Contenitore;
+use App\Models\RegistrazioneOre;
 use App\Models\Scadenza;
 use App\Models\ScadenzaRiga;
 use App\Models\Servizio;
@@ -108,5 +109,41 @@ class ClientiTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->where('clienti.data.0.nome', 'Zzunico Cliente')
                 ->where('clienti.data.0.utile', 112));
+    }
+
+    public function test_index_sums_sold_and_used_hours_per_client(): void
+    {
+        $rossi = Cliente::factory()->create(['nome' => 'Rossi']);
+        $interno = Cliente::factory()->create(['nome' => 'Interno']);
+        $pacchetto = Contenitore::factory()->create(['cliente_id' => $rossi->id, 'ore_vendute' => 10, 'importo' => 500, 'stato' => 'chiuso']);
+        $intervento = Contenitore::factory()->create(['cliente_id' => $rossi->id, 'tipo' => 'INV', 'parent_id' => $pacchetto->id, 'ore_vendute' => 4, 'importo' => 200]);
+        $tempoInterno = Contenitore::factory()->create(['cliente_id' => $interno->id, 'tipo' => 'INT', 'ore_vendute' => null, 'importo' => null]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $pacchetto->id, 'ore' => 5]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $intervento->id, 'ore' => 2]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $tempoInterno->id, 'cliente_id' => $rossi->id, 'ore' => 1]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('clienti'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('clienti.data.0.nome', 'Interno')
+                ->where('clienti.data.0.oreUsate', 0)
+                ->where('clienti.data.0.tariffa', null)
+                ->where('clienti.data.1.oreVendute', 10)
+                ->where('clienti.data.1.oreUsate', 8)
+                ->where('clienti.data.1.oreResidue', 2)
+                ->where('clienti.data.1.venduto', 500)
+                ->where('clienti.data.1.tariffa', 62.5));
+    }
+
+    public function test_cliente_with_hours_on_another_container_cannot_be_deleted(): void
+    {
+        $cliente = Cliente::factory()->create();
+        RegistrazioneOre::factory()->create(['cliente_id' => $cliente->id]);
+
+        $this->actingAs(User::factory()->create())
+            ->delete(route('clienti.destroy', $cliente))
+            ->assertSessionHasErrors('delete');
+
+        $this->assertModelExists($cliente);
     }
 }

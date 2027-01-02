@@ -1,6 +1,7 @@
 <script setup>
 import { Head } from '@inertiajs/vue3';
 import ResourceList from '@/Components/ResourceList.vue';
+import { numeroOre, ore } from '@/lib/formato';
 
 defineProps({
     clienti: { type: Object, required: true },
@@ -13,8 +14,11 @@ const COLUMNS = [
     { key: 'nome', label: 'Nome', sortable: true },
     { key: 'codice', label: 'Codice', sortable: true },
     { key: 'email', label: 'Email' },
-    { key: 'createdAt', label: 'Creato', sortable: 'created', align: 'right' },
     { key: 'contenitori', label: 'Contenitori', align: 'right' },
+    { key: 'oreUsate', label: 'Ore usate', align: 'right' },
+    { key: 'oreResidue', label: 'Residue', align: 'right' },
+    { key: 'venduto', label: 'Venduto', align: 'right' },
+    { key: 'tariffa', label: 'Tariffa oraria', align: 'right' },
     { key: 'utile', label: 'Utile/anno', align: 'right' },
 ];
 </script>
@@ -42,7 +46,10 @@ const COLUMNS = [
             </template>
             <template #cell-contenitori="{ row }"><span class="ui-num">{{ row.contenitori }}</span></template>
             <template #cell-utile="{ row }"><span class="ui-num" :class="row.utile ? 'is-strong' : 'ui-muted'">{{ euro(row.utile) }}</span></template>
-            <template #cell-createdAt="{ row }"><span class="ui-num ui-muted">{{ row.createdAt }}</span></template>
+            <template #cell-oreUsate="{ row }"><span class="ui-num">{{ numeroOre(row.oreUsate) }} di {{ ore(row.oreVendute) }}</span></template>
+            <template #cell-oreResidue="{ row }"><span class="ui-num">{{ ore(row.oreResidue) }}</span></template>
+            <template #cell-venduto="{ row }"><span class="ui-num">{{ euro(row.venduto) }}</span></template>
+            <template #cell-tariffa="{ row }"><span class="ui-num" :class="{ 'ui-muted': row.tariffa === null }">{{ row.tariffa === null ? '—' : euro(row.tariffa) }}</span></template>
         </ResourceList>
     </div>
 </template>
