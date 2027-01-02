@@ -111,46 +111,15 @@ class HandleInertiaRequests extends Middleware
 
         $fatturatoBloccato = round((float) $fattureScadute->sum(fn (Fattura $f) => $f->totale()), 2);
 
-        // Progetti aperti (totale + urgenti + a rischio secondo la stessa formula della Dashboard)
-        // avanzamento() calcolato una volta sola per contenitore
-        $progettiAperti = Contenitore::query()
-            ->select(['id', 'cliente_id', 'codice', 'tipo', 'priorita', 'ore_vendute', 'data_fine'])
-            ->where('stato', 'aperto')
-            ->with('cliente:id,nome')
-            ->withSum('ore', 'ore')
-            ->get()
-            ->map(fn (Contenitore $c) => ['contenitore' => $c, 'avanzamento' => $c->avanzamento()])
-            ->sortBy([
-                fn ($a, $b) => Contenitore::LIVELLI[$a['avanzamento']['livello']] <=> Contenitore::LIVELLI[$b['avanzamento']['livello']],
-                fn ($a, $b) => ($a['contenitore']->priorita ?? 10) <=> ($b['contenitore']->priorita ?? 10),
-                fn ($a, $b) => ($a['contenitore']->data_fine?->toDateString() ?? '9999') <=> ($b['contenitore']->data_fine?->toDateString() ?? '9999'),
-            ])
-            ->values();
+        $progettiAperti = Contenitore::progettiAperti();
+        $progettiARischio = $progettiAperti->whereIn('stato.chiave', ['late', 'risk'])->count();
 
-        $cumulate = 0.0;
-        $progettiARischio = 0;
-
-        foreach ($progettiAperti as ['contenitore' => $c, 'avanzamento' => $av]) {
-            $oreVendute = $c->ore_vendute !== null ? (float) $c->ore_vendute : null;
-            $oreResidue = $oreVendute !== null ? round($oreVendute - $c->oreUsate(), 2) : null;
-            $residuePos = max($oreResidue ?? 0.0, 0.0);
-            $cumulate = round($cumulate + $residuePos, 2);
-            $disponibili = Contenitore::oreDisponibili($c->data_fine);
-            $giorni = $av['giorni'];
-
-            $isLate = $giorni !== null && $giorni < 0;
-            $isRisk = $giorni !== null && $giorni > 7 && $disponibili !== null && $residuePos > 0 && $cumulate > $disponibili;
-
-            if ($isLate || $isRisk) {
-                $progettiARischio++;
-            }
-        }
-
+        // Avvisi solo per scaduti ed esauriti: i lavori a rischio si leggono nel contatore.
         $progettiUrgenti = $progettiAperti
-            ->filter(fn (array $p) => $p['avanzamento']['livello'] === 'urgente')
+            ->filter(fn (array $p) => $p['stato']['livello'] === 'urgente' && $p['stato']['chiave'] !== 'risk')
             ->values();
 
-        $etichette = $progettiAperti->map(fn (array $p) => $p['avanzamento']['etichetta']);
+        $etichette = $progettiAperti->pluck('stato.etichetta');
 
         // Scadenze attive scadute o entro 7 giorni
         $scadenzeVicine = Scadenza::query()
@@ -171,13 +140,13 @@ class HandleInertiaRequests extends Middleware
 
         $notifiche = collect();
 
-        foreach ($progettiUrgenti as ['contenitore' => $c, 'avanzamento' => $av]) {
+        foreach ($progettiUrgenti as ['contenitore' => $c, 'stato' => $stato]) {
             $notifiche->push([
                 'id' => "prj-{$c->id}",
                 'livello' => 'urgente',
                 'categoria' => 'Progetto',
                 'titolo' => $c->cliente?->nome ?? $c->codice,
-                'dettaglio' => "{$av['etichetta']} · {$c->codice}",
+                'dettaglio' => "{$stato['etichetta']} · {$c->codice}",
                 'href' => route('contenitori.edit', $c),
             ]);
         }

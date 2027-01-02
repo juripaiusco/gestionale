@@ -23,7 +23,7 @@ class ContenitoreController extends Controller
 
         $contenitori = Contenitore::query()
             ->with('cliente:id,nome')
-            ->withSum('ore', 'ore')
+            ->conOreUsate()
             ->when($stato, fn ($q) => $q->where('stato', $stato))
             ->when($search !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('codice', 'like', "%{$search}%")
@@ -101,7 +101,7 @@ class ContenitoreController extends Controller
                 'data_fine' => $contenitore->data_fine?->toDateString(),
             ] : null,
             'clienti' => Cliente::orderBy('nome')->get(['id', 'nome', 'codice']),
-            'padri' => Contenitore::when($contenitore, fn ($q) => $q->whereKeyNot($contenitore->id))
+            'padri' => Contenitore::whereNull('parent_id')->when($contenitore, fn ($q) => $q->whereKeyNot($contenitore->id))
                 ->orderBy('codice')->get(['id', 'codice']),
             'tipi' => Contenitore::TIPI,
             'stati' => Contenitore::STATI,
@@ -118,7 +118,15 @@ class ContenitoreController extends Controller
                     }
                 }],
             'parent_id' => ['nullable', 'exists:contenitori,id',
-                Rule::notIn(array_filter([$contenitore?->id]))],
+                Rule::notIn(array_filter([$contenitore?->id])),
+                // Un solo livello: le ore dei figli contano sul padre, non oltre.
+                function (string $attribute, mixed $value, \Closure $fail) use ($contenitore): void {
+                    if (Contenitore::whereKey($value)->whereNotNull('parent_id')->exists()) {
+                        $fail('Il contenitore padre dipende già da un altro contenitore.');
+                    } elseif ($contenitore?->figli()->exists()) {
+                        $fail('Questo contenitore ha già dei figli: non può avere un padre.');
+                    }
+                }],
             'codice' => ['required', 'string', 'max:80', 'regex:/^[A-Za-z0-9-]+$/',
                 Rule::unique('contenitori', 'codice')->ignore($contenitore?->id)],
             'tipo' => ['required', Rule::in(array_keys(Contenitore::TIPI))],

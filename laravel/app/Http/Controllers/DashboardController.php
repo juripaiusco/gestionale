@@ -23,9 +23,6 @@ class DashboardController extends Controller
     /** Le uscite si vedono almeno per questi giorni, anche senza consegne così lontane. */
     private const ORIZZONTE_USCITE = 60;
 
-    /** Ore produttive giornaliere usate per stimare le ore disponibili fino alla deadline. */
-    private const ORE_GIORNO = 6.0;
-
     /**
      * Dashboard «Progetti aperti»: consegne e uscite sullo stesso asse del tempo,
      * riepilogo ed elenco dei contenitori, poi fatture da incassare, scadenze,
@@ -123,89 +120,39 @@ class DashboardController extends Controller
     }
 
     /**
-     * Tutti i contenitori aperti ordinati per urgenza (scaduto, in scadenza, da rinnovare…),
-     * poi per priorità (1 = più urgente, vuota in fondo) e deadline, arricchiti con
-     * ore residue, ore disponibili fino alla deadline, ore cumulate e chiave stato.
+     * Righe della dashboard dai progetti aperti (regole in `Contenitore::progettiAperti()`).
      *
      * @return array{righe: list<array<string, mixed>>, totale: int}
      */
     private function progettiAperti(): array
     {
-        $righe = Contenitore::query()
-            ->where('stato', 'aperto')
-            ->with(['cliente:id,nome', 'parent:id,codice'])
-            ->withSum('ore', 'ore')
-            ->get()
-            ->map(function (Contenitore $c): array {
-                $oreVendute = $c->ore_vendute !== null ? (float) $c->ore_vendute : null;
-                $oreUsate = $c->oreUsate();
-                $oreResidue = $oreVendute !== null ? round($oreVendute - $oreUsate, 2) : null;
-
-                return [
-                    'id' => $c->id,
-                    'codice' => $c->codice,
-                    'tipo' => Contenitore::TIPI[$c->tipo] ?? $c->tipo,
-                    'tipoCodice' => $c->tipo,
-                    'cliente' => $c->cliente?->nome,
-                    'padre' => $c->parent?->codice,
-                    'descrizione' => $c->descrizione,
-                    'oreVendute' => $oreVendute,
-                    'oreUsate' => $oreUsate,
-                    'oreResidue' => $oreResidue,
-                    'importo' => $c->importo !== null ? (float) $c->importo : null,
-                    'dataInizio' => $c->data_inizio?->toDateString(),
-                    'deadline' => $c->data_fine?->format('d/m/Y'),
-                    'deadlineIso' => $c->data_fine?->toDateString(),
-                    'priorita' => $c->priorita,
-                    'href' => route('contenitori.edit', $c),
-                    'stato' => $c->avanzamento(),
-                ];
-            })
-            ->sortBy([
-                fn ($a, $b) => Contenitore::LIVELLI[$a['stato']['livello']] <=> Contenitore::LIVELLI[$b['stato']['livello']],
-                fn ($a, $b) => ($a['priorita'] ?? 10) <=> ($b['priorita'] ?? 10),
-                fn ($a, $b) => ($a['deadlineIso'] ?? '9999') <=> ($b['deadlineIso'] ?? '9999'),
-            ])
-            ->values();
-
-        $cumulate = 0.0;
-
-        $arricchite = $righe->map(function (array $r) use (&$cumulate): array {
-            $residuePos = max($r['oreResidue'] ?? 0.0, 0.0);
-            $cumulate = round($cumulate + $residuePos, 2);
-            $disponibili = Contenitore::oreDisponibili($r['deadlineIso'], self::ORE_GIORNO);
-            $stato = $r['stato'];
-            $giorni = $stato['giorni'];
-
-            $chiave = match (true) {
-                $giorni === null && $r['tipoCodice'] === 'PKG' => match ($stato['etichetta']) {
-                    'Esaurito' => 'renew-x',
-                    'Da rinnovare' => 'renew',
-                    default => 'pkg',
-                },
-                $giorni === null => 'none',
-                $giorni < 0 => 'late',
-                $giorni <= 7 => 'soon',
-                $disponibili !== null && $residuePos > 0 && $cumulate > $disponibili => 'risk',
-                default => 'ok',
-            };
-
-            if ($chiave === 'risk') {
-                $stato['etichetta'] = 'A rischio';
-                $stato['livello'] = 'urgente';
-            }
-
-            $stato['chiave'] = $chiave;
+        $righe = Contenitore::progettiAperti()->map(function (array $p): array {
+            $c = $p['contenitore'];
 
             return [
-                ...$r,
-                'oreCumulate' => $cumulate,
-                'oreDisponibili' => $disponibili,
-                'stato' => $stato,
+                'id' => $c->id,
+                'codice' => $c->codice,
+                'tipo' => Contenitore::TIPI[$c->tipo],
+                'tipoCodice' => $c->tipo,
+                'cliente' => $c->cliente?->nome,
+                'padre' => $c->parent?->codice,
+                'descrizione' => $c->descrizione,
+                'oreVendute' => $c->ore_vendute !== null ? (float) $c->ore_vendute : null,
+                'oreUsate' => $c->oreUsate(),
+                'oreResidue' => $c->oreResidue(),
+                'importo' => $c->importo !== null ? (float) $c->importo : null,
+                'dataInizio' => $c->data_inizio?->toDateString(),
+                'deadline' => $c->data_fine?->format('d/m/Y'),
+                'deadlineIso' => $c->data_fine?->toDateString(),
+                'priorita' => $c->priorita,
+                'href' => route('contenitori.edit', $c),
+                'stato' => $p['stato'],
+                'oreCumulate' => $p['oreCumulate'],
+                'oreDisponibili' => $p['oreDisponibili'],
             ];
         });
 
-        return ['righe' => $arricchite->all(), 'totale' => $arricchite->count()];
+        return ['righe' => $righe->all(), 'totale' => $righe->count()];
     }
 
     /**

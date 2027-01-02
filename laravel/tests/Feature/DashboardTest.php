@@ -13,6 +13,7 @@ use App\Models\Spesa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -21,11 +22,11 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_open_projects_are_sorted_by_urgency_then_deadline(): void
+    public function test_open_projects_without_priority_are_sorted_by_deadline(): void
     {
-        Contenitore::factory()->create(['codice' => 'PRJ-OK', 'tipo' => 'PRJ', 'data_fine' => today()->addDays(30)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-OK', 'tipo' => 'PRJ', 'ore_vendute' => null, 'data_fine' => today()->addDays(30)->toDateString()]);
         Contenitore::factory()->create(['codice' => 'PRJ-SCADUTO', 'tipo' => 'PRJ', 'data_fine' => today()->subDay()->toDateString()]);
-        Contenitore::factory()->create(['codice' => 'PRJ-VICINO', 'tipo' => 'PRJ', 'data_fine' => today()->addDays(3)->toDateString()]);
+        Contenitore::factory()->create(['codice' => 'PRJ-VICINO', 'tipo' => 'PRJ', 'ore_vendute' => null, 'data_fine' => today()->addDays(3)->toDateString()]);
         Contenitore::factory()->create(['codice' => 'PRJ-CHIUSO', 'stato' => 'chiuso']);
 
         $this->actingAs(User::factory()->create())
@@ -245,7 +246,7 @@ class DashboardTest extends TestCase
                 ->where('scadenze.righe.1.cliente', 'Rossi'));
     }
 
-    public function test_priority_orders_projects_with_the_same_urgency(): void
+    public function test_priority_comes_before_deadline_and_urgency(): void
     {
         Contenitore::factory()->create(['codice' => 'PRJ-SENZA', 'tipo' => 'PRJ', 'priorita' => null, 'data_fine' => today()->addDays(20)->toDateString()]);
         Contenitore::factory()->create(['codice' => 'PRJ-P3', 'tipo' => 'PRJ', 'priorita' => 3, 'data_fine' => today()->addDays(15)->toDateString()]);
@@ -255,9 +256,9 @@ class DashboardTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertInertia(fn (Assert $page) => $page
-                ->where('progetti.righe.0.codice', 'PRJ-SCADUTO')
-                ->where('progetti.righe.1.codice', 'PRJ-P1')
-                ->where('progetti.righe.2.codice', 'PRJ-P3')
+                ->where('progetti.righe.0.codice', 'PRJ-P1')
+                ->where('progetti.righe.1.codice', 'PRJ-P3')
+                ->where('progetti.righe.2.codice', 'PRJ-SCADUTO')
                 ->where('progetti.righe.3.codice', 'PRJ-SENZA'));
     }
 
@@ -294,8 +295,8 @@ class DashboardTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Dashboard')
                 ->where('oggi', today()->toDateString())
-                ->where('progetti.totale', 8)
-                ->has('progetti.righe', 8)
+                ->where('progetti.totale', 7)
+                ->has('progetti.righe', 7)
                 ->where('progetti.righe.0.codice', 'PRJ-FIGLIO-01')
                 ->where('progetti.righe.0.tipo', 'Progetto')
                 ->where('progetti.righe.0.tipoCodice', 'PRJ')
@@ -304,6 +305,82 @@ class DashboardTest extends TestCase
                 ->where('progetti.righe.0.oreResidue', 190)
                 ->where('progetti.righe.0.stato.chiave', 'risk')
                 ->where('progetti.righe.0.stato.etichetta', 'A rischio'));
+    }
+
+    public function test_only_projects_packages_interventions_and_monthly_subscriptions_are_listed(): void
+    {
+        foreach (['PRJ', 'PKG', 'INV', 'INT', 'MKT'] as $tipo) {
+            Contenitore::factory()->create(['codice' => "{$tipo}-01", 'tipo' => $tipo]);
+        }
+        $abbonamento = fn (string $codice, ?string $inizio, ?string $fine) => Contenitore::factory()
+            ->create(['codice' => $codice, 'tipo' => 'ABB', 'data_inizio' => $inizio, 'data_fine' => $fine]);
+        $abbonamento('ABB-31-GIORNI', '2027-01-01', '2027-02-01');
+        $abbonamento('ABB-32-GIORNI', '2027-01-01', '2027-02-02');
+        $abbonamento('ABB-SENZA-INIZIO', null, '2027-01-31');
+        $abbonamento('ABB-SENZA-FINE', '2027-01-01', null);
+
+        $this->assertEqualsCanonicalizing(
+            ['PRJ-01', 'PKG-01', 'INV-01', 'ABB-31-GIORNI'],
+            Contenitore::progettiAperti()->pluck('contenitore.codice')->all(),
+        );
+    }
+
+    public function test_parent_is_replaced_by_its_open_children_and_counts_their_hours(): void
+    {
+        $padre = Contenitore::factory()->create(['codice' => 'PKG-PADRE', 'ore_vendute' => 10]);
+        $figlio = Contenitore::factory()->create(['codice' => 'INV-FIGLIO', 'tipo' => 'INV', 'parent_id' => $padre->id, 'ore_vendute' => 3]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $padre->id, 'ore' => 2]);
+        RegistrazioneOre::factory()->create(['contenitore_id' => $figlio->id, 'ore' => 6]);
+
+        $this->assertSame(['INV-FIGLIO'], Contenitore::progettiAperti()->pluck('contenitore.codice')->all());
+
+        $figlio->update(['stato' => 'chiuso']);
+        $progetti = Contenitore::progettiAperti();
+
+        $this->assertSame(['PKG-PADRE'], $progetti->pluck('contenitore.codice')->all());
+        $this->assertSame(8.0, $progetti[0]['contenitore']->oreUsate());
+        $this->assertSame(8.0, $padre->fresh()->oreUsate());
+        $this->assertSame('renew', $progetti[0]['stato']['chiave']);
+    }
+
+    public function test_available_hours_are_mornings_plus_tuesday_and_thursday_afternoons(): void
+    {
+        $this->travelTo('2027-01-02 09:00:00');
+
+        $this->assertSame(21.0, Contenitore::oreDisponibili(Carbon::parse('2027-01-10')));
+        $this->assertSame(84.0, Contenitore::oreDisponibili(Carbon::parse('2027-01-31')));
+        $this->assertSame(0.0, Contenitore::oreDisponibili(Carbon::parse('2027-01-01')));
+        $this->assertNull(Contenitore::oreDisponibili(null));
+
+        $this->travelTo('2027-01-05 18:00:00');
+        $this->assertSame(6.0, Contenitore::oreDisponibili(Carbon::parse('2027-01-05')));
+    }
+
+    public function test_risk_prevails_over_near_deadline_using_cumulative_hours(): void
+    {
+        $this->travelTo('2027-01-04 09:00:00');
+        // Da lunedì a mercoledì: 3 + 6 + 3 = 12 ore disponibili.
+        $primo = Contenitore::factory()->create(['tipo' => 'PRJ', 'priorita' => 1, 'ore_vendute' => 12, 'data_fine' => '2027-01-06']);
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'priorita' => 2, 'ore_vendute' => 1, 'data_fine' => '2027-01-06']);
+
+        $progetti = Contenitore::progettiAperti();
+        $this->assertSame(['soon', 'risk'], $progetti->pluck('stato.chiave')->all());
+        $this->assertSame([12.0, 13.0], $progetti->pluck('oreCumulate')->all());
+
+        // Le ore sforate non liberano tempo per i lavori successivi.
+        RegistrazioneOre::factory()->create(['contenitore_id' => $primo->id, 'ore' => 20]);
+        $this->assertSame([0.0, 1.0], Contenitore::progettiAperti()->pluck('oreCumulate')->all());
+    }
+
+    public function test_projects_at_risk_are_counted_but_not_notified(): void
+    {
+        Contenitore::factory()->create(['tipo' => 'PRJ', 'ore_vendute' => 500, 'data_fine' => today()->addDays(12)->toDateString()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('clienti'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('shell.telemetry.progettiARischio', 1)
+                ->where('shell.notifiche.totale', 0));
     }
 
     public function test_dashboard_exposes_quotes_to_do_and_to_confirm_and_hides_resolved_ones(): void

@@ -89,7 +89,7 @@ class DashboardDemoSeeder extends Seeder
 
         // --- Contenitori aperti (10 da 7_progetti_aperti.html + 2 PKG padre/rinnovo + 1 PRJ chiuso) ---
 
-        // Pacchetto padre esaurito (20/20 h -> renew-x) per INT-2026-AGRI-03
+        // Pacchetto padre di INT-*-AGRI-03: non compare in dashboard finché il figlio è aperto
         $pkgAgriPadre = Contenitore::factory()->create([
             'cliente_id' => $agri->id,
             'codice' => "PKG-{$anno}-AGRI-01",
@@ -258,7 +258,21 @@ class DashboardDemoSeeder extends Seeder
             'data_fine' => null,
         ]);
 
-        // 12. PRJ chiuso di controllo (non compare tra i progetti aperti in dashboard)
+        // 12. PKG esaurito senza figli (10/10 h -> renew-x)
+        $pkgOsteria = Contenitore::factory()->create([
+            'cliente_id' => $osteria->id,
+            'codice' => "PKG-{$anno}-OSTERIA-02",
+            'tipo' => 'PKG',
+            'descrizione' => 'Pacchetto 10 ore aggiornamento menu',
+            'stato' => 'aperto',
+            'priorita' => 2,
+            'ore_vendute' => 10,
+            'importo' => 600,
+            'data_inizio' => $oggi->copy()->subDays(45)->toDateString(),
+            'data_fine' => null,
+        ]);
+
+        // 13. PRJ chiuso di controllo (non compare tra i progetti aperti in dashboard)
         Contenitore::factory()->create([
             'cliente_id' => $palestra->id,
             'codice' => "PRJ-{$anno}-PALESTRA-00",
@@ -278,6 +292,7 @@ class DashboardDemoSeeder extends Seeder
             [$pkgAgriPadre, 32, 16.0, 'Sviluppo struttura sito e pagine stagionali'],
             [$pkgStudiolexRinnovo, 26, 12.0, 'Aggiornamenti sicurezza, backup e fix CMS'],
             [$pkgCantina, 24, 8.0, 'Impianto catalogo vini e schede degustazione'],
+            [$pkgOsteria, 21, 10.0, 'Aggiornamento menu stagionale e carta dei vini'],
             [$prjOsteria, 20, 15.0, 'Layout completo, menu e motore prenotazioni tavoli'],
             [$prjAgri, 18, 5.0, 'Configurazione motore booking camere'],
 

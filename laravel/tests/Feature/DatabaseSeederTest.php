@@ -31,10 +31,10 @@ class DatabaseSeederTest extends TestCase
         $this->assertNotNull($user);
         $this->assertTrue(Hash::check('12345', $user->password));
         $this->assertSame(9, Cliente::count());
-        $this->assertSame(13, Contenitore::count());
-        $this->assertSame(12, Contenitore::where('stato', 'aperto')->count());
+        $this->assertSame(14, Contenitore::count());
+        $this->assertSame(13, Contenitore::where('stato', 'aperto')->count());
         $this->assertSame(8, Contenitore::where('stato', 'aperto')->whereNotNull('data_fine')->count());
-        $this->assertSame(23, RegistrazioneOre::count());
+        $this->assertSame(24, RegistrazioneOre::count());
         $this->assertSame(6, Preventivo::count());
         $this->assertSame(2, Preventivo::where('stato', 'bozza')->count());
         $this->assertSame(3, Preventivo::where('stato', 'inviato')->count());

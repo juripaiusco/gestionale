@@ -153,12 +153,31 @@ class ContenitoriTest extends TestCase
     public function test_used_hours_from_preloaded_sum_run_no_query_even_without_hours(): void
     {
         Contenitore::factory()->create();
-        $contenitore = Contenitore::withSum('ore', 'ore')->sole();
+        $contenitore = Contenitore::conOreUsate()->sole();
 
         DB::enableQueryLog();
         $ore = $contenitore->oreUsate();
 
         $this->assertSame(0.0, $ore);
         $this->assertCount(0, DB::getQueryLog());
+    }
+
+    public function test_parents_have_a_single_level(): void
+    {
+        $padre = Contenitore::factory()->create();
+        $figlio = Contenitore::factory()->create(['parent_id' => $padre->id]);
+        $altro = Contenitore::factory()->create();
+        $dati = fn (Contenitore $c, Contenitore $nuovoPadre) => [
+            ...$c->only('cliente_id', 'codice', 'tipo', 'stato'), 'parent_id' => $nuovoPadre->id,
+        ];
+
+        $this->actingAs(User::factory()->create());
+
+        $this->put(route('contenitori.update', $altro), $dati($altro, $figlio))->assertSessionHasErrors('parent_id');
+        $this->put(route('contenitori.update', $padre), $dati($padre, $altro))->assertSessionHasErrors('parent_id');
+        $this->put(route('contenitori.update', $altro), $dati($altro, $padre))->assertSessionHasNoErrors();
+
+        $this->assertSame($padre->id, $altro->fresh()->parent_id);
+        $this->assertNull($padre->fresh()->parent_id);
     }
 }
