@@ -77,6 +77,12 @@ class Contenitore extends Model
         return $this->hasMany(Scadenza::class);
     }
 
+    /** Preventivi, fatture o scadenze agganciati: legano il contenitore al suo cliente. */
+    public function haDocumenti(): bool
+    {
+        return $this->preventivi()->exists() || $this->fatture()->exists() || $this->scadenze()->exists();
+    }
+
     public function ore(): HasMany
     {
         return $this->hasMany(RegistrazioneOre::class);

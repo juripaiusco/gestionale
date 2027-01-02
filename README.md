@@ -41,8 +41,8 @@ Senza utenti nel database, `/register` crea il primo amministratore; dopo, la re
 | Modulo | Rotta | Contenuto |
 |---|---|---|
 | Dashboard | `/dashboard` | progetti aperti (prossima consegna, importi da sbloccare, orizzonte di incassi e uscite, pacchetti a consumo, riepilogo, elenco filtrabile), fatture da incassare, scadenze, preventivi e tasse in arrivo |
-| Clienti | `/clienti` | anagrafica; il `codice` cliente compone i codici contenitore |
-| Contenitori | `/contenitori` | `PKG`, `PRJ`, `ABB`, `INV`, `INT`, `MKT`: ore vendute, stato, date, contenitore padre |
+| Clienti | `/clienti` | anagrafica, ore usate e vendute, venduto e tariffa oraria effettiva; il `codice` cliente compone i codici contenitore |
+| Contenitori | `/contenitori` | `PKG`, `PRJ`, `ABB`, `INV`, `INT`, `MKT`: ore vendute, stato, date, note, contenitore padre (un solo livello: le ore dei figli contano anche sul padre) |
 | Ore | `/ore` | registrazioni ore per contenitore |
 | Preventivi | `/preventivi` | preventivi ai clienti |
 | Fatture | `/fatture` | fatture emesse |
@@ -52,6 +52,15 @@ Senza utenti nel database, `/register` crea il primo amministratore; dopo, la re
 | Pagamento | `/pagamento/{token}` | pagina pubblica, senza login, dove il cliente sceglie come pagare un rinnovo |
 
 Le liste usano `resources/js/Components/ResourceList.vue` (ricerca, ordinamento, paginazione, eliminazione con conferma); le voci di menu stanno in `resources/js/lib/nav.js`.
+
+## Importare il registro di lavoro
+
+```bash
+php artisan registro:importa --simula   # mostra il risultato senza salvare
+php artisan registro:importa
+```
+
+Legge `Clienti.csv`, `Contenitori.csv` e `Ore.csv`, esportati dalle schede del registro, da `laravel/storage/app/private/registro/` (esclusa da git) o dalla cartella indicata come argomento. Si può rilanciare: aggiorna i dati già importati, non cancella nulla ed elenca le righe da correggere.
 
 ## Attività pianificate
 
