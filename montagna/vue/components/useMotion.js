@@ -695,6 +695,7 @@ let shellClassifier = null;
 let scopeWakeCleanup = null;
 
 // Attesa di un caricamento lento: vedi beginWait()
+const WAIT_SLEEP_MS = SLEEP_MS * 2; // qui il gesto è più lento (--ui-sleep-slow in feedback.css)
 const WAIT_LOADER_MS = 300; // tempo minimo a schermo dell'indicatore, così non lampeggia
 let waitMs = 0;
 let waitVisit = null;
@@ -905,7 +906,7 @@ function beginWait(visit) {
         loaderTimer = setTimeout(() => {
             loaderSince = performance.now();
             waitLoader.value = true;
-        }, wakeStill() ? 0 : SLEEP_MS);
+        }, wakeStill() ? 0 : WAIT_SLEEP_MS);
     }, waitMs);
 }
 
@@ -917,7 +918,7 @@ async function settleWait() {
     }
     if (!loaderSince) {
         clearTimeout(loaderTimer);
-        await waitForSleep();
+        await waitForSleep(WAIT_SLEEP_MS);
     } else {
         await sleep(Math.max(0, WAIT_LOADER_MS - (performance.now() - loaderSince)));
     }

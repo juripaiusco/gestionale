@@ -304,11 +304,8 @@
   transition: opacity .2s var(--ui-ease), visibility 0s linear .2s;
 }
 .ui-page-loader.is-on { opacity: 1; visibility: visible; transition: opacity .2s var(--ui-ease), visibility 0s; }
-/* a pagina vuota il solo rilievo non si nota: gli anelli e la goccia ferma al centro sono in inchiostro */
-.ui-page-loader .ui-drop-loader { width: 96px; height: 96px; background: radial-gradient(circle, var(--ui-fg-2) 7px, transparent 8px); }
-.ui-page-loader .ui-drop-loader::before, .ui-page-loader .ui-drop-loader::after { border: 3px solid var(--ui-fg-2); }
 /* contenuto in attesa (useMotion.js, waitMs): a filo e non cliccabile */
-[data-ui-wait] { pointer-events: none; }
+[data-ui-wait] { pointer-events: none; --ui-sleep-slow: 2; }   /* si fonde col fondo in 680ms invece di 340, per farsi notare: WAIT_SLEEP_MS nel JS */
 
 /* ---------- skeleton ---------- */
 .ui-skeleton {
