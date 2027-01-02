@@ -4,6 +4,7 @@
 // Le celle si personalizzano con lo slot #cell-<chiave>.
 import { computed, ref } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
+import { waiting } from '@montagna/vue';
 import Icon from '@/Components/Icon.vue';
 import PageHeader from '@/Components/Layout/PageHeader.vue';
 import ConfirmModal from '@/Components/ConfirmModal.vue';
@@ -87,7 +88,7 @@ function confirmDelete() {
                 </div>
             </div>
 
-            <div class="ui-table-wrap">
+            <div class="ui-table-wrap" data-ui-wait-list :aria-busy="waiting === 'list' || undefined">
                 <table class="ui-table ui-table-hover pl-tbl">
                     <thead>
                         <tr>

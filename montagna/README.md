@@ -1,6 +1,6 @@
 # Montagna
 
-Versione **0.20.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
+Versione **0.21.0** (`Montagna.version` in JS, `version` dal pacchetto Vue). Le versioni seguono [semver](https://semver.org/lang/it/): finché siamo sotto la 1.0 una versione minor può cambiare il comportamento visivo; le modifiche sono elencate in [Versioni](#versioni).
 
 Il framework grafico del gestionale: superfici piatte, una **montagna per ogni stagione**, di giorno e di notte, e pochi strumenti analogici veri. Rilievo solo ad azioni e allarmi, incasso a campi e dati, luce ambra solo dentro gli strumenti, rosso solo per ritardo, perdita ed errore. È organizzato come Bootstrap 5: stessi componenti e stessi nomi semantici (`primary`, `success`, `danger`…), con il prefisso `ui-` per convivere con Tailwind nel gestionale.
 
@@ -269,6 +269,7 @@ Il JS non anima: mette e toglie classi e attributi. I due file sono gemelli e va
 - **API**: `Montagna.wake()` / `wake()` riaccende la pagina; `Montagna.sleep()` / `fallAsleep()` la spegne (toglie `.ui-woke`, mette `.ui-asleep`).
 - **Inertia** (`listenInertia()`, chiamata dal plugin Vue): `inertia:start` spegne, `inertia:navigate` riaccende (anche avanti/indietro); una visita che finisce senza cambiare pagina (errori di validazione) riaccende la stessa. Ricaricamenti parziali, richieste asincrone e prefetch non toccano niente. Con `montagna.js` e plugin Vue insieme gli ascoltatori si registrano una volta sola.
 - **Passaggio** (`withInertiaSleep()` con `isShellPage`): tra una pagina senza cornice e una con la cornice `<html>` prende `data-ui-passaggio="entra | esce"` finché la pagina nuova è accesa. Il gesto è nei keyframe `ui-passaggio-*` del CSS: il cambio ne aspetta la durata. Con movimento ridotto o fermo non c'è.
+- **Attesa di un caricamento lento** (`withInertiaSleep()` con `waitMs`): oltre `waitMs` millisecondi il contenuto di `[data-ui-page-scope]` va a filo nel colore della pagina e, finito il gesto, compare `UiPageLoader` per almeno 300 ms. La pagina nuova, o la stessa se la visita fallisce, riemerge. Funziona anche con `data-ui-motion="off"`; con il movimento ridotto il contenuto sparisce e torna senza gesto. Chi ricarica lo stesso percorso (ricerca, filtri, ordine) tiene la pagina se contiene `[data-ui-wait-list]`: `waiting` vale `'list'` e l'elenco si disattiva con `aria-busy="true"` su `.ui-table-wrap`. Ricaricamenti parziali, richieste asincrone e prefetch sono esclusi. Senza `waitMs` non cambia niente.
 - **Conteggi** (`data-ui-count`, `UiCountUp`) e `data-ui-reveal` / `vReveal` partono alla stessa linea responsiva dell'accensione allo scroll (`observeWakeLine()` in Vue), con sblocco nella coda a fondo pagina (entro `48px`). Se sono già interamente nel primo schermo partono **quando compare il dato della pagina** (avvio di `ui-ink` su `:root`), all'apertura e dopo ogni cambio di pagina: fino ad allora il contatore mostra `from`, così si vede contare. Con `prefers-reduced-motion` partono subito. I conteggi dentro una superficie spenta partono sincronizzati con l'avvio di `ui-ink` del contenitore, senza consumare il conteggio a dato invisibile né ripartire allo scroll successivo.
 
 ### HTML
@@ -350,6 +351,13 @@ Montagna contiene insieme il **design minimale** (default) e la **modalità EVA*
 - Immagini nuove: `generaUsura({ seme, forma, misura, forza })` in `img/usura/genera.js`, esportate in WebP. Card: `seme 12`, `misura 20`, forza `.7 / 1 / 1.6 / 2.3`. Scocca: `seme 7`, `forma 'smusso'`, `misura 26`, forza `.7 / 1.15 / 1.6 / 2.3`.
 
 ## Versioni
+
+### 0.21.0 · 2 gennaio 2027
+
+- **Attesa dei caricamenti lenti**: opzione `waitMs` di `withInertiaSleep()`, stato `waiting` e `waitLoader` esportati da `vue/index.js`. Vedi «Inertia».
+- **`UiPageLoader`** più grande (96px), con anelli e goccia centrale in inchiostro, senza velo; `--ui-page-loader-start` lo centra sulla colonna del contenuto. Con `waitMs` segue l'attesa condivisa e `delay` non conta.
+- **`.ui-table-wrap[aria-busy="true"]`**: elenco disattivato mentre si aggiorna.
+- **Correzioni**: all'inizio dell'addormentamento di `[data-ui-page-scope]` il rilievo non salta più a filo e ritorno; la maniglia di `.ui-textarea` sparisce a pagina a filo; un contenuto già a filo non si riaccende quando si spegne tutta la pagina.
 
 ### 0.20.0 · 1 gennaio 2027
 

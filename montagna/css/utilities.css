@@ -65,6 +65,7 @@
   :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before, .ui-screen.is-alert .ui-dish, .ui-led.is-blink { animation: none; }
   [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   .ui-splash { display: none; }
+  [data-ui-wait] > * { opacity: 0; }   /* attesa lenta: il contenuto lascia il posto all'indicatore senza gesto */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,6 +73,7 @@
   :root, :root.ui-asleep, [data-ui-page-scope].ui-asleep[data-ui-asleep], .ui-wake-in, .ui-progress-bar, .ui-ring::after, .ui-progress-hatch.is-live::before, .ui-hazard.is-live::before, .is-fault .ui-hazard::before, .is-fault-jolt, .ui-feedback, .ui-feedback::before, .ui-alert-danger::before, .is-fault .ui-dish::before, .ui-screen.is-alert .ui-dish, .ui-led.is-blink { animation: none; }
   [data-ui-asleep], :root[data-ui-wake="manual"], .ui-progress-bar, .ui-ring::after { --ui-ink: 1; --ui-depth: 1; --ui-depth-alert: 1; --ui-fill: 1; }
   .ui-splash { display: none; }
+  [data-ui-wait] > * { opacity: 0; }   /* attesa lenta: il contenuto lascia il posto all'indicatore senza gesto */
   [data-ui-reveal] { opacity: 1; transform: none; transition: none; }
   .ui-spark-line, .ui-spark-area, .ui-spark-dot { transition: none; }
   :is([data-ui-wordfill], [data-ui-wordfill-vue]) .ui-w { color: var(--ui-fg); }

@@ -293,15 +293,22 @@
 .ui-splash .ui-drop-loader { transition: transform .38s var(--ui-ease); }
 .ui-splash.is-flat .ui-drop-loader { transform: scale(.88); }
 
-/* indicatore di caricamento pagina non bloccante (sostituisce barre di progresso in alto) */
+/* indicatore di caricamento pagina non bloccante (sostituisce barre di progresso in alto).
+   Sta sul contenuto già a filo, quindi sul fondo della pagina: niente velo. --ui-page-loader-start
+   lo centra sulla colonna del contenuto quando a sinistra c'è un menu fisso. */
 .ui-page-loader {
-  position: fixed; inset: 0; z-index: var(--ui-z-toast);
+  position: fixed; inset: 0 0 0 var(--ui-page-loader-start, 0px); z-index: var(--ui-z-toast);
   display: grid; place-items: center; pointer-events: none;
   --ui-depth: 1; --ui-ink: 1;
   opacity: 0; visibility: hidden;
   transition: opacity .2s var(--ui-ease), visibility 0s linear .2s;
 }
 .ui-page-loader.is-on { opacity: 1; visibility: visible; transition: opacity .2s var(--ui-ease), visibility 0s; }
+/* a pagina vuota il solo rilievo non si nota: gli anelli e la goccia ferma al centro sono in inchiostro */
+.ui-page-loader .ui-drop-loader { width: 96px; height: 96px; background: radial-gradient(circle, var(--ui-fg-2) 7px, transparent 8px); }
+.ui-page-loader .ui-drop-loader::before, .ui-page-loader .ui-drop-loader::after { border: 3px solid var(--ui-fg-2); }
+/* contenuto in attesa (useMotion.js, waitMs): a filo e non cliccabile */
+[data-ui-wait] { pointer-events: none; }
 
 /* ---------- skeleton ---------- */
 .ui-skeleton {

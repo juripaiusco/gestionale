@@ -27,6 +27,17 @@
     min-height: 100dvh;
 }
 
+/* l'indicatore di caricamento sta al centro della colonna, non della finestra */
+@media (min-width: 1024px) {
+    body:has(.app-montagna) {
+        --ui-page-loader-start: 264px;
+    }
+
+    body:has(.app-montagna.is-collapsed) {
+        --ui-page-loader-start: 76px;
+    }
+}
+
 .app-salta {
     position: fixed;
     top: 10px;
@@ -454,7 +465,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 10px 12px;
         padding: 14px 0;
-        border-bottom: 1px solid var(--ui-line);
+        border-bottom: 1px solid color-mix(in srgb, var(--ui-line) calc(var(--ui-ink, 1) * 100%), transparent);
     }
 
     .pl-tbl tbody tr:last-child {
@@ -486,6 +497,7 @@
 
     .pl-tbl td[data-l]:not([data-l=""])::before {
         content: attr(data-l);
+        opacity: var(--ui-ink, 1); /* si spegne con il resto del dato */
         display: block;
         font-size: 13px;
         color: var(--ui-fg-muted);

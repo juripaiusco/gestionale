@@ -1,5 +1,5 @@
 /**
- * Montagna 0.20.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
+ * Montagna 0.21.0 · componenti Vue 3 (<script setup>, nessuna dipendenza oltre a vue).
  * Uso puntuale:  import { UiButton, UiCard } from '…/montagna/vue';
  * Uso globale:   app.use(Montagna)  → registra tutti i componenti e la direttiva v-reveal.
  */
@@ -74,7 +74,7 @@ import { profilo } from './components/orizzonte.js';
 import { useField } from './components/useField.js';
 import { vFocusWake } from './components/vFocusWake.js';
 import { vReveal } from './components/vReveal.js';
-import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, motionMode, releaseSplash, setMotion, waitForSleep, wake, watchWake, whenWoke, withInertiaSleep } from './components/useMotion.js';
+import { fallAsleep as sleep, holdBelow, holdInk, listenInertia, motionMode, releaseSplash, setMotion, waiting, waitForSleep, waitLoader, wake, watchWake, whenWoke, withInertiaSleep } from './components/useMotion.js';
 
 export {
     UiAccordion,
@@ -154,13 +154,15 @@ export {
     stagioneDi,
     tema,
     sleep,
+    waiting,
     waitForSleep,
+    waitLoader,
     wake,
     whenWoke,
     withInertiaSleep,
 };
 
-export const version = '0.20.0';
+export const version = '0.21.0';
 
 export default {
     version,

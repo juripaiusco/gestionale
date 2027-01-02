@@ -8,6 +8,8 @@ import { ZiggyVue } from 'ziggy-js';
 import AppLayout from './Layouts/AppLayout.vue';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Gestionale';
+/** Dopo quanti ms un caricamento è lento: la pagina va a filo e compare l'indicatore; le liste si disattivano. */
+const ATTESA_MS = 250;
 const pages = import.meta.glob('./Pages/**/*.vue');
 const isShellPage = (name) => Boolean(name && !name.startsWith('Auth/') && !name.startsWith('Pagamento/'));
 const isFeritoia = (name) => Boolean(name?.startsWith('Auth/'));
@@ -24,13 +26,13 @@ const caricaPagina = withInertiaSleep(
         }
         return mod;
     },
-    { isShellPage },
+    { isShellPage, waitMs: ATTESA_MS },
 );
 
 /*
- * Le pagine del gestionale sono ferme; si muove solo la feritoia, quando si accende e quando si apre o si
- * chiude verso l'app. Il primo caricamento lo decide app.blade.php. In uscita il movimento torna prima del
- * passaggio, in entrata si ferma a passaggio finito, prima che la pagina compaia.
+ * Le pagine del gestionale sono ferme, tranne nei caricamenti lenti (ATTESA_MS) e nella feritoia, quando si
+ * accende e quando si apre o si chiude verso l'app. Il primo caricamento lo decide app.blade.php. In uscita il
+ * movimento torna prima del passaggio, in entrata si ferma a passaggio finito, prima che la pagina compaia.
  */
 async function resolve(name, page) {
     const { dataset } = document.documentElement;

@@ -12,6 +12,8 @@
  * In Vue: <Transition :css="false" @enter="(el, done) => enterEl(el, 'y').then(done)"
  *                                  @leave="(el, done) => leaveEl(el, 'y').then(done)">
  */
+import { ref } from 'vue';
+
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 const SPACE_MS = 260;
 
@@ -501,7 +503,9 @@ function settleLater(el) {
 
 // .ui-wake-in dura 700ms; senza animazione (movimento ridotto, colori forzati: utilities.css) si chiude subito
 const WAKE_IN_MAX = 1000;
-const wakeStill = () => motionStill() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
+const hardStill = () => reduced() || (typeof matchMedia !== 'undefined' && matchMedia('(forced-colors: active)').matches);
+// un'attesa lenta (beginWait) muove la pagina anche in modalità «ferma»
+const wakeStill = () => hardStill() || (motionMode() === 'off' && !slowPage);
 
 export function watchWake() {
     if (typeof document === 'undefined') {
@@ -690,6 +694,22 @@ let activeSleepScope = null;
 let shellClassifier = null;
 let scopeWakeCleanup = null;
 
+// Attesa di un caricamento lento: vedi beginWait()
+const WAIT_LOADER_MS = 300; // tempo minimo a schermo dell'indicatore, così non lampeggia
+let waitMs = 0;
+let waitVisit = null;
+let waitTimer = 0;
+let loaderTimer = 0;
+let loaderSince = 0;
+let slowPage = false;
+
+/** Che cosa aspetta: null | 'page' (contenuto a filo) | 'list' (elenco disattivato, [data-ui-wait-list]). */
+export const waiting = ref(null);
+/** Vero finché va mostrato l'indicatore di caricamento pagina. */
+export const waitLoader = ref(false);
+/** Vero se l'attesa è guidata da withInertiaSleep({ waitMs }). */
+export const waitManaged = () => waitMs > 0;
+
 function getPageScope() {
     return typeof document !== 'undefined' ? document.querySelector('[data-ui-page-scope]') : null;
 }
@@ -724,11 +744,7 @@ export function fallAsleep(scope = null) {
         }
         return;
     }
-    if (activeSleepScope && activeSleepScope !== root) {
-        activeSleepScope.classList.remove('ui-asleep', 'ui-wake-in', 'ui-waking');
-        activeSleepScope.removeAttribute('data-ui-asleep');
-    }
-    activeSleepScope = null;
+    activeSleepScope = null; // se <main> è già a filo ci resta: riacceso qui, lampeggerebbe prima di lasciare la pagina
     if (!root.classList.contains('ui-asleep')) {
         markHosts();
         sleepStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -852,6 +868,75 @@ function markPassage(direction) {
     return Math.max(0, ...gestures.map((a) => a.effect.getComputedTiming().endTime));
 }
 
+const sameVisit = (a, b) => Boolean(a && b) && (a === b || (a.id !== undefined && a.id === b.id));
+
+/**
+ * Attesa di un caricamento lento, attiva con withInertiaSleep({ waitMs }). Oltre waitMs il contenuto
+ * di [data-ui-page-scope] va a filo e, se la pagina tarda ancora, compare l'indicatore. Chi ricarica la
+ * stessa pagina con un elenco (ricerca, filtri, ordine) tiene il contenuto: si disattiva solo l'elenco.
+ * Con movimento ridotto il contenuto sparisce e torna senza gesto (data-ui-wait).
+ */
+function beginWait(visit) {
+    if (!waitMs || visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
+        return;
+    }
+    clearTimeout(waitTimer);
+    waitVisit = visit;
+    if (slowPage) {
+        return; // un'altra visita a pagina già a filo: resta così
+    }
+    waiting.value = null;
+    waitTimer = setTimeout(() => {
+        const scope = shellClassifier?.(currentComponent) ? getPageScope() : null;
+        const samePath = (visit.method || 'get').toLowerCase() === 'get' && pathnameOf(visit.url) === currentPath;
+        if (samePath && scope?.querySelector('[data-ui-wait-list]')) {
+            waiting.value = 'list';
+            return;
+        }
+        waiting.value = 'page';
+        if (!scope) {
+            waitLoader.value = true;
+            return;
+        }
+        slowPage = true;
+        scope.dataset.uiWait = '';
+        scope.setAttribute('aria-busy', 'true');
+        fallAsleep(scope);
+        loaderTimer = setTimeout(() => {
+            loaderSince = performance.now();
+            waitLoader.value = true;
+        }, wakeStill() ? 0 : SLEEP_MS);
+    }, waitMs);
+}
+
+/** La pagina nuova è pronta: finisce il gesto, rispetta il tempo minimo dell'indicatore e lo toglie. */
+async function settleWait() {
+    clearTimeout(waitTimer);
+    if (!slowPage) {
+        return;
+    }
+    if (!loaderSince) {
+        clearTimeout(loaderTimer);
+        await waitForSleep();
+    } else {
+        await sleep(Math.max(0, WAIT_LOADER_MS - (performance.now() - loaderSince)));
+    }
+    waitLoader.value = false;
+}
+
+function endWait() {
+    clearTimeout(waitTimer);
+    clearTimeout(loaderTimer);
+    loaderSince = 0;
+    slowPage = false;
+    waiting.value = null;
+    waitLoader.value = false;
+    document.querySelectorAll('[data-ui-wait]').forEach((el) => {
+        el.removeAttribute('data-ui-wait');
+        el.removeAttribute('aria-busy');
+    });
+}
+
 /**
  * Avvolge il resolver di createInertiaApp({ resolve }) per garantire lo spegnimento completo
  * (fallAsleep → attesa 280ms → swap DOM → wake) ad ogni cambio di pagina, inclusi redirect
@@ -859,9 +944,16 @@ function markPassage(direction) {
  * Se isShellPage(current) && isShellPage(next) e esiste [data-ui-page-scope] (<main>),
  * spegne e risveglia solo il contenuto di <main> lasciando fissa e accesa la cornice (sidebar).
  * Tra una pagina con la cornice e una senza segna il passaggio e ne aspetta il gesto (markPassage).
+ * Con waitMs i caricamenti più lunghi di tanti ms si vedono, anche a pagine ferme (beginWait).
  */
-export function withInertiaSleep(resolve, { sleepMs = SLEEP_MS, isShellPage = null } = {}) {
+export function withInertiaSleep(resolvePage, { sleepMs = SLEEP_MS, isShellPage = null, waitMs: slowAfter = 0 } = {}) {
     shellClassifier = isShellPage;
+    waitMs = slowAfter;
+    const resolve = async (name, page) => {
+        const mod = await resolvePage(name, page);
+        await settleWait();
+        return mod;
+    };
     return (name, page) => {
         const nextPath = pathnameOf(page?.url);
         if (currentComponent === null) {
@@ -933,15 +1025,30 @@ export function listenInertia() {
     globalThis.__uiPassaggi = true;
     let sleptFor = null;
     let firstPage = true; // il primo navigate è l'apertura: lì il risveglio è già partito
+    let waking = false;
     const wakeLater = () => {
         const scope = activeSleepScope && activeSleepScope.isConnected ? activeSleepScope : null;
+        const visit = waitVisit;
         sleptFor = null;
         sleptInResolve = false;
         activeSleepScope = null;
-        requestAnimationFrame(() => wake(scope));
+        waking = true;
+        requestAnimationFrame(() => {
+            waking = false;
+            const superseded = waitVisit && waitVisit !== visit; // nel frattempo è partita un'altra visita
+            if (superseded && slowPage) {
+                activeSleepScope = scope; // la pagina resta a filo
+                return;
+            }
+            wake(scope);
+            if (!superseded) {
+                endWait(); // altrimenti fermerebbe l'attesa della visita nuova
+            }
+        });
     };
     document.addEventListener('inertia:start', (e) => {
         const visit = e.detail?.visit || {};
+        beginWait(visit);
         const method = (visit.method || 'get').toLowerCase();
         if (method !== 'get' || visit.prefetch || visit.async || visit.only?.length || visit.except?.length) {
             return;
@@ -963,7 +1070,7 @@ export function listenInertia() {
         } else if (typeof window !== 'undefined') {
             currentPath = window.location.pathname;
         }
-        const shouldWake = Boolean(sleptFor || sleptInResolve || e.detail?.type === 'history');
+        const shouldWake = Boolean(sleptFor || sleptInResolve || slowPage || e.detail?.type === 'history');
         if (firstPage && !shouldWake) {
             firstPage = false;
             return;
@@ -979,8 +1086,15 @@ export function listenInertia() {
     });
     // visita finita senza cambio pagina (errori di validazione, annullata): si risveglia la stessa
     document.addEventListener('inertia:finish', (e) => {
-        if (sleptFor && e.detail?.visit === sleptFor) {
+        const visit = e.detail?.visit;
+        const waited = sameVisit(visit, waitVisit);
+        if ((sleptFor && visit === sleptFor) || (waited && slowPage && !waking)) {
             wakeLater();
+        } else if (waited && !slowPage) {
+            endWait();
+        }
+        if (waited) {
+            waitVisit = null;
         }
     });
 }

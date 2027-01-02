@@ -59,7 +59,7 @@
 /* addormentamento fluido al contrario: il dato si dissolve, poi tutte le superfici affondano morbide nel piano */
 :root.ui-asleep { animation: ui-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s forwards, ui-gauge-drain .18s cubic-bezier(.4, 0, .2, 1) forwards; }
 /* addormentamento locale su <main data-ui-page-scope>: lascia ferma e accesa la cornice fissa (sidebar, topbar) */
-[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) forwards, ui-scope-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s forwards, ui-scope-sleep-fill .18s cubic-bezier(.4, 0, .2, 1) forwards; }
+[data-ui-page-scope].ui-asleep[data-ui-asleep] { animation: ui-scope-sleep-ink .16s cubic-bezier(.4, 0, .2, 1) both, ui-scope-sleep .26s cubic-bezier(.4, 0, .2, 1) .08s both, ui-scope-sleep-fill .18s cubic-bezier(.4, 0, .2, 1) both; }   /* both: negli 80ms di ritardo il rilievo resta pieno, non salta a filo e ritorno */
 [data-ui-asleep] { --ui-ink: 0; --ui-depth: 0; --ui-depth-alert: 0; --ui-fill: 0; }
 /* Il dato: affiora quando la forma è già salita (--ui-ink parte dopo --ui-depth).
    Sfumano solo i figli dei contenitori del dato che non hanno forma propria: testi,

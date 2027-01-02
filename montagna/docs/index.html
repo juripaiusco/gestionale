@@ -81,7 +81,7 @@
     <header class="doc-testa"><svg viewBox="0 0 960 360" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0,286L90,250L170,272L290,214L380,256L470,224L560,258L660,180L740,228L830,190L960,238V360H0Z" fill="var(--ui-roccia-lontana)"/><path d="M0,322L120,290L210,308L340,264L420,298L520,272L640,316L760,266L860,296L960,268V360H0Z" fill="var(--ui-roccia)"/><path d="M470,360L600,244L640,262L752,82L806,156L838,142L960,316V360Z" fill="var(--ui-roccia-scura)"/><path d="M752,82L806,156L789,149L772,172L750,146L728,168L702.2,162Z" fill="var(--ui-neve)"/></svg>
       <h1>Montagna</h1>
       <p class="ui-lead ui-mt-3" style="max-width:50ch">Il framework grafico del gestionale: superfici piatte, una montagna per ogni stagione e pochi strumenti veri. Struttura e nomi sono quelli di Bootstrap 5, con il prefisso <code>ui-</code>.</p>
-      <p class="ui-mt-3 ui-muted">V.0.20.0</p>
+      <p class="ui-mt-3 ui-muted">V.0.21.0</p>
     </header>
 
     <!-- ===================================================== INIZIO -->
@@ -353,7 +353,7 @@ Montagna.nixie(el, 127)            cambia il numero delle valvole
 Montagna.count(el)                 rilancia un conteggio
 Montagna.setStagione()  .setTheme()  .setMotion()      in Vue: import { setTheme, tema } from '@montagna/vue'
 Montagna.wake()  .sleep()          accende e spegne la pagina
-Montagna.version                   '0.20.0'</pre>
+Montagna.version                   '0.21.0'</pre>
     </section>
 
     <!-- ===================================================== FORM -->
@@ -700,6 +700,7 @@ toast('Registrazione eliminata.', { action: 'Annulla', onAction: () =&gt; ripris
       <div class="doc-example ui-row ui-items-center">
         <div class="ui-col-md-4 ui-cluster" style="--ui-gap:26px"><span class="ui-spinner" role="status" aria-label="Caricamento"></span><span class="ui-spinner ui-spinner-lg" role="status" aria-label="Caricamento"></span><span class="ui-drop-loader" role="status" aria-label="Caricamento"></span></div>
         <div class="ui-col-md-8 ui-stack" style="--ui-gap:10px"><span class="ui-skeleton ui-skeleton-title"></span><span class="ui-skeleton"></span><span class="ui-skeleton" style="width:70%"></span></div>
+        <div class="ui-col-12"><div class="ui-table-wrap" aria-busy="true"><table class="ui-table"><thead><tr><th>Elenco che si aggiorna</th><th class="is-num">Ore</th></tr></thead><tbody><tr><td>Rossi srl</td><td class="is-num">12</td></tr></tbody></table></div></div>
         <div class="ui-col-12"><div class="ui-empty"><span class="ui-empty-mark"></span><h3 class="ui-h4">Nulla da segnalare</h3><p>Nessuna scadenza nei prossimi 7 giorni.</p><button class="ui-btn ui-btn-soft ui-btn-sm">Vedi il mese</button></div></div>
         <div class="ui-col-md-4"><div class="ui-card ui-card-outline"><div class="ui-empty ui-empty-sm"><span class="ui-empty-mark"></span><h3 class="ui-h4">Nessuna scadenza</h3><p>Variante compatta <code>.ui-empty-sm</code> per card e pannelli.</p></div></div></div>
       </div>
