@@ -65,7 +65,7 @@ class AuthPagesTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('data-ui-wake="manual"', false)
-            ->assertSee('data-ui-motion="off"', false)
+            ->assertDontSee('data-ui-motion="off"', false)
             ->assertSee('id="ui-app-splash"', false)
             ->assertSee('class="ui-drop-loader"', false)
             ->assertSee('/favicon.svg', false)

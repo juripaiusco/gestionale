@@ -2,7 +2,7 @@
     $isAuthPage = request()->routeIs('login', 'register', 'password.*');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-ui-motion="off"@if($isAuthPage) data-ui-wake="manual"@endif>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if($isAuthPage) data-ui-wake="manual"@else data-ui-motion="off"@endif>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
