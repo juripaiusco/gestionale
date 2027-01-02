@@ -2,7 +2,7 @@
     $isAuthPage = request()->routeIs('login', 'register', 'password.*');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"@if($isAuthPage) data-ui-wake="manual"@endif>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-ui-motion="off"@if($isAuthPage) data-ui-wake="manual"@endif>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,8 @@
         @endif
         <meta name="theme-color" content="#dfe7ed" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#161c22" media="(prefers-color-scheme: dark)">
-        <script>try { const t = localStorage.getItem('ui-theme'); if (t) document.documentElement.dataset.uiTheme = t; } catch {}</script>
+        {{-- Tema dal sistema e pagine ferme: via le scelte salvate quando erano nel menu, Montagna le rileggerebbe --}}
+        <script>try { localStorage.removeItem('ui-theme'); localStorage.removeItem('ui-motion'); } catch {}</script>
 
         @fonts
         @routes

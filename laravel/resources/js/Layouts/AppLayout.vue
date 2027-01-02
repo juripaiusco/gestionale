@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
-import { motionMode, setMotion, setTheme, tema, useToast } from '@montagna/vue';
+import { tema, useToast } from '@montagna/vue';
 import Icon from '@/Components/Icon.vue';
 import GlobalSearch from '@/Components/Layout/GlobalSearch.vue';
 import Letture from '@/Components/Layout/Letture.vue';
@@ -47,17 +47,8 @@ const scorciatoie = computed(() => [
     { id: 'sc-attive', titolo: 'Scadenze attive', href: route('scadenze', { stato: 'attive' }) },
 ]);
 
-/* ---------- aspetto e movimento ---------- */
-const TEMI = [{ id: 'light', label: 'Giorno' }, { id: 'dark', label: 'Notte' }];
-const MOVIMENTI = [{ id: 'full', label: 'Sempre' }, { id: 'open', label: "All'apertura" }, { id: 'off', label: 'Mai' }];
-const movimento = ref(motionMode());
-
-function scegliMovimento(modo) {
-    setMotion(modo);
-    movimento.value = modo;
-}
-
-// La barra del browser segue il fondo della pagina, con il tema scelto e la stagione del giorno.
+/* ---------- barra del browser ---------- */
+// Segue il fondo della pagina, con il tema del sistema e la stagione del giorno.
 async function coloraBarraBrowser() {
     await nextTick();
     const fondo = getComputedStyle(document.documentElement).backgroundColor;
@@ -188,19 +179,6 @@ function logout() {
                         </button>
                     </template>
 
-                    <div class="app-scelta" role="group" aria-label="Aspetto">
-                        <span aria-hidden="true">Aspetto</span>
-                        <div>
-                            <button v-for="t in TEMI" :key="t.id" type="button" role="menuitemradio" class="ui-btn ui-btn-ghost ui-btn-sm" :class="{ 'is-active': tema === t.id }" :aria-checked="tema === t.id" @click="setTheme(t.id)">{{ t.label }}</button>
-                        </div>
-                    </div>
-                    <div class="app-scelta" role="group" aria-label="Movimento delle pagine">
-                        <span aria-hidden="true">Movimento delle pagine</span>
-                        <div>
-                            <button v-for="m in MOVIMENTI" :key="m.id" type="button" role="menuitemradio" class="ui-btn ui-btn-ghost ui-btn-sm" :class="{ 'is-active': movimento === m.id }" :aria-checked="movimento === m.id" @click="scegliMovimento(m.id)">{{ m.label }}</button>
-                        </div>
-                    </div>
-                    <UiDropdownDivider />
                     <UiDropdownItem @click="logout">
                         <Icon name="logout" :size="16" />
                         Esci

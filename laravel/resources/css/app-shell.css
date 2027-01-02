@@ -45,27 +45,9 @@
     gap: 18px;
 }
 
-/* menu dell'account: aspetto e movimento */
+/* menu dell'account */
 .app-utente .ui-dropdown-menu {
     padding: 10px;
-}
-
-.app-scelta > span {
-    display: block;
-    padding: 4px 6px;
-    font-size: 13px;
-    color: var(--ui-fg-muted);
-}
-
-.app-scelta > div {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 8px;
-}
-
-.app-scelta .ui-btn {
-    flex: 1 1 auto;
-    padding: 0 8px;
 }
 
 @media (min-width: 1024px) {
